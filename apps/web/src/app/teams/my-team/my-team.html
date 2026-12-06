@@ -19,9 +19,9 @@
         </p>
 
         <p class="mb-0">
-          <span class="badge rounded-pill text-bg-dark">
+          <app-status-badge tone="dark" pill>
             {{ 'Role:' | t }} {{ (myRole || (isLeagueManagerView ? 'LEAGUE_MANAGER' : 'PLAYER')) | t }}
-          </span>
+          </app-status-badge>
         </p>
 
         <div *ngIf="selectedTeamId" class="alert alert-info mt-3 mb-0">
@@ -191,9 +191,9 @@
 
               <span>
                 {{ 'Number of regular players:' | t }}
-                <span class="badge rounded-pill text-bg-primary">
+                <app-status-badge tone="primary" pill>
                   {{ regulars.length }}
-                </span>
+                </app-status-badge>
               </span>
             </div>
 
@@ -232,19 +232,15 @@
                               {{ player.displayName }}
                             </div>
 
-                            <span
-                              *ngIf="player.role === 'CAPTAIN'"
-                              class="badge text-bg-primary mt-1"
-                            >
+                            <app-status-badge
+                              *ngIf="player.role === 'CAPTAIN'" tone="primary" class="mt-1">
                               {{ 'Captain' | t }}
-                            </span>
+                            </app-status-badge>
 
-                            <span
-                              *ngIf="player.role === 'GENERAL_MANAGER'"
-                              class="badge text-bg-dark mt-1"
-                            >
+                            <app-status-badge
+                              *ngIf="player.role === 'GENERAL_MANAGER'" tone="dark" class="mt-1">
                               {{ 'General Manager' | t }}
-                            </span>
+                            </app-status-badge>
 
                             <div
                               *ngIf="canManageTeam"
@@ -570,9 +566,9 @@
 
               <span>
                 {{ 'Number of spares:' | t }}
-                <span class="badge rounded-pill text-bg-info">
+                <app-status-badge tone="info" pill>
                   {{ spares.length }}
-                </span>
+                </app-status-badge>
               </span>
             </div>
 
@@ -611,19 +607,15 @@
                               {{ player.displayName }}
                             </div>
 
-                            <span
-                              *ngIf="player.role === 'CAPTAIN'"
-                              class="badge text-bg-primary mt-1"
-                            >
+                            <app-status-badge
+                              *ngIf="player.role === 'CAPTAIN'" tone="primary" class="mt-1">
                               {{ 'Captain' | t }}
-                            </span>
+                            </app-status-badge>
 
-                            <span
-                              *ngIf="player.role === 'GENERAL_MANAGER'"
-                              class="badge text-bg-dark mt-1"
-                            >
+                            <app-status-badge
+                              *ngIf="player.role === 'GENERAL_MANAGER'" tone="dark" class="mt-1">
                               {{ 'General Manager' | t }}
-                            </span>
+                            </app-status-badge>
 
                             <div
                               *ngIf="canManageTeam"
@@ -949,9 +941,9 @@
 
               <span>
                 {{ 'Total Statistic Records:' | t }}
-                <span class="badge rounded-pill text-bg-secondary">
+                <app-status-badge tone="secondary" pill>
                   {{ myStats.length }}
-                </span>
+                </app-status-badge>
               </span>
             </div>
 
@@ -1128,7 +1120,7 @@
                 *ngIf="paymentsStatus?.connected && paymentsStatus?.payoutsEnabled"
                 class="d-flex align-items-center gap-2"
               >
-                <span class="badge rounded-pill text-bg-success">{{ 'Connected' | t }}</span>
+                <app-status-badge tone="success" pill>{{ 'Connected' | t }}</app-status-badge>
                 <span class="text-secondary small">
                   {{ 'Fee payments go directly to this team\'s connected bank account.' | t }}
                 </span>
@@ -1168,9 +1160,9 @@
               <div class="d-flex align-items-center gap-3">
                 <span>
                   {{ 'Total Fee Records:' | t }}
-                  <span class="badge rounded-pill text-bg-secondary">
+                  <app-status-badge tone="secondary" pill>
                     {{ myFees.length }}
-                  </span>
+                  </app-status-badge>
                 </span>
 
                 <button
@@ -1354,9 +1346,9 @@
             <div class="d-flex justify-content-between align-items-center mb-3">
               <h3 class="panel-title mb-0">{{ 'Upcoming Games' | t }}</h3>
 
-              <span class="badge rounded-pill text-bg-secondary">
+              <app-status-badge tone="secondary" pill>
                 {{ upcomingGames.length }}
-              </span>
+              </app-status-badge>
             </div>
 
             <app-state-message *ngIf="upcomingGamesLoading" kind="loading" class="mb-3">
@@ -1519,17 +1511,17 @@
                   class="mt-3"
                 >
                   <div class="d-flex flex-wrap gap-2 mb-2">
-                    <span class="badge text-bg-success">
+                    <app-status-badge tone="success">
                       {{ 'Available:' | t }} {{ availabilityCount(game, 'AVAILABLE') }}
-                    </span>
+                    </app-status-badge>
 
-                    <span class="badge text-bg-warning">
+                    <app-status-badge tone="warning">
                       {{ 'Unavailable:' | t }} {{ availabilityCount(game, 'UNAVAILABLE') }}
-                    </span>
+                    </app-status-badge>
 
-                    <span class="badge text-bg-danger">
+                    <app-status-badge tone="danger">
                       {{ 'Need spare:' | t }} {{ availabilityCount(game, 'NEED_SPARE') }}
-                    </span>
+                    </app-status-badge>
                   </div>
 
                   <div class="small">

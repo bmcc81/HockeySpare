@@ -19,6 +19,7 @@ import { AuctionApiService } from '../../core/services/auction-api.service';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { AlertComponent } from '../../shared/ui/alert';
+import { StatusBadgeComponent } from '../../shared/ui/status-badge';
 
 const POLL_MS = 20000;
 
@@ -34,7 +35,7 @@ function toLocalInput(iso: string | null | undefined): string {
 @Component({
   selector: 'app-tournament-manage-auction',
   standalone: true,
-  imports: [AlertComponent, CommonModule, ReactiveFormsModule, RouterLink, TranslatePipe, LocalDatePipe],
+  imports: [StatusBadgeComponent, AlertComponent, CommonModule, ReactiveFormsModule, RouterLink, TranslatePipe, LocalDatePipe],
   templateUrl: './tournament-manage-auction.html',
 })
 export class TournamentManageAuctionComponent implements OnInit, OnDestroy {

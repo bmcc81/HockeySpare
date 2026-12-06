@@ -42,6 +42,7 @@ import { trackById } from '../../shared/utils/track-by';
 import { apiErrorMessage } from '../../shared/utils/api-error';
 import { AlertComponent } from '../../shared/ui/alert';
 import { StateMessageComponent } from '../../shared/ui/state-message';
+import { StatusBadgeComponent } from '../../shared/ui/status-badge';
 
 type TournamentTab =
   | 'schedule'
@@ -84,6 +85,7 @@ const BANNER_ROTATE_MS = 5000;
   selector: 'app-tournament-public',
   standalone: true,
   imports: [
+    StatusBadgeComponent,
     StateMessageComponent,
     AlertComponent,
     PlayerHighlightsComponent,

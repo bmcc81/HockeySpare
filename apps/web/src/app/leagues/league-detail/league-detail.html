@@ -115,9 +115,9 @@
           >
             <div class="small text-secondary">
               {{ 'League arenas' | t }}
-              <span class="badge text-bg-secondary ms-1">
+              <app-status-badge tone="secondary" class="ms-1">
                 {{ arenas().length }}
-              </span>
+              </app-status-badge>
             </div>
 
             <button
@@ -394,9 +394,9 @@
           <div class="d-flex align-items-center gap-2 flex-wrap">
             <h2 class="mb-0">{{ 'Teams' | t }}</h2>
 
-            <span class="badge text-bg-secondary">
+            <app-status-badge tone="secondary">
               {{ filteredTeams().length }} / {{ teams().length }}
-            </span>
+            </app-status-badge>
           </div>
 
           <button
@@ -790,9 +790,9 @@
         >
           <h2 class="mb-0">{{ 'Schedule' | t }}</h2>
 
-          <span class="badge text-bg-secondary">
+          <app-status-badge tone="secondary">
             {{ filteredGameRows().length }} / {{ gameRows().length }}
-          </span>
+          </app-status-badge>
         </div>
 
         <div *ngIf="gameSuccess()" class="alert alert-success">

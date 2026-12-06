@@ -8,8 +8,8 @@
       <h2 class="mb-1">{{ 'Request #' | t }}{{ req.id }}</h2>
 
       <div class="d-flex gap-2 flex-wrap">
-        <span class="badge text-bg-secondary">{{ req.type | t }}</span>
-        <span class="badge text-bg-primary">{{ req.status | t }}</span>
+        <app-status-badge tone="secondary">{{ req.type | t }}</app-status-badge>
+        <app-status-badge tone="primary">{{ req.status | t }}</app-status-badge>
       </div>
     </div>
 

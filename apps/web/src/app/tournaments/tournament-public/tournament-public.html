@@ -19,7 +19,7 @@
           <ng-container *ngIf="t.endDate"> – {{ t.endDate | ldate: 'mediumDate' : 'UTC' }}</ng-container>
         </p>
         <p class="mb-0 mt-1" *ngIf="countdownText() as countdown">
-          <span class="badge text-bg-primary">{{ 'Starts in {time}' | t: { time: countdown } }}</span>
+          <app-status-badge tone="primary">{{ 'Starts in {time}' | t: { time: countdown } }}</app-status-badge>
         </p>
       </div>
     </div>
@@ -177,7 +177,7 @@
           (click)="setTab('volunteer')"
         >
           {{ 'Volunteer' | t }}
-          <span class="badge text-bg-warning ms-1" *ngIf="volunteerPreview()">{{ 'Preview' | t }}</span>
+          <app-status-badge *ngIf="volunteerPreview()" tone="warning" class="ms-1">{{ 'Preview' | t }}</app-status-badge>
         </button>
       </li>
 
@@ -306,12 +306,12 @@
                 <td class="text-secondary small text-nowrap">{{ game.gameNumber || '' }}</td>
                 <td class="text-nowrap">{{ game.startsAt | ldate: 'shortTime' }}</td>
                 <td>
-                  <span class="badge text-bg-light border" *ngIf="game.division">{{ game.division }}</span>
+                  <app-status-badge *ngIf="game.division" tone="light" class="border">{{ game.division }}</app-status-badge>
                 </td>
                 <td class="fw-semibold">
                   {{ game.homeTeamName }} {{ 'vs' | t }} {{ game.awayTeamName }}
-                  <span class="badge text-bg-warning ms-1" *ngIf="game.stage === 'EXHIBITION'">{{ 'Exhibition' | t }}</span>
-                  <span class="badge text-bg-info ms-1" *ngIf="game.stage === 'PLAYOFF'">{{ 'Playoff' | t }}</span>
+                  <app-status-badge *ngIf="game.stage === 'EXHIBITION'" tone="warning" class="ms-1">{{ 'Exhibition' | t }}</app-status-badge>
+                  <app-status-badge *ngIf="game.stage === 'PLAYOFF'" tone="info" class="ms-1">{{ 'Playoff' | t }}</app-status-badge>
                 </td>
                 <td>{{ game.arenaName || ('TBD' | t) }}</td>
                 <td class="text-nowrap">
@@ -392,13 +392,12 @@
                 <td class="text-secondary">{{ row.gamesPlayed > 0 ? row.rank : '' }}</td>
                 <td class="fw-semibold">
                   {{ row.teamName }}
-                  <span
-                    class="badge text-bg-warning fw-normal ms-1"
+                  <app-status-badge
+                   
                     *ngIf="row.needsCommitteeDecision"
-                    [title]="'Level after head-to-head and goals against' | t"
-                  >
+                    [title]="'Level after head-to-head and goals against' | t" tone="warning" class="fw-normal ms-1">
                     {{ 'Tied – committee decides' | t }}
-                  </span>
+                  </app-status-badge>
                 </td>
                 <td class="d-none d-sm-table-cell">{{ row.gamesPlayed }}</td>
                 <td>{{ row.wins }}</td>

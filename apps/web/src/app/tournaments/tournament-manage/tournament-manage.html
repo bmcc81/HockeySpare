@@ -200,7 +200,7 @@
                 *ngIf="paymentsStatus()?.connected && paymentsStatus()?.payoutsEnabled"
                 class="d-flex align-items-center gap-2"
               >
-                <span class="badge rounded-pill text-bg-success">{{ 'Connected' | t }}</span>
+                <app-status-badge tone="success" pill>{{ 'Connected' | t }}</app-status-badge>
                 <span class="text-secondary small">
                   {{ 'Registration fees go directly to your connected bank account.' | t }}
                 </span>
@@ -505,11 +505,11 @@
                   <ng-container *ngFor="let game of t.games; trackBy: trackById">
                     <tr>
                       <td>
-                        <span class="badge text-bg-secondary me-1" *ngIf="game.gameNumber">{{ game.gameNumber }}</span>
+                        <app-status-badge *ngIf="game.gameNumber" tone="secondary" class="me-1">{{ game.gameNumber }}</app-status-badge>
                         <ng-container *ngIf="game.stage === 'EVENT'; else manageMatchup">{{ game.homeTeamName }}</ng-container>
                         <ng-template #manageMatchup>{{ game.homeTeamName }} {{ 'vs' | t }} {{ game.awayTeamName }}</ng-template>
-                        <span class="badge text-bg-warning ms-1" *ngIf="game.stage === 'EXHIBITION'">{{ 'Exhibition' | t }}</span>
-                        <span class="badge text-bg-info ms-1" *ngIf="game.stage === 'PLAYOFF'">{{ 'Playoff' | t }}</span>
+                        <app-status-badge *ngIf="game.stage === 'EXHIBITION'" tone="warning" class="ms-1">{{ 'Exhibition' | t }}</app-status-badge>
+                        <app-status-badge *ngIf="game.stage === 'PLAYOFF'" tone="info" class="ms-1">{{ 'Playoff' | t }}</app-status-badge>
                       </td>
                       <td>{{ game.startsAt | ldate: 'short' }}</td>
                       <td>{{ game.arenaName || 'TBD' }}</td>
@@ -621,10 +621,9 @@
                         </app-alert>
 
                         <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
-                          <span
-                            class="badge text-bg-secondary"
-                            *ngFor="let assignment of game.refereeAssignments"
-                          >
+                          <app-status-badge
+                           
+                            *ngFor="let assignment of game.refereeAssignments" tone="secondary">
                             {{ assignment.referee.name }}
                             <button
                               type="button"
@@ -633,7 +632,7 @@
                               [attr.aria-label]="'Remove' | t"
                               (click)="unassignReferee(game.id, assignment.id)"
                             ></button>
-                          </span>
+                          </app-status-badge>
                           <span class="text-secondary small" *ngIf="!game.refereeAssignments || game.refereeAssignments.length === 0">
                             {{ 'No referees assigned yet.' | t }}
                           </span>
@@ -705,9 +704,9 @@
                           <div class="d-flex justify-content-between align-items-start gap-2">
                             <div>
                               <strong>{{ 'Scoresheet scanned' | t }}</strong>
-                              <span class="badge text-bg-secondary ms-1">
+                              <app-status-badge tone="secondary" class="ms-1">
                                 {{ ex.extraction.confidence }} {{ 'confidence' | t }}
-                              </span>
+                              </app-status-badge>
                               <div class="small mt-1">
                                 {{ 'Score and stats below were pre-filled from the photo — review before saving.' | t }}
                               </div>
@@ -957,12 +956,10 @@
                       {{ creatingTeamFromRegistrationId() === registration.id ? '...' : ('Create team' | t) }}
                     </button>
 
-                    <span
-                      *ngIf="registrationHasTeam(registration.id)"
-                      class="badge rounded-pill text-bg-secondary align-self-center"
-                    >
+                    <app-status-badge
+                      *ngIf="registrationHasTeam(registration.id)" tone="secondary" pill class="align-self-center">
                       {{ 'Team created' | t }}
-                    </span>
+                    </app-status-badge>
 
                     <button
                       *ngIf="registration.status === 'WAITLISTED'"
@@ -1589,7 +1586,7 @@
             *ngFor="let announcement of t.announcements; trackBy: trackById"
           >
             <div>
-              <span class="badge text-bg-danger mb-1" *ngIf="announcement.type === 'WEATHER'">{{ 'Weather alert' | t }}</span>
+              <app-status-badge *ngIf="announcement.type === 'WEATHER'" tone="danger" class="mb-1">{{ 'Weather alert' | t }}</app-status-badge>
               <div style="white-space: pre-line">{{ announcement.body }}</div>
               <div class="text-secondary small">
                 {{ announcement.createdAt | ldate: 'medium' }}
@@ -1859,7 +1856,7 @@
             *ngFor="let listing of t.infoListings; trackBy: trackById"
           >
             <div>
-              <span class="badge text-bg-secondary">{{ listing.category }}</span>
+              <app-status-badge tone="secondary">{{ listing.category }}</app-status-badge>
               <strong class="ms-1">{{ listing.title }}</strong>
               <div class="text-secondary small" *ngIf="listing.description">{{ listing.description }}</div>
               <div class="small" *ngIf="listing.url">

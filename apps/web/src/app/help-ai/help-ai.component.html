@@ -86,12 +86,10 @@
                   <strong>{{ source.title }}</strong>
                 </span>
 
-                <span
-                  *ngIf="source.category"
-                  class="badge text-bg-secondary"
-                >
+                <app-status-badge
+                  *ngIf="source.category" tone="secondary">
                   {{ source.category }}
-                </span>
+                </app-status-badge>
               </li>
             </ul>
 

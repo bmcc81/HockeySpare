@@ -88,9 +88,9 @@
             </div>
           </div>
 
-          <span class="badge rounded-pill text-bg-light">
+          <app-status-badge tone="light" pill>
             {{ 'Auto-totals by period' | t }}
-          </span>
+          </app-status-badge>
         </div>
 
         <form [formGroup]="scoreForm" (ngSubmit)="saveScore()">
@@ -257,9 +257,9 @@
             </div>
           </div>
 
-          <span class="badge rounded-pill text-bg-secondary">
+          <app-status-badge tone="secondary" pill>
             {{ sheet.playerLines.length }} player(s)
-          </span>
+          </app-status-badge>
         </div>
 
         <app-state-message *ngIf="sheet.playerLines.length === 0" kind="empty">

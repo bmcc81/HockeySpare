@@ -11,11 +11,12 @@ import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { apiErrorMessage } from '../../shared/utils/api-error';
 import { AlertComponent } from '../../shared/ui/alert';
+import { StatusBadgeComponent } from '../../shared/ui/status-badge';
 
 @Component({
   selector: 'app-request-detail',
   standalone: true,
-  imports: [AlertComponent, CommonModule, RouterModule, TranslatePipe, LocalDatePipe],
+  imports: [StatusBadgeComponent, AlertComponent, CommonModule, RouterModule, TranslatePipe, LocalDatePipe],
   templateUrl: './request-detail.html',
   styleUrl: './request-detail.scss',
 })

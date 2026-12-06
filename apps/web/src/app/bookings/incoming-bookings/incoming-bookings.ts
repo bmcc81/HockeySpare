@@ -11,13 +11,14 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { trackById } from '../../shared/utils/track-by';
 import { AlertComponent } from '../../shared/ui/alert';
 import { StateMessageComponent } from '../../shared/ui/state-message';
+import { StatusBadgeComponent } from '../../shared/ui/status-badge';
 
 type BookingStatusFilter = 'ALL' | BookingStatus;
 
 @Component({
   selector: 'app-incoming-bookings',
   standalone: true,
-  imports: [StateMessageComponent, AlertComponent, CommonModule, TranslatePipe, LocalDatePipe],
+  imports: [StatusBadgeComponent, StateMessageComponent, AlertComponent, CommonModule, TranslatePipe, LocalDatePipe],
   templateUrl: './incoming-bookings.html',
   styleUrl: './incoming-bookings.scss',
 })

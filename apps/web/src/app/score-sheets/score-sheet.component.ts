@@ -19,6 +19,7 @@ import { I18nService } from '../core/i18n/i18n.service';
 import { apiErrorMessage } from '../shared/utils/api-error';
 import { AlertComponent } from '../shared/ui/alert';
 import { StateMessageComponent } from '../shared/ui/state-message';
+import { StatusBadgeComponent } from '../shared/ui/status-badge';
 
 type ScoreSheetPlayerLineGroup = {
   teamId: string;
@@ -32,7 +33,7 @@ type ScoreSheetPlayerLineGroup = {
 @Component({
   selector: 'app-score-sheet',
   standalone: true,
-  imports: [StateMessageComponent, AlertComponent, CommonModule, ReactiveFormsModule, TranslatePipe, LocalDatePipe],
+  imports: [StatusBadgeComponent, StateMessageComponent, AlertComponent, CommonModule, ReactiveFormsModule, TranslatePipe, LocalDatePipe],
   templateUrl: './score-sheet.component.html',
 })
 export class ScoreSheetComponent implements OnInit {

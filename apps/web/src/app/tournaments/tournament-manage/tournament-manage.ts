@@ -50,6 +50,7 @@ import { trackById } from '../../shared/utils/track-by';
 import { apiErrorMessage } from '../../shared/utils/api-error';
 import { AlertComponent } from '../../shared/ui/alert';
 import { StateMessageComponent } from '../../shared/ui/state-message';
+import { StatusBadgeComponent } from '../../shared/ui/status-badge';
 
 /** Plain-language names for the audit log's action codes (translated when shown). */
 const AUDIT_ACTION_LABELS: Record<string, string> = {
@@ -107,6 +108,7 @@ const AUDIT_ACTION_LABELS: Record<string, string> = {
   selector: 'app-tournament-manage',
   standalone: true,
   imports: [
+    StatusBadgeComponent,
     StateMessageComponent,
     AlertComponent,
     CommonModule,

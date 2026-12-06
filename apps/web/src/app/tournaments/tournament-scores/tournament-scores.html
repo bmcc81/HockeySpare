@@ -121,9 +121,9 @@
           <span>{{ game.startsAt | ldate: 'shortTime' }} &middot; {{ game.arenaName || ('Arena TBD' | t) }}</span>
           <span class="d-flex align-items-center gap-1">
             <span *ngIf="game.gameNumber">{{ game.gameNumber }}</span>
-            <span class="badge text-bg-light border" *ngIf="game.division">{{ game.division }}</span>
-            <span class="badge text-bg-info" *ngIf="game.stage === 'PLAYOFF'">{{ 'Playoff' | t }}</span>
-            <span class="badge text-bg-warning" *ngIf="game.stage === 'EXHIBITION'">{{ 'Exhibition' | t }}</span>
+            <app-status-badge *ngIf="game.division" tone="light" class="border">{{ game.division }}</app-status-badge>
+            <app-status-badge *ngIf="game.stage === 'PLAYOFF'" tone="info">{{ 'Playoff' | t }}</app-status-badge>
+            <app-status-badge *ngIf="game.stage === 'EXHIBITION'" tone="warning">{{ 'Exhibition' | t }}</app-status-badge>
             <span
               class="badge"
               [class.text-bg-secondary]="status(game) === 'SCHEDULED'"

@@ -26,6 +26,7 @@ import { trackById } from '../../shared/utils/track-by';
 import { initials } from '../../shared/utils/initials';
 import { apiErrorMessage } from '../../shared/utils/api-error';
 import { AlertComponent } from '../../shared/ui/alert';
+import { StatusBadgeComponent } from '../../shared/ui/status-badge';
 
 type ParsedRosterRow = AddLeagueTeamMemberInput & {
   raw: string;
@@ -130,7 +131,7 @@ function parseRosterText(text: string): ParsedRosterRow[] {
 @Component({
   selector: 'app-league-detail',
   standalone: true,
-  imports: [AlertComponent, PlayerHighlightsComponent, CommonModule, ReactiveFormsModule, RouterLink, TranslatePipe, LocalDatePipe],
+  imports: [StatusBadgeComponent, AlertComponent, PlayerHighlightsComponent, CommonModule, ReactiveFormsModule, RouterLink, TranslatePipe, LocalDatePipe],
   providers: [DatePipe],
   templateUrl: './league-detail.html',
   styleUrl: './league-detail.scss',

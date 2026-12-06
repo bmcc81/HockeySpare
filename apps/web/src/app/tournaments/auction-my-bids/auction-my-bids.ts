@@ -6,11 +6,12 @@ import { AuctionApiService } from '../../core/services/auction-api.service';
 import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { apiErrorMessage } from '../../shared/utils/api-error';
+import { AlertComponent } from '../../shared/ui/alert';
 
 @Component({
   selector: 'app-auction-my-bids',
   standalone: true,
-  imports: [CommonModule, RouterLink, TranslatePipe],
+  imports: [AlertComponent, CommonModule, RouterLink, TranslatePipe],
   templateUrl: './auction-my-bids.html',
 })
 export class AuctionMyBidsComponent implements OnInit {

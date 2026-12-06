@@ -18,6 +18,8 @@ import { AiMessageService } from '../../core/services/ai-message.service';
 import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { apiErrorMessage } from '../../shared/utils/api-error';
+import { AlertComponent } from '../../shared/ui/alert';
+import { StateMessageComponent } from '../../shared/ui/state-message';
 
 type TeamOption = {
   id: string;
@@ -28,7 +30,7 @@ type TeamOption = {
 @Component({
   selector: 'app-team-request-create',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, NgbTimepickerModule, RouterLink, TranslatePipe],
+  imports: [StateMessageComponent, AlertComponent, CommonModule, ReactiveFormsModule, NgbTimepickerModule, RouterLink, TranslatePipe],
   templateUrl: './team-request-create.html',
   styleUrl: './team-request-create.scss',
 })

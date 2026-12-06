@@ -17,6 +17,8 @@ import { ScoreSheetsApiService } from '../core/services/score-sheets-api.service
 import { TranslatePipe, LocalDatePipe } from '../core/i18n/t.pipe';
 import { I18nService } from '../core/i18n/i18n.service';
 import { apiErrorMessage } from '../shared/utils/api-error';
+import { AlertComponent } from '../shared/ui/alert';
+import { StateMessageComponent } from '../shared/ui/state-message';
 
 type ScoreSheetPlayerLineGroup = {
   teamId: string;
@@ -30,7 +32,7 @@ type ScoreSheetPlayerLineGroup = {
 @Component({
   selector: 'app-score-sheet',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, TranslatePipe, LocalDatePipe],
+  imports: [StateMessageComponent, AlertComponent, CommonModule, ReactiveFormsModule, TranslatePipe, LocalDatePipe],
   templateUrl: './score-sheet.component.html',
 })
 export class ScoreSheetComponent implements OnInit {

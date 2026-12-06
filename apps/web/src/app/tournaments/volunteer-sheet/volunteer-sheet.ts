@@ -7,6 +7,8 @@ import { LocalDatePipe, TranslatePipe } from '../../core/i18n/t.pipe';
 import { TournamentsApiService } from '../../core/services/tournaments-api.service';
 import { buildVolunteerGrid, openSpots } from '../shared/volunteer-groups';
 import { trackById } from '../../shared/utils/track-by';
+import { AlertComponent } from '../../shared/ui/alert';
+import { StateMessageComponent } from '../../shared/ui/state-message';
 
 /**
  * Organizer-only grid of volunteer shifts (day by arena by time) that prints
@@ -15,7 +17,7 @@ import { trackById } from '../../shared/utils/track-by';
 @Component({
   selector: 'app-volunteer-sheet',
   standalone: true,
-  imports: [CommonModule, RouterLink, TranslatePipe, LocalDatePipe],
+  imports: [StateMessageComponent, AlertComponent, CommonModule, RouterLink, TranslatePipe, LocalDatePipe],
   templateUrl: './volunteer-sheet.html',
 })
 export class VolunteerSheetComponent implements OnInit {

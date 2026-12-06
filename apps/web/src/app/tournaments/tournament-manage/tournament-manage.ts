@@ -48,6 +48,8 @@ import { TournamentManageAuctionComponent } from '../tournament-manage-auction/t
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
 import { trackById } from '../../shared/utils/track-by';
 import { apiErrorMessage } from '../../shared/utils/api-error';
+import { AlertComponent } from '../../shared/ui/alert';
+import { StateMessageComponent } from '../../shared/ui/state-message';
 
 /** Plain-language names for the audit log's action codes (translated when shown). */
 const AUDIT_ACTION_LABELS: Record<string, string> = {
@@ -105,6 +107,8 @@ const AUDIT_ACTION_LABELS: Record<string, string> = {
   selector: 'app-tournament-manage',
   standalone: true,
   imports: [
+    StateMessageComponent,
+    AlertComponent,
     CommonModule,
     ReactiveFormsModule,
     RouterLink,

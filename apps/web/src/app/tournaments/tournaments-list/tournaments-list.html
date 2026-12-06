@@ -4,7 +4,7 @@
     <a routerLink="/tournaments/new" class="btn btn-primary">{{ 'New Tournament' | t }}</a>
   </div>
 
-  <div *ngIf="error()" class="alert alert-danger">{{ error() }}</div>
+  <app-alert *ngIf="error()">{{ error() }}</app-alert>
 
   <div class="card">
     <div class="card-body">
@@ -51,5 +51,5 @@
 </section>
 
 <ng-template #loadingTpl>
-  <div class="container py-5 text-center text-secondary">{{ 'Loading...' | t }}</div>
+  <app-state-message kind="loading" class="container py-5 text-center">{{ 'Loading...' | t }}</app-state-message>
 </ng-template>

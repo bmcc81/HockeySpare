@@ -176,6 +176,6 @@
     <p class="text-muted">{{ 'Loading auction…' | t }}</p>
   </ng-template>
   <ng-template #errorTpl>
-    <div class="alert alert-danger">{{ error() }}</div>
+    <app-alert>{{ error() }}</app-alert>
   </ng-template>
 </section>

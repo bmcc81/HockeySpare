@@ -127,8 +127,8 @@
   </div>
 </div>
 
-<div *ngIf="loading()" class="text-secondary">{{ 'Loading...' | t }}</div>
-<div *ngIf="error()" class="alert alert-danger">{{ error() }}</div>
+<app-state-message *ngIf="loading()" kind="loading">{{ 'Loading...' | t }}</app-state-message>
+<app-alert *ngIf="error()">{{ error() }}</app-alert>
 
 <ng-container *ngIf="!loading() && !error()">
   <div class="sheet-header">

@@ -7,11 +7,12 @@ import { QrCodeComponent } from '../shared/qr-code/qr-code';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { trackById } from '../../shared/utils/track-by';
+import { StateMessageComponent } from '../../shared/ui/state-message';
 
 @Component({
   selector: 'app-tournament-program',
   standalone: true,
-  imports: [CommonModule, QrCodeComponent, TranslatePipe, LocalDatePipe],
+  imports: [StateMessageComponent, CommonModule, QrCodeComponent, TranslatePipe, LocalDatePipe],
   templateUrl: './tournament-program.html',
 })
 export class TournamentProgramComponent implements OnInit {

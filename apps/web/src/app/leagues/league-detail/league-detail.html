@@ -3,7 +3,7 @@
 
   <div *ngIf="loading()" class="state-card">{{ 'Loading league...' | t }}</div>
 
-  <div *ngIf="error()" class="alert alert-danger">{{ error() }}</div>
+  <app-alert *ngIf="error()">{{ error() }}</app-alert>
 
   <ng-container *ngIf="!loading() && league() as league">
     <div class="hero-card">
@@ -18,9 +18,9 @@
       <div class="panel">
         <h2>{{ 'Add Team' | t }}</h2>
 
-        <div *ngIf="teamError()" class="alert alert-danger">
+        <app-alert *ngIf="teamError()">
           {{ teamError() }}
-        </div>
+        </app-alert>
 
         <div *ngIf="canManageLeague(); else noTeamPermission">
           <form [formGroup]="teamForm" (ngSubmit)="addTeam()">
@@ -60,9 +60,9 @@
       <div class="panel">
         <h2>{{ 'Add Arena' | t }}</h2>
 
-        <div *ngIf="arenaError()" class="alert alert-danger">
+        <app-alert *ngIf="arenaError()">
           {{ arenaError() }}
-        </div>
+        </app-alert>
 
         <div *ngIf="canManageLeague(); else noArenaPermission">
           <form [formGroup]="arenaForm" (ngSubmit)="addArena()">
@@ -165,9 +165,9 @@
       <div class="panel" *ngIf="canManageAnyTeam(); else noGamePermission">
         <h2>{{ 'Add Game' | t }}</h2>
 
-        <div *ngIf="gameError()" class="alert alert-danger">
+        <app-alert *ngIf="gameError()">
           {{ gameError() }}
-        </div>
+        </app-alert>
 
         <div *ngIf="manageableTeams().length === 0" class="empty">
           {{ 'You do not manage any teams in this league yet.' | t }}
@@ -329,9 +329,9 @@
         </div>
 
         <div *ngIf="!standingsCollapsed()">
-          <div *ngIf="standingsError()" class="alert alert-danger">
+          <app-alert *ngIf="standingsError()">
             {{ standingsError() }}
-          </div>
+          </app-alert>
 
           <div *ngIf="standingsLoading()" class="empty">
             {{ 'Loading standings...' | t }}
@@ -450,9 +450,9 @@
               <div>
                 <strong>{{ team.name }}</strong>
                 <p>{{ team.games?.length ?? 0 }} {{ 'games scheduled' | t }}</p>
-                <div *ngIf="roleError()" class="alert alert-danger mt-2">
+                <app-alert *ngIf="roleError()" class="mt-2">
                   {{ roleError() }}
-                </div>
+                </app-alert>
 
                 <div *ngIf="roleSuccess()" class="alert alert-success mt-2">
                   {{ roleSuccess() }}
@@ -554,9 +554,9 @@
                   *ngIf="rosterImportTeamId() === team.id"
                   class="border rounded p-3 mt-3 bg-light"
                 >
-                  <div *ngIf="rosterImportError()" class="alert alert-danger">
+                  <app-alert *ngIf="rosterImportError()">
                     {{ rosterImportError() }}
-                  </div>
+                  </app-alert>
 
                   <div
                     *ngIf="rosterImportResult() as result"
@@ -660,9 +660,9 @@
                   *ngIf="memberTeamId() === team.id"
                   class="border rounded p-3 mt-3 bg-light"
                 >
-                  <div *ngIf="memberError()" class="alert alert-danger">
+                  <app-alert *ngIf="memberError()">
                     {{ memberError() }}
-                  </div>
+                  </app-alert>
 
                   <div *ngIf="memberSuccess()" class="alert alert-success">
                     {{ memberSuccess() }}
@@ -799,9 +799,9 @@
           {{ gameSuccess() }}
         </div>
 
-        <div *ngIf="gameError()" class="alert alert-danger">
+        <app-alert *ngIf="gameError()">
           {{ gameError() }}
-        </div>
+        </app-alert>
 
         <div class="row g-2 mb-3">
           <div class="col-12 col-md-4">

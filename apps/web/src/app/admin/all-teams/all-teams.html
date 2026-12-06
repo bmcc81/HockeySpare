@@ -13,9 +13,9 @@
     {{ 'Loading teams...' | t }}
   </div>
 
-  <div *ngIf="error()" class="alert alert-danger">
+  <app-alert *ngIf="error()">
     {{ error() }}
-  </div>
+  </app-alert>
 
   <div *ngIf="!loading() && teams().length > 0" class="filters-card">
     <div class="row g-2 align-items-end">

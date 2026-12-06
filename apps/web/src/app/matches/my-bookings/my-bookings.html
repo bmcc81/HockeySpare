@@ -19,11 +19,11 @@
 
   <div *ngIf="success()" class="alert alert-success">{{ success() }}</div>
 
-  <div *ngIf="error()" class="alert alert-danger">{{ error() }}</div>
+  <app-alert *ngIf="error()">{{ error() }}</app-alert>
 
-  <div *ngIf="loading()" class="text-center text-secondary py-5">
+  <app-state-message *ngIf="loading()" kind="loading" class="text-center py-5">
     {{ 'Loading my bookings...' | t }}
-  </div>
+  </app-state-message>
 
   <ng-container *ngIf="!loading()">
     <div *ngIf="bookings().length === 0" class="card">

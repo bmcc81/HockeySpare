@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/t.pipe';
 import { TournamentsApiService } from '../../../core/services/tournaments-api.service';
+import { AlertComponent } from '../../../shared/ui/alert';
 
 /**
  * Organizer tool for after the final: one thank-you email to everyone who
@@ -12,7 +13,7 @@ import { TournamentsApiService } from '../../../core/services/tournaments-api.se
 @Component({
   selector: 'app-thank-you-manager',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [AlertComponent, CommonModule, FormsModule, TranslatePipe],
   templateUrl: './thank-you-manager.html',
 })
 export class ThankYouManagerComponent implements OnInit {

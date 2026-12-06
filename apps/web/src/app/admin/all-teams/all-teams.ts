@@ -7,11 +7,12 @@ import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { trackById } from '../../shared/utils/track-by';
 import { apiErrorMessage } from '../../shared/utils/api-error';
+import { AlertComponent } from '../../shared/ui/alert';
 
 @Component({
   selector: 'app-all-teams',
   standalone: true,
-  imports: [CommonModule, TranslatePipe],
+  imports: [AlertComponent, CommonModule, TranslatePipe],
   templateUrl: './all-teams.html',
 })
 export class AllTeamsComponent implements OnInit {

@@ -27,9 +27,9 @@
                 </option>
               </select>
 
-              <div class="text-secondary small mt-2" *ngIf="teamsLoading()">
+              <app-state-message *ngIf="teamsLoading()" kind="loading" class="small mt-2">
                 {{ 'Loading teams...' | t }}
-              </div>
+              </app-state-message>
 
               <div
                 class="invalid-feedback d-block"
@@ -272,15 +272,15 @@
                 </span>
               </div>
 
-              <div class="alert alert-danger mt-2 mb-0" *ngIf="aiError">
+              <app-alert *ngIf="aiError" class="mt-2 mb-0">
                 {{ aiError }}
-              </div>
+              </app-alert>
             </div>
 
             <div class="col-12" *ngIf="error">
-              <div class="alert alert-danger mb-0" role="alert">
+              <app-alert class="mb-0">
                 {{ error }}
-              </div>
+              </app-alert>
             </div>
 
             <div class="col-12 mt-4">

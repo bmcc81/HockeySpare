@@ -72,8 +72,8 @@
     &larr; {{ 'Manage tournament' | t }}
   </a>
 
-  <div *ngIf="error()" class="alert alert-danger">{{ error() }}</div>
-  <div *ngIf="loading()" class="text-secondary">{{ 'Loading...' | t }}</div>
+  <app-alert *ngIf="error()">{{ error() }}</app-alert>
+  <app-state-message *ngIf="loading()" kind="loading">{{ 'Loading...' | t }}</app-state-message>
 
   <ng-container *ngIf="tournament() as t">
     <h1 class="h4 mb-0">{{ 'Score entry' | t }}</h1>
@@ -111,9 +111,9 @@
       </div>
     </div>
 
-    <div *ngIf="games().length === 0" class="text-secondary py-4 text-center">
+    <app-state-message *ngIf="games().length === 0" kind="empty" class="py-4 text-center">
       {{ 'No games match.' | t }}
-    </div>
+    </app-state-message>
 
     <div class="card mb-3" *ngFor="let game of games(); trackBy: trackById">
       <div class="card-body">
@@ -289,9 +289,9 @@
             </option>
           </select>
 
-          <div class="alert alert-danger py-2 small mb-2" *ngIf="finalistWarning(game) as warning">
+          <app-alert *ngIf="finalistWarning(game) as warning" class="py-2 small mb-2">
             {{ warning }}
-          </div>
+          </app-alert>
 
           <div class="text-danger small mb-2" *ngIf="teamsError()">{{ teamsError() }}</div>
 

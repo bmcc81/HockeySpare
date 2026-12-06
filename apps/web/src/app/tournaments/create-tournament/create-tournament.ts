@@ -9,11 +9,12 @@ import { Router, RouterLink } from '@angular/router';
 import { TournamentsApiService } from '../../core/services/tournaments-api.service';
 import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { AlertComponent } from '../../shared/ui/alert';
 
 @Component({
   selector: 'app-create-tournament',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, TranslatePipe],
+  imports: [AlertComponent, CommonModule, ReactiveFormsModule, RouterLink, TranslatePipe],
   templateUrl: './create-tournament.html',
 })
 export class CreateTournamentComponent {

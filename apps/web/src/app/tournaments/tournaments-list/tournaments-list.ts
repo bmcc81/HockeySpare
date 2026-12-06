@@ -5,11 +5,13 @@ import { Tournament } from '@hockeyspare/contracts';
 import { TournamentsApiService } from '../../core/services/tournaments-api.service';
 import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { trackById } from '../../shared/utils/track-by';
+import { AlertComponent } from '../../shared/ui/alert';
+import { StateMessageComponent } from '../../shared/ui/state-message';
 
 @Component({
   selector: 'app-tournaments-list',
   standalone: true,
-  imports: [CommonModule, RouterLink, TranslatePipe],
+  imports: [StateMessageComponent, AlertComponent, CommonModule, RouterLink, TranslatePipe],
   templateUrl: './tournaments-list.html',
 })
 export class TournamentsListComponent implements OnInit {

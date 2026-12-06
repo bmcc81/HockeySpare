@@ -135,9 +135,9 @@
     <div class="program-section">
       <h2>{{ 'Schedule' | t }}</h2>
 
-      <div *ngIf="t.games.length === 0" class="text-secondary">
+      <app-state-message *ngIf="t.games.length === 0" kind="empty">
         {{ 'No games have been scheduled yet.' | t }}
-      </div>
+      </app-state-message>
 
       <ng-container *ngFor="let group of gamesByDay()">
         <div class="day-heading">{{ group.day }}</div>
@@ -210,5 +210,5 @@
 </ng-container>
 
 <ng-template #loadingTpl>
-  <div class="text-secondary">{{ 'Loading...' | t }}</div>
+  <app-state-message kind="loading">{{ 'Loading...' | t }}</app-state-message>
 </ng-template>

@@ -53,9 +53,9 @@
     {{ success() }}
   </div>
 
-  <div *ngIf="error()" class="alert alert-danger">
+  <app-alert *ngIf="error()">
     {{ error() }}
-  </div>
+  </app-alert>
 
   <p><strong>{{ 'Type:' | t }}</strong> {{ req.type | t }}</p>
   <p><strong>{{ 'Status:' | t }}</strong> {{ req.status | t }}</p>

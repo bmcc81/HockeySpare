@@ -25,6 +25,7 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { trackById } from '../../shared/utils/track-by';
 import { initials } from '../../shared/utils/initials';
 import { apiErrorMessage } from '../../shared/utils/api-error';
+import { AlertComponent } from '../../shared/ui/alert';
 
 type ParsedRosterRow = AddLeagueTeamMemberInput & {
   raw: string;
@@ -129,7 +130,7 @@ function parseRosterText(text: string): ParsedRosterRow[] {
 @Component({
   selector: 'app-league-detail',
   standalone: true,
-  imports: [PlayerHighlightsComponent, CommonModule, ReactiveFormsModule, RouterLink, TranslatePipe, LocalDatePipe],
+  imports: [AlertComponent, PlayerHighlightsComponent, CommonModule, ReactiveFormsModule, RouterLink, TranslatePipe, LocalDatePipe],
   providers: [DatePipe],
   templateUrl: './league-detail.html',
   styleUrl: './league-detail.scss',

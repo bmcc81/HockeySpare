@@ -1,5 +1,5 @@
 <section class="container py-4" *ngIf="!loading(); else loadingTpl">
-  <div *ngIf="error()" class="alert alert-danger">{{ error() }}</div>
+  <app-alert *ngIf="error()">{{ error() }}</app-alert>
 
   <ng-container *ngIf="tournament() as t">
     <div class="mb-4 d-flex align-items-start gap-3">
@@ -253,13 +253,13 @@
         ></app-team-calendar-links>
       </div>
 
-      <div *ngIf="filteredGames().length === 0 && t.games.length === 0" class="text-secondary">
+      <app-state-message *ngIf="filteredGames().length === 0 && t.games.length === 0" kind="empty">
         {{ 'No games have been scheduled yet. Check back soon.' | t }}
-      </div>
+      </app-state-message>
 
-      <div *ngIf="filteredGames().length === 0 && t.games.length > 0" class="text-secondary">
+      <app-state-message *ngIf="filteredGames().length === 0 && t.games.length > 0" kind="empty">
         {{ 'No games match your search.' | t }}
-      </div>
+      </app-state-message>
 
       <div class="table-responsive" *ngIf="filteredGames().length > 0">
         <table class="table align-middle mb-0">
@@ -354,16 +354,14 @@
     </div>
 
     <div *ngIf="activeTab() === 'standings'">
-      <div *ngIf="standingsLoading()" class="text-secondary">
+      <app-state-message *ngIf="standingsLoading()" kind="loading">
         {{ 'Loading standings...' | t }}
-      </div>
+      </app-state-message>
 
-      <div
-        *ngIf="!standingsLoading() && standings().length === 0"
-        class="text-secondary"
-      >
+      <app-state-message
+        *ngIf="!standingsLoading() && standings().length === 0" kind="empty">
         {{ 'No standings yet. Standings are calculated once game results are marked final.' | t }}
-      </div>
+      </app-state-message>
 
       <div
         class="mb-4"
@@ -421,13 +419,13 @@
     </div>
 
     <div *ngIf="activeTab() === 'teams'">
-      <div *ngIf="t.teams.length === 0" class="text-secondary">
+      <app-state-message *ngIf="t.teams.length === 0" kind="empty">
         {{ 'No teams have been added yet.' | t }}
-      </div>
+      </app-state-message>
 
-      <div *ngIf="t.teams.length > 0 && filteredTeams().length === 0" class="text-secondary">
+      <app-state-message *ngIf="t.teams.length > 0 && filteredTeams().length === 0" kind="empty">
         {{ 'No teams match your search.' | t }}
-      </div>
+      </app-state-message>
 
       <div class="d-flex flex-column gap-2" *ngIf="filteredTeams().length > 0">
         <div
@@ -472,9 +470,9 @@
             ></app-team-calendar-links>
 
             <h3 class="h6">{{ 'Roster' | t }}</h3>
-            <div *ngIf="team.players.length === 0" class="text-secondary small mb-3">
+            <app-state-message *ngIf="team.players.length === 0" kind="empty" class="small mb-3">
               {{ 'No roster posted yet.' | t }}
-            </div>
+            </app-state-message>
 
             <div class="table-responsive mb-3" *ngIf="team.players.length > 0">
               <table class="table table-sm align-middle mb-0">
@@ -497,9 +495,9 @@
             </div>
 
             <h3 class="h6">{{ 'Schedule & results' | t }}</h3>
-            <div *ngIf="teamGames(team.id).length === 0" class="text-secondary small mb-3">
+            <app-state-message *ngIf="teamGames(team.id).length === 0" kind="empty" class="small mb-3">
               {{ 'No games scheduled yet.' | t }}
-            </div>
+            </app-state-message>
 
             <div class="table-responsive mb-3" *ngIf="teamGames(team.id).length > 0">
               <table class="table table-sm align-middle mb-0">
@@ -770,9 +768,9 @@
         {{ 'Only organizers can see this page. Members will see it once you open volunteer sign-up in Manage.' | t }}
       </div>
 
-      <div *ngIf="volunteerShifts().length === 0" class="text-secondary">
+      <app-state-message *ngIf="volunteerShifts().length === 0" kind="empty">
         {{ 'No volunteer shifts have been posted yet.' | t }}
-      </div>
+      </app-state-message>
 
       <div class="d-flex flex-column gap-4">
         <section *ngFor="let day of volunteerGroups()">
@@ -834,7 +832,7 @@
                     class="row g-2 mt-2"
                   >
                     <div *ngIf="volunteerSignupError()" class="col-12">
-                      <div class="alert alert-danger py-2 mb-0">{{ volunteerSignupError() }}</div>
+                      <app-alert class="py-2 mb-0">{{ volunteerSignupError() }}</app-alert>
                     </div>
 
                     <div class="col-12 col-md-4">
@@ -865,9 +863,9 @@
     </div>
 
     <div *ngIf="activeTab() === 'sponsors'">
-      <div *ngIf="t.sponsors.length === 0" class="text-secondary">
+      <app-state-message *ngIf="t.sponsors.length === 0" kind="empty">
         {{ 'No sponsors have been added yet.' | t }}
-      </div>
+      </app-state-message>
 
       <div class="d-flex flex-column gap-4" *ngIf="t.sponsors.length > 0">
         <div *ngFor="let tier of sponsorTiers">
@@ -960,9 +958,9 @@
           {{ 'Registration fee:' | t }} <strong>${{ fee }}</strong>. {{ "You'll be taken to a secure payment page after submitting." | t }}
         </div>
 
-        <div *ngIf="registrationError()" class="alert alert-danger">
+        <app-alert *ngIf="registrationError()">
           {{ registrationError() }}
-        </div>
+        </app-alert>
 
         <form [formGroup]="registrationForm" (ngSubmit)="submitRegistration()">
           <div class="mb-3">
@@ -1045,5 +1043,5 @@
 </section>
 
 <ng-template #loadingTpl>
-  <div class="container py-5 text-center text-secondary">{{ 'Loading...' | t }}</div>
+  <app-state-message kind="loading" class="container py-5 text-center">{{ 'Loading...' | t }}</app-state-message>
 </ng-template>

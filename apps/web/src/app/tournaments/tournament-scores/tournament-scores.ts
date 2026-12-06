@@ -14,6 +14,8 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { LocalDatePipe, TranslatePipe } from '../../core/i18n/t.pipe';
 import { trackById } from '../../shared/utils/track-by';
 import { apiErrorMessage } from '../../shared/utils/api-error';
+import { AlertComponent } from '../../shared/ui/alert';
+import { StateMessageComponent } from '../../shared/ui/state-message';
 
 const REFRESH_MS = 30000;
 const SAVE_DEBOUNCE_MS = 600;
@@ -30,7 +32,7 @@ type SaveState = 'saving' | 'saved' | 'error';
 @Component({
   selector: 'app-tournament-scores',
   standalone: true,
-  imports: [CommonModule, RouterLink, TranslatePipe, LocalDatePipe],
+  imports: [StateMessageComponent, AlertComponent, CommonModule, RouterLink, TranslatePipe, LocalDatePipe],
   templateUrl: './tournament-scores.html',
 })
 export class TournamentScoresComponent implements OnInit, OnDestroy {

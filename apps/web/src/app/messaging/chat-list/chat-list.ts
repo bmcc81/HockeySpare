@@ -6,11 +6,13 @@ import { TeamService } from '../../core/services/team';
 import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { trackById } from '../../shared/utils/track-by';
+import { AlertComponent } from '../../shared/ui/alert';
+import { StateMessageComponent } from '../../shared/ui/state-message';
 
 @Component({
   selector: 'app-chat-list',
   standalone: true,
-  imports: [CommonModule, RouterLink, TranslatePipe],
+  imports: [StateMessageComponent, AlertComponent, CommonModule, RouterLink, TranslatePipe],
   templateUrl: './chat-list.html',
   styleUrl: './chat-list.scss',
 })

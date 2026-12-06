@@ -40,6 +40,8 @@ import { pickLanguage } from '../../core/i18n/pick-language';
 import { AuthStateService } from '../../auth/auth-state.service';
 import { trackById } from '../../shared/utils/track-by';
 import { apiErrorMessage } from '../../shared/utils/api-error';
+import { AlertComponent } from '../../shared/ui/alert';
+import { StateMessageComponent } from '../../shared/ui/state-message';
 
 type TournamentTab =
   | 'schedule'
@@ -82,6 +84,8 @@ const BANNER_ROTATE_MS = 5000;
   selector: 'app-tournament-public',
   standalone: true,
   imports: [
+    StateMessageComponent,
+    AlertComponent,
     PlayerHighlightsComponent,
     CommonModule,
     ReactiveFormsModule,

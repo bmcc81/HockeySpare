@@ -6,6 +6,8 @@ import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { trackById } from '../../shared/utils/track-by';
 import { apiErrorMessage } from '../../shared/utils/api-error';
+import { AlertComponent } from '../../shared/ui/alert';
+import { StateMessageComponent } from '../../shared/ui/state-message';
 
 type BookingStatus = 'PENDING' | 'CONFIRMED' | 'DECLINED' | 'CANCELLED';
 
@@ -38,7 +40,7 @@ type MyBooking = {
 @Component({
   selector: 'app-my-bookings',
   standalone: true,
-  imports: [CommonModule, TranslatePipe, LocalDatePipe],
+  imports: [StateMessageComponent, AlertComponent, CommonModule, TranslatePipe, LocalDatePipe],
   templateUrl: './my-bookings.html',
   styleUrl: './my-bookings.scss',
 })

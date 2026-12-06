@@ -12,7 +12,7 @@
       </a>
     </div>
 
-    <div class="alert alert-danger" *ngIf="error()">{{ error() }}</div>
+    <app-alert *ngIf="error()">{{ error() }}</app-alert>
 
     <ng-container *ngIf="!loading(); else loadingTpl">
       <div *ngIf="!enabled()">

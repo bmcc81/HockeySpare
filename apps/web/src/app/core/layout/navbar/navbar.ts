@@ -3,11 +3,13 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
   NgZone,
   OnInit,
   computed,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
@@ -36,6 +38,7 @@ export class NavbarComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
 
   private scrollTicking = false;
+  private readonly progressBar = viewChild<ElementRef<HTMLElement>>('progressBar');
 
   mobileOpen = signal(false);
   actionsOpen = signal(false);
@@ -111,6 +114,14 @@ export class NavbarComponent implements OnInit {
         requestAnimationFrame(() => {
           const nextScrolled = window.scrollY > 10;
 
+          const bar = this.progressBar()?.nativeElement;
+          if (bar) {
+            const doc = document.documentElement;
+            const max = doc.scrollHeight - doc.clientHeight;
+            const progress = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+            bar.style.transform = `scaleX(${progress})`;
+          }
+
           if (this.scrolled() !== nextScrolled) {
             this.zone.run(() => {
               this.scrolled.set(nextScrolled);
@@ -122,9 +133,11 @@ export class NavbarComponent implements OnInit {
       };
 
       window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
 
       this.destroyRef.onDestroy(() => {
         window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
       });
 
       onScroll();

@@ -5,6 +5,7 @@ import { LeagueDto } from '@hockeyspare/contracts';
 import { LeaguesApiService } from '../../core/services/leagues-api.service';
 import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { trackById } from '../../shared/utils/track-by';
 
 @Component({
   selector: 'app-leagues-list',
@@ -88,7 +89,5 @@ export class LeaguesListComponent {
     this.seasonFilter.set('');
   }
 
-  trackByLeagueId(_index: number, league: LeagueDto): string {
-    return league.id;
-  }
+  readonly trackById = trackById;
 }

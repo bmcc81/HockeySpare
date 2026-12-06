@@ -21,7 +21,7 @@
     </div>
 
     <div
-      *ngFor="let message of messages(); trackBy: trackByMessageId"
+      *ngFor="let message of messages(); trackBy: trackById"
       class="d-flex mb-2"
       [class.justify-content-end]="isOwnMessage(message)"
     >

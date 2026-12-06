@@ -21,6 +21,8 @@ import {
 import { TeamService } from '../../core/services/team';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { initials } from '../../shared/utils/initials';
+import { apiErrorMessage } from '../../shared/utils/api-error';
 
 @Component({
   selector: 'app-my-team',
@@ -635,7 +637,7 @@ export class MyTeamComponent implements OnInit {
       error: (err) => {
         this.connectingStripe = false;
         this.paymentError =
-          err?.error?.message || this.i18n.t('Could not start Stripe onboarding.');
+          apiErrorMessage(err, this.i18n.t('Could not start Stripe onboarding.'));
         this.cdr.detectChanges();
       },
     });
@@ -656,7 +658,7 @@ export class MyTeamComponent implements OnInit {
       error: (err) => {
         this.payingFeeId = null;
         this.paymentError =
-          err?.error?.message || this.i18n.t('Could not start checkout for this fee.');
+          apiErrorMessage(err, this.i18n.t('Could not start checkout for this fee.'));
         this.cdr.detectChanges();
       },
     });
@@ -693,7 +695,7 @@ export class MyTeamComponent implements OnInit {
         },
         error: (err) => {
           this.creatingTeam = false;
-          this.error = err?.error?.message || this.i18n.t('Could not create your team.');
+          this.error = apiErrorMessage(err, this.i18n.t('Could not create your team.'));
           this.cdr.detectChanges();
         },
       });
@@ -769,7 +771,7 @@ export class MyTeamComponent implements OnInit {
           this.reload();
         },
         error: (err) => {
-          this.error = err?.error?.message || this.i18n.t('Could not add player.');
+          this.error = apiErrorMessage(err, this.i18n.t('Could not add player.'));
         },
       });
   }
@@ -788,15 +790,7 @@ export class MyTeamComponent implements OnInit {
     });
   }
 
-  initials(name: string): string {
-    return name
-      .trim()
-      .split(/\s+/)
-      .slice(0, 2)
-      .map((part) => part[0] ?? '')
-      .join('')
-      .toUpperCase();
-  }
+  readonly initials = initials;
 
   onMemberPhotoSelected(member: TeamMember, event: Event): void {
     const input = event.target as HTMLInputElement;
@@ -823,7 +817,7 @@ export class MyTeamComponent implements OnInit {
         error: (err) => {
           this.uploadingPhotoMemberId.set(null);
           this.photoError.set(
-            err?.error?.message || this.i18n.t('Could not upload photo.'),
+            apiErrorMessage(err, this.i18n.t('Could not upload photo.')),
           );
           this.cdr.detectChanges();
         },
@@ -845,7 +839,7 @@ export class MyTeamComponent implements OnInit {
       },
       error: (err) => {
         this.uploadingPhotoMemberId.set(null);
-        this.photoError.set(err?.error?.message || this.i18n.t('Could not remove photo.'));
+        this.photoError.set(apiErrorMessage(err, this.i18n.t('Could not remove photo.')));
         this.cdr.detectChanges();
       },
     });
@@ -889,7 +883,7 @@ export class MyTeamComponent implements OnInit {
       error: (err) => {
         this.notifyingGameId = null;
         this.notifySuccess = null;
-        this.error = err?.error?.message || this.i18n.t('Could not send notifications.');
+        this.error = apiErrorMessage(err, this.i18n.t('Could not send notifications.'));
         this.cdr.detectChanges();
       },
     });
@@ -1411,7 +1405,7 @@ export class MyTeamComponent implements OnInit {
         },
         error: (err) => {
           this.roleError.set(
-            err?.error?.message || this.i18n.t('Could not assign Captain.'),
+            apiErrorMessage(err, this.i18n.t('Could not assign Captain.')),
           );
           this.savingRoleMemberId.set(null);
           this.cdr.detectChanges();
@@ -1436,7 +1430,7 @@ export class MyTeamComponent implements OnInit {
         },
         error: (err) => {
           this.roleError.set(
-            err?.error?.message || this.i18n.t('Could not remove Captain role.'),
+            apiErrorMessage(err, this.i18n.t('Could not remove Captain role.')),
           );
           this.savingRoleMemberId.set(null);
           this.cdr.detectChanges();

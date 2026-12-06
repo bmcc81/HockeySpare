@@ -5,6 +5,7 @@ import { MyTeamSummary } from '@hockeyspare/contracts';
 import { TeamService } from '../../core/services/team';
 import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { trackById } from '../../shared/utils/track-by';
 
 @Component({
   selector: 'app-chat-list',
@@ -41,7 +42,5 @@ export class ChatListComponent implements OnInit {
     });
   }
 
-  trackByTeamId(_index: number, team: MyTeamSummary): string {
-    return team.id;
-  }
+  readonly trackById = trackById;
 }

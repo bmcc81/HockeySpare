@@ -11,6 +11,7 @@ import { Subscription, interval, switchMap } from 'rxjs';
 import { AuctionApiService } from '../../core/services/auction-api.service';
 import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { apiErrorMessage } from '../../shared/utils/api-error';
 
 const POLL_MS = 15000;
 const TICK_MS = 1000;
@@ -200,7 +201,7 @@ export class TournamentAuctionComponent implements OnInit, OnDestroy {
         error: (err) => {
           this.submitting.set(false);
           this.bidError.set(
-            err?.error?.message || this.i18n.t('Could not place that bid.'),
+            apiErrorMessage(err, this.i18n.t('Could not place that bid.')),
           );
         },
       });

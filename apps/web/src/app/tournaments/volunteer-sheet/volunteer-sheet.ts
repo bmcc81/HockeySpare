@@ -6,6 +6,7 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { LocalDatePipe, TranslatePipe } from '../../core/i18n/t.pipe';
 import { TournamentsApiService } from '../../core/services/tournaments-api.service';
 import { buildVolunteerGrid, openSpots } from '../shared/volunteer-groups';
+import { trackById } from '../../shared/utils/track-by';
 
 /**
  * Organizer-only grid of volunteer shifts (day by arena by time) that prints
@@ -66,7 +67,5 @@ export class VolunteerSheetComponent implements OnInit {
     window.print();
   }
 
-  trackById(_index: number, item: { id: string }): string {
-    return item.id;
-  }
+  readonly trackById = trackById;
 }

@@ -183,7 +183,7 @@
             <select id="gameTeam" class="form-select" formControlName="teamId">
               <option value="">{{ 'Select a team' | t }}</option>
               <option
-                *ngFor="let team of manageableTeams(); trackBy: trackByTeamId"
+                *ngFor="let team of manageableTeams(); trackBy: trackById"
                 [value]="team.id"
               >
                 {{ team.name }}
@@ -245,7 +245,7 @@
               <option [ngValue]="null">{{ 'Select an opponent team' | t }}</option>
 
               <option
-                *ngFor="let team of teams(); trackBy: trackByTeamId"
+                *ngFor="let team of teams(); trackBy: trackById"
                 [ngValue]="team.id"
                 [disabled]="team.id === gameForm.controls.teamId.value"
               >
@@ -445,7 +445,7 @@
           <div class="team-list" *ngIf="filteredTeams().length > 0">
             <div
               class="team-row"
-              *ngFor="let team of filteredTeams(); trackBy: trackByTeamId"
+              *ngFor="let team of filteredTeams(); trackBy: trackById"
             >
               <div>
                 <strong>{{ team.name }}</strong>
@@ -822,7 +822,7 @@
             >
               <option value="">{{ 'All teams' | t }}</option>
               <option
-                *ngFor="let team of teams(); trackBy: trackByTeamId"
+                *ngFor="let team of teams(); trackBy: trackById"
                 [value]="team.id"
               >
                 {{ team.name }}

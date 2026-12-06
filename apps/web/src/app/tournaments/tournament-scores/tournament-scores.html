@@ -115,7 +115,7 @@
       {{ 'No games match.' | t }}
     </div>
 
-    <div class="card mb-3" *ngFor="let game of games(); trackBy: trackByGameId">
+    <div class="card mb-3" *ngFor="let game of games(); trackBy: trackById">
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-center small text-secondary mb-1">
           <span>{{ game.startsAt | ldate: 'shortTime' }} &middot; {{ game.arenaName || ('Arena TBD' | t) }}</span>

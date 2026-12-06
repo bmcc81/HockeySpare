@@ -5,6 +5,7 @@ import { MyBidsView } from '@hockeyspare/contracts';
 import { AuctionApiService } from '../../core/services/auction-api.service';
 import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { apiErrorMessage } from '../../shared/utils/api-error';
 
 @Component({
   selector: 'app-auction-my-bids',
@@ -53,7 +54,7 @@ export class AuctionMyBidsComponent implements OnInit {
         this.loading.set(false);
       },
       error: (err) => {
-        this.error.set(err?.error?.message || this.i18n.t('This link is invalid or expired.'));
+        this.error.set(apiErrorMessage(err, this.i18n.t('This link is invalid or expired.')));
         this.loading.set(false);
       },
     });
@@ -92,7 +93,7 @@ export class AuctionMyBidsComponent implements OnInit {
       },
       error: (err) => {
         this.payRedirecting.set(false);
-        this.payError.set(err?.error?.message || this.i18n.t('Could not start checkout.'));
+        this.payError.set(apiErrorMessage(err, this.i18n.t('Could not start checkout.')));
       },
     });
   }

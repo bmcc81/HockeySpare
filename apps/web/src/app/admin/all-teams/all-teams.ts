@@ -5,6 +5,8 @@ import { AdminTeamSummary } from '@hockeyspare/contracts';
 import { TeamService } from '../../core/services/team';
 import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { trackById } from '../../shared/utils/track-by';
+import { apiErrorMessage } from '../../shared/utils/api-error';
 
 @Component({
   selector: 'app-all-teams',
@@ -51,7 +53,7 @@ export class AllTeamsComponent implements OnInit {
       },
       error: (err) => {
         this.error.set(
-          err?.error?.message || this.i18n.t('Could not load teams.'),
+          apiErrorMessage(err, this.i18n.t('Could not load teams.')),
         );
         this.loading.set(false);
       },
@@ -69,7 +71,5 @@ export class AllTeamsComponent implements OnInit {
     });
   }
 
-  trackByTeamId(_index: number, team: AdminTeamSummary): string {
-    return team.id;
-  }
+  readonly trackById = trackById;
 }

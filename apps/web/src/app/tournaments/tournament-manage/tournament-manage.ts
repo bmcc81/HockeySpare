@@ -46,6 +46,8 @@ import { VolunteerManagerComponent } from '../shared/volunteer-manager/volunteer
 import { ThankYouManagerComponent } from '../shared/thank-you-manager/thank-you-manager';
 import { TournamentManageAuctionComponent } from '../tournament-manage-auction/tournament-manage-auction';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
+import { trackById } from '../../shared/utils/track-by';
+import { apiErrorMessage } from '../../shared/utils/api-error';
 
 /** Plain-language names for the audit log's action codes (translated when shown). */
 const AUDIT_ACTION_LABELS: Record<string, string> = {
@@ -688,7 +690,7 @@ export class TournamentManageComponent implements OnInit {
       error: (err) => {
         this.connectingStripe.set(false);
         this.paymentError.set(
-          err?.error?.message || this.i18n.t('Could not start Stripe onboarding.'),
+          apiErrorMessage(err, this.i18n.t('Could not start Stripe onboarding.')),
         );
       },
     });
@@ -712,7 +714,7 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.error.set(
-            err?.error?.message || this.i18n.t('Could not update this registration.'),
+            apiErrorMessage(err, this.i18n.t('Could not update this registration.')),
           );
           this.savingRegistrationId.set(null);
         },
@@ -737,9 +739,7 @@ export class TournamentManageComponent implements OnInit {
       });
   }
 
-  trackByRegistrationId(_index: number, registration: TournamentRegistration): string {
-    return registration.id;
-  }
+  readonly trackById = trackById;
 
   saveDetails(): void {
     if (this.detailsForm.invalid || this.savingDetails()) {
@@ -780,7 +780,7 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.error.set(
-            err?.error?.message || this.i18n.t('Could not save tournament details.'),
+            apiErrorMessage(err, this.i18n.t('Could not save tournament details.')),
           );
           this.savingDetails.set(false);
         },
@@ -874,7 +874,7 @@ export class TournamentManageComponent implements OnInit {
       },
       error: (err) => {
         this.gameError.set(
-          err?.error?.message || this.i18n.t('Could not save this game.'),
+          apiErrorMessage(err, this.i18n.t('Could not save this game.')),
         );
         this.savingGame.set(false);
       },
@@ -895,10 +895,6 @@ export class TournamentManageComponent implements OnInit {
         this.deletingGameId.set(null);
       },
     });
-  }
-
-  trackByGameId(_index: number, game: TournamentGame): string {
-    return game.id;
   }
 
   openScoreEditor(game: TournamentGame): void {
@@ -942,7 +938,7 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.scoreError.set(
-            err?.error?.message || this.i18n.t('Could not update the score.'),
+            apiErrorMessage(err, this.i18n.t('Could not update the score.')),
           );
           this.savingScore.set(false);
         },
@@ -1024,10 +1020,6 @@ export class TournamentManageComponent implements OnInit {
     });
   }
 
-  trackBySponsorId(_index: number, sponsor: TournamentSponsor): string {
-    return sponsor.id;
-  }
-
   openAddTeam(): void {
     this.editingTeamId.set(null);
     this.teamError.set(null);
@@ -1083,7 +1075,7 @@ export class TournamentManageComponent implements OnInit {
         this.load();
       },
       error: (err) => {
-        this.teamError.set(err?.error?.message || this.i18n.t('Could not save this team.'));
+        this.teamError.set(apiErrorMessage(err, this.i18n.t('Could not save this team.')));
         this.savingTeam.set(false);
       },
     });
@@ -1100,7 +1092,7 @@ export class TournamentManageComponent implements OnInit {
       },
       error: (err) => {
         this.teamError.set(
-          err?.error?.message || this.i18n.t('Could not remove this team.'),
+          apiErrorMessage(err, this.i18n.t('Could not remove this team.')),
         );
         this.deletingTeamId.set(null);
       },
@@ -1120,7 +1112,7 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.error.set(
-            err?.error?.message || this.i18n.t('Could not create a team from this registration.'),
+            apiErrorMessage(err, this.i18n.t('Could not create a team from this registration.')),
           );
           this.creatingTeamFromRegistrationId.set(null);
         },
@@ -1133,10 +1125,6 @@ export class TournamentManageComponent implements OnInit {
         (team) => team.registrationId === registrationId,
       ) ?? false
     );
-  }
-
-  trackByTeamId(_index: number, team: TournamentTeam): string {
-    return team.id;
   }
 
   openRoster(teamId: string): void {
@@ -1174,7 +1162,7 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err: any) => {
           this.playerError.set(
-            err?.error?.message || this.i18n.t('Could not add this player.'),
+            apiErrorMessage(err, this.i18n.t('Could not add this player.')),
           );
           this.savingPlayer.set(false);
         },
@@ -1194,15 +1182,11 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.playerError.set(
-            err?.error?.message || this.i18n.t('Could not remove this player.'),
+            apiErrorMessage(err, this.i18n.t('Could not remove this player.')),
           );
           this.deletingPlayerId.set(null);
         },
       });
-  }
-
-  trackByPlayerId(_index: number, player: TournamentTeamPlayer): string {
-    return player.id;
   }
 
   gameRosterPlayers(game: TournamentGame): TournamentTeamPlayer[] {
@@ -1285,7 +1269,7 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.statError.set(
-            err?.error?.message || this.i18n.t('Could not save this stat line.'),
+            apiErrorMessage(err, this.i18n.t('Could not save this stat line.')),
           );
           this.savingStatPlayerId.set(null);
         },
@@ -1371,7 +1355,7 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.bracketError.set(
-            err?.error?.message || this.i18n.t('Could not create this bracket.'),
+            apiErrorMessage(err, this.i18n.t('Could not create this bracket.')),
           );
           this.creatingBracket.set(false);
         },
@@ -1389,7 +1373,7 @@ export class TournamentManageComponent implements OnInit {
       },
       error: (err) => {
         this.bracketError.set(
-          err?.error?.message || this.i18n.t('Could not remove this bracket.'),
+          apiErrorMessage(err, this.i18n.t('Could not remove this bracket.')),
         );
         this.deletingBracketId.set(null);
       },
@@ -1465,19 +1449,11 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.scheduleMatchError.set(
-            err?.error?.message || this.i18n.t('Could not schedule this match.'),
+            apiErrorMessage(err, this.i18n.t('Could not schedule this match.')),
           );
           this.savingMatchSchedule.set(false);
         },
       });
-  }
-
-  trackByBracketId(_index: number, bracket: TournamentBracket): string {
-    return bracket.id;
-  }
-
-  trackByMatchId(_index: number, match: TournamentBracketMatch): string {
-    return match.id;
   }
 
   addAnnouncement(): void {
@@ -1504,7 +1480,7 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.announcementError.set(
-            err?.error?.message || this.i18n.t('Could not post this announcement.'),
+            apiErrorMessage(err, this.i18n.t('Could not post this announcement.')),
           );
           this.savingAnnouncement.set(false);
         },
@@ -1527,13 +1503,6 @@ export class TournamentManageComponent implements OnInit {
           this.deletingAnnouncementId.set(null);
         },
       });
-  }
-
-  trackByAnnouncementId(
-    _index: number,
-    announcement: TournamentAnnouncement,
-  ): string {
-    return announcement.id;
   }
 
   openAddVenue(): void {
@@ -1601,7 +1570,7 @@ export class TournamentManageComponent implements OnInit {
       },
       error: (err) => {
         this.venueError.set(
-          err?.error?.message || this.i18n.t('Could not save this venue.'),
+          apiErrorMessage(err, this.i18n.t('Could not save this venue.')),
         );
         this.savingVenue.set(false);
       },
@@ -1622,10 +1591,6 @@ export class TournamentManageComponent implements OnInit {
         this.deletingVenueId.set(null);
       },
     });
-  }
-
-  trackByVenueId(_index: number, venue: TournamentVenue): string {
-    return venue.id;
   }
 
   addCoOrganizer(): void {
@@ -1649,7 +1614,7 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.coOrganizerError.set(
-            err?.error?.message || this.i18n.t('Could not add this co-organizer.'),
+            apiErrorMessage(err, this.i18n.t('Could not add this co-organizer.')),
           );
           this.addingCoOrganizer.set(false);
         },
@@ -1669,19 +1634,11 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.coOrganizerError.set(
-            err?.error?.message || this.i18n.t('Could not remove this co-organizer.'),
+            apiErrorMessage(err, this.i18n.t('Could not remove this co-organizer.')),
           );
           this.removingCoOrganizerId.set(null);
         },
       });
-  }
-
-  trackByCoOrganizerId(_index: number, coOrganizer: TournamentCoOrganizer): string {
-    return coOrganizer.id;
-  }
-
-  trackByAuditLogId(_index: number, entry: TournamentAuditLogEntry): string {
-    return entry.id;
   }
 
   /** Who made a change: their name, else their email, else "System". */
@@ -1834,7 +1791,7 @@ export class TournamentManageComponent implements OnInit {
       },
       error: (err) => {
         this.logoError.set(
-          err?.error?.message || this.i18n.t('Could not upload this logo.'),
+          apiErrorMessage(err, this.i18n.t('Could not upload this logo.')),
         );
         this.uploadingLogo.set(false);
         input.value = '';
@@ -1861,7 +1818,7 @@ export class TournamentManageComponent implements OnInit {
       },
       error: (err) => {
         this.rulebookError.set(
-          err?.error?.message || this.i18n.t('Could not upload the rulebook.'),
+          apiErrorMessage(err, this.i18n.t('Could not upload the rulebook.')),
         );
         this.uploadingRulebook.set(false);
         input.value = '';
@@ -1896,7 +1853,7 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.mediaError.set(
-            err?.error?.message || this.i18n.t('Could not upload this photo.'),
+            apiErrorMessage(err, this.i18n.t('Could not upload this photo.')),
           );
           this.uploadingMedia.set(false);
           input.value = '';
@@ -1915,15 +1872,11 @@ export class TournamentManageComponent implements OnInit {
       },
       error: (err) => {
         this.mediaError.set(
-          err?.error?.message || this.i18n.t('Could not remove this photo.'),
+          apiErrorMessage(err, this.i18n.t('Could not remove this photo.')),
         );
         this.deletingMediaAssetId.set(null);
       },
     });
-  }
-
-  trackByMediaAssetId(_index: number, asset: TournamentMediaAsset): string {
-    return asset.id;
   }
 
   createApiKey(): void {
@@ -1949,7 +1902,7 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.apiKeyError.set(
-            err?.error?.message || this.i18n.t('Could not create this API key.'),
+            apiErrorMessage(err, this.i18n.t('Could not create this API key.')),
           );
           this.creatingApiKey.set(false);
         },
@@ -1972,15 +1925,11 @@ export class TournamentManageComponent implements OnInit {
       },
       error: (err) => {
         this.apiKeyError.set(
-          err?.error?.message || this.i18n.t('Could not revoke this API key.'),
+          apiErrorMessage(err, this.i18n.t('Could not revoke this API key.')),
         );
         this.revokingApiKeyId.set(null);
       },
     });
-  }
-
-  trackByApiKeyId(_index: number, apiKey: TournamentApiKey): string {
-    return apiKey.id;
   }
 
   createWebhook(): void {
@@ -2007,7 +1956,7 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.webhookError.set(
-            err?.error?.message || this.i18n.t('Could not add this webhook.'),
+            apiErrorMessage(err, this.i18n.t('Could not add this webhook.')),
           );
           this.creatingWebhook.set(false);
         },
@@ -2025,15 +1974,11 @@ export class TournamentManageComponent implements OnInit {
       },
       error: (err) => {
         this.webhookError.set(
-          err?.error?.message || this.i18n.t('Could not remove this webhook.'),
+          apiErrorMessage(err, this.i18n.t('Could not remove this webhook.')),
         );
         this.deletingWebhookId.set(null);
       },
     });
-  }
-
-  trackByWebhookId(_index: number, webhook: TournamentWebhook): string {
-    return webhook.id;
   }
 
   scanScoresheetFileSelected(game: TournamentGame, event: Event): void {
@@ -2060,7 +2005,7 @@ export class TournamentManageComponent implements OnInit {
         error: (err) => {
           this.scoresheetError.set({
             gameId: game.id,
-            message: err?.error?.message || this.i18n.t('Could not scan this scoresheet.'),
+            message: apiErrorMessage(err, this.i18n.t('Could not scan this scoresheet.')),
           });
           this.scanningScoresheetGameId.set(null);
           input.value = '';
@@ -2163,7 +2108,7 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.refereeError.set(
-            err?.error?.message || this.i18n.t('Could not add this referee.'),
+            apiErrorMessage(err, this.i18n.t('Could not add this referee.')),
           );
           this.savingReferee.set(false);
         },
@@ -2181,15 +2126,11 @@ export class TournamentManageComponent implements OnInit {
       },
       error: (err) => {
         this.refereeError.set(
-          err?.error?.message || this.i18n.t('Could not remove this referee.'),
+          apiErrorMessage(err, this.i18n.t('Could not remove this referee.')),
         );
         this.deletingRefereeId.set(null);
       },
     });
-  }
-
-  trackByRefereeId(_index: number, referee: TournamentReferee): string {
-    return referee.id;
   }
 
   toggleAssignReferee(gameId: string): void {
@@ -2225,7 +2166,7 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.refereeError.set(
-            err?.error?.message || this.i18n.t('Could not assign this referee.'),
+            apiErrorMessage(err, this.i18n.t('Could not assign this referee.')),
           );
         },
       });
@@ -2240,7 +2181,7 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.refereeError.set(
-            err?.error?.message || this.i18n.t('Could not remove this referee assignment.'),
+            apiErrorMessage(err, this.i18n.t('Could not remove this referee assignment.')),
           );
         },
       });
@@ -2323,7 +2264,7 @@ export class TournamentManageComponent implements OnInit {
       },
       error: (err) => {
         this.infoListingError.set(
-          err?.error?.message || this.i18n.t('Could not save this listing.'),
+          apiErrorMessage(err, this.i18n.t('Could not save this listing.')),
         );
         this.savingInfoListing.set(false);
       },
@@ -2343,18 +2284,11 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.infoListingError.set(
-            err?.error?.message || this.i18n.t('Could not remove this listing.'),
+            apiErrorMessage(err, this.i18n.t('Could not remove this listing.')),
           );
           this.deletingInfoListingId.set(null);
         },
       });
-  }
-
-  trackByInfoListingId(
-    _index: number,
-    listing: TournamentInfoListing,
-  ): string {
-    return listing.id;
   }
 
   // --- Lost & found ---
@@ -2388,7 +2322,7 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.lostFoundError.set(
-            err?.error?.message || this.i18n.t('Could not add this item.'),
+            apiErrorMessage(err, this.i18n.t('Could not add this item.')),
           );
           this.savingLostFoundItem.set(false);
         },
@@ -2410,7 +2344,7 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.lostFoundError.set(
-            err?.error?.message || this.i18n.t('Could not update this item.'),
+            apiErrorMessage(err, this.i18n.t('Could not update this item.')),
           );
           this.updatingLostFoundItemId.set(null);
         },
@@ -2430,18 +2364,11 @@ export class TournamentManageComponent implements OnInit {
         },
         error: (err) => {
           this.lostFoundError.set(
-            err?.error?.message || this.i18n.t('Could not remove this item.'),
+            apiErrorMessage(err, this.i18n.t('Could not remove this item.')),
           );
           this.deletingLostFoundItemId.set(null);
         },
       });
-  }
-
-  trackByLostFoundItemId(
-    _index: number,
-    item: TournamentLostFoundItem,
-  ): string {
-    return item.id;
   }
 
   toggleGameQr(gameId: string): void {

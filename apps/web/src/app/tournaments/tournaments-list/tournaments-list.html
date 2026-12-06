@@ -24,7 +24,7 @@
 
           <tbody>
             <tr
-              *ngFor="let tournament of tournaments(); trackBy: trackByTournamentId"
+              *ngFor="let tournament of tournaments(); trackBy: trackById"
             >
               <td class="fw-semibold">{{ tournament.name }}</td>
               <td>{{ tournament.games.length }}</td>

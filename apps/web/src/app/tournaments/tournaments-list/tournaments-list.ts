@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { Tournament } from '@hockeyspare/contracts';
 import { TournamentsApiService } from '../../core/services/tournaments-api.service';
 import { TranslatePipe } from '../../core/i18n/t.pipe';
+import { trackById } from '../../shared/utils/track-by';
 
 @Component({
   selector: 'app-tournaments-list',
@@ -38,7 +39,5 @@ export class TournamentsListComponent implements OnInit {
     });
   }
 
-  trackByTournamentId(_index: number, tournament: Tournament): string {
-    return tournament.id;
-  }
+  readonly trackById = trackById;
 }

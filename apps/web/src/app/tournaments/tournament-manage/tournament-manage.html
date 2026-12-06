@@ -321,7 +321,7 @@
               <div class="row g-2" *ngIf="t.mediaAssets.length > 0">
                 <div
                   class="col-4 col-md-3"
-                  *ngFor="let asset of t.mediaAssets; trackBy: trackByMediaAssetId"
+                  *ngFor="let asset of t.mediaAssets; trackBy: trackById"
                 >
                   <div class="border rounded p-1">
                     <img
@@ -370,7 +370,7 @@
                 <select class="form-select mb-1" formControlName="homeTeamId">
                   <option value="">{{ 'External / type below' | t }}</option>
                   <option
-                    *ngFor="let team of t.teams; trackBy: trackByTeamId"
+                    *ngFor="let team of t.teams; trackBy: trackById"
                     [value]="team.id"
                   >
                     {{ team.name }}
@@ -389,7 +389,7 @@
                 <select class="form-select mb-1" formControlName="awayTeamId">
                   <option value="">{{ 'External / type below' | t }}</option>
                   <option
-                    *ngFor="let team of t.teams; trackBy: trackByTeamId"
+                    *ngFor="let team of t.teams; trackBy: trackById"
                     [value]="team.id"
                   >
                     {{ team.name }}
@@ -502,7 +502,7 @@
                 </thead>
 
                 <tbody>
-                  <ng-container *ngFor="let game of t.games; trackBy: trackByGameId">
+                  <ng-container *ngFor="let game of t.games; trackBy: trackById">
                     <tr>
                       <td>
                         <span class="badge text-bg-secondary me-1" *ngIf="game.gameNumber">{{ game.gameNumber }}</span>
@@ -648,7 +648,7 @@
                             >
                               <option value="">{{ 'Select...' | t }}</option>
                               <option
-                                *ngFor="let referee of referees(); trackBy: trackByRefereeId"
+                                *ngFor="let referee of referees(); trackBy: trackById"
                                 [value]="referee.id"
                               >
                                 {{ referee.name }}
@@ -817,7 +817,7 @@
 
                             <tbody>
                               <tr
-                                *ngFor="let player of gameRosterPlayers(game); trackBy: trackByPlayerId"
+                                *ngFor="let player of gameRosterPlayers(game); trackBy: trackById"
                               >
                                 <td>{{ player.displayName }}</td>
                                 <td class="text-secondary small">
@@ -906,7 +906,7 @@
               <tr
                 *ngFor="
                   let registration of registrations();
-                  trackBy: trackByRegistrationId
+                  trackBy: trackById
                 "
               >
                 <td class="fw-semibold">{{ registration.teamName }}</td>
@@ -1075,7 +1075,7 @@
         <div class="d-flex flex-column gap-2" *ngIf="t.teams.length > 0">
           <div
             class="border rounded p-2"
-            *ngFor="let team of t.teams; trackBy: trackByTeamId"
+            *ngFor="let team of t.teams; trackBy: trackById"
           >
             <div
               class="d-flex justify-content-between align-items-center flex-wrap gap-2"
@@ -1139,7 +1139,7 @@
 
                   <tbody>
                     <tr
-                      *ngFor="let player of team.players; trackBy: trackByPlayerId"
+                      *ngFor="let player of team.players; trackBy: trackById"
                     >
                       <td>{{ player.displayName }}</td>
                       <td>{{ player.position || '—' }}</td>
@@ -1251,7 +1251,7 @@
                 class="btn btn-sm"
                 [class.btn-outline-secondary]="!isSeeded(team.id)"
                 [class.btn-secondary]="isSeeded(team.id)"
-                *ngFor="let team of t.teams; trackBy: trackByTeamId"
+                *ngFor="let team of t.teams; trackBy: trackById"
                 (click)="toggleSeedTeam(team.id)"
               >
                 {{ team.name }}
@@ -1314,7 +1314,7 @@
 
         <div
           class="border rounded p-3 mt-3"
-          *ngFor="let bracket of t.brackets; trackBy: trackByBracketId"
+          *ngFor="let bracket of t.brackets; trackBy: trackById"
         >
           <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
             <div>
@@ -1346,7 +1346,7 @@
 
               <div
                 class="border rounded p-2 small"
-                *ngFor="let match of round; trackBy: trackByMatchId"
+                *ngFor="let match of round; trackBy: trackById"
               >
                 <div class="d-flex justify-content-between">
                   <span [class.fw-bold]="match.winnerTeamId === match.team1Id">
@@ -1506,7 +1506,7 @@
 
             <tbody>
               <tr
-                *ngFor="let sponsor of t.sponsors; trackBy: trackBySponsorId"
+                *ngFor="let sponsor of t.sponsors; trackBy: trackById"
               >
                 <td class="fw-semibold">{{ sponsor.name }}</td>
                 <td>{{ sponsor.tier || '—' }}</td>
@@ -1586,7 +1586,7 @@
           <div
             class="border rounded p-2 d-flex justify-content-between align-items-start gap-2"
             [class.border-danger]="announcement.type === 'WEATHER'"
-            *ngFor="let announcement of t.announcements; trackBy: trackByAnnouncementId"
+            *ngFor="let announcement of t.announcements; trackBy: trackById"
           >
             <div>
               <span class="badge text-bg-danger mb-1" *ngIf="announcement.type === 'WEATHER'">{{ 'Weather alert' | t }}</span>
@@ -1685,7 +1685,7 @@
         <div class="d-flex flex-column gap-2 mt-3" *ngIf="t.venues.length > 0">
           <div
             class="border rounded p-2 d-flex justify-content-between align-items-start gap-2"
-            *ngFor="let venue of t.venues; trackBy: trackByVenueId"
+            *ngFor="let venue of t.venues; trackBy: trackById"
           >
             <div>
               <strong>{{ venue.name }}</strong>
@@ -1757,7 +1757,7 @@
         <div class="d-flex flex-column gap-2">
           <div
             class="border rounded p-2 d-flex justify-content-between align-items-start gap-2"
-            *ngFor="let referee of referees(); trackBy: trackByRefereeId"
+            *ngFor="let referee of referees(); trackBy: trackById"
           >
             <div>
               <strong>{{ referee.name }}</strong>
@@ -1856,7 +1856,7 @@
         <div class="d-flex flex-column gap-2 mt-3" *ngIf="t.infoListings.length > 0">
           <div
             class="border rounded p-2 d-flex justify-content-between align-items-start gap-2"
-            *ngFor="let listing of t.infoListings; trackBy: trackByInfoListingId"
+            *ngFor="let listing of t.infoListings; trackBy: trackById"
           >
             <div>
               <span class="badge text-bg-secondary">{{ listing.category }}</span>
@@ -1928,7 +1928,7 @@
         <div class="d-flex flex-column gap-2">
           <div
             class="border rounded p-2 d-flex justify-content-between align-items-start gap-2"
-            *ngFor="let item of t.lostFoundItems; trackBy: trackByLostFoundItemId"
+            *ngFor="let item of t.lostFoundItems; trackBy: trackById"
           >
             <div>
               <span class="badge" [class.text-bg-success]="item.status === 'CLAIMED'" [class.text-bg-warning]="item.status === 'UNCLAIMED'">
@@ -2038,7 +2038,7 @@
         <div class="d-flex flex-column gap-2">
           <div
             class="d-flex justify-content-between align-items-center border rounded p-2"
-            *ngFor="let co of coOrganizers(); trackBy: trackByCoOrganizerId"
+            *ngFor="let co of coOrganizers(); trackBy: trackById"
           >
             <div>
               {{ co.user.firstName || co.user.lastName ? (co.user.firstName + ' ' + co.user.lastName) : co.user.email }}
@@ -2107,7 +2107,7 @@
               </thead>
 
               <tbody>
-                <tr *ngFor="let entry of filteredAuditLog(); trackBy: trackByAuditLogId">
+                <tr *ngFor="let entry of filteredAuditLog(); trackBy: trackById">
                   <td class="text-nowrap">{{ entry.createdAt | ldate: 'MMM d, h:mm:ss a' }}</td>
                   <td>
                     {{ auditWho(entry) }}
@@ -2186,7 +2186,7 @@
             </thead>
 
             <tbody>
-              <tr *ngFor="let apiKey of apiKeys(); trackBy: trackByApiKeyId">
+              <tr *ngFor="let apiKey of apiKeys(); trackBy: trackById">
                 <td>{{ apiKey.label }}</td>
                 <td><code>{{ apiKey.keyPrefix }}…</code></td>
                 <td>
@@ -2264,7 +2264,7 @@
         <div class="d-flex flex-column gap-2">
           <div
             class="border rounded p-2 d-flex justify-content-between align-items-center gap-2"
-            *ngFor="let webhook of webhooks(); trackBy: trackByWebhookId"
+            *ngFor="let webhook of webhooks(); trackBy: trackById"
           >
             <div class="text-truncate">
               <div class="text-truncate">{{ webhook.url }}</div>

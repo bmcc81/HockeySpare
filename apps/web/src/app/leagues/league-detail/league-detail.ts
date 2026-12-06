@@ -22,6 +22,9 @@ import { LeaguesApiService } from '../../core/services/leagues-api.service';
 import { AuthStateService } from '../../auth/auth-state.service';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { trackById } from '../../shared/utils/track-by';
+import { initials } from '../../shared/utils/initials';
+import { apiErrorMessage } from '../../shared/utils/api-error';
 
 type ParsedRosterRow = AddLeagueTeamMemberInput & {
   raw: string;
@@ -574,7 +577,7 @@ export class LeagueDetailComponent {
           this.savingArena.set(false);
         },
         error: (err) => {
-          this.arenaError.set(err?.error?.message || this.i18n.t('Could not add arena.'));
+          this.arenaError.set(apiErrorMessage(err, this.i18n.t('Could not add arena.')));
           this.savingArena.set(false);
         },
       });
@@ -612,7 +615,7 @@ export class LeagueDetailComponent {
         this.deletingArenaId.set(null);
       },
       error: (err) => {
-        this.arenaError.set(err?.error?.message || this.i18n.t('Could not delete arena.'));
+        this.arenaError.set(apiErrorMessage(err, this.i18n.t('Could not delete arena.')));
         this.deletingArenaId.set(null);
       },
     });
@@ -712,7 +715,7 @@ export class LeagueDetailComponent {
         },
         error: (err) => {
           this.gameSuccess.set(null);
-          this.gameError.set(err?.error?.message || this.i18n.t('Could not add game.'));
+          this.gameError.set(apiErrorMessage(err, this.i18n.t('Could not add game.')));
           this.savingGame.set(false);
         },
       });
@@ -747,7 +750,7 @@ export class LeagueDetailComponent {
         this.deletingGameId.set(null);
       },
       error: (err) => {
-        this.gameError.set(err?.error?.message || this.i18n.t('Could not delete game.'));
+        this.gameError.set(apiErrorMessage(err, this.i18n.t('Could not delete game.')));
         this.deletingGameId.set(null);
       },
     });
@@ -844,7 +847,7 @@ export class LeagueDetailComponent {
         },
         error: (err) => {
           this.memberError.set(
-            err?.error?.message || this.i18n.t('Could not invite player to this team.'),
+            apiErrorMessage(err, this.i18n.t('Could not invite player to this team.')),
           );
           this.savingMember.set(false);
         },
@@ -945,22 +948,14 @@ export class LeagueDetailComponent {
         },
         error: (err) => {
           this.rosterImportError.set(
-            err?.error?.message || this.i18n.t('Could not import roster for this team.'),
+            apiErrorMessage(err, this.i18n.t('Could not import roster for this team.')),
           );
           this.savingRosterImport.set(false);
         },
       });
   }
 
-  initials(name: string): string {
-    return name
-      .trim()
-      .split(/\s+/)
-      .slice(0, 2)
-      .map((part) => part[0] ?? '')
-      .join('')
-      .toUpperCase();
-  }
+  readonly initials = initials;
 
   updateTeamMemberRole(team: TeamDto, member: TeamMember, event: Event): void {
     const select = event.target as HTMLSelectElement;
@@ -1010,7 +1005,7 @@ export class LeagueDetailComponent {
         },
         error: (err) => {
           this.roleError.set(
-            err?.error?.message || this.i18n.t('Could not update player role.'),
+            apiErrorMessage(err, this.i18n.t('Could not update player role.')),
           );
           this.savingRoleMemberId.set(null);
           select.value = member.role ?? 'PLAYER';
@@ -1042,9 +1037,7 @@ export class LeagueDetailComponent {
     return game.id;
   }
 
-  trackByTeamId(_index: number, team: TeamDto): string {
-    return team.id;
-  }
+  readonly trackById = trackById;
 
   trackArenaById(_index: number, arena: LeagueArenaDto): string {
     return arena.id;

@@ -152,7 +152,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let game of group.games; trackBy: trackByGameId">
+            <tr *ngFor="let game of group.games; trackBy: trackById">
               <td>{{ game.startsAt | ldate: 'shortTime' }}</td>
               <td>
                 <span class="text-secondary" *ngIf="game.gameNumber">{{ game.gameNumber }} &middot; </span>
@@ -177,7 +177,7 @@
     <div class="program-section" *ngIf="t.teams.length > 0">
       <h2>{{ 'Teams' | t }}</h2>
       <div class="team-grid">
-        <div *ngFor="let team of t.teams; trackBy: trackByTeamId">
+        <div *ngFor="let team of t.teams; trackBy: trackById">
           <strong>{{ team.name }}</strong>
           <span class="text-secondary" *ngIf="team.division"> ({{ team.division }})</span>
         </div>

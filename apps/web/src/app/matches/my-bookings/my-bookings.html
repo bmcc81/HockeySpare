@@ -81,7 +81,7 @@
             </thead>
 
             <tbody>
-              <tr *ngFor="let booking of bookings(); trackBy: trackByBookingId">
+              <tr *ngFor="let booking of bookings(); trackBy: trackById">
                 <td>
                   <div class="fw-semibold">
                     {{ booking.request.teamName || 'N/A' }}

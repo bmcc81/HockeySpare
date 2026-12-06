@@ -53,7 +53,7 @@
   <div class="league-grid" *ngIf="!loading() && filteredTeams().length > 0">
     <a
       class="league-card"
-      *ngFor="let team of filteredTeams(); trackBy: trackByTeamId"
+      *ngFor="let team of filteredTeams(); trackBy: trackById"
       (click)="manageTeam(team)"
     >
       <div>

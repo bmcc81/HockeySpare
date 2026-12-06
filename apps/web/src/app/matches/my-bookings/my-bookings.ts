@@ -4,6 +4,8 @@ import { finalize, take, timeout } from 'rxjs';
 import { BookingApiService } from '../../core/services/bookings.service';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { trackById } from '../../shared/utils/track-by';
+import { apiErrorMessage } from '../../shared/utils/api-error';
 
 type BookingStatus = 'PENDING' | 'CONFIRMED' | 'DECLINED' | 'CANCELLED';
 
@@ -86,7 +88,7 @@ export class MyBookingsComponent implements OnInit {
         },
         error: (err) => {
           console.error('Failed to load my bookings:', err);
-          this.error.set(err?.error?.message || this.i18n.t('Failed to load my bookings.'));
+          this.error.set(apiErrorMessage(err, this.i18n.t('Failed to load my bookings.')));
           this.bookings.set([]);
         },
       });
@@ -125,7 +127,7 @@ export class MyBookingsComponent implements OnInit {
         error: (err) => {
           console.error('Failed to update booking message:', err);
           this.error.set(
-            err?.error?.message || this.i18n.t('Failed to update booking message.'),
+            apiErrorMessage(err, this.i18n.t('Failed to update booking message.')),
           );
         },
       });
@@ -152,7 +154,7 @@ export class MyBookingsComponent implements OnInit {
         },
         error: (err) => {
           console.error('Failed to cancel booking:', err);
-          this.error.set(err?.error?.message || this.i18n.t('Failed to cancel booking.'));
+          this.error.set(apiErrorMessage(err, this.i18n.t('Failed to cancel booking.')));
         },
       });
   }
@@ -169,7 +171,5 @@ export class MyBookingsComponent implements OnInit {
     }
   }
 
-  trackByBookingId(_index: number, booking: MyBooking): string {
-    return booking.id;
-  }
+  readonly trackById = trackById;
 }

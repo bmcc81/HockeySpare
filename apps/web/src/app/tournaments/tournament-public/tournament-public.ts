@@ -38,6 +38,8 @@ import { groupVolunteerShifts } from '../shared/volunteer-groups';
 import { announcementSummary, parseAnnouncement } from '../shared/announcement-view';
 import { pickLanguage } from '../../core/i18n/pick-language';
 import { AuthStateService } from '../../auth/auth-state.service';
+import { trackById } from '../../shared/utils/track-by';
+import { apiErrorMessage } from '../../shared/utils/api-error';
 
 type TournamentTab =
   | 'schedule'
@@ -579,13 +581,7 @@ export class TournamentPublicComponent implements OnInit, OnDestroy {
     return this.leaders().filter((leader) => leader.teamName === teamName);
   }
 
-  trackByTeamId(_index: number, team: TournamentTeam): string {
-    return team.id;
-  }
-
-  trackByGameId(_index: number, game: TournamentGame): string {
-    return game.id;
-  }
+  readonly trackById = trackById;
 
   trackByLeaderId(_index: number, leader: TournamentPlayerLeaderRow): string {
     return leader.teamPlayerId;
@@ -616,14 +612,6 @@ export class TournamentPublicComponent implements OnInit, OnDestroy {
     return this.i18n.t('Round {n}', { n: roundIndex + 1 });
   }
 
-  trackByBracketId(_index: number, bracket: TournamentBracket): string {
-    return bracket.id;
-  }
-
-  trackByMatchId(_index: number, match: TournamentBracketMatch): string {
-    return match.id;
-  }
-
   readonly sponsorTiers: TournamentSponsorTier[] = ['GOLD', 'SILVER', 'BRONZE'];
 
   sponsorsByTier(tier: string | null): TournamentSponsor[] {
@@ -648,22 +636,6 @@ export class TournamentPublicComponent implements OnInit, OnDestroy {
 
     const url = `https://maps.google.com/maps?q=${encodeURIComponent(venue.address)}&output=embed`;
     return this.sanitizer.bypassSecurityTrustResourceUrl(url);
-  }
-
-  trackByVenueId(_index: number, venue: TournamentVenue): string {
-    return venue.id;
-  }
-
-  trackBySponsorId(_index: number, sponsor: TournamentSponsor): string {
-    return sponsor.id;
-  }
-
-  trackByMediaAssetId(_index: number, asset: TournamentMediaAsset): string {
-    return asset.id;
-  }
-
-  trackByAnnouncementId(_index: number, announcement: { id: string }): string {
-    return announcement.id;
   }
 
   trackByAnnouncementViewId(_index: number, item: { announcement: { id: string } }): string {
@@ -728,18 +700,10 @@ export class TournamentPublicComponent implements OnInit, OnDestroy {
     );
   }
 
-  trackByInfoListingId(_index: number, listing: TournamentInfoListing): string {
-    return listing.id;
-  }
-
   unclaimedLostFoundItems(): TournamentLostFoundItem[] {
     return (this.tournament()?.lostFoundItems ?? []).filter(
       (item) => item.status === 'UNCLAIMED',
     );
-  }
-
-  trackByLostFoundItemId(_index: number, item: TournamentLostFoundItem): string {
-    return item.id;
   }
 
   /** Organizers see the volunteer shifts while sign-up is still closed to the public. */
@@ -765,10 +729,6 @@ export class TournamentPublicComponent implements OnInit, OnDestroy {
     }
 
     return Math.max(0, shift.capacity - (shift._count?.signups ?? 0));
-  }
-
-  trackByVolunteerShiftId(_index: number, shift: TournamentVolunteerShift): string {
-    return shift.id;
   }
 
   toggleVolunteerSignup(shiftId: string): void {
@@ -823,7 +783,7 @@ export class TournamentPublicComponent implements OnInit, OnDestroy {
         },
         error: (err) => {
           this.volunteerSignupError.set(
-            err?.error?.message || this.i18n.t('Could not sign up for this shift.'),
+            apiErrorMessage(err, this.i18n.t('Could not sign up for this shift.')),
           );
           this.submittingVolunteerSignup.set(false);
         },
@@ -925,7 +885,7 @@ export class TournamentPublicComponent implements OnInit, OnDestroy {
         },
         error: (err) => {
           this.registrationError.set(
-            err?.error?.message || this.i18n.t('Could not submit your registration.'),
+            apiErrorMessage(err, this.i18n.t('Could not submit your registration.')),
           );
           this.submittingRegistration.set(false);
         },

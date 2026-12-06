@@ -7,6 +7,7 @@ import { I18nService } from '../../../core/i18n/i18n.service';
 import { LocalDatePipe, TranslatePipe } from '../../../core/i18n/t.pipe';
 import { TournamentsApiService } from '../../../core/services/tournaments-api.service';
 import { groupVolunteerShifts } from '../volunteer-groups';
+import { trackById } from '../../../shared/utils/track-by';
 
 /** `datetime-local` inputs want "YYYY-MM-DDTHH:mm" in the browser's own time zone. */
 function toLocalInputValue(iso: string): string {
@@ -288,7 +289,5 @@ export class VolunteerManagerComponent implements OnInit {
     });
   }
 
-  trackById(_index: number, item: { id: string }): string {
-    return item.id;
-  }
+  readonly trackById = trackById;
 }

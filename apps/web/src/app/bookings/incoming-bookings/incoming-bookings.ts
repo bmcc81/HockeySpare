@@ -8,6 +8,7 @@ import {
 } from '../../core/services/bookings-api';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { trackById } from '../../shared/utils/track-by';
 
 type BookingStatusFilter = 'ALL' | BookingStatus;
 
@@ -212,7 +213,5 @@ export class IncomingBookingsComponent implements OnInit {
     );
   }
 
-  trackByBookingId(_index: number, booking: IncomingBooking): string {
-    return booking.id;
-  }
+  readonly trackById = trackById;
 }

@@ -51,7 +51,7 @@
 
     <div class="alert alert-danger d-flex flex-column gap-1 mb-3" *ngIf="weatherAlerts().length > 0">
       <div
-        *ngFor="let announcement of weatherAlerts().slice(0, 3); trackBy: trackByAnnouncementId"
+        *ngFor="let announcement of weatherAlerts().slice(0, 3); trackBy: trackById"
       >
         <strong>&#9888; {{ 'Weather alert' | t }} &middot; {{ announcement.createdAt | ldate: 'MMM d, h:mm a' }}:</strong>
         <span style="white-space: pre-line">{{ announcement.body }}</span>
@@ -243,7 +243,7 @@
         <label class="form-label small text-secondary">{{ 'Add my team to my calendar' | t }}</label>
         <select class="form-select form-select-sm" style="max-width: 260px" (change)="setCalendarTeam($event)">
           <option value="">{{ 'Choose your team...' | t }}</option>
-          <option *ngFor="let team of t.teams; trackBy: trackByTeamId" [value]="team.id">{{ team.name }}</option>
+          <option *ngFor="let team of t.teams; trackBy: trackById" [value]="team.id">{{ team.name }}</option>
         </select>
         <app-team-calendar-links
           *ngIf="calendarTeamId() as calendarTeam"
@@ -283,7 +283,7 @@
               </th>
             </tr>
 
-            <ng-container *ngFor="let game of group.games; trackBy: trackByGameId">
+            <ng-container *ngFor="let game of group.games; trackBy: trackById">
               <tr
                 *ngIf="game.stage === 'EVENT'"
                 [id]="'game-' + game.id"
@@ -432,7 +432,7 @@
       <div class="d-flex flex-column gap-2" *ngIf="filteredTeams().length > 0">
         <div
           class="border rounded p-3"
-          *ngFor="let team of filteredTeams(); trackBy: trackByTeamId"
+          *ngFor="let team of filteredTeams(); trackBy: trackById"
         >
           <div
             class="d-flex justify-content-between align-items-center flex-wrap gap-2"
@@ -504,7 +504,7 @@
             <div class="table-responsive mb-3" *ngIf="teamGames(team.id).length > 0">
               <table class="table table-sm align-middle mb-0">
                 <tbody>
-                  <tr *ngFor="let game of teamGames(team.id); trackBy: trackByGameId">
+                  <tr *ngFor="let game of teamGames(team.id); trackBy: trackById">
                     <td>{{ game.homeTeamName }} {{ 'vs' | t }} {{ game.awayTeamName }}</td>
                     <td>{{ game.startsAt | ldate: 'short' }}</td>
                     <td class="text-nowrap">
@@ -563,7 +563,7 @@
     <div *ngIf="activeTab() === 'bracket'">
       <div
         class="mb-4"
-        *ngFor="let bracket of t.brackets; trackBy: trackByBracketId"
+        *ngFor="let bracket of t.brackets; trackBy: trackById"
       >
         <h2 class="h5">
           {{ bracket.name }}
@@ -584,7 +584,7 @@
 
             <div
               class="border rounded p-2 small"
-              *ngFor="let match of round; trackBy: trackByMatchId"
+              *ngFor="let match of round; trackBy: trackById"
             >
               <div class="d-flex justify-content-between">
                 <span [class.fw-bold]="match.winnerTeamId === match.team1Id">
@@ -642,7 +642,7 @@
         <div class="d-flex flex-column gap-3">
           <div
             class="border rounded p-3"
-            *ngFor="let venue of t.venues; trackBy: trackByVenueId"
+            *ngFor="let venue of t.venues; trackBy: trackById"
           >
             <strong>{{ venue.name }}</strong>
             <p class="text-secondary small mb-2" *ngIf="venue.address">
@@ -681,7 +681,7 @@
         <div class="row g-2">
           <div
             class="col-6 col-md-3"
-            *ngFor="let asset of t.mediaAssets; trackBy: trackByMediaAssetId"
+            *ngFor="let asset of t.mediaAssets; trackBy: trackById"
           >
             <img
               [src]="asset.url"
@@ -703,7 +703,7 @@
           <div class="row g-2">
             <div
               class="col-12 col-md-6"
-              *ngFor="let listing of infoListingsByCategory(category); trackBy: trackByInfoListingId"
+              *ngFor="let listing of infoListingsByCategory(category); trackBy: trackById"
             >
               <div class="border rounded p-3 h-100">
                 <div class="d-flex gap-2 align-items-start">
@@ -742,7 +742,7 @@
         <div class="d-flex flex-column gap-2">
           <div
             class="border rounded p-2"
-            *ngFor="let item of unclaimedLostFoundItems(); trackBy: trackByLostFoundItemId"
+            *ngFor="let item of unclaimedLostFoundItems(); trackBy: trackById"
           >
             <div class="d-flex gap-2 align-items-start">
               <img
@@ -785,7 +785,7 @@
               <div class="d-flex flex-column gap-2">
                 <div
                   class="border rounded p-3"
-                  *ngFor="let shift of group.shifts; trackBy: trackByVolunteerShiftId"
+                  *ngFor="let shift of group.shifts; trackBy: trackById"
                 >
                   <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
                     <div>
@@ -875,7 +875,7 @@
             <h2 class="h6 text-uppercase text-secondary">{{ tier | t }}</h2>
             <div class="d-flex flex-wrap gap-4 align-items-center mb-2">
               <a
-                *ngFor="let sponsor of sponsorsByTier(tier); trackBy: trackBySponsorId"
+                *ngFor="let sponsor of sponsorsByTier(tier); trackBy: trackById"
                 [href]="sponsor.linkUrl || null"
                 [class.disabled]="!sponsor.linkUrl"
                 target="_blank"
@@ -899,7 +899,7 @@
         <div *ngIf="sponsorsByTier(null).length > 0">
           <div class="d-flex flex-wrap gap-4 align-items-center">
             <a
-              *ngFor="let sponsor of sponsorsByTier(null); trackBy: trackBySponsorId"
+              *ngFor="let sponsor of sponsorsByTier(null); trackBy: trackById"
               [href]="sponsor.linkUrl || null"
               [class.disabled]="!sponsor.linkUrl"
               target="_blank"

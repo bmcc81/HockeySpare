@@ -17,6 +17,7 @@ import { TeamService } from '../../core/services/team';
 import { AiMessageService } from '../../core/services/ai-message.service';
 import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { apiErrorMessage } from '../../shared/utils/api-error';
 
 type TeamOption = {
   id: string;
@@ -172,7 +173,7 @@ export class TeamRequestCreateComponent implements OnInit {
       },
       error: (err) => {
         this.loading = false;
-        this.error = err?.error?.message || this.i18n.t('Failed to create team request.');
+        this.error = apiErrorMessage(err, this.i18n.t('Failed to create team request.'));
       },
       complete: () => {
         this.loading = false;

@@ -9,6 +9,7 @@ import { BookingApiService } from '../../core/services/bookings.service';
 import { RequestType, SpareRequest } from '@hockeyspare/contracts';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { apiErrorMessage } from '../../shared/utils/api-error';
 
 @Component({
   selector: 'app-request-detail',
@@ -60,7 +61,7 @@ export class RequestDetailComponent {
         this.bookingLoading.set(false);
       },
       error: (err) => {
-        this.error.set(err?.error?.message || this.i18n.t('Could not create booking.'));
+        this.error.set(apiErrorMessage(err, this.i18n.t('Could not create booking.')));
         this.success.set('');
         this.bookingLoading.set(false);
       },

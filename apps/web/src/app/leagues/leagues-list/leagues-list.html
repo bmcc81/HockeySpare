@@ -91,7 +91,7 @@
   >
     <a
       class="league-card"
-      *ngFor="let league of filteredLeagues(); trackBy: trackByLeagueId"
+      *ngFor="let league of filteredLeagues(); trackBy: trackById"
       [routerLink]="['/leagues', league.id]"
     >
       <div>

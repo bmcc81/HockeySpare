@@ -32,6 +32,7 @@ import { TournamentManageCoOrganizersComponent } from '../tournament-manage-co-o
 import { TournamentManageTeamsComponent } from '../tournament-manage-teams/tournament-manage-teams';
 import { TournamentManageBracketsComponent } from '../tournament-manage-brackets/tournament-manage-brackets';
 import { TournamentManageRegistrationsComponent } from '../tournament-manage-registrations/tournament-manage-registrations';
+import { TournamentManageReportsComponent } from '../tournament-manage-reports/tournament-manage-reports';
 import { TournamentManageAuditLogComponent } from '../tournament-manage-audit-log/tournament-manage-audit-log';
 import { TournamentManageAuctionComponent } from '../tournament-manage-auction/tournament-manage-auction';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
@@ -83,6 +84,7 @@ import { StatusBadgeComponent } from '../../shared/ui/status-badge';
     TournamentManageInfoListingsComponent,
     TournamentManageLostFoundComponent,
     TournamentManageAuditLogComponent,
+    TournamentManageReportsComponent,
     TournamentManageRegistrationsComponent,
     TournamentManageBracketsComponent,
     TournamentManageTeamsComponent,
@@ -592,92 +594,6 @@ export class TournamentManageComponent implements OnInit {
           this.savingStatPlayerId.set(null);
         },
       });
-  }
-
-  private csvEscape(value: string): string {
-    if (value.includes(',') || value.includes('"') || value.includes('\n')) {
-      return `"${value.replace(/"/g, '""')}"`;
-    }
-
-    return value;
-  }
-
-  private downloadCsv(filename: string, header: string[], rows: string[][]): void {
-    const lines = [
-      header.join(','),
-      ...rows.map((row) => row.map((v) => this.csvEscape(v)).join(',')),
-    ];
-
-    const blob = new Blob([lines.join('\n')], {
-      type: 'text/csv;charset=utf-8;',
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    link.click();
-    URL.revokeObjectURL(url);
-  }
-
-  exportRegistrationsCsv(): void {
-    const header = [
-      'Team Name',
-      'Division',
-      'Contact Name',
-      'Contact Email',
-      'Contact Phone',
-      'Status',
-      'Paid',
-      'Submitted',
-    ];
-
-    const rows = this.registrations().map((r) => [
-      r.teamName,
-      r.division ?? '',
-      r.contactName,
-      r.contactEmail,
-      r.contactPhone ?? '',
-      r.status,
-      r.paid ? 'Yes' : 'No',
-      r.createdAt,
-    ]);
-
-    this.downloadCsv(`registrations-${this.tournamentId}.csv`, header, rows);
-  }
-
-  exportTeamsCsv(): void {
-    const header = ['Team Name', 'Division', 'Coach', 'Player Count'];
-
-    const rows = (this.tournament()?.teams ?? []).map((t) => [
-      t.name,
-      t.division ?? '',
-      t.coachName ?? '',
-      String(t.players.length),
-    ]);
-
-    this.downloadCsv(`teams-${this.tournamentId}.csv`, header, rows);
-  }
-
-  exportPaymentsCsv(): void {
-    const header = [
-      'Team Name',
-      'Contact Email',
-      'Amount',
-      'Currency',
-      'Status',
-      'Date',
-    ];
-
-    const rows = this.payments().map((p) => [
-      p.registration.teamName,
-      p.registration.contactEmail,
-      (p.amountCents / 100).toFixed(2),
-      p.currency.toUpperCase(),
-      p.status,
-      p.createdAt,
-    ]);
-
-    this.downloadCsv(`payments-${this.tournamentId}.csv`, header, rows);
   }
 
   onLogoFileSelected(event: Event): void {

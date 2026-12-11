@@ -276,3 +276,20 @@ test('registrations: confirm, create a team (appears in Teams), then remove', as
   await s.getByRole('button', { name: 'Remove' }).click();
   await expect(s.getByText('No teams have registered yet.')).toBeVisible();
 });
+
+test('reports: exports the registrations as a CSV file', async ({ page }) => {
+  const s = page.locator('app-tournament-manage-reports');
+  await expect(s.getByRole('button', { name: 'Export teams CSV' })).toBeDisabled();
+
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    s.getByRole('button', { name: 'Export registrations CSV' }).click(),
+  ]);
+
+  expect(download.suggestedFilename()).toBe('registrations-t1.csv');
+  const chunks: Buffer[] = [];
+  for await (const chunk of (await download.createReadStream()) as AsyncIterable<Buffer>) chunks.push(chunk);
+  const lines = Buffer.concat(chunks).toString('utf8').split('\n');
+  expect(lines[0]).toBe('Team Name,Division,Contact Name,Contact Email,Contact Phone,Status,Paid,Submitted');
+  expect(lines[1]).toContain('Wolves,A,Wendy,w@x.com');
+});

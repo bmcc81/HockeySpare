@@ -831,39 +831,7 @@
 
     <div class="card mt-4" *ngIf="isOwner">
       <div class="card-body">
-        <h2 class="h5">{{ 'Reports & exports' | t }}</h2>
-        <p class="text-secondary small">
-          {{ 'Download a CSV snapshot of the current data. Files open directly in Excel/Sheets.' | t }}
-        </p>
-
-        <div class="d-flex flex-wrap gap-2">
-          <button
-            type="button"
-            class="btn btn-sm btn-outline-secondary"
-            [disabled]="registrations().length === 0"
-            (click)="exportRegistrationsCsv()"
-          >
-            {{ 'Export registrations CSV' | t }}
-          </button>
-
-          <button
-            type="button"
-            class="btn btn-sm btn-outline-secondary"
-            [disabled]="t.teams.length === 0"
-            (click)="exportTeamsCsv()"
-          >
-            {{ 'Export teams CSV' | t }}
-          </button>
-
-          <button
-            type="button"
-            class="btn btn-sm btn-outline-secondary"
-            [disabled]="payments().length === 0"
-            (click)="exportPaymentsCsv()"
-          >
-            {{ 'Export payments CSV' | t }}
-          </button>
-        </div>
+        <app-tournament-manage-reports />
       </div>
     </div>
 

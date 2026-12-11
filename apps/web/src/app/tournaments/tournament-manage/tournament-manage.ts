@@ -40,6 +40,7 @@ import { TournamentManageLostFoundComponent } from '../tournament-manage-lost-fo
 import { TournamentManageAuditLogComponent } from '../tournament-manage-audit-log/tournament-manage-audit-log';
 import { TournamentManageAuctionComponent } from '../tournament-manage-auction/tournament-manage-auction';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
+import { TournamentStateService } from './tournament-state.service';
 import { trackById } from '../../shared/utils/track-by';
 import { apiErrorMessage } from '../../shared/utils/api-error';
 import { AlertComponent } from '../../shared/ui/alert';
@@ -88,6 +89,7 @@ import { StatusBadgeComponent } from '../../shared/ui/status-badge';
     LocalDatePipe,
   ],
   templateUrl: './tournament-manage.html',
+  providers: [TournamentStateService],
 })
 export class TournamentManageComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
@@ -95,12 +97,13 @@ export class TournamentManageComponent implements OnInit {
   private readonly tournamentsApi = inject(TournamentsApiService);
   private readonly authState = inject(AuthStateService);
   private readonly i18n = inject(I18nService);
+  private readonly state = inject(TournamentStateService);
 
   tournamentId = this.route.snapshot.paramMap.get('id') ?? '';
 
-  tournament = signal<Tournament | null>(null);
-  loading = signal(false);
-  error = signal<string | null>(null);
+  readonly tournament = this.state.tournament;
+  readonly loading = this.state.loading;
+  readonly error = this.state.error;
 
   savingDetails = signal(false);
   detailsSuccess = signal<string | null>(null);
@@ -111,7 +114,7 @@ export class TournamentManageComponent implements OnInit {
   editingGameId = signal<string | null>(null);
   deletingGameId = signal<string | null>(null);
 
-  registrations = signal<TournamentRegistration[]>([]);
+  readonly registrations = this.state.registrations;
   deletingRegistrationId = signal<string | null>(null);
 
   scoreEditorGameId = signal<string | null>(null);
@@ -140,8 +143,8 @@ export class TournamentManageComponent implements OnInit {
   savingStatPlayerId = signal<string | null>(null);
   statError = signal<string | null>(null);
 
-  paymentsStatus = signal<TournamentPaymentsStatus | null>(null);
-  paymentsStatusLoading = signal(false);
+  readonly paymentsStatus = this.state.paymentsStatus;
+  readonly paymentsStatusLoading = this.state.paymentsStatusLoading;
   connectingStripe = signal(false);
   paymentSuccessMessage = signal<string | null>(null);
   paymentError = signal<string | null>(null);
@@ -156,15 +159,14 @@ export class TournamentManageComponent implements OnInit {
   savingMatchSchedule = signal(false);
   scheduleMatchError = signal<string | null>(null);
 
-  coOrganizers = signal<TournamentCoOrganizer[]>([]);
-  coOrganizerUserIds = signal<string[]>([]);
+  readonly coOrganizers = this.state.coOrganizers;
   addingCoOrganizer = signal(false);
   coOrganizerError = signal<string | null>(null);
   removingCoOrganizerId = signal<string | null>(null);
 
-  payments = signal<TournamentPaymentRow[]>([]);
+  readonly payments = this.state.payments;
 
-  fileStorageStatus = signal<FileStorageStatus | null>(null);
+  readonly fileStorageStatus = this.state.fileStorageStatus;
   uploadingLogo = signal(false);
   logoError = signal<string | null>(null);
   uploadingRulebook = signal(false);
@@ -174,7 +176,7 @@ export class TournamentManageComponent implements OnInit {
   mediaError = signal<string | null>(null);
   deletingMediaAssetId = signal<string | null>(null);
 
-  scoresheetOcrStatus = signal<ScoresheetOcrStatus | null>(null);
+  readonly scoresheetOcrStatus = this.state.scoresheetOcrStatus;
   scanningScoresheetGameId = signal<string | null>(null);
   scoresheetError = signal<{ gameId: string; message: string } | null>(null);
   lastExtraction = signal<{
@@ -183,7 +185,7 @@ export class TournamentManageComponent implements OnInit {
     unmatchedPlayers: ScoresheetPlayerExtraction[];
   } | null>(null);
 
-  referees = signal<TournamentReferee[]>([]);
+  readonly referees = this.state.referees;
   savingReferee = signal(false);
   refereeError = signal<string | null>(null);
   deletingRefereeId = signal<string | null>(null);
@@ -263,30 +265,12 @@ export class TournamentManageComponent implements OnInit {
   });
 
   get isOwner(): boolean {
-    const userId = this.authState.user()?.id;
-    if (!userId) {
-      return false;
-    }
-
-    if (this.authState.isAdmin()) {
-      return true;
-    }
-
-    if (this.tournament()?.createdById === userId) {
-      return true;
-    }
-
-    return this.coOrganizerUserIds().includes(userId);
+    return this.state.isOwner();
   }
 
   /** Only the tournament creator (or an admin) can invite/remove co-organizers. */
   get isPrimaryOwner(): boolean {
-    const userId = this.authState.user()?.id;
-    if (!userId) {
-      return false;
-    }
-
-    return this.authState.isAdmin() || this.tournament()?.createdById === userId;
+    return this.state.isPrimaryOwner();
   }
 
   get publicUrl(): string {
@@ -294,6 +278,7 @@ export class TournamentManageComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.state.init(this.tournamentId);
     this.load();
 
     const params = this.route.snapshot.queryParamMap;
@@ -360,143 +345,24 @@ export class TournamentManageComponent implements OnInit {
   }
 
   load(): void {
-    this.loading.set(true);
-    this.error.set(null);
-
-    this.tournamentsApi.getPublic(this.tournamentId).subscribe({
-      next: (tournament) => {
-        this.tournament.set(tournament);
-
-        this.detailsForm.patchValue({
-          name: tournament.name,
-          description: tournament.description ?? '',
-          rules: tournament.rules ?? '',
-          startDate: this.toDateInputValue(tournament.startDate),
-          endDate: this.toDateInputValue(tournament.endDate),
-          registrationMode: tournament.registrationMode,
-          registrationDeadline: this.toDateTimeInputValue(
-            tournament.registrationDeadline,
-          ),
-          registrationFeeDollars: tournament.registrationFeeCents
-            ? tournament.registrationFeeCents / 100
-            : 0,
-          contactName: tournament.contactName ?? '',
-          contactEmail: tournament.contactEmail ?? '',
-          contactPhone: tournament.contactPhone ?? '',
-        });
-
-        this.loading.set(false);
-
-        if (this.isOwner) {
-          this.loadRegistrations();
-          this.loadPaymentsStatus();
-          this.loadPayments();
-          this.loadCoOrganizers();
-          this.loadFileStorageStatus();
-          this.loadScoresheetOcrStatus();
-          this.loadReferees();
-        } else if (this.authState.user()?.id) {
-          // Not the creator, but might be a co-organizer - probing the
-          // co-organizer list is itself owner-or-co-organizer gated, so a
-          // 403 here just means "not authorized," which is expected.
-          this.loadCoOrganizers(true);
-        }
-      },
-      error: () => {
-        this.error.set(this.i18n.t('Could not load this tournament.'));
-        this.loading.set(false);
-      },
-    });
+    this.state.reload((tournament) => this.fillDetailsForm(tournament));
   }
 
-  private loadCoOrganizers(probingAccess = false): void {
-    this.tournamentsApi.listCoOrganizers(this.tournamentId).subscribe({
-      next: (coOrganizers) => {
-        this.coOrganizers.set(coOrganizers);
-        this.coOrganizerUserIds.set(coOrganizers.map((c) => c.user.id));
-
-        if (probingAccess && this.isOwner) {
-          this.loadRegistrations();
-          this.loadPaymentsStatus();
-          this.loadPayments();
-          this.loadFileStorageStatus();
-          this.loadScoresheetOcrStatus();
-          this.loadReferees();
-        }
-      },
-      error: () => {
-        this.coOrganizers.set([]);
-      },
-    });
-  }
-
-  private loadFileStorageStatus(): void {
-    this.tournamentsApi.getFileStorageStatus(this.tournamentId).subscribe({
-      next: (status) => {
-        this.fileStorageStatus.set(status);
-      },
-      error: () => {
-        this.fileStorageStatus.set(null);
-      },
-    });
-  }
-
-  private loadScoresheetOcrStatus(): void {
-    this.tournamentsApi.getScoresheetOcrStatus(this.tournamentId).subscribe({
-      next: (status) => {
-        this.scoresheetOcrStatus.set(status);
-      },
-      error: () => {
-        this.scoresheetOcrStatus.set(null);
-      },
-    });
-  }
-
-  private loadReferees(): void {
-    this.tournamentsApi.listReferees(this.tournamentId).subscribe({
-      next: (referees) => {
-        this.referees.set(referees);
-      },
-      error: () => {
-        this.referees.set([]);
-      },
-    });
-  }
-
-  private loadPayments(): void {
-    this.tournamentsApi.listPayments(this.tournamentId).subscribe({
-      next: (payments) => {
-        this.payments.set(payments);
-      },
-      error: () => {
-        this.payments.set([]);
-      },
-    });
-  }
-
-  private loadRegistrations(): void {
-    this.tournamentsApi.listRegistrations(this.tournamentId).subscribe({
-      next: (registrations) => {
-        this.registrations.set(registrations);
-      },
-      error: () => {
-        this.registrations.set([]);
-      },
-    });
-  }
-
-  private loadPaymentsStatus(): void {
-    this.paymentsStatusLoading.set(true);
-
-    this.tournamentsApi.getPaymentsStatus(this.tournamentId).subscribe({
-      next: (status) => {
-        this.paymentsStatus.set(status);
-        this.paymentsStatusLoading.set(false);
-      },
-      error: () => {
-        this.paymentsStatus.set(null);
-        this.paymentsStatusLoading.set(false);
-      },
+  private fillDetailsForm(tournament: Tournament): void {
+    this.detailsForm.patchValue({
+      name: tournament.name,
+      description: tournament.description ?? '',
+      rules: tournament.rules ?? '',
+      startDate: this.toDateInputValue(tournament.startDate),
+      endDate: this.toDateInputValue(tournament.endDate),
+      registrationMode: tournament.registrationMode,
+      registrationDeadline: this.toDateTimeInputValue(tournament.registrationDeadline),
+      registrationFeeDollars: tournament.registrationFeeCents
+        ? tournament.registrationFeeCents / 100
+        : 0,
+      contactName: tournament.contactName ?? '',
+      contactEmail: tournament.contactEmail ?? '',
+      contactPhone: tournament.contactPhone ?? '',
     });
   }
 
@@ -552,7 +418,7 @@ export class TournamentManageComponent implements OnInit {
       .subscribe({
         next: () => {
           this.savingRegistrationId.set(null);
-          this.loadRegistrations();
+          this.state.refreshRegistrations();
         },
         error: (err) => {
           this.error.set(
@@ -572,7 +438,7 @@ export class TournamentManageComponent implements OnInit {
       .subscribe({
         next: () => {
           this.deletingRegistrationId.set(null);
-          this.loadRegistrations();
+          this.state.refreshRegistrations();
         },
         error: () => {
           this.error.set(this.i18n.t('Could not remove this registration.'));
@@ -1240,7 +1106,7 @@ export class TournamentManageComponent implements OnInit {
         next: () => {
           this.addingCoOrganizer.set(false);
           this.coOrganizerForm.reset({ email: '' });
-          this.loadCoOrganizers();
+          this.state.refreshCoOrganizers();
         },
         error: (err) => {
           this.coOrganizerError.set(
@@ -1260,7 +1126,7 @@ export class TournamentManageComponent implements OnInit {
       .subscribe({
         next: () => {
           this.removingCoOrganizerId.set(null);
-          this.loadCoOrganizers();
+          this.state.refreshCoOrganizers();
         },
         error: (err) => {
           this.coOrganizerError.set(
@@ -1587,7 +1453,7 @@ export class TournamentManageComponent implements OnInit {
         next: () => {
           this.savingReferee.set(false);
           this.refereeForm.reset({ name: '', email: '', phone: '' });
-          this.loadReferees();
+          this.state.refreshReferees();
         },
         error: (err) => {
           this.refereeError.set(
@@ -1605,7 +1471,7 @@ export class TournamentManageComponent implements OnInit {
     this.tournamentsApi.deleteReferee(this.tournamentId, refereeId).subscribe({
       next: () => {
         this.deletingRefereeId.set(null);
-        this.loadReferees();
+        this.state.refreshReferees();
       },
       error: (err) => {
         this.refereeError.set(

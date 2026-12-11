@@ -34,9 +34,10 @@ export class StripeService {
    * the rest of the app uses (retrieve, Checkout Sessions with a Stripe-Account header).
    * Returns the account id (acct_...).
    */
-  async createConnectedAccount(displayName: string): Promise<string> {
+  async createConnectedAccount(displayName: string, contactEmail: string): Promise<string> {
     const account = await this.getClient().v2.core.accounts.create({
       display_name: displayName.trim().slice(0, 100) || undefined,
+      contact_email: contactEmail || undefined,
       dashboard: 'express',
       // Stripe needs the country before the merchant setup. Leagues and teams here are in Canada.
       identity: { country: (process.env.STRIPE_CONNECT_COUNTRY || 'ca').toLowerCase() },

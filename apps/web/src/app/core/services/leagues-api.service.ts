@@ -15,6 +15,7 @@ import {
 import { Observable } from 'rxjs';
 import { LeagueArenaDto } from '@hockeyspare/contracts';
 import { PublicLeague } from '../../leagues/league-public/public-league';
+import { LeagueImportReport } from '../../leagues/league-import/league-import-report';
 
 @Injectable({
   providedIn: 'root',
@@ -124,5 +125,27 @@ export class LeaguesApiService {
 
   setVisibility(leagueId: string, isPublic: boolean): Observable<{ id: string; isPublic: boolean }> {
     return this.http.patch<{ id: string; isPublic: boolean }>(`/api/leagues/${leagueId}/visibility`, { isPublic });
+  }
+
+  downloadImportTemplate(leagueId: string): Observable<Blob> {
+    return this.http.get(`/api/leagues/${leagueId}/import/template`, { responseType: 'blob' });
+  }
+
+  /** With `dryRun` the server only reports what it would do. */
+  importSpreadsheet(
+    leagueId: string,
+    file: File,
+    dryRun: boolean,
+    timeZone: string,
+    /** Language of the messages the server sends back. */
+    lang: 'en' | 'fr' = 'en',
+    sendInvites = false,
+  ): Observable<LeagueImportReport> {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    return this.http.post<LeagueImportReport>(`/api/leagues/${leagueId}/import`, formData, {
+      params: { dryRun: String(dryRun), timeZone, lang, sendInvites: String(sendInvites) },
+    });
   }
 }

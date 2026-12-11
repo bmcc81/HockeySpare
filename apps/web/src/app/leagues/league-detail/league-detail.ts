@@ -27,6 +27,7 @@ import { initials } from '../../shared/utils/initials';
 import { apiErrorMessage } from '../../shared/utils/api-error';
 import { AlertComponent } from '../../shared/ui/alert';
 import { publicLeagueUrl } from '../league-public/public-league';
+import { LeagueImportComponent } from '../league-import/league-import';
 import { StatusBadgeComponent } from '../../shared/ui/status-badge';
 
 type ParsedRosterRow = AddLeagueTeamMemberInput & {
@@ -132,7 +133,7 @@ function parseRosterText(text: string): ParsedRosterRow[] {
 @Component({
   selector: 'app-league-detail',
   standalone: true,
-  imports: [StatusBadgeComponent, AlertComponent, PlayerHighlightsComponent, CommonModule, ReactiveFormsModule, RouterLink, TranslatePipe, LocalDatePipe],
+  imports: [StatusBadgeComponent, LeagueImportComponent, AlertComponent, PlayerHighlightsComponent, CommonModule, ReactiveFormsModule, RouterLink, TranslatePipe, LocalDatePipe],
   providers: [DatePipe],
   templateUrl: './league-detail.html',
   styleUrl: './league-detail.scss',
@@ -480,13 +481,16 @@ export class LeagueDetailComponent {
     });
   });
 
-  load(): void {
+  /** `quiet` refreshes in place, without hiding the page while it loads. */
+  load(quiet = false): void {
     if (!this.leagueId) {
       this.error.set(this.i18n.t('Missing league ID.'));
       return;
     }
 
-    this.loading.set(true);
+    if (!quiet) {
+      this.loading.set(true);
+    }
     this.error.set(null);
 
     this.leaguesApi.getById(this.leagueId).subscribe({

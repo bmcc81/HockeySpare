@@ -187,6 +187,10 @@
       </div>
     </div>
 
+    <div class="panel import-panel" *ngIf="canManageLeague()" data-testid="league-import">
+      <app-league-import [leagueId]="leagueId" (changed)="load(true); loadStandings()"></app-league-import>
+    </div>
+
     <div class="add-game-row">
       <div class="panel" *ngIf="canManageAnyTeam(); else noGamePermission">
         <h2>{{ 'Add Game' | t }}</h2>

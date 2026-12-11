@@ -370,6 +370,18 @@ export const HELP_ARTICLES: HelpArticle[] = [
       content: `Les gestionnaires de ligue peuvent donner à leur ligue une page publique que toute personne ayant le lien peut ouvrir, sans compte. Sur la page de la ligue, trouvez Page publique et cochez Afficher cette ligue sur une page publique. Copiez le lien et partagez-le avec les joueurs, les parents et les partisans. La page affiche le classement, les prochains matchs, les résultats récents et les meneurs au pointage, et se met à jour à mesure que les résultats sont saisis. Les courriels, numéros de téléphone et alignements ne sont jamais affichés. Décochez la case à tout moment et le lien cesse de fonctionner.`,
     },
   },
+  {
+    slug: 'import-league-spreadsheet',
+    category: 'leagues',
+    en: {
+      title: 'Import a league from a spreadsheet',
+      content: `League managers can load arenas, teams, players, games, past results and player stats from a spreadsheet. On the league page, find Import from a spreadsheet and choose Download template. Fill in the Arenas, Teams, Players, Games, Results and Player stats sheets in Excel, Google Sheets or Numbers, keeping the sheet names and column headings. Teams already in the league are matched by name; new teams go on the Teams sheet. Every player needs an email, and a player whose email matches an existing account is linked to it. For a game that was already played, list it on Games, its final score on Results (period scores are optional but must add up), and one row per player per game on Player stats. Player stats need a Results row for the same game, and the league must have a season set. Dates look like 2026-12-20 and times like 19:30, in the arena's local time. Save as .xlsx, choose the file and review the preview. Invitation emails are only sent if you tick the box, and it starts unticked. If any row has a problem, nothing is imported and each problem is listed with its sheet and row number. Importing again is safe: anything already in the league is skipped, and a game that already has a result is never changed.`,
+    },
+    fr: {
+      title: `Importer une ligue depuis une feuille de calcul`,
+      content: `Les gestionnaires de ligue peuvent charger des arénas, des équipes, des joueurs, des matchs, des résultats passés et des statistiques de joueurs depuis une feuille de calcul. Sur la page de la ligue, trouvez Importer depuis une feuille de calcul et choisissez Télécharger le modèle. Remplissez les feuilles Arenas, Teams, Players, Games, Results et Player stats dans Excel, Google Sheets ou Numbers, en gardant les noms de feuille et les titres de colonne. Les équipes déjà dans la ligue sont reconnues par leur nom; les nouvelles équipes vont dans la feuille Teams. Chaque joueur doit avoir un courriel, et un joueur dont le courriel correspond à un compte existant y est relié. Pour un match déjà joué, inscrivez-le dans Games, son pointage final dans Results (les pointages par période sont facultatifs, mais doivent totaliser le pointage final) et une ligne par joueur et par match dans Player stats. Les statistiques exigent une ligne Results pour le même match, et la ligue doit avoir une saison définie. Les dates ressemblent à 2026-12-20 et les heures à 19:30, à l'heure locale de l'aréna. Enregistrez en .xlsx, choisissez le fichier et vérifiez l'aperçu. Les courriels d'invitation ne sont envoyés que si vous cochez la case, qui est décochée au départ. Si une ligne comporte un problème, rien n'est importé et chaque problème est indiqué avec sa feuille et son numéro de ligne. Réimporter est sans risque : ce qui est déjà dans la ligue est ignoré, et un match qui a déjà un résultat n'est jamais modifié.`,
+    },
+  },
 ];
 
 /** Articles in one language, in display order. */

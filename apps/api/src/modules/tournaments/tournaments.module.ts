@@ -16,6 +16,8 @@ import { TournamentThankYouController } from './thank-you/tournament-thank-you.c
 import { TournamentThankYouService } from './thank-you/tournament-thank-you.service';
 import { TournamentsService } from './tournaments.service';
 import { ApiKeyGuard } from './api-key.guard';
+import { TournamentImportController } from './import/tournament-import.controller';
+import { TournamentImportService } from './import/tournament-import.service';
 
 @Module({
   imports: [
@@ -33,6 +35,7 @@ import { ApiKeyGuard } from './api-key.guard';
     TournamentCalendarController,
     TournamentFollowController,
     TournamentThankYouController,
+    TournamentImportController,
   ],
   providers: [
     TournamentsService,
@@ -40,6 +43,7 @@ import { ApiKeyGuard } from './api-key.guard';
     TournamentFollowService,
     FollowReminderScheduler,
     TournamentThankYouService,
+    TournamentImportService,
   ],
   exports: [TournamentsService],
 })

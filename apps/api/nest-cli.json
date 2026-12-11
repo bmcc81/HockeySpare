@@ -4,6 +4,7 @@
   "sourceRoot": "src",
   "compilerOptions": {
     "deleteOutDir": true,
+    "assets": [{ "include": "**/*.xlsx", "watchAssets": true }],
     "plugins": ["@nestjs/swagger/plugin"],
     "tsConfigPath": "tsconfig.build.json"
   }

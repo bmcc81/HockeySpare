@@ -17,7 +17,7 @@
     </button>
   </div>
 
-  <div *ngIf="error()" class="alert alert-danger">{{ error() }}</div>
+  <app-alert *ngIf="error()">{{ error() }}</app-alert>
 
   <div class="card mb-4" *ngIf="!loading() && bookings().length > 0">
     <div class="card-body">
@@ -69,32 +69,32 @@
       </div>
 
       <div class="d-flex flex-wrap gap-2 mt-3">
-        <span class="badge rounded-pill text-bg-secondary">
+        <app-status-badge tone="secondary" pill>
           {{ 'Total:' | t }} {{ bookings().length }}
-        </span>
+        </app-status-badge>
 
-        <span class="badge rounded-pill text-bg-warning">
+        <app-status-badge tone="warning" pill>
           {{ 'Pending:' | t }} {{ pendingCount() }}
-        </span>
+        </app-status-badge>
 
-        <span class="badge rounded-pill text-bg-success">
+        <app-status-badge tone="success" pill>
           {{ 'Confirmed:' | t }} {{ confirmedCount() }}
-        </span>
+        </app-status-badge>
 
-        <span class="badge rounded-pill text-bg-danger">
+        <app-status-badge tone="danger" pill>
           {{ 'Declined:' | t }} {{ declinedCount() }}
-        </span>
+        </app-status-badge>
 
-        <span class="badge rounded-pill text-bg-dark">
+        <app-status-badge tone="dark" pill>
           {{ 'Showing:' | t }} {{ filteredBookings().length }}
-        </span>
+        </app-status-badge>
       </div>
     </div>
   </div>
 
-  <div *ngIf="loading()" class="text-center text-secondary py-5">
+  <app-state-message *ngIf="loading()" kind="loading" class="text-center py-5">
     {{ 'Loading incoming bookings...' | t }}
-  </div>
+  </app-state-message>
 
   <ng-container *ngIf="!loading()">
     <div *ngIf="bookings().length === 0" class="card">
@@ -135,7 +135,7 @@
               <tr
                 *ngFor="
                   let booking of filteredBookings();
-                  trackBy: trackByBookingId
+                  trackBy: trackById
                 "
               >
                 <td>

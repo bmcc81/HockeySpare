@@ -72,8 +72,8 @@
     &larr; {{ 'Manage tournament' | t }}
   </a>
 
-  <div *ngIf="error()" class="alert alert-danger">{{ error() }}</div>
-  <div *ngIf="loading()" class="text-secondary">{{ 'Loading...' | t }}</div>
+  <app-alert *ngIf="error()">{{ error() }}</app-alert>
+  <app-state-message *ngIf="loading()" kind="loading">{{ 'Loading...' | t }}</app-state-message>
 
   <ng-container *ngIf="tournament() as t">
     <h1 class="h4 mb-0">{{ 'Score entry' | t }}</h1>
@@ -111,19 +111,19 @@
       </div>
     </div>
 
-    <div *ngIf="games().length === 0" class="text-secondary py-4 text-center">
+    <app-state-message *ngIf="games().length === 0" kind="empty" class="py-4 text-center">
       {{ 'No games match.' | t }}
-    </div>
+    </app-state-message>
 
-    <div class="card mb-3" *ngFor="let game of games(); trackBy: trackByGameId">
+    <div class="card mb-3" *ngFor="let game of games(); trackBy: trackById">
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-center small text-secondary mb-1">
           <span>{{ game.startsAt | ldate: 'shortTime' }} &middot; {{ game.arenaName || ('Arena TBD' | t) }}</span>
           <span class="d-flex align-items-center gap-1">
             <span *ngIf="game.gameNumber">{{ game.gameNumber }}</span>
-            <span class="badge text-bg-light border" *ngIf="game.division">{{ game.division }}</span>
-            <span class="badge text-bg-info" *ngIf="game.stage === 'PLAYOFF'">{{ 'Playoff' | t }}</span>
-            <span class="badge text-bg-warning" *ngIf="game.stage === 'EXHIBITION'">{{ 'Exhibition' | t }}</span>
+            <app-status-badge *ngIf="game.division" tone="light" class="border">{{ game.division }}</app-status-badge>
+            <app-status-badge *ngIf="game.stage === 'PLAYOFF'" tone="info">{{ 'Playoff' | t }}</app-status-badge>
+            <app-status-badge *ngIf="game.stage === 'EXHIBITION'" tone="warning">{{ 'Exhibition' | t }}</app-status-badge>
             <span
               class="badge"
               [class.text-bg-secondary]="status(game) === 'SCHEDULED'"
@@ -289,9 +289,9 @@
             </option>
           </select>
 
-          <div class="alert alert-danger py-2 small mb-2" *ngIf="finalistWarning(game) as warning">
+          <app-alert *ngIf="finalistWarning(game) as warning" class="py-2 small mb-2">
             {{ warning }}
-          </div>
+          </app-alert>
 
           <div class="text-danger small mb-2" *ngIf="teamsError()">{{ teamsError() }}</div>
 

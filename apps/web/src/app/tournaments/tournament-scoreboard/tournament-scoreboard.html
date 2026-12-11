@@ -166,7 +166,7 @@
     <div class="section-label">{{ 'Live now' | t }}</div>
 
     <div class="live-grid" *ngIf="liveGames().length > 0; else noLive">
-      <div class="live-card" *ngFor="let game of liveGames(); trackBy: trackByGameId">
+      <div class="live-card" *ngFor="let game of liveGames(); trackBy: trackById">
         <span class="live-pill">&#9679; {{ 'LIVE' | t }}</span>
         <div class="live-matchup">
           <div class="live-team">{{ game.homeTeamName }}</div>
@@ -193,7 +193,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let game of upcomingGames(); trackBy: trackByGameId">
+            <tr *ngFor="let game of upcomingGames(); trackBy: trackById">
               <td>{{ game.homeTeamName }} {{ 'vs' | t }} {{ game.awayTeamName }}</td>
               <td>{{ game.startsAt | ldate: 'shortTime' }}</td>
               <td>{{ game.arenaName || ('TBD' | t) }}</td>
@@ -215,7 +215,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let game of recentFinals(); trackBy: trackByGameId">
+            <tr *ngFor="let game of recentFinals(); trackBy: trackById">
               <td>{{ game.homeTeamName }} {{ 'vs' | t }} {{ game.awayTeamName }}</td>
               <td class="score-final">{{ game.homeScore ?? 0 }} - {{ game.awayScore ?? 0 }}</td>
             </tr>

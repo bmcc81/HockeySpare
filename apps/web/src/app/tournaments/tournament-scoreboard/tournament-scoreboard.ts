@@ -7,6 +7,7 @@ import { TournamentsApiService } from '../../core/services/tournaments-api.servi
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
 import { QrCodeComponent } from '../shared/qr-code/qr-code';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { trackById } from '../../shared/utils/track-by';
 
 const POLL_INTERVAL_MS = 15000;
 const CLOCK_TICK_MS = 1000;
@@ -101,7 +102,5 @@ export class TournamentScoreboardComponent implements OnInit, OnDestroy {
     return `${window.location.origin}/tournaments/${this.tournamentId}`;
   }
 
-  trackByGameId(_index: number, game: TournamentGame): string {
-    return game.id;
-  }
+  readonly trackById = trackById;
 }

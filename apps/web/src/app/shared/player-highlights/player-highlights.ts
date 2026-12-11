@@ -12,6 +12,7 @@ import {
 import { PlayerHighlights } from '@hockeyspare/contracts';
 import { Subscription } from 'rxjs';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
+import { initials } from '../utils/initials';
 
 @Component({
   selector: 'app-player-highlights',
@@ -82,13 +83,5 @@ export class PlayerHighlightsComponent implements OnChanges, OnDestroy {
     });
   }
 
-  initials(name: string) {
-    return name
-      .trim()
-      .split(/\s+/)
-      .slice(0, 2)
-      .map((part) => part[0] ?? '')
-      .join('')
-      .toUpperCase();
-  }
+  readonly initials = initials;
 }

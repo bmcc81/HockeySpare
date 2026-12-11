@@ -15,6 +15,7 @@ import { AuthStateService } from '../auth-state.service';
 import { safeReturnUrl } from '../return-url';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/t.pipe';
+import { AlertComponent } from '../../shared/ui/alert';
 
 function passwordsMatchValidator(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
@@ -32,7 +33,7 @@ function passwordsMatchValidator(): ValidatorFn {
 @Component({
   standalone: true,
   selector: 'app-register',
-  imports: [CommonModule, ReactiveFormsModule, RouterModule, TranslatePipe],
+  imports: [AlertComponent, CommonModule, ReactiveFormsModule, RouterModule, TranslatePipe],
   templateUrl: './register.html',
 })
 export class RegisterComponent {

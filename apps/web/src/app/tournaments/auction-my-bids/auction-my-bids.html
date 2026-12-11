@@ -76,5 +76,5 @@
   </ng-container>
 
   <ng-template #loadingTpl><p class="text-muted">{{ 'Loading…' | t }}</p></ng-template>
-  <ng-template #errorTpl><div class="alert alert-danger">{{ error() }}</div></ng-template>
+  <ng-template #errorTpl><app-alert>{{ error() }}</app-alert></ng-template>
 </section>

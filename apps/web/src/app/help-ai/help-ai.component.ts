@@ -7,11 +7,13 @@ import {
 } from '../core/services/ai-help.service';
 import { TranslatePipe } from '../core/i18n/t.pipe';
 import { I18nService } from '../core/i18n/i18n.service';
+import { AlertComponent } from '../shared/ui/alert';
+import { StatusBadgeComponent } from '../shared/ui/status-badge';
 
 @Component({
   selector: 'app-help-ai',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [StatusBadgeComponent, AlertComponent, CommonModule, FormsModule, TranslatePipe],
   templateUrl: './help-ai.component.html',
 })
 export class HelpAiComponent {

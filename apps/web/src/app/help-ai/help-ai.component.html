@@ -61,9 +61,9 @@
             {{ loading() ? ('Asking...' | t) : ('Ask AI' | t) }}
           </button>
 
-          <div *ngIf="error()" class="alert alert-danger mt-3">
+          <app-alert *ngIf="error()" class="mt-3">
             {{ error() }}
-          </div>
+          </app-alert>
 
           <div *ngIf="result()" class="mt-4">
             <h2 class="h5">{{ 'Answer' | t }}</h2>
@@ -86,12 +86,10 @@
                   <strong>{{ source.title }}</strong>
                 </span>
 
-                <span
-                  *ngIf="source.category"
-                  class="badge text-bg-secondary"
-                >
+                <app-status-badge
+                  *ngIf="source.category" tone="secondary">
                   {{ source.category }}
-                </span>
+                </app-status-badge>
               </li>
             </ul>
 

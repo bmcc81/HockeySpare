@@ -12,7 +12,7 @@
       </a>
     </div>
 
-    <div class="alert alert-danger" *ngIf="error()">{{ error() }}</div>
+    <app-alert *ngIf="error()">{{ error() }}</app-alert>
 
     <ng-container *ngIf="!loading(); else loadingTpl">
       <div *ngIf="!enabled()">
@@ -97,7 +97,7 @@
             >
               {{ 'Close entire auction' | t }}
             </button>
-            <span class="badge align-self-center text-bg-secondary">{{ v.auction.status | t }}</span>
+            <app-status-badge tone="secondary" class="align-self-center">{{ v.auction.status | t }}</app-status-badge>
           </div>
         </form>
 
@@ -193,7 +193,7 @@
                       {{ item.bidCount }}
                     </button>
                   </td>
-                  <td><span class="badge text-bg-secondary">{{ item.status | t }}</span></td>
+                  <td><app-status-badge tone="secondary">{{ item.status | t }}</app-status-badge></td>
                   <td class="text-end">
                     <div class="btn-group btn-group-sm">
                       <button class="btn btn-outline-secondary" (click)="editItem(item)">{{ 'Edit' | t }}</button>

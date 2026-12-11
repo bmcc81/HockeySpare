@@ -17,9 +17,9 @@
     {{ 'Loading leagues...' | t }}
   </div>
 
-  <div *ngIf="error()" class="alert alert-danger">
+  <app-alert *ngIf="error()">
     {{ error() }}
-  </div>
+  </app-alert>
 
   <div *ngIf="!loading() && leagues().length > 0" class="filters-card">
     <div class="row g-2 align-items-end">
@@ -91,7 +91,7 @@
   >
     <a
       class="league-card"
-      *ngFor="let league of filteredLeagues(); trackBy: trackByLeagueId"
+      *ngFor="let league of filteredLeagues(); trackBy: trackById"
       [routerLink]="['/leagues', league.id]"
     >
       <div>

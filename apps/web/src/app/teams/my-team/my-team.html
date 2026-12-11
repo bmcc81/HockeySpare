@@ -1,5 +1,5 @@
 <section class="my-team-page container py-4" *ngIf="!loading; else loadingTpl">
-  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+  <app-alert *ngIf="error">{{ error }}</app-alert>
 
   <ng-container *ngIf="team; else createTeamTpl">
     <div
@@ -19,9 +19,9 @@
         </p>
 
         <p class="mb-0">
-          <span class="badge rounded-pill text-bg-dark">
+          <app-status-badge tone="dark" pill>
             {{ 'Role:' | t }} {{ (myRole || (isLeagueManagerView ? 'LEAGUE_MANAGER' : 'PLAYER')) | t }}
-          </span>
+          </app-status-badge>
         </p>
 
         <div *ngIf="selectedTeamId" class="alert alert-info mt-3 mb-0">
@@ -176,13 +176,13 @@
       </div>
 
       <div class="col-12 col-xl-8">
-        <div *ngIf="roleError()" class="alert alert-danger">
+        <app-alert *ngIf="roleError()">
           {{ roleError() }}
-        </div>
+        </app-alert>
 
-        <div *ngIf="photoError()" class="alert alert-danger">
+        <app-alert *ngIf="photoError()">
           {{ photoError() }}
-        </div>
+        </app-alert>
 
         <div class="card panel-card mb-4">
           <div class="card-body">
@@ -191,9 +191,9 @@
 
               <span>
                 {{ 'Number of regular players:' | t }}
-                <span class="badge rounded-pill text-bg-primary">
+                <app-status-badge tone="primary" pill>
                   {{ regulars.length }}
-                </span>
+                </app-status-badge>
               </span>
             </div>
 
@@ -232,19 +232,15 @@
                               {{ player.displayName }}
                             </div>
 
-                            <span
-                              *ngIf="player.role === 'CAPTAIN'"
-                              class="badge text-bg-primary mt-1"
-                            >
+                            <app-status-badge
+                              *ngIf="player.role === 'CAPTAIN'" tone="primary" class="mt-1">
                               {{ 'Captain' | t }}
-                            </span>
+                            </app-status-badge>
 
-                            <span
-                              *ngIf="player.role === 'GENERAL_MANAGER'"
-                              class="badge text-bg-dark mt-1"
-                            >
+                            <app-status-badge
+                              *ngIf="player.role === 'GENERAL_MANAGER'" tone="dark" class="mt-1">
                               {{ 'General Manager' | t }}
-                            </span>
+                            </app-status-badge>
 
                             <div
                               *ngIf="canManageTeam"
@@ -342,12 +338,10 @@
                           {{ 'Editing stats for' | t }} {{ statEditorPlayerName() }}
                         </div>
 
-                        <div
-                          *ngIf="statsLoadingMemberId === player.id"
-                          class="text-secondary small mb-2"
-                        >
+                        <app-state-message
+                          *ngIf="statsLoadingMemberId === player.id" kind="loading" class="small mb-2">
                           {{ 'Loading existing stats...' | t }}
-                        </div>
+                        </app-state-message>
 
                         <div
                           *ngIf="
@@ -460,12 +454,10 @@
                           {{ 'Editing fees for' | t }} {{ feeEditorPlayerName() }}
                         </div>
 
-                        <div
-                          *ngIf="feesLoadingMemberId === player.id"
-                          class="text-secondary small mb-2"
-                        >
+                        <app-state-message
+                          *ngIf="feesLoadingMemberId === player.id" kind="loading" class="small mb-2">
                           {{ 'Loading existing fees...' | t }}
-                        </div>
+                        </app-state-message>
 
                         <div
                           *ngIf="
@@ -574,9 +566,9 @@
 
               <span>
                 {{ 'Number of spares:' | t }}
-                <span class="badge rounded-pill text-bg-info">
+                <app-status-badge tone="info" pill>
                   {{ spares.length }}
-                </span>
+                </app-status-badge>
               </span>
             </div>
 
@@ -615,19 +607,15 @@
                               {{ player.displayName }}
                             </div>
 
-                            <span
-                              *ngIf="player.role === 'CAPTAIN'"
-                              class="badge text-bg-primary mt-1"
-                            >
+                            <app-status-badge
+                              *ngIf="player.role === 'CAPTAIN'" tone="primary" class="mt-1">
                               {{ 'Captain' | t }}
-                            </span>
+                            </app-status-badge>
 
-                            <span
-                              *ngIf="player.role === 'GENERAL_MANAGER'"
-                              class="badge text-bg-dark mt-1"
-                            >
+                            <app-status-badge
+                              *ngIf="player.role === 'GENERAL_MANAGER'" tone="dark" class="mt-1">
                               {{ 'General Manager' | t }}
-                            </span>
+                            </app-status-badge>
 
                             <div
                               *ngIf="canManageTeam"
@@ -725,12 +713,10 @@
                           {{ 'Editing stats for' | t }} {{ statEditorPlayerName() }}
                         </div>
 
-                        <div
-                          *ngIf="statsLoadingMemberId === player.id"
-                          class="text-secondary small mb-2"
-                        >
+                        <app-state-message
+                          *ngIf="statsLoadingMemberId === player.id" kind="loading" class="small mb-2">
                           {{ 'Loading existing stats...' | t }}
-                        </div>
+                        </app-state-message>
 
                         <div
                           *ngIf="
@@ -843,12 +829,10 @@
                           {{ 'Editing fees for' | t }} {{ feeEditorPlayerName() }}
                         </div>
 
-                        <div
-                          *ngIf="feesLoadingMemberId === player.id"
-                          class="text-secondary small mb-2"
-                        >
+                        <app-state-message
+                          *ngIf="feesLoadingMemberId === player.id" kind="loading" class="small mb-2">
                           {{ 'Loading existing fees...' | t }}
-                        </div>
+                        </app-state-message>
 
                         <div
                           *ngIf="
@@ -957,9 +941,9 @@
 
               <span>
                 {{ 'Total Statistic Records:' | t }}
-                <span class="badge rounded-pill text-bg-secondary">
+                <app-status-badge tone="secondary" pill>
                   {{ myStats.length }}
-                </span>
+                </app-status-badge>
               </span>
             </div>
 
@@ -1119,24 +1103,24 @@
               <h3 class="panel-title mb-0">{{ 'Payments' | t }}</h3>
             </div>
 
-            <div *ngIf="paymentError" class="alert alert-danger">
+            <app-alert *ngIf="paymentError">
               {{ paymentError }}
-            </div>
+            </app-alert>
 
             <div *ngIf="paymentSuccessMessage" class="alert alert-success">
               {{ paymentSuccessMessage }}
             </div>
 
-            <div *ngIf="paymentsStatusLoading" class="text-secondary">
+            <app-state-message *ngIf="paymentsStatusLoading" kind="loading">
               {{ 'Loading payment settings...' | t }}
-            </div>
+            </app-state-message>
 
             <ng-container *ngIf="!paymentsStatusLoading">
               <div
                 *ngIf="paymentsStatus?.connected && paymentsStatus?.payoutsEnabled"
                 class="d-flex align-items-center gap-2"
               >
-                <span class="badge rounded-pill text-bg-success">{{ 'Connected' | t }}</span>
+                <app-status-badge tone="success" pill>{{ 'Connected' | t }}</app-status-badge>
                 <span class="text-secondary small">
                   {{ 'Fee payments go directly to this team\'s connected bank account.' | t }}
                 </span>
@@ -1176,9 +1160,9 @@
               <div class="d-flex align-items-center gap-3">
                 <span>
                   {{ 'Total Fee Records:' | t }}
-                  <span class="badge rounded-pill text-bg-secondary">
+                  <app-status-badge tone="secondary" pill>
                     {{ myFees.length }}
-                  </span>
+                  </app-status-badge>
                 </span>
 
                 <button
@@ -1362,14 +1346,14 @@
             <div class="d-flex justify-content-between align-items-center mb-3">
               <h3 class="panel-title mb-0">{{ 'Upcoming Games' | t }}</h3>
 
-              <span class="badge rounded-pill text-bg-secondary">
+              <app-status-badge tone="secondary" pill>
                 {{ upcomingGames.length }}
-              </span>
+              </app-status-badge>
             </div>
 
-            <div *ngIf="upcomingGamesLoading" class="text-secondary mb-3">
+            <app-state-message *ngIf="upcomingGamesLoading" kind="loading" class="mb-3">
               {{ 'Loading upcoming games...' | t }}
-            </div>
+            </app-state-message>
 
             <div *ngIf="upcomingGamesError" class="alert alert-warning">
               {{ upcomingGamesError }}
@@ -1527,17 +1511,17 @@
                   class="mt-3"
                 >
                   <div class="d-flex flex-wrap gap-2 mb-2">
-                    <span class="badge text-bg-success">
+                    <app-status-badge tone="success">
                       {{ 'Available:' | t }} {{ availabilityCount(game, 'AVAILABLE') }}
-                    </span>
+                    </app-status-badge>
 
-                    <span class="badge text-bg-warning">
+                    <app-status-badge tone="warning">
                       {{ 'Unavailable:' | t }} {{ availabilityCount(game, 'UNAVAILABLE') }}
-                    </span>
+                    </app-status-badge>
 
-                    <span class="badge text-bg-danger">
+                    <app-status-badge tone="danger">
                       {{ 'Need spare:' | t }} {{ availabilityCount(game, 'NEED_SPARE') }}
-                    </span>
+                    </app-status-badge>
                   </div>
 
                   <div class="small">
@@ -1563,12 +1547,10 @@
               </div>
             </div>
 
-            <div
-              *ngIf="!upcomingGamesLoading && !upcomingGames.length"
-              class="text-secondary"
-            >
+            <app-state-message
+              *ngIf="!upcomingGamesLoading && !upcomingGames.length" kind="empty">
               {{ 'No games scheduled yet.' | t }}
-            </div>
+            </app-state-message>
           </div>
         </div>
       </div>

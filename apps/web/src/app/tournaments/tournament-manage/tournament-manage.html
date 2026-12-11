@@ -1,7 +1,7 @@
 <section class="container py-4" *ngIf="!loading(); else loadingTpl">
   <a routerLink="/tournaments" class="d-inline-block mb-3">{{ '← Back to tournaments' | t }}</a>
 
-  <div *ngIf="error()" class="alert alert-danger">{{ error() }}</div>
+  <app-alert *ngIf="error()">{{ error() }}</app-alert>
 
   <ng-container *ngIf="tournament() as t">
     <div
@@ -183,24 +183,24 @@
           <div class="card-body">
             <h2 class="h5">{{ 'Payments' | t }}</h2>
 
-            <div *ngIf="paymentError()" class="alert alert-danger py-2">
+            <app-alert *ngIf="paymentError()" class="py-2">
               {{ paymentError() }}
-            </div>
+            </app-alert>
 
             <div *ngIf="paymentSuccessMessage()" class="alert alert-success py-2">
               {{ paymentSuccessMessage() }}
             </div>
 
-            <div *ngIf="paymentsStatusLoading()" class="text-secondary">
+            <app-state-message *ngIf="paymentsStatusLoading()" kind="loading">
               {{ 'Loading payment settings...' | t }}
-            </div>
+            </app-state-message>
 
             <ng-container *ngIf="!paymentsStatusLoading()">
               <div
                 *ngIf="paymentsStatus()?.connected && paymentsStatus()?.payoutsEnabled"
                 class="d-flex align-items-center gap-2"
               >
-                <span class="badge rounded-pill text-bg-success">{{ 'Connected' | t }}</span>
+                <app-status-badge tone="success" pill>{{ 'Connected' | t }}</app-status-badge>
                 <span class="text-secondary small">
                   {{ 'Registration fees go directly to your connected bank account.' | t }}
                 </span>
@@ -253,9 +253,9 @@
                 />
               </div>
 
-              <div *ngIf="logoError()" class="alert alert-danger py-2">
+              <app-alert *ngIf="logoError()" class="py-2">
                 {{ logoError() }}
-              </div>
+              </app-alert>
 
               <input
                 type="file"
@@ -275,9 +275,9 @@
                 </a>
               </div>
 
-              <div *ngIf="rulebookError()" class="alert alert-danger py-2">
+              <app-alert *ngIf="rulebookError()" class="py-2">
                 {{ rulebookError() }}
-              </div>
+              </app-alert>
 
               <input
                 type="file"
@@ -292,9 +292,9 @@
             <div>
               <label class="form-label">{{ 'Media gallery (' | t }}{{ t.mediaAssets.length }})</label>
 
-              <div *ngIf="mediaError()" class="alert alert-danger py-2">
+              <app-alert *ngIf="mediaError()" class="py-2">
                 {{ mediaError() }}
-              </div>
+              </app-alert>
 
               <div class="row g-2 mb-2">
                 <div class="col-7">
@@ -321,7 +321,7 @@
               <div class="row g-2" *ngIf="t.mediaAssets.length > 0">
                 <div
                   class="col-4 col-md-3"
-                  *ngFor="let asset of t.mediaAssets; trackBy: trackByMediaAssetId"
+                  *ngFor="let asset of t.mediaAssets; trackBy: trackById"
                 >
                   <div class="border rounded p-1">
                     <img
@@ -356,9 +356,9 @@
               {{ editingGameId() ? ('Edit game' | t) : ('Add game to schedule' | t) }}
             </h2>
 
-            <div *ngIf="gameError()" class="alert alert-danger py-2">
+            <app-alert *ngIf="gameError()" class="py-2">
               {{ gameError() }}
-            </div>
+            </app-alert>
 
             <form
               [formGroup]="gameForm"
@@ -370,7 +370,7 @@
                 <select class="form-select mb-1" formControlName="homeTeamId">
                   <option value="">{{ 'External / type below' | t }}</option>
                   <option
-                    *ngFor="let team of t.teams; trackBy: trackByTeamId"
+                    *ngFor="let team of t.teams; trackBy: trackById"
                     [value]="team.id"
                   >
                     {{ team.name }}
@@ -389,7 +389,7 @@
                 <select class="form-select mb-1" formControlName="awayTeamId">
                   <option value="">{{ 'External / type below' | t }}</option>
                   <option
-                    *ngFor="let team of t.teams; trackBy: trackByTeamId"
+                    *ngFor="let team of t.teams; trackBy: trackById"
                     [value]="team.id"
                   >
                     {{ team.name }}
@@ -485,9 +485,9 @@
           <div class="card-body">
             <h2 class="h5">{{ 'Schedule (' | t }}{{ t.games.length }})</h2>
 
-            <div *ngIf="t.games.length === 0" class="text-secondary py-3">
+            <app-state-message *ngIf="t.games.length === 0" kind="empty" class="py-3">
               {{ 'No games scheduled yet.' | t }}
-            </div>
+            </app-state-message>
 
             <div class="table-responsive" *ngIf="t.games.length > 0">
               <table class="table align-middle mb-0">
@@ -502,14 +502,14 @@
                 </thead>
 
                 <tbody>
-                  <ng-container *ngFor="let game of t.games; trackBy: trackByGameId">
+                  <ng-container *ngFor="let game of t.games; trackBy: trackById">
                     <tr>
                       <td>
-                        <span class="badge text-bg-secondary me-1" *ngIf="game.gameNumber">{{ game.gameNumber }}</span>
+                        <app-status-badge *ngIf="game.gameNumber" tone="secondary" class="me-1">{{ game.gameNumber }}</app-status-badge>
                         <ng-container *ngIf="game.stage === 'EVENT'; else manageMatchup">{{ game.homeTeamName }}</ng-container>
                         <ng-template #manageMatchup>{{ game.homeTeamName }} {{ 'vs' | t }} {{ game.awayTeamName }}</ng-template>
-                        <span class="badge text-bg-warning ms-1" *ngIf="game.stage === 'EXHIBITION'">{{ 'Exhibition' | t }}</span>
-                        <span class="badge text-bg-info ms-1" *ngIf="game.stage === 'PLAYOFF'">{{ 'Playoff' | t }}</span>
+                        <app-status-badge *ngIf="game.stage === 'EXHIBITION'" tone="warning" class="ms-1">{{ 'Exhibition' | t }}</app-status-badge>
+                        <app-status-badge *ngIf="game.stage === 'PLAYOFF'" tone="info" class="ms-1">{{ 'Playoff' | t }}</app-status-badge>
                       </td>
                       <td>{{ game.startsAt | ldate: 'short' }}</td>
                       <td>{{ game.arenaName || 'TBD' }}</td>
@@ -616,15 +616,14 @@
 
                     <tr *ngIf="assigningRefereeGameId() === game.id">
                       <td colspan="5" class="bg-transparent">
-                        <div *ngIf="refereeError()" class="alert alert-danger py-2 mb-2">
+                        <app-alert *ngIf="refereeError()" class="py-2 mb-2">
                           {{ refereeError() }}
-                        </div>
+                        </app-alert>
 
                         <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
-                          <span
-                            class="badge text-bg-secondary"
-                            *ngFor="let assignment of game.refereeAssignments"
-                          >
+                          <app-status-badge
+                           
+                            *ngFor="let assignment of game.refereeAssignments" tone="secondary">
                             {{ assignment.referee.name }}
                             <button
                               type="button"
@@ -633,7 +632,7 @@
                               [attr.aria-label]="'Remove' | t"
                               (click)="unassignReferee(game.id, assignment.id)"
                             ></button>
-                          </span>
+                          </app-status-badge>
                           <span class="text-secondary small" *ngIf="!game.refereeAssignments || game.refereeAssignments.length === 0">
                             {{ 'No referees assigned yet.' | t }}
                           </span>
@@ -648,7 +647,7 @@
                             >
                               <option value="">{{ 'Select...' | t }}</option>
                               <option
-                                *ngFor="let referee of referees(); trackBy: trackByRefereeId"
+                                *ngFor="let referee of referees(); trackBy: trackById"
                                 [value]="referee.id"
                               >
                                 {{ referee.name }}
@@ -693,9 +692,9 @@
 
                     <tr *ngIf="scoresheetError() as scanErr" [hidden]="scanErr.gameId !== game.id">
                       <td colspan="5" class="bg-transparent">
-                        <div class="alert alert-danger py-2 mb-0">
+                        <app-alert class="py-2 mb-0">
                           {{ scanErr.message }}
-                        </div>
+                        </app-alert>
                       </td>
                     </tr>
 
@@ -705,9 +704,9 @@
                           <div class="d-flex justify-content-between align-items-start gap-2">
                             <div>
                               <strong>{{ 'Scoresheet scanned' | t }}</strong>
-                              <span class="badge text-bg-secondary ms-1">
+                              <app-status-badge tone="secondary" class="ms-1">
                                 {{ ex.extraction.confidence }} {{ 'confidence' | t }}
-                              </span>
+                              </app-status-badge>
                               <div class="small mt-1">
                                 {{ 'Score and stats below were pre-filled from the photo — review before saving.' | t }}
                               </div>
@@ -735,9 +734,9 @@
 
                     <tr *ngIf="isOwner && scoreEditorGameId() === game.id">
                       <td colspan="5" class="bg-transparent">
-                        <div *ngIf="scoreError()" class="alert alert-danger py-2 mb-2">
+                        <app-alert *ngIf="scoreError()" class="py-2 mb-2">
                           {{ scoreError() }}
-                        </div>
+                        </app-alert>
 
                         <form
                           [formGroup]="scoreForm"
@@ -797,9 +796,9 @@
 
                     <tr *ngIf="isOwner && statEditorGameId() === game.id">
                       <td colspan="5" class="bg-transparent">
-                        <div *ngIf="statError()" class="alert alert-danger py-2 mb-2">
+                        <app-alert *ngIf="statError()" class="py-2 mb-2">
                           {{ statError() }}
-                        </div>
+                        </app-alert>
 
                         <div class="table-responsive">
                           <table class="table table-sm align-middle mb-0">
@@ -817,7 +816,7 @@
 
                             <tbody>
                               <tr
-                                *ngFor="let player of gameRosterPlayers(game); trackBy: trackByPlayerId"
+                                *ngFor="let player of gameRosterPlayers(game); trackBy: trackById"
                               >
                                 <td>{{ player.displayName }}</td>
                                 <td class="text-secondary small">
@@ -884,9 +883,9 @@
       <div class="card-body">
         <h2 class="h5">{{ 'Registrations (' | t }}{{ registrations().length }})</h2>
 
-        <div *ngIf="registrations().length === 0" class="text-secondary py-3">
+        <app-state-message *ngIf="registrations().length === 0" kind="empty" class="py-3">
           {{ 'No teams have registered yet.' | t }}
-        </div>
+        </app-state-message>
 
         <div class="table-responsive" *ngIf="registrations().length > 0">
           <table class="table align-middle mb-0">
@@ -906,7 +905,7 @@
               <tr
                 *ngFor="
                   let registration of registrations();
-                  trackBy: trackByRegistrationId
+                  trackBy: trackById
                 "
               >
                 <td class="fw-semibold">{{ registration.teamName }}</td>
@@ -957,12 +956,10 @@
                       {{ creatingTeamFromRegistrationId() === registration.id ? '...' : ('Create team' | t) }}
                     </button>
 
-                    <span
-                      *ngIf="registrationHasTeam(registration.id)"
-                      class="badge rounded-pill text-bg-secondary align-self-center"
-                    >
+                    <app-status-badge
+                      *ngIf="registrationHasTeam(registration.id)" tone="secondary" pill class="align-self-center">
                       {{ 'Team created' | t }}
-                    </span>
+                    </app-status-badge>
 
                     <button
                       *ngIf="registration.status === 'WAITLISTED'"
@@ -1006,9 +1003,9 @@
       <div class="card-body">
         <h2 class="h5">{{ 'Teams (' | t }}{{ t.teams.length }})</h2>
 
-        <div *ngIf="teamError()" class="alert alert-danger py-2">
+        <app-alert *ngIf="teamError()" class="py-2">
           {{ teamError() }}
-        </div>
+        </app-alert>
 
         <form
           [formGroup]="teamForm"
@@ -1068,14 +1065,14 @@
           </div>
         </form>
 
-        <div *ngIf="t.teams.length === 0" class="text-secondary py-2">
+        <app-state-message *ngIf="t.teams.length === 0" kind="empty" class="py-2">
           {{ 'No teams yet. Add one above, or create one from a registration below.' | t }}
-        </div>
+        </app-state-message>
 
         <div class="d-flex flex-column gap-2" *ngIf="t.teams.length > 0">
           <div
             class="border rounded p-2"
-            *ngFor="let team of t.teams; trackBy: trackByTeamId"
+            *ngFor="let team of t.teams; trackBy: trackById"
           >
             <div
               class="d-flex justify-content-between align-items-center flex-wrap gap-2"
@@ -1122,9 +1119,9 @@
             </div>
 
             <div class="mt-3" *ngIf="rosterTeamId() === team.id">
-              <div *ngIf="playerError()" class="alert alert-danger py-2">
+              <app-alert *ngIf="playerError()" class="py-2">
                 {{ playerError() }}
-              </div>
+              </app-alert>
 
               <div class="table-responsive" *ngIf="team.players.length > 0">
                 <table class="table table-sm align-middle mb-2">
@@ -1139,7 +1136,7 @@
 
                   <tbody>
                     <tr
-                      *ngFor="let player of team.players; trackBy: trackByPlayerId"
+                      *ngFor="let player of team.players; trackBy: trackById"
                     >
                       <td>{{ player.displayName }}</td>
                       <td>{{ player.position || '—' }}</td>
@@ -1219,9 +1216,9 @@
           </button>
         </div>
 
-        <div *ngIf="bracketError()" class="alert alert-danger py-2 mt-3">
+        <app-alert *ngIf="bracketError()" class="py-2 mt-3">
           {{ bracketError() }}
-        </div>
+        </app-alert>
 
         <div class="border rounded p-3 mt-3" *ngIf="showBracketBuilder()">
           <form [formGroup]="bracketForm" (ngSubmit)="createBracket()" class="row g-2 align-items-end">
@@ -1251,7 +1248,7 @@
                 class="btn btn-sm"
                 [class.btn-outline-secondary]="!isSeeded(team.id)"
                 [class.btn-secondary]="isSeeded(team.id)"
-                *ngFor="let team of t.teams; trackBy: trackByTeamId"
+                *ngFor="let team of t.teams; trackBy: trackById"
                 (click)="toggleSeedTeam(team.id)"
               >
                 {{ team.name }}
@@ -1308,13 +1305,13 @@
           </div>
         </div>
 
-        <div class="text-secondary py-2" *ngIf="t.brackets.length === 0 && !showBracketBuilder()">
+        <app-state-message *ngIf="t.brackets.length === 0 && !showBracketBuilder()" kind="empty" class="py-2">
           {{ 'No brackets yet.' | t }}
-        </div>
+        </app-state-message>
 
         <div
           class="border rounded p-3 mt-3"
-          *ngFor="let bracket of t.brackets; trackBy: trackByBracketId"
+          *ngFor="let bracket of t.brackets; trackBy: trackById"
         >
           <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
             <div>
@@ -1346,7 +1343,7 @@
 
               <div
                 class="border rounded p-2 small"
-                *ngFor="let match of round; trackBy: trackByMatchId"
+                *ngFor="let match of round; trackBy: trackById"
               >
                 <div class="d-flex justify-content-between">
                   <span [class.fw-bold]="match.winnerTeamId === match.team1Id">
@@ -1382,9 +1379,9 @@
                   (ngSubmit)="saveMatchSchedule(match)"
                   class="d-flex flex-column gap-1 mt-2"
                 >
-                  <div *ngIf="scheduleMatchError()" class="alert alert-danger py-1 px-2 small mb-1">
+                  <app-alert *ngIf="scheduleMatchError()" class="py-1 px-2 small mb-1">
                     {{ scheduleMatchError() }}
-                  </div>
+                  </app-alert>
 
                   <input
                     type="datetime-local"
@@ -1425,9 +1422,9 @@
       <div class="card-body">
         <h2 class="h5">{{ 'Sponsors (' | t }}{{ t.sponsors.length }})</h2>
 
-        <div *ngIf="sponsorError()" class="alert alert-danger py-2">
+        <app-alert *ngIf="sponsorError()" class="py-2">
           {{ sponsorError() }}
-        </div>
+        </app-alert>
 
         <form
           [formGroup]="sponsorForm"
@@ -1488,9 +1485,9 @@
           </div>
         </form>
 
-        <div *ngIf="t.sponsors.length === 0" class="text-secondary py-2">
+        <app-state-message *ngIf="t.sponsors.length === 0" kind="empty" class="py-2">
           {{ 'No sponsors added yet.' | t }}
-        </div>
+        </app-state-message>
 
         <div class="table-responsive" *ngIf="t.sponsors.length > 0">
           <table class="table align-middle mb-0">
@@ -1506,7 +1503,7 @@
 
             <tbody>
               <tr
-                *ngFor="let sponsor of t.sponsors; trackBy: trackBySponsorId"
+                *ngFor="let sponsor of t.sponsors; trackBy: trackById"
               >
                 <td class="fw-semibold">{{ sponsor.name }}</td>
                 <td>{{ sponsor.tier || '—' }}</td>
@@ -1545,9 +1542,9 @@
       <div class="card-body">
         <h2 class="h5">{{ 'Announcements (' | t }}{{ t.announcements.length }})</h2>
 
-        <div *ngIf="announcementError()" class="alert alert-danger py-2">
+        <app-alert *ngIf="announcementError()" class="py-2">
           {{ announcementError() }}
-        </div>
+        </app-alert>
 
         <form
           [formGroup]="announcementForm"
@@ -1578,18 +1575,18 @@
           {{ 'To post in English and French, write both on each line, separated by " | " (English | Français). Visitors see their own language. The first line of a longer post becomes its heading.' | t }}
         </div>
 
-        <div *ngIf="t.announcements.length === 0" class="text-secondary py-2">
+        <app-state-message *ngIf="t.announcements.length === 0" kind="empty" class="py-2">
           {{ 'No announcements yet.' | t }}
-        </div>
+        </app-state-message>
 
         <div class="d-flex flex-column gap-2">
           <div
             class="border rounded p-2 d-flex justify-content-between align-items-start gap-2"
             [class.border-danger]="announcement.type === 'WEATHER'"
-            *ngFor="let announcement of t.announcements; trackBy: trackByAnnouncementId"
+            *ngFor="let announcement of t.announcements; trackBy: trackById"
           >
             <div>
-              <span class="badge text-bg-danger mb-1" *ngIf="announcement.type === 'WEATHER'">{{ 'Weather alert' | t }}</span>
+              <app-status-badge *ngIf="announcement.type === 'WEATHER'" tone="danger" class="mb-1">{{ 'Weather alert' | t }}</app-status-badge>
               <div style="white-space: pre-line">{{ announcement.body }}</div>
               <div class="text-secondary small">
                 {{ announcement.createdAt | ldate: 'medium' }}
@@ -1624,9 +1621,9 @@
           </button>
         </div>
 
-        <div *ngIf="venueError()" class="alert alert-danger py-2 mt-3">
+        <app-alert *ngIf="venueError()" class="py-2 mt-3">
           {{ venueError() }}
-        </div>
+        </app-alert>
 
         <form
           [formGroup]="venueForm"
@@ -1685,7 +1682,7 @@
         <div class="d-flex flex-column gap-2 mt-3" *ngIf="t.venues.length > 0">
           <div
             class="border rounded p-2 d-flex justify-content-between align-items-start gap-2"
-            *ngFor="let venue of t.venues; trackBy: trackByVenueId"
+            *ngFor="let venue of t.venues; trackBy: trackById"
           >
             <div>
               <strong>{{ venue.name }}</strong>
@@ -1718,9 +1715,9 @@
       <div class="card-body">
         <h2 class="h5">{{ 'Referees (' | t }}{{ referees().length }})</h2>
 
-        <div *ngIf="refereeError()" class="alert alert-danger py-2">
+        <app-alert *ngIf="refereeError()" class="py-2">
           {{ refereeError() }}
-        </div>
+        </app-alert>
 
         <form
           [formGroup]="refereeForm"
@@ -1750,14 +1747,14 @@
           </div>
         </form>
 
-        <div *ngIf="referees().length === 0" class="text-secondary py-2">
+        <app-state-message *ngIf="referees().length === 0" kind="empty" class="py-2">
           {{ 'No referees added yet.' | t }}
-        </div>
+        </app-state-message>
 
         <div class="d-flex flex-column gap-2">
           <div
             class="border rounded p-2 d-flex justify-content-between align-items-start gap-2"
-            *ngFor="let referee of referees(); trackBy: trackByRefereeId"
+            *ngFor="let referee of referees(); trackBy: trackById"
           >
             <div>
               <strong>{{ referee.name }}</strong>
@@ -1803,9 +1800,9 @@
           </button>
         </div>
 
-        <div *ngIf="infoListingError()" class="alert alert-danger py-2 mt-3">
+        <app-alert *ngIf="infoListingError()" class="py-2 mt-3">
           {{ infoListingError() }}
-        </div>
+        </app-alert>
 
         <form
           [formGroup]="infoListingForm"
@@ -1856,10 +1853,10 @@
         <div class="d-flex flex-column gap-2 mt-3" *ngIf="t.infoListings.length > 0">
           <div
             class="border rounded p-2 d-flex justify-content-between align-items-start gap-2"
-            *ngFor="let listing of t.infoListings; trackBy: trackByInfoListingId"
+            *ngFor="let listing of t.infoListings; trackBy: trackById"
           >
             <div>
-              <span class="badge text-bg-secondary">{{ listing.category }}</span>
+              <app-status-badge tone="secondary">{{ listing.category }}</app-status-badge>
               <strong class="ms-1">{{ listing.title }}</strong>
               <div class="text-secondary small" *ngIf="listing.description">{{ listing.description }}</div>
               <div class="small" *ngIf="listing.url">
@@ -1893,9 +1890,9 @@
       <div class="card-body">
         <h2 class="h5">{{ 'Lost & found (' | t }}{{ t.lostFoundItems.length }})</h2>
 
-        <div *ngIf="lostFoundError()" class="alert alert-danger py-2">
+        <app-alert *ngIf="lostFoundError()" class="py-2">
           {{ lostFoundError() }}
-        </div>
+        </app-alert>
 
         <form
           [formGroup]="lostFoundForm"
@@ -1921,14 +1918,14 @@
           </div>
         </form>
 
-        <div *ngIf="t.lostFoundItems.length === 0" class="text-secondary py-2">
+        <app-state-message *ngIf="t.lostFoundItems.length === 0" kind="empty" class="py-2">
           {{ 'No lost & found items yet.' | t }}
-        </div>
+        </app-state-message>
 
         <div class="d-flex flex-column gap-2">
           <div
             class="border rounded p-2 d-flex justify-content-between align-items-start gap-2"
-            *ngFor="let item of t.lostFoundItems; trackBy: trackByLostFoundItemId"
+            *ngFor="let item of t.lostFoundItems; trackBy: trackById"
           >
             <div>
               <span class="badge" [class.text-bg-success]="item.status === 'CLAIMED'" [class.text-bg-warning]="item.status === 'UNCLAIMED'">
@@ -2006,9 +2003,9 @@
           {{ 'Co-organizers can manage every part of this tournament except inviting/removing other co-organizers.' | t }}
         </p>
 
-        <div *ngIf="coOrganizerError()" class="alert alert-danger py-2">
+        <app-alert *ngIf="coOrganizerError()" class="py-2">
           {{ coOrganizerError() }}
-        </div>
+        </app-alert>
 
         <form
           [formGroup]="coOrganizerForm"
@@ -2031,14 +2028,14 @@
           </div>
         </form>
 
-        <div *ngIf="coOrganizers().length === 0" class="text-secondary py-2">
+        <app-state-message *ngIf="coOrganizers().length === 0" kind="empty" class="py-2">
           {{ 'No co-organizers yet.' | t }}
-        </div>
+        </app-state-message>
 
         <div class="d-flex flex-column gap-2">
           <div
             class="d-flex justify-content-between align-items-center border rounded p-2"
-            *ngFor="let co of coOrganizers(); trackBy: trackByCoOrganizerId"
+            *ngFor="let co of coOrganizers(); trackBy: trackById"
           >
             <div>
               {{ co.user.firstName || co.user.lastName ? (co.user.firstName + ' ' + co.user.lastName) : co.user.email }}
@@ -2073,14 +2070,12 @@
         </div>
 
         <div class="mt-3" *ngIf="showAuditLog()">
-          <div *ngIf="loadingAuditLog()" class="text-secondary">{{ 'Loading...' | t }}</div>
+          <app-state-message *ngIf="loadingAuditLog()" kind="loading">{{ 'Loading...' | t }}</app-state-message>
 
-          <div
-            *ngIf="!loadingAuditLog() && auditLog().length === 0"
-            class="text-secondary"
-          >
+          <app-state-message
+            *ngIf="!loadingAuditLog() && auditLog().length === 0" kind="empty">
             {{ 'No changes recorded yet.' | t }}
-          </div>
+          </app-state-message>
 
           <input
             *ngIf="!loadingAuditLog() && auditLog().length > 0"
@@ -2107,7 +2102,7 @@
               </thead>
 
               <tbody>
-                <tr *ngFor="let entry of filteredAuditLog(); trackBy: trackByAuditLogId">
+                <tr *ngFor="let entry of filteredAuditLog(); trackBy: trackById">
                   <td class="text-nowrap">{{ entry.createdAt | ldate: 'MMM d, h:mm:ss a' }}</td>
                   <td>
                     {{ auditWho(entry) }}
@@ -2133,9 +2128,9 @@
           {{ '(plus' | t }} <code>/standings</code> {{ 'and' | t }} <code>/leaders</code>{{ '), sending your key as' | t }} <code>Authorization: Bearer &lt;key&gt;</code>.
         </p>
 
-        <div *ngIf="apiKeyError()" class="alert alert-danger py-2">
+        <app-alert *ngIf="apiKeyError()" class="py-2">
           {{ apiKeyError() }}
-        </div>
+        </app-alert>
 
         <div class="alert alert-success py-2" *ngIf="justCreatedApiKey() as created">
           <strong>{{ 'Copy this key now' | t }}</strong> {{ '— it won\'t be shown again.' | t }}
@@ -2169,9 +2164,9 @@
           </div>
         </form>
 
-        <div *ngIf="apiKeys().length === 0" class="text-secondary py-2">
+        <app-state-message *ngIf="apiKeys().length === 0" kind="empty" class="py-2">
           {{ 'No API keys yet.' | t }}
-        </div>
+        </app-state-message>
 
         <div class="table-responsive" *ngIf="apiKeys().length > 0">
           <table class="table table-sm align-middle mb-0">
@@ -2186,7 +2181,7 @@
             </thead>
 
             <tbody>
-              <tr *ngFor="let apiKey of apiKeys(); trackBy: trackByApiKeyId">
+              <tr *ngFor="let apiKey of apiKeys(); trackBy: trackById">
                 <td>{{ apiKey.label }}</td>
                 <td><code>{{ apiKey.keyPrefix }}…</code></td>
                 <td>
@@ -2219,9 +2214,9 @@
           <code>X-HockeySpare-Signature: sha256=&lt;hex&gt;</code> {{ 'header.' | t }}
         </p>
 
-        <div *ngIf="webhookError()" class="alert alert-danger py-2">
+        <app-alert *ngIf="webhookError()" class="py-2">
           {{ webhookError() }}
-        </div>
+        </app-alert>
 
         <form
           [formGroup]="webhookForm"
@@ -2257,14 +2252,14 @@
           </div>
         </form>
 
-        <div *ngIf="webhooks().length === 0" class="text-secondary py-2">
+        <app-state-message *ngIf="webhooks().length === 0" kind="empty" class="py-2">
           {{ 'No webhooks yet.' | t }}
-        </div>
+        </app-state-message>
 
         <div class="d-flex flex-column gap-2">
           <div
             class="border rounded p-2 d-flex justify-content-between align-items-center gap-2"
-            *ngFor="let webhook of webhooks(); trackBy: trackByWebhookId"
+            *ngFor="let webhook of webhooks(); trackBy: trackById"
           >
             <div class="text-truncate">
               <div class="text-truncate">{{ webhook.url }}</div>
@@ -2291,5 +2286,5 @@
 </section>
 
 <ng-template #loadingTpl>
-  <div class="container py-5 text-center text-secondary">{{ 'Loading...' | t }}</div>
+  <app-state-message kind="loading" class="container py-5 text-center">{{ 'Loading...' | t }}</app-state-message>
 </ng-template>

@@ -5,11 +5,12 @@ import { Router, RouterLink } from '@angular/router';
 import { LeaguesApiService } from '../../core/services/leagues-api.service';
 import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { AlertComponent } from '../../shared/ui/alert';
 
 @Component({
   selector: 'app-create-league',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, TranslatePipe],
+  imports: [AlertComponent, CommonModule, ReactiveFormsModule, RouterLink, TranslatePipe],
   templateUrl: './create-league.html',
   styleUrl: './create-league.scss',
 })

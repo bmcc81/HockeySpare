@@ -5,11 +5,13 @@ import { LeagueDto } from '@hockeyspare/contracts';
 import { LeaguesApiService } from '../../core/services/leagues-api.service';
 import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { trackById } from '../../shared/utils/track-by';
+import { AlertComponent } from '../../shared/ui/alert';
 
 @Component({
   selector: 'app-leagues-list',
   standalone: true,
-  imports: [CommonModule, RouterLink, TranslatePipe],
+  imports: [AlertComponent, CommonModule, RouterLink, TranslatePipe],
   templateUrl: './leagues-list.html',
   styleUrl: './leagues-list.scss',
 })
@@ -88,7 +90,5 @@ export class LeaguesListComponent {
     this.seasonFilter.set('');
   }
 
-  trackByLeagueId(_index: number, league: LeagueDto): string {
-    return league.id;
-  }
+  readonly trackById = trackById;
 }

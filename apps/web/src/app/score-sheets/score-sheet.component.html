@@ -7,9 +7,9 @@
     <div class="card-body text-secondary">{{ 'Loading scoresheet...' | t }}</div>
   </div>
 
-  <div *ngIf="!loading() && error" class="alert alert-danger">
+  <app-alert *ngIf="!loading() && error">
     {{ error }}
-  </div>
+  </app-alert>
 
   <div *ngIf="!loading() && success" class="alert alert-success">
     {{ success }}
@@ -88,9 +88,9 @@
             </div>
           </div>
 
-          <span class="badge rounded-pill text-bg-light">
+          <app-status-badge tone="light" pill>
             {{ 'Auto-totals by period' | t }}
-          </span>
+          </app-status-badge>
         </div>
 
         <form [formGroup]="scoreForm" (ngSubmit)="saveScore()">
@@ -257,14 +257,14 @@
             </div>
           </div>
 
-          <span class="badge rounded-pill text-bg-secondary">
+          <app-status-badge tone="secondary" pill>
             {{ sheet.playerLines.length }} player(s)
-          </span>
+          </app-status-badge>
         </div>
 
-        <div *ngIf="sheet.playerLines.length === 0" class="text-secondary">
+        <app-state-message *ngIf="sheet.playerLines.length === 0" kind="empty">
           {{ 'No player lines were created for this scoresheet.' | t }}
-        </div>
+        </app-state-message>
 
         <form [formGroup]="linesForm" *ngIf="sheet.playerLines.length > 0">
           <div class="table-responsive">

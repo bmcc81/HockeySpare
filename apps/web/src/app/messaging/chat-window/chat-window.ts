@@ -21,13 +21,16 @@ import { TeamService } from '../../core/services/team';
 import { AuthStateService } from '../../auth/auth-state.service';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { trackById } from '../../shared/utils/track-by';
+import { AlertComponent } from '../../shared/ui/alert';
+import { StateMessageComponent } from '../../shared/ui/state-message';
 
 const POLL_INTERVAL_MS = 10000;
 
 @Component({
   selector: 'app-chat-window',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, TranslatePipe, LocalDatePipe],
+  imports: [StateMessageComponent, AlertComponent, CommonModule, ReactiveFormsModule, RouterLink, TranslatePipe, LocalDatePipe],
   templateUrl: './chat-window.html',
   styleUrl: './chat-window.scss',
 })
@@ -153,7 +156,5 @@ export class ChatWindowComponent implements OnInit, OnDestroy, AfterViewChecked 
     return fullName || author.email;
   }
 
-  trackByMessageId(_index: number, message: TeamMessage): string {
-    return message.id;
-  }
+  readonly trackById = trackById;
 }

@@ -1,5 +1,5 @@
 <section class="container py-4" *ngIf="!loading(); else loadingTpl">
-  <div *ngIf="error()" class="alert alert-danger">{{ error() }}</div>
+  <app-alert *ngIf="error()">{{ error() }}</app-alert>
 
   <ng-container *ngIf="tournament() as t">
     <div class="mb-4 d-flex align-items-start gap-3">
@@ -19,7 +19,7 @@
           <ng-container *ngIf="t.endDate"> – {{ t.endDate | ldate: 'mediumDate' : 'UTC' }}</ng-container>
         </p>
         <p class="mb-0 mt-1" *ngIf="countdownText() as countdown">
-          <span class="badge text-bg-primary">{{ 'Starts in {time}' | t: { time: countdown } }}</span>
+          <app-status-badge tone="primary">{{ 'Starts in {time}' | t: { time: countdown } }}</app-status-badge>
         </p>
       </div>
     </div>
@@ -51,7 +51,7 @@
 
     <div class="alert alert-danger d-flex flex-column gap-1 mb-3" *ngIf="weatherAlerts().length > 0">
       <div
-        *ngFor="let announcement of weatherAlerts().slice(0, 3); trackBy: trackByAnnouncementId"
+        *ngFor="let announcement of weatherAlerts().slice(0, 3); trackBy: trackById"
       >
         <strong>&#9888; {{ 'Weather alert' | t }} &middot; {{ announcement.createdAt | ldate: 'MMM d, h:mm a' }}:</strong>
         <span style="white-space: pre-line">{{ announcement.body }}</span>
@@ -177,7 +177,7 @@
           (click)="setTab('volunteer')"
         >
           {{ 'Volunteer' | t }}
-          <span class="badge text-bg-warning ms-1" *ngIf="volunteerPreview()">{{ 'Preview' | t }}</span>
+          <app-status-badge *ngIf="volunteerPreview()" tone="warning" class="ms-1">{{ 'Preview' | t }}</app-status-badge>
         </button>
       </li>
 
@@ -243,7 +243,7 @@
         <label class="form-label small text-secondary">{{ 'Add my team to my calendar' | t }}</label>
         <select class="form-select form-select-sm" style="max-width: 260px" (change)="setCalendarTeam($event)">
           <option value="">{{ 'Choose your team...' | t }}</option>
-          <option *ngFor="let team of t.teams; trackBy: trackByTeamId" [value]="team.id">{{ team.name }}</option>
+          <option *ngFor="let team of t.teams; trackBy: trackById" [value]="team.id">{{ team.name }}</option>
         </select>
         <app-team-calendar-links
           *ngIf="calendarTeamId() as calendarTeam"
@@ -253,13 +253,13 @@
         ></app-team-calendar-links>
       </div>
 
-      <div *ngIf="filteredGames().length === 0 && t.games.length === 0" class="text-secondary">
+      <app-state-message *ngIf="filteredGames().length === 0 && t.games.length === 0" kind="empty">
         {{ 'No games have been scheduled yet. Check back soon.' | t }}
-      </div>
+      </app-state-message>
 
-      <div *ngIf="filteredGames().length === 0 && t.games.length > 0" class="text-secondary">
+      <app-state-message *ngIf="filteredGames().length === 0 && t.games.length > 0" kind="empty">
         {{ 'No games match your search.' | t }}
-      </div>
+      </app-state-message>
 
       <div class="table-responsive" *ngIf="filteredGames().length > 0">
         <table class="table align-middle mb-0">
@@ -283,7 +283,7 @@
               </th>
             </tr>
 
-            <ng-container *ngFor="let game of group.games; trackBy: trackByGameId">
+            <ng-container *ngFor="let game of group.games; trackBy: trackById">
               <tr
                 *ngIf="game.stage === 'EVENT'"
                 [id]="'game-' + game.id"
@@ -306,12 +306,12 @@
                 <td class="text-secondary small text-nowrap">{{ game.gameNumber || '' }}</td>
                 <td class="text-nowrap">{{ game.startsAt | ldate: 'shortTime' }}</td>
                 <td>
-                  <span class="badge text-bg-light border" *ngIf="game.division">{{ game.division }}</span>
+                  <app-status-badge *ngIf="game.division" tone="light" class="border">{{ game.division }}</app-status-badge>
                 </td>
                 <td class="fw-semibold">
                   {{ game.homeTeamName }} {{ 'vs' | t }} {{ game.awayTeamName }}
-                  <span class="badge text-bg-warning ms-1" *ngIf="game.stage === 'EXHIBITION'">{{ 'Exhibition' | t }}</span>
-                  <span class="badge text-bg-info ms-1" *ngIf="game.stage === 'PLAYOFF'">{{ 'Playoff' | t }}</span>
+                  <app-status-badge *ngIf="game.stage === 'EXHIBITION'" tone="warning" class="ms-1">{{ 'Exhibition' | t }}</app-status-badge>
+                  <app-status-badge *ngIf="game.stage === 'PLAYOFF'" tone="info" class="ms-1">{{ 'Playoff' | t }}</app-status-badge>
                 </td>
                 <td>{{ game.arenaName || ('TBD' | t) }}</td>
                 <td class="text-nowrap">
@@ -354,16 +354,14 @@
     </div>
 
     <div *ngIf="activeTab() === 'standings'">
-      <div *ngIf="standingsLoading()" class="text-secondary">
+      <app-state-message *ngIf="standingsLoading()" kind="loading">
         {{ 'Loading standings...' | t }}
-      </div>
+      </app-state-message>
 
-      <div
-        *ngIf="!standingsLoading() && standings().length === 0"
-        class="text-secondary"
-      >
+      <app-state-message
+        *ngIf="!standingsLoading() && standings().length === 0" kind="empty">
         {{ 'No standings yet. Standings are calculated once game results are marked final.' | t }}
-      </div>
+      </app-state-message>
 
       <div
         class="mb-4"
@@ -394,13 +392,12 @@
                 <td class="text-secondary">{{ row.gamesPlayed > 0 ? row.rank : '' }}</td>
                 <td class="fw-semibold">
                   {{ row.teamName }}
-                  <span
-                    class="badge text-bg-warning fw-normal ms-1"
+                  <app-status-badge
+                   
                     *ngIf="row.needsCommitteeDecision"
-                    [title]="'Level after head-to-head and goals against' | t"
-                  >
+                    [title]="'Level after head-to-head and goals against' | t" tone="warning" class="fw-normal ms-1">
                     {{ 'Tied – committee decides' | t }}
-                  </span>
+                  </app-status-badge>
                 </td>
                 <td class="d-none d-sm-table-cell">{{ row.gamesPlayed }}</td>
                 <td>{{ row.wins }}</td>
@@ -421,18 +418,18 @@
     </div>
 
     <div *ngIf="activeTab() === 'teams'">
-      <div *ngIf="t.teams.length === 0" class="text-secondary">
+      <app-state-message *ngIf="t.teams.length === 0" kind="empty">
         {{ 'No teams have been added yet.' | t }}
-      </div>
+      </app-state-message>
 
-      <div *ngIf="t.teams.length > 0 && filteredTeams().length === 0" class="text-secondary">
+      <app-state-message *ngIf="t.teams.length > 0 && filteredTeams().length === 0" kind="empty">
         {{ 'No teams match your search.' | t }}
-      </div>
+      </app-state-message>
 
       <div class="d-flex flex-column gap-2" *ngIf="filteredTeams().length > 0">
         <div
           class="border rounded p-3"
-          *ngFor="let team of filteredTeams(); trackBy: trackByTeamId"
+          *ngFor="let team of filteredTeams(); trackBy: trackById"
         >
           <div
             class="d-flex justify-content-between align-items-center flex-wrap gap-2"
@@ -472,9 +469,9 @@
             ></app-team-calendar-links>
 
             <h3 class="h6">{{ 'Roster' | t }}</h3>
-            <div *ngIf="team.players.length === 0" class="text-secondary small mb-3">
+            <app-state-message *ngIf="team.players.length === 0" kind="empty" class="small mb-3">
               {{ 'No roster posted yet.' | t }}
-            </div>
+            </app-state-message>
 
             <div class="table-responsive mb-3" *ngIf="team.players.length > 0">
               <table class="table table-sm align-middle mb-0">
@@ -497,14 +494,14 @@
             </div>
 
             <h3 class="h6">{{ 'Schedule & results' | t }}</h3>
-            <div *ngIf="teamGames(team.id).length === 0" class="text-secondary small mb-3">
+            <app-state-message *ngIf="teamGames(team.id).length === 0" kind="empty" class="small mb-3">
               {{ 'No games scheduled yet.' | t }}
-            </div>
+            </app-state-message>
 
             <div class="table-responsive mb-3" *ngIf="teamGames(team.id).length > 0">
               <table class="table table-sm align-middle mb-0">
                 <tbody>
-                  <tr *ngFor="let game of teamGames(team.id); trackBy: trackByGameId">
+                  <tr *ngFor="let game of teamGames(team.id); trackBy: trackById">
                     <td>{{ game.homeTeamName }} {{ 'vs' | t }} {{ game.awayTeamName }}</td>
                     <td>{{ game.startsAt | ldate: 'short' }}</td>
                     <td class="text-nowrap">
@@ -563,7 +560,7 @@
     <div *ngIf="activeTab() === 'bracket'">
       <div
         class="mb-4"
-        *ngFor="let bracket of t.brackets; trackBy: trackByBracketId"
+        *ngFor="let bracket of t.brackets; trackBy: trackById"
       >
         <h2 class="h5">
           {{ bracket.name }}
@@ -584,7 +581,7 @@
 
             <div
               class="border rounded p-2 small"
-              *ngFor="let match of round; trackBy: trackByMatchId"
+              *ngFor="let match of round; trackBy: trackById"
             >
               <div class="d-flex justify-content-between">
                 <span [class.fw-bold]="match.winnerTeamId === match.team1Id">
@@ -642,7 +639,7 @@
         <div class="d-flex flex-column gap-3">
           <div
             class="border rounded p-3"
-            *ngFor="let venue of t.venues; trackBy: trackByVenueId"
+            *ngFor="let venue of t.venues; trackBy: trackById"
           >
             <strong>{{ venue.name }}</strong>
             <p class="text-secondary small mb-2" *ngIf="venue.address">
@@ -681,7 +678,7 @@
         <div class="row g-2">
           <div
             class="col-6 col-md-3"
-            *ngFor="let asset of t.mediaAssets; trackBy: trackByMediaAssetId"
+            *ngFor="let asset of t.mediaAssets; trackBy: trackById"
           >
             <img
               [src]="asset.url"
@@ -703,7 +700,7 @@
           <div class="row g-2">
             <div
               class="col-12 col-md-6"
-              *ngFor="let listing of infoListingsByCategory(category); trackBy: trackByInfoListingId"
+              *ngFor="let listing of infoListingsByCategory(category); trackBy: trackById"
             >
               <div class="border rounded p-3 h-100">
                 <div class="d-flex gap-2 align-items-start">
@@ -742,7 +739,7 @@
         <div class="d-flex flex-column gap-2">
           <div
             class="border rounded p-2"
-            *ngFor="let item of unclaimedLostFoundItems(); trackBy: trackByLostFoundItemId"
+            *ngFor="let item of unclaimedLostFoundItems(); trackBy: trackById"
           >
             <div class="d-flex gap-2 align-items-start">
               <img
@@ -770,9 +767,9 @@
         {{ 'Only organizers can see this page. Members will see it once you open volunteer sign-up in Manage.' | t }}
       </div>
 
-      <div *ngIf="volunteerShifts().length === 0" class="text-secondary">
+      <app-state-message *ngIf="volunteerShifts().length === 0" kind="empty">
         {{ 'No volunteer shifts have been posted yet.' | t }}
-      </div>
+      </app-state-message>
 
       <div class="d-flex flex-column gap-4">
         <section *ngFor="let day of volunteerGroups()">
@@ -785,7 +782,7 @@
               <div class="d-flex flex-column gap-2">
                 <div
                   class="border rounded p-3"
-                  *ngFor="let shift of group.shifts; trackBy: trackByVolunteerShiftId"
+                  *ngFor="let shift of group.shifts; trackBy: trackById"
                 >
                   <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
                     <div>
@@ -834,7 +831,7 @@
                     class="row g-2 mt-2"
                   >
                     <div *ngIf="volunteerSignupError()" class="col-12">
-                      <div class="alert alert-danger py-2 mb-0">{{ volunteerSignupError() }}</div>
+                      <app-alert class="py-2 mb-0">{{ volunteerSignupError() }}</app-alert>
                     </div>
 
                     <div class="col-12 col-md-4">
@@ -865,9 +862,9 @@
     </div>
 
     <div *ngIf="activeTab() === 'sponsors'">
-      <div *ngIf="t.sponsors.length === 0" class="text-secondary">
+      <app-state-message *ngIf="t.sponsors.length === 0" kind="empty">
         {{ 'No sponsors have been added yet.' | t }}
-      </div>
+      </app-state-message>
 
       <div class="d-flex flex-column gap-4" *ngIf="t.sponsors.length > 0">
         <div *ngFor="let tier of sponsorTiers">
@@ -875,7 +872,7 @@
             <h2 class="h6 text-uppercase text-secondary">{{ tier | t }}</h2>
             <div class="d-flex flex-wrap gap-4 align-items-center mb-2">
               <a
-                *ngFor="let sponsor of sponsorsByTier(tier); trackBy: trackBySponsorId"
+                *ngFor="let sponsor of sponsorsByTier(tier); trackBy: trackById"
                 [href]="sponsor.linkUrl || null"
                 [class.disabled]="!sponsor.linkUrl"
                 target="_blank"
@@ -899,7 +896,7 @@
         <div *ngIf="sponsorsByTier(null).length > 0">
           <div class="d-flex flex-wrap gap-4 align-items-center">
             <a
-              *ngFor="let sponsor of sponsorsByTier(null); trackBy: trackBySponsorId"
+              *ngFor="let sponsor of sponsorsByTier(null); trackBy: trackById"
               [href]="sponsor.linkUrl || null"
               [class.disabled]="!sponsor.linkUrl"
               target="_blank"
@@ -960,9 +957,9 @@
           {{ 'Registration fee:' | t }} <strong>${{ fee }}</strong>. {{ "You'll be taken to a secure payment page after submitting." | t }}
         </div>
 
-        <div *ngIf="registrationError()" class="alert alert-danger">
+        <app-alert *ngIf="registrationError()">
           {{ registrationError() }}
-        </div>
+        </app-alert>
 
         <form [formGroup]="registrationForm" (ngSubmit)="submitRegistration()">
           <div class="mb-3">
@@ -1045,5 +1042,5 @@
 </section>
 
 <ng-template #loadingTpl>
-  <div class="container py-5 text-center text-secondary">{{ 'Loading...' | t }}</div>
+  <app-state-message kind="loading" class="container py-5 text-center">{{ 'Loading...' | t }}</app-state-message>
 </ng-template>

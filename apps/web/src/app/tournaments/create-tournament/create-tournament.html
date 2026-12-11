@@ -8,7 +8,7 @@
         {{ 'Set up the tournament first. You can add the schedule and rules after it\'s created.' | t }}
       </p>
 
-      <div *ngIf="error()" class="alert alert-danger">{{ error() }}</div>
+      <app-alert *ngIf="error()">{{ error() }}</app-alert>
 
       <form [formGroup]="form" (ngSubmit)="submit()">
         <div class="mb-3">

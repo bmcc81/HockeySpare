@@ -12,6 +12,11 @@ import { Subscription, interval } from 'rxjs';
 import { TournamentsApiService } from '../../core/services/tournaments-api.service';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { LocalDatePipe, TranslatePipe } from '../../core/i18n/t.pipe';
+import { trackById } from '../../shared/utils/track-by';
+import { apiErrorMessage } from '../../shared/utils/api-error';
+import { AlertComponent } from '../../shared/ui/alert';
+import { StateMessageComponent } from '../../shared/ui/state-message';
+import { StatusBadgeComponent } from '../../shared/ui/status-badge';
 
 const REFRESH_MS = 30000;
 const SAVE_DEBOUNCE_MS = 600;
@@ -28,7 +33,7 @@ type SaveState = 'saving' | 'saved' | 'error';
 @Component({
   selector: 'app-tournament-scores',
   standalone: true,
-  imports: [CommonModule, RouterLink, TranslatePipe, LocalDatePipe],
+  imports: [StatusBadgeComponent, StateMessageComponent, AlertComponent, CommonModule, RouterLink, TranslatePipe, LocalDatePipe],
   templateUrl: './tournament-scores.html',
 })
 export class TournamentScoresComponent implements OnInit, OnDestroy {
@@ -629,13 +634,11 @@ export class TournamentScoresComponent implements OnInit, OnDestroy {
           this.teamsPanelId.set(null);
         },
         error: (err) => {
-          this.teamsError.set(err?.error?.message || this.i18n.t('Could not save the teams.'));
+          this.teamsError.set(apiErrorMessage(err, this.i18n.t('Could not save the teams.')));
           this.savingTeams.set(false);
         },
       });
   }
 
-  trackByGameId(_index: number, game: TournamentGame): string {
-    return game.id;
-  }
+  readonly trackById = trackById;
 }

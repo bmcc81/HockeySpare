@@ -36,7 +36,7 @@
       {{ 'The Volunteer tab is hidden from everyone except organizers. Open the tournament page while signed in to try it (use the Volunteer tab), then open sign-up when you are ready.' | t }}
     </p>
 
-    <div *ngIf="error()" class="alert alert-danger py-2">{{ error() }}</div>
+    <app-alert *ngIf="error()" class="py-2">{{ error() }}</app-alert>
 
     <div *ngIf="emailProblems().length > 0" class="alert alert-warning py-2">
       <strong>
@@ -85,9 +85,9 @@
     </form>
 
     <div *ngIf="loading()" class="text-secondary py-2">...</div>
-    <div *ngIf="!loading() && shifts().length === 0" class="text-secondary py-2">
+    <app-state-message *ngIf="!loading() && shifts().length === 0" kind="empty" class="py-2">
       {{ 'No volunteer shifts added yet.' | t }}
-    </div>
+    </app-state-message>
 
     <div class="d-flex flex-column gap-4">
       <section *ngFor="let day of groups()">

@@ -31,6 +31,7 @@ import { TournamentManagePaymentsComponent } from '../tournament-manage-payments
 import { TournamentManageCoOrganizersComponent } from '../tournament-manage-co-organizers/tournament-manage-co-organizers';
 import { TournamentManageTeamsComponent } from '../tournament-manage-teams/tournament-manage-teams';
 import { TournamentManageBracketsComponent } from '../tournament-manage-brackets/tournament-manage-brackets';
+import { TournamentManageRegistrationsComponent } from '../tournament-manage-registrations/tournament-manage-registrations';
 import { TournamentManageAuditLogComponent } from '../tournament-manage-audit-log/tournament-manage-audit-log';
 import { TournamentManageAuctionComponent } from '../tournament-manage-auction/tournament-manage-auction';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
@@ -46,8 +47,7 @@ import { StatusBadgeComponent } from '../../shared/ui/status-badge';
  *
  * This component is the page shell. It owns what only the page itself needs:
  * the details form, the schedule and scoring of games (with per-game stats,
- * QR codes and scoresheet scanning), registrations, media and branding,
- * and the CSV exports.
+ * QR codes and scoresheet scanning), media and branding, and the CSV exports.
  *
  * Data that several sections share (the tournament, registrations, referees,
  * payments, co-organizers, and who may manage) lives in `TournamentStateService`,
@@ -56,7 +56,7 @@ import { StatusBadgeComponent } from '../../shared/ui/status-badge';
  * Every other section is its own component:
  *  - Reads the shared state: ...RefereesComponent, GameRefereeAssignmentComponent,
  *    ...TeamsComponent, ...BracketsComponent, ...PaymentsComponent,
- *    ...CoOrganizersComponent. The ones that edit the tournament emit
+ *    ...CoOrganizersComponent, ...RegistrationsComponent. The ones that edit the tournament emit
  *    `(changed)`, which calls `load()`.
  *  - Take `[tournamentId]` plus their list: ...VenuesComponent, ...SponsorsComponent,
  *    ...AnnouncementsComponent, ...InfoListingsComponent, ...LostFoundComponent.
@@ -83,6 +83,7 @@ import { StatusBadgeComponent } from '../../shared/ui/status-badge';
     TournamentManageInfoListingsComponent,
     TournamentManageLostFoundComponent,
     TournamentManageAuditLogComponent,
+    TournamentManageRegistrationsComponent,
     TournamentManageBracketsComponent,
     TournamentManageTeamsComponent,
     TournamentManagePaymentsComponent,
@@ -120,7 +121,6 @@ export class TournamentManageComponent implements OnInit {
   deletingGameId = signal<string | null>(null);
 
   readonly registrations = this.state.registrations;
-  deletingRegistrationId = signal<string | null>(null);
 
   scoreEditorGameId = signal<string | null>(null);
   savingScore = signal(false);
@@ -128,7 +128,6 @@ export class TournamentManageComponent implements OnInit {
 
 
 
-  creatingTeamFromRegistrationId = signal<string | null>(null);
 
   statEditorGameId = signal<string | null>(null);
   statDrafts = signal<
@@ -300,49 +299,6 @@ export class TournamentManageComponent implements OnInit {
       contactEmail: tournament.contactEmail ?? '',
       contactPhone: tournament.contactPhone ?? '',
     });
-  }
-
-  savingRegistrationId = signal<string | null>(null);
-
-  setRegistrationStatus(
-    registrationId: string,
-    status: 'CONFIRMED' | 'WAITLISTED',
-  ): void {
-    this.savingRegistrationId.set(registrationId);
-    this.error.set(null);
-
-    this.tournamentsApi
-      .updateRegistration(this.tournamentId, registrationId, { status })
-      .subscribe({
-        next: () => {
-          this.savingRegistrationId.set(null);
-          this.state.refreshRegistrations();
-        },
-        error: (err) => {
-          this.error.set(
-            apiErrorMessage(err, this.i18n.t('Could not update this registration.')),
-          );
-          this.savingRegistrationId.set(null);
-        },
-      });
-  }
-
-  deleteRegistration(registrationId: string): void {
-    this.deletingRegistrationId.set(registrationId);
-    this.error.set(null);
-
-    this.tournamentsApi
-      .deleteRegistration(this.tournamentId, registrationId)
-      .subscribe({
-        next: () => {
-          this.deletingRegistrationId.set(null);
-          this.state.refreshRegistrations();
-        },
-        error: () => {
-          this.error.set(this.i18n.t('Could not remove this registration.'));
-          this.deletingRegistrationId.set(null);
-        },
-      });
   }
 
   readonly trackById = trackById;
@@ -549,34 +505,6 @@ export class TournamentManageComponent implements OnInit {
           this.savingScore.set(false);
         },
       });
-  }
-
-  createTeamFromRegistration(registrationId: string): void {
-    this.creatingTeamFromRegistrationId.set(registrationId);
-    this.error.set(null);
-
-    this.tournamentsApi
-      .createTeamFromRegistration(this.tournamentId, registrationId)
-      .subscribe({
-        next: () => {
-          this.creatingTeamFromRegistrationId.set(null);
-          this.load();
-        },
-        error: (err) => {
-          this.error.set(
-            apiErrorMessage(err, this.i18n.t('Could not create a team from this registration.')),
-          );
-          this.creatingTeamFromRegistrationId.set(null);
-        },
-      });
-  }
-
-  registrationHasTeam(registrationId: string): boolean {
-    return (
-      this.tournament()?.teams.some(
-        (team) => team.registrationId === registrationId,
-      ) ?? false
-    );
   }
 
   gameRosterPlayers(game: TournamentGame): TournamentTeamPlayer[] {

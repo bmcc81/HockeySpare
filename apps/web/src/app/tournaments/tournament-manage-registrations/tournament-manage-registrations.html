@@ -1,0 +1,119 @@
+<h2 class="h5">{{ 'Registrations (' | t }}{{ registrations().length }})</h2>
+
+<app-alert *ngIf="error()" class="py-2">
+  {{ error() }}
+</app-alert>
+
+<app-state-message *ngIf="registrations().length === 0" kind="empty" class="py-3">
+  {{ 'No teams have registered yet.' | t }}
+</app-state-message>
+
+<div class="table-responsive" *ngIf="registrations().length > 0">
+  <table class="table align-middle mb-0">
+    <thead>
+      <tr>
+        <th>{{ 'Team' | t }}</th>
+        <th>{{ 'Division' | t }}</th>
+        <th>{{ 'Contact' | t }}</th>
+        <th>{{ 'Notes' | t }}</th>
+        <th>{{ 'Status' | t }}</th>
+        <th>{{ 'Fee' | t }}</th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr
+        *ngFor="
+          let registration of registrations();
+          trackBy: trackById
+        "
+      >
+        <td class="fw-semibold">{{ registration.teamName }}</td>
+        <td>{{ registration.division || '—' }}</td>
+        <td>
+          {{ registration.contactName }}<br />
+          <span class="text-secondary small">
+            {{ registration.contactEmail
+            }}{{ registration.contactPhone ? ' · ' +
+            registration.contactPhone : '' }}
+          </span>
+        </td>
+        <td>{{ registration.notes || '—' }}</td>
+        <td>
+          <span
+            class="badge rounded-pill"
+            [class.text-bg-success]="registration.status === 'CONFIRMED'"
+            [class.text-bg-warning]="registration.status === 'WAITLISTED'"
+          >
+            {{ registration.status === 'CONFIRMED' ? ('Confirmed' | t) : ('Waitlisted' | t) }}
+          </span>
+        </td>
+        <td>
+          <span
+            *ngIf="tournament()?.registrationFeeCents"
+            class="badge rounded-pill"
+            [class.text-bg-success]="registration.paid"
+            [class.text-bg-danger]="!registration.paid"
+          >
+            {{ registration.paid ? ('Paid' | t) : ('Unpaid' | t) }}
+          </span>
+          <span
+            *ngIf="!tournament()?.registrationFeeCents"
+            class="text-secondary"
+          >
+            —
+          </span>
+        </td>
+        <td class="text-end">
+          <div class="d-flex gap-2 justify-content-end flex-wrap">
+            <button
+              *ngIf="!hasTeam(registration.id)"
+              class="btn btn-sm btn-outline-primary"
+              type="button"
+              [disabled]="creatingTeamId() === registration.id"
+              (click)="createTeam(registration.id)"
+            >
+              {{ creatingTeamId() === registration.id ? '...' : ('Create team' | t) }}
+            </button>
+
+            <app-status-badge
+              *ngIf="hasTeam(registration.id)" tone="secondary" pill class="align-self-center">
+              {{ 'Team created' | t }}
+            </app-status-badge>
+
+            <button
+              *ngIf="registration.status === 'WAITLISTED'"
+              class="btn btn-sm btn-outline-success"
+              type="button"
+              [disabled]="savingId() === registration.id"
+              (click)="setStatus(registration.id, 'CONFIRMED')"
+            >
+              {{ savingId() === registration.id ? '...' : ('Confirm' | t) }}
+            </button>
+
+            <button
+              *ngIf="registration.status === 'CONFIRMED'"
+              class="btn btn-sm btn-outline-secondary"
+              type="button"
+              [disabled]="savingId() === registration.id"
+              (click)="setStatus(registration.id, 'WAITLISTED')"
+            >
+              {{ savingId() === registration.id ? '...' : ('Waitlist' | t) }}
+            </button>
+
+            <button
+              class="btn btn-sm btn-outline-danger"
+              type="button"
+              [disabled]="deletingId() === registration.id"
+              (click)="remove(registration.id)"
+            >
+              {{ deletingId() === registration.id ?
+              ('Removing...' | t) : ('Remove' | t) }}
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

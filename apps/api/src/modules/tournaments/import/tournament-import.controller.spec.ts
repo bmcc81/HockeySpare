@@ -8,7 +8,7 @@ import request from 'supertest';
 import { JwtAuthGuard } from '../../../auth/jwt-auth.guard';
 import { PrismaService } from '../../../prisma/prisma.service';
 import { TournamentsService } from '../tournaments.service';
-import { readWorkbook } from './read-workbook';
+import { readWorkbook } from '../../../common/spreadsheet-import/read-workbook';
 import { TournamentImportController } from './tournament-import.controller';
 import { TournamentImportService } from './tournament-import.service';
 

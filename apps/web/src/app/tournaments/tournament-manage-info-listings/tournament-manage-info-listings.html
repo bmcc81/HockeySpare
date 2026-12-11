@@ -5,22 +5,22 @@
     <button
       type="button"
       class="btn btn-sm btn-primary"
-      *ngIf="!showInfoListingForm()"
-      (click)="openAddInfoListing()"
+      *ngIf="!showForm()"
+      (click)="openAdd()"
     >
       {{ 'Add listing' | t }}
     </button>
   </div>
 
-  <app-alert *ngIf="infoListingError()" class="py-2 mt-3">
-    {{ infoListingError() }}
+  <app-alert *ngIf="error()" class="py-2 mt-3">
+    {{ error() }}
   </app-alert>
 
   <form
-    [formGroup]="infoListingForm"
-    (ngSubmit)="saveInfoListing()"
+    [formGroup]="form"
+    (ngSubmit)="save()"
     class="row g-2 mt-1"
-    *ngIf="showInfoListingForm()"
+    *ngIf="showForm()"
   >
     <div class="col-12 col-md-3">
       <label class="form-label">{{ 'Category' | t }}</label>
@@ -47,15 +47,15 @@
       <button
         type="submit"
         class="btn btn-primary btn-sm"
-        [disabled]="infoListingForm.invalid || savingInfoListing()"
+        [disabled]="form.invalid || saving()"
       >
-        {{ savingInfoListing() ? ('Saving...' | t) : (editingInfoListingId() ? ('Save' | t) : ('Add listing' | t)) }}
+        {{ saving() ? ('Saving...' | t) : (editingId() ? ('Save' | t) : ('Add listing' | t)) }}
       </button>
 
       <button
         type="button"
         class="btn btn-outline-secondary btn-sm"
-        (click)="cancelInfoListingEdit()"
+        (click)="cancelEdit()"
       >
         {{ 'Cancel' | t }}
       </button>
@@ -80,17 +80,17 @@
         <button
           type="button"
           class="btn btn-sm btn-outline-secondary"
-          (click)="openEditInfoListing(listing)"
+          (click)="openEdit(listing)"
         >
           {{ 'Edit' | t }}
         </button>
         <button
           type="button"
           class="btn btn-sm btn-outline-danger"
-          [disabled]="deletingInfoListingId() === listing.id"
-          (click)="deleteInfoListing(listing.id)"
+          [disabled]="deletingId() === listing.id"
+          (click)="remove(listing.id)"
         >
-          {{ deletingInfoListingId() === listing.id ? '...' : ('Remove' | t) }}
+          {{ deletingId() === listing.id ? '...' : ('Remove' | t) }}
         </button>
       </div>
     </div>

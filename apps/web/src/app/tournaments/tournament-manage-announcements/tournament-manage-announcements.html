@@ -1,13 +1,13 @@
 <div class="card-body">
   <h2 class="h5">{{ 'Announcements (' | t }}{{ announcements.length }})</h2>
 
-  <app-alert *ngIf="announcementError()" class="py-2">
-    {{ announcementError() }}
+  <app-alert *ngIf="error()" class="py-2">
+    {{ error() }}
   </app-alert>
 
   <form
-    [formGroup]="announcementForm"
-    (ngSubmit)="addAnnouncement()"
+    [formGroup]="form"
+    (ngSubmit)="post()"
     class="d-flex gap-2 align-items-start mb-3"
   >
     <select class="form-select form-select-sm" style="max-width: 140px" formControlName="type">
@@ -25,9 +25,9 @@
     <button
       type="submit"
       class="btn btn-primary btn-sm"
-      [disabled]="announcementForm.invalid || savingAnnouncement()"
+      [disabled]="form.invalid || saving()"
     >
-      {{ savingAnnouncement() ? '...' : ('Post' | t) }}
+      {{ saving() ? '...' : ('Post' | t) }}
     </button>
   </form>
   <div class="form-text mb-3">
@@ -55,10 +55,10 @@
       <button
         type="button"
         class="btn btn-sm btn-outline-danger flex-shrink-0"
-        [disabled]="deletingAnnouncementId() === announcement.id"
-        (click)="deleteAnnouncement(announcement.id)"
+        [disabled]="deletingId() === announcement.id"
+        (click)="remove(announcement.id)"
       >
-        {{ deletingAnnouncementId() === announcement.id ? '...' : ('Remove' | t) }}
+        {{ deletingId() === announcement.id ? '...' : ('Remove' | t) }}
       </button>
     </div>
   </div>

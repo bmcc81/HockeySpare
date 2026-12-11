@@ -1,15 +1,5 @@
 import { expect, Page, test } from '@playwright/test';
-
-const TID = 't1';
-
-const USER = {
-  id: 'u1',
-  email: 'o@x.com',
-  firstName: 'Olive',
-  lastName: 'Owner',
-  createdAt: '2026-01-01T00:00:00Z',
-  appRole: 'ADMIN',
-};
+import { apiPath, emptyTournament, jsonReply, signInAsOwner, TID } from './support';
 
 /** URL segment -> field on the tournament that lists it. */
 const COLLECTIONS: Record<string, string> = {
@@ -26,37 +16,14 @@ const COLLECTIONS: Record<string, string> = {
  * proves the child -> parent (changed) -> reload wiring works.
  */
 async function mockApi(page: Page): Promise<void> {
-  const tournament: Record<string, unknown> = {
-    id: TID,
-    name: 'Test Cup',
-    description: 'd',
-    rules: 'r',
-    startDate: '2026-12-20T00:00:00Z',
-    endDate: '2026-12-21T00:00:00Z',
-    registrationMode: 'OPEN',
-    registrationDeadline: null,
-    registrationFeeCents: 0,
-    contactName: '',
-    contactEmail: '',
-    contactPhone: '',
-    createdById: 'u1',
-    status: 'PUBLISHED',
-    logoUrl: null,
-    games: [],
-    teams: [],
-    brackets: [],
-    mediaAssets: [],
-    volunteerShifts: [],
-    ...Object.fromEntries(Object.values(COLLECTIONS).map((f) => [f, []])),
-  };
+  const tournament = emptyTournament();
   let seq = 0;
 
   await page.route('**/api/**', async (route) => {
     const req = route.request();
-    const path = new URL(req.url()).pathname.replace(/^\/api/, '');
+    const path = apiPath(route);
     const method = req.method();
-    const json = (data: unknown, status = 200) =>
-      route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(data) });
+    const json = jsonReply(route);
 
     if (path === `/tournaments/${TID}` && method === 'GET') return json(tournament);
 
@@ -91,10 +58,7 @@ async function mockApi(page: Page): Promise<void> {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript((user) => {
-    sessionStorage.setItem('token', 'tok');
-    sessionStorage.setItem('auth_user', JSON.stringify(user));
-  }, USER);
+  await signInAsOwner(page);
   await mockApi(page);
   await page.goto(`/tournaments/${TID}/manage`);
   await expect(page.locator('app-tournament-manage-venues')).toBeVisible();

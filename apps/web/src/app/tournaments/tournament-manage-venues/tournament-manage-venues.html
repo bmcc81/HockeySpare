@@ -5,22 +5,22 @@
     <button
       type="button"
       class="btn btn-sm btn-primary"
-      *ngIf="!showVenueForm()"
-      (click)="openAddVenue()"
+      *ngIf="!showForm()"
+      (click)="openAdd()"
     >
       {{ 'Add venue' | t }}
     </button>
   </div>
 
-  <app-alert *ngIf="venueError()" class="py-2 mt-3">
-    {{ venueError() }}
+  <app-alert *ngIf="error()" class="py-2 mt-3">
+    {{ error() }}
   </app-alert>
 
   <form
-    [formGroup]="venueForm"
-    (ngSubmit)="saveVenue()"
+    [formGroup]="form"
+    (ngSubmit)="save()"
     class="row g-2 mt-1"
-    *ngIf="showVenueForm()"
+    *ngIf="showForm()"
   >
     <div class="col-12 col-md-6">
       <label class="form-label">{{ 'Venue / arena name' | t }}</label>
@@ -55,15 +55,15 @@
       <button
         type="submit"
         class="btn btn-primary btn-sm"
-        [disabled]="venueForm.invalid || savingVenue()"
+        [disabled]="form.invalid || saving()"
       >
-        {{ savingVenue() ? ('Saving...' | t) : (editingVenueId() ? ('Save' | t) : ('Add venue' | t)) }}
+        {{ saving() ? ('Saving...' | t) : (editingId() ? ('Save' | t) : ('Add venue' | t)) }}
       </button>
 
       <button
         type="button"
         class="btn btn-outline-secondary btn-sm"
-        (click)="cancelVenueEdit()"
+        (click)="cancelEdit()"
       >
         {{ 'Cancel' | t }}
       </button>
@@ -84,17 +84,17 @@
         <button
           type="button"
           class="btn btn-sm btn-outline-secondary"
-          (click)="openEditVenue(venue)"
+          (click)="openEdit(venue)"
         >
           {{ 'Edit' | t }}
         </button>
         <button
           type="button"
           class="btn btn-sm btn-outline-danger"
-          [disabled]="deletingVenueId() === venue.id"
-          (click)="deleteVenue(venue.id)"
+          [disabled]="deletingId() === venue.id"
+          (click)="remove(venue.id)"
         >
-          {{ deletingVenueId() === venue.id ? '...' : ('Remove' | t) }}
+          {{ deletingId() === venue.id ? '...' : ('Remove' | t) }}
         </button>
       </div>
     </div>

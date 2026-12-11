@@ -1,13 +1,13 @@
 <div class="card-body">
   <h2 class="h5">{{ 'Lost & found (' | t }}{{ items.length }})</h2>
 
-  <app-alert *ngIf="lostFoundError()" class="py-2">
-    {{ lostFoundError() }}
+  <app-alert *ngIf="error()" class="py-2">
+    {{ error() }}
   </app-alert>
 
   <form
-    [formGroup]="lostFoundForm"
-    (ngSubmit)="addLostFoundItem()"
+    [formGroup]="form"
+    (ngSubmit)="add()"
     class="row g-2 mb-3"
   >
     <div class="col-12 col-md-6">
@@ -22,9 +22,9 @@
       <button
         type="submit"
         class="btn btn-primary btn-sm w-100"
-        [disabled]="lostFoundForm.invalid || savingLostFoundItem()"
+        [disabled]="form.invalid || saving()"
       >
-        {{ savingLostFoundItem() ? '...' : ('Add' | t) }}
+        {{ saving() ? '...' : ('Add' | t) }}
       </button>
     </div>
   </form>
@@ -50,18 +50,18 @@
         <button
           type="button"
           class="btn btn-sm btn-outline-secondary"
-          [disabled]="updatingLostFoundItemId() === item.id"
-          (click)="toggleLostFoundClaimed(item)"
+          [disabled]="updatingId() === item.id"
+          (click)="toggleClaimed(item)"
         >
-          {{ updatingLostFoundItemId() === item.id ? '...' : ('Mark ' + (item.status === 'CLAIMED' ? 'unclaimed' : 'claimed')) }}
+          {{ updatingId() === item.id ? '...' : ('Mark ' + (item.status === 'CLAIMED' ? 'unclaimed' : 'claimed')) }}
         </button>
         <button
           type="button"
           class="btn btn-sm btn-outline-danger"
-          [disabled]="deletingLostFoundItemId() === item.id"
-          (click)="deleteLostFoundItem(item.id)"
+          [disabled]="deletingId() === item.id"
+          (click)="remove(item.id)"
         >
-          {{ deletingLostFoundItemId() === item.id ? '...' : ('Remove' | t) }}
+          {{ deletingId() === item.id ? '...' : ('Remove' | t) }}
         </button>
       </div>
     </div>

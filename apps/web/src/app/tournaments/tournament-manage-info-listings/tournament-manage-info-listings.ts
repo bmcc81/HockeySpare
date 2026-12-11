@@ -10,6 +10,12 @@ import { StatusBadgeComponent } from '../../shared/ui/status-badge';
 import { apiErrorMessage } from '../../shared/utils/api-error';
 import { trackById } from '../../shared/utils/track-by';
 
+/**
+ * Owner panel for the hotels, merchandise and vendor listings shown to visitors: add, edit and remove.
+ *
+ * Gets its data from the parent as inputs and never edits it directly: every
+ * change goes to the API and then emits `changed` so the parent reloads.
+ */
 @Component({
   selector: 'app-tournament-manage-info-listings',
   standalone: true,
@@ -21,21 +27,24 @@ export class TournamentManageInfoListingsComponent {
   private readonly i18n = inject(I18nService);
   private readonly fb = inject(NonNullableFormBuilder);
 
+  /** The tournament being managed. */
   @Input({ required: true }) tournamentId!: string;
+  /** The tournament's current info listings. */
   @Input({ required: true }) listings!: TournamentInfoListing[];
+  /** Emitted after a successful change, so the parent can reload the tournament. */
   @Output() changed = new EventEmitter<void>();
 
   readonly trackById = trackById;
 
-  showInfoListingForm = signal(false);
-  savingInfoListing = signal(false);
+  showForm = signal(false);
+  saving = signal(false);
 
-  infoListingError = signal<string | null>(null);
-  editingInfoListingId = signal<string | null>(null);
+  error = signal<string | null>(null);
+  editingId = signal<string | null>(null);
 
-  deletingInfoListingId = signal<string | null>(null);
+  deletingId = signal<string | null>(null);
 
-  infoListingForm = this.fb.group({
+  form = this.fb.group({
     category: ['HOTEL' as TournamentInfoListingCategory, Validators.required],
     title: ['', Validators.required],
     description: [''],
@@ -43,11 +52,11 @@ export class TournamentManageInfoListingsComponent {
     imageUrl: [''],
   });
 
-  openAddInfoListing(): void {
-    this.showInfoListingForm.set(true);
-    this.editingInfoListingId.set(null);
-    this.infoListingError.set(null);
-    this.infoListingForm.reset({
+  openAdd(): void {
+    this.showForm.set(true);
+    this.editingId.set(null);
+    this.error.set(null);
+    this.form.reset({
       category: 'HOTEL',
       title: '',
       description: '',
@@ -56,11 +65,11 @@ export class TournamentManageInfoListingsComponent {
     });
   }
 
-  openEditInfoListing(listing: TournamentInfoListing): void {
-    this.showInfoListingForm.set(true);
-    this.editingInfoListingId.set(listing.id);
-    this.infoListingError.set(null);
-    this.infoListingForm.reset({
+  openEdit(listing: TournamentInfoListing): void {
+    this.showForm.set(true);
+    this.editingId.set(listing.id);
+    this.error.set(null);
+    this.form.reset({
       category: listing.category,
       title: listing.title,
       description: listing.description ?? '',
@@ -69,20 +78,20 @@ export class TournamentManageInfoListingsComponent {
     });
   }
 
-  cancelInfoListingEdit(): void {
-    this.showInfoListingForm.set(false);
-    this.editingInfoListingId.set(null);
-    this.infoListingError.set(null);
+  cancelEdit(): void {
+    this.showForm.set(false);
+    this.editingId.set(null);
+    this.error.set(null);
   }
 
-  saveInfoListing(): void {
-    if (this.infoListingForm.invalid || this.savingInfoListing()) {
-      this.infoListingForm.markAllAsTouched();
+  save(): void {
+    if (this.form.invalid || this.saving()) {
+      this.form.markAllAsTouched();
       return;
     }
 
-    const value = this.infoListingForm.getRawValue();
-    const editingId = this.editingInfoListingId();
+    const value = this.form.getRawValue();
+    const editingId = this.editingId();
 
     const payload = {
       category: value.category,
@@ -92,8 +101,8 @@ export class TournamentManageInfoListingsComponent {
       imageUrl: value.imageUrl.trim() || null,
     };
 
-    this.savingInfoListing.set(true);
-    this.infoListingError.set(null);
+    this.saving.set(true);
+    this.error.set(null);
 
     const request = editingId
       ? this.tournamentsApi.updateInfoListing(
@@ -105,36 +114,36 @@ export class TournamentManageInfoListingsComponent {
 
     request.subscribe({
       next: () => {
-        this.savingInfoListing.set(false);
-        this.showInfoListingForm.set(false);
-        this.editingInfoListingId.set(null);
+        this.saving.set(false);
+        this.showForm.set(false);
+        this.editingId.set(null);
         this.changed.emit();
       },
       error: (err) => {
-        this.infoListingError.set(
+        this.error.set(
           apiErrorMessage(err, this.i18n.t('Could not save this listing.')),
         );
-        this.savingInfoListing.set(false);
+        this.saving.set(false);
       },
     });
   }
 
-  deleteInfoListing(listingId: string): void {
-    this.deletingInfoListingId.set(listingId);
-    this.infoListingError.set(null);
+  remove(listingId: string): void {
+    this.deletingId.set(listingId);
+    this.error.set(null);
 
     this.tournamentsApi
       .deleteInfoListing(this.tournamentId, listingId)
       .subscribe({
         next: () => {
-          this.deletingInfoListingId.set(null);
+          this.deletingId.set(null);
           this.changed.emit();
         },
         error: (err) => {
-          this.infoListingError.set(
+          this.error.set(
             apiErrorMessage(err, this.i18n.t('Could not remove this listing.')),
           );
-          this.deletingInfoListingId.set(null);
+          this.deletingId.set(null);
         },
       });
   }

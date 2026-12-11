@@ -9,6 +9,12 @@ import { AlertComponent } from '../../shared/ui/alert';
 import { StateMessageComponent } from '../../shared/ui/state-message';
 import { trackById } from '../../shared/utils/track-by';
 
+/**
+ * Owner panel for a tournament's sponsors: add, edit (name, logo, link, tier) and remove.
+ *
+ * Gets its data from the parent as inputs and never edits it directly: every
+ * change goes to the API and then emits `changed` so the parent reloads.
+ */
 @Component({
   selector: 'app-tournament-manage-sponsors',
   standalone: true,
@@ -20,29 +26,32 @@ export class TournamentManageSponsorsComponent {
   private readonly i18n = inject(I18nService);
   private readonly fb = inject(NonNullableFormBuilder);
 
+  /** The tournament being managed. */
   @Input({ required: true }) tournamentId!: string;
+  /** The tournament's current sponsors. */
   @Input({ required: true }) sponsors!: TournamentSponsor[];
+  /** Emitted after a successful change, so the parent can reload the tournament. */
   @Output() changed = new EventEmitter<void>();
 
   readonly trackById = trackById;
 
-  savingSponsor = signal(false);
-  sponsorError = signal<string | null>(null);
+  saving = signal(false);
+  error = signal<string | null>(null);
 
-  deletingSponsorId = signal<string | null>(null);
-  editingSponsorId = signal<string | null>(null);
+  deletingId = signal<string | null>(null);
+  editingId = signal<string | null>(null);
 
-  sponsorForm = this.fb.group({
+  form = this.fb.group({
     name: ['', Validators.required],
     logoUrl: [''],
     linkUrl: [''],
     tier: ['' as TournamentSponsorTier | ''],
   });
 
-  openEditSponsor(sponsor: TournamentSponsor): void {
-    this.editingSponsorId.set(sponsor.id);
-    this.sponsorError.set(null);
-    this.sponsorForm.reset({
+  openEdit(sponsor: TournamentSponsor): void {
+    this.editingId.set(sponsor.id);
+    this.error.set(null);
+    this.form.reset({
       name: sponsor.name,
       logoUrl: sponsor.logoUrl ?? '',
       linkUrl: sponsor.linkUrl ?? '',
@@ -50,23 +59,23 @@ export class TournamentManageSponsorsComponent {
     });
   }
 
-  cancelSponsorEdit(): void {
-    this.editingSponsorId.set(null);
-    this.sponsorError.set(null);
-    this.sponsorForm.reset({ name: '', logoUrl: '', linkUrl: '', tier: '' });
+  cancelEdit(): void {
+    this.editingId.set(null);
+    this.error.set(null);
+    this.form.reset({ name: '', logoUrl: '', linkUrl: '', tier: '' });
   }
 
-  addSponsor(): void {
-    if (this.sponsorForm.invalid || this.savingSponsor()) {
-      this.sponsorForm.markAllAsTouched();
+  save(): void {
+    if (this.form.invalid || this.saving()) {
+      this.form.markAllAsTouched();
       return;
     }
 
-    const value = this.sponsorForm.getRawValue();
-    const editingId = this.editingSponsorId();
+    const value = this.form.getRawValue();
+    const editingId = this.editingId();
 
-    this.savingSponsor.set(true);
-    this.sponsorError.set(null);
+    this.saving.set(true);
+    this.error.set(null);
 
     const payload = {
       name: value.name.trim(),
@@ -81,35 +90,35 @@ export class TournamentManageSponsorsComponent {
 
     request.subscribe({
       next: () => {
-        this.savingSponsor.set(false);
-        this.editingSponsorId.set(null);
-        this.sponsorForm.reset({ name: '', logoUrl: '', linkUrl: '', tier: '' });
+        this.saving.set(false);
+        this.editingId.set(null);
+        this.form.reset({ name: '', logoUrl: '', linkUrl: '', tier: '' });
         this.changed.emit();
       },
       error: (err) => {
-        this.sponsorError.set(
+        this.error.set(
           err?.error?.message ||
             (editingId
               ? this.i18n.t('Could not save this sponsor.')
               : this.i18n.t('Could not add this sponsor.')),
         );
-        this.savingSponsor.set(false);
+        this.saving.set(false);
       },
     });
   }
 
-  deleteSponsor(sponsorId: string): void {
-    this.deletingSponsorId.set(sponsorId);
-    this.sponsorError.set(null);
+  remove(sponsorId: string): void {
+    this.deletingId.set(sponsorId);
+    this.error.set(null);
 
     this.tournamentsApi.deleteSponsor(this.tournamentId, sponsorId).subscribe({
       next: () => {
-        this.deletingSponsorId.set(null);
+        this.deletingId.set(null);
         this.changed.emit();
       },
       error: () => {
-        this.sponsorError.set(this.i18n.t('Could not remove this sponsor.'));
-        this.deletingSponsorId.set(null);
+        this.error.set(this.i18n.t('Could not remove this sponsor.'));
+        this.deletingId.set(null);
       },
     });
   }

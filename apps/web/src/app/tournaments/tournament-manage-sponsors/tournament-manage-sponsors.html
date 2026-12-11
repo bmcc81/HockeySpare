@@ -1,13 +1,13 @@
 <div class="card-body">
   <h2 class="h5">{{ 'Sponsors (' | t }}{{ sponsors.length }})</h2>
 
-  <app-alert *ngIf="sponsorError()" class="py-2">
-    {{ sponsorError() }}
+  <app-alert *ngIf="error()" class="py-2">
+    {{ error() }}
   </app-alert>
 
   <form
-    [formGroup]="sponsorForm"
-    (ngSubmit)="addSponsor()"
+    [formGroup]="form"
+    (ngSubmit)="save()"
     class="row g-2 align-items-end mb-3"
   >
     <div class="col-12 col-md-3">
@@ -47,17 +47,17 @@
       <button
         type="submit"
         class="btn btn-primary btn-sm w-100"
-        [disabled]="sponsorForm.invalid || savingSponsor()"
+        [disabled]="form.invalid || saving()"
       >
-        {{ savingSponsor() ? '...' : (editingSponsorId() ? ('Save' | t) : ('Add' | t)) }}
+        {{ saving() ? '...' : (editingId() ? ('Save' | t) : ('Add' | t)) }}
       </button>
     </div>
 
-    <div class="col-12" *ngIf="editingSponsorId()">
+    <div class="col-12" *ngIf="editingId()">
       <button
         type="button"
         class="btn btn-outline-secondary btn-sm"
-        (click)="cancelSponsorEdit()"
+        (click)="cancelEdit()"
       >
         {{ 'Cancel edit' | t }}
       </button>
@@ -96,17 +96,17 @@
             <button
               class="btn btn-sm btn-outline-secondary me-2"
               type="button"
-              (click)="openEditSponsor(sponsor)"
+              (click)="openEdit(sponsor)"
             >
               {{ 'Edit' | t }}
             </button>
             <button
               class="btn btn-sm btn-outline-danger"
               type="button"
-              [disabled]="deletingSponsorId() === sponsor.id"
-              (click)="deleteSponsor(sponsor.id)"
+              [disabled]="deletingId() === sponsor.id"
+              (click)="remove(sponsor.id)"
             >
-              {{ deletingSponsorId() === sponsor.id ? ('Removing...' | t) :
+              {{ deletingId() === sponsor.id ? ('Removing...' | t) :
               ('Remove' | t) }}
             </button>
           </td>

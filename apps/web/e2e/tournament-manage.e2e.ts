@@ -1,43 +1,6 @@
 import { expect, Page, test } from '@playwright/test';
+import { apiPath, emptyTournament, jsonReply, signInAsOwner, TID } from './support';
 
-const TID = 't1';
-
-const USER = {
-  id: 'u1',
-  email: 'o@x.com',
-  firstName: 'Olive',
-  lastName: 'Owner',
-  createdAt: '2026-01-01T00:00:00Z',
-  appRole: 'ADMIN', // admin => treated as tournament owner
-};
-
-const TOURNAMENT = {
-  id: TID,
-  name: 'Test Cup',
-  description: 'd',
-  rules: 'r',
-  startDate: '2026-12-20T00:00:00Z',
-  endDate: '2026-12-21T00:00:00Z',
-  registrationMode: 'OPEN',
-  registrationDeadline: null,
-  registrationFeeCents: 0,
-  contactName: '',
-  contactEmail: '',
-  contactPhone: '',
-  createdById: 'u1',
-  status: 'PUBLISHED',
-  logoUrl: null,
-  games: [],
-  teams: [],
-  brackets: [],
-  sponsors: [],
-  announcements: [],
-  venues: [],
-  mediaAssets: [],
-  volunteerShifts: [],
-  infoListings: [],
-  lostFoundItems: [],
-};
 
 const AUDIT = [
   {
@@ -68,19 +31,19 @@ type Webhook = { id: string; url: string; secret: string };
 
 /** Stateful fake of the API endpoints the manage page touches; everything else 404s. */
 async function mockApi(page: Page): Promise<void> {
+  const tournament = emptyTournament();
   const keys: ApiKey[] = [];
   let hooks: Webhook[] = [];
   let seq = 0;
 
   await page.route('**/api/**', async (route) => {
     const req = route.request();
-    const path = new URL(req.url()).pathname.replace(/^\/api/, '');
+    const path = apiPath(route);
     const method = req.method();
     const body = () => (req.postDataJSON() ?? {}) as Record<string, string>;
-    const json = (data: unknown, status = 200) =>
-      route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(data) });
+    const json = jsonReply(route);
 
-    if (path === `/tournaments/${TID}` && method === 'GET') return json(TOURNAMENT);
+    if (path === `/tournaments/${TID}` && method === 'GET') return json(tournament);
     if (path.endsWith('/audit-log')) return json(AUDIT);
 
     if (path.endsWith('/api-keys') && method === 'GET') return json(keys);
@@ -124,10 +87,7 @@ async function mockApi(page: Page): Promise<void> {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript((user) => {
-    sessionStorage.setItem('token', 'tok');
-    sessionStorage.setItem('auth_user', JSON.stringify(user));
-  }, USER);
+  await signInAsOwner(page);
   await mockApi(page);
   await page.goto(`/tournaments/${TID}/manage`);
   await expect(page.locator('app-tournament-manage-audit-log')).toBeVisible();

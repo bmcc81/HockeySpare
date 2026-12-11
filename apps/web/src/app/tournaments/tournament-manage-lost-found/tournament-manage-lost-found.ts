@@ -10,6 +10,12 @@ import { StateMessageComponent } from '../../shared/ui/state-message';
 import { apiErrorMessage } from '../../shared/utils/api-error';
 import { trackById } from '../../shared/utils/track-by';
 
+/**
+ * Owner panel for lost & found: log an item, mark it claimed or unclaimed, and remove it.
+ *
+ * Gets its data from the parent as inputs and never edits it directly: every
+ * change goes to the API and then emits `changed` so the parent reloads.
+ */
 @Component({
   selector: 'app-tournament-manage-lost-found',
   standalone: true,
@@ -21,34 +27,37 @@ export class TournamentManageLostFoundComponent {
   private readonly i18n = inject(I18nService);
   private readonly fb = inject(NonNullableFormBuilder);
 
+  /** The tournament being managed. */
   @Input({ required: true }) tournamentId!: string;
+  /** The tournament's current lost & found items. */
   @Input({ required: true }) items!: TournamentLostFoundItem[];
+  /** Emitted after a successful change, so the parent can reload the tournament. */
   @Output() changed = new EventEmitter<void>();
 
   readonly trackById = trackById;
 
-  savingLostFoundItem = signal(false);
-  lostFoundError = signal<string | null>(null);
+  saving = signal(false);
+  error = signal<string | null>(null);
 
-  updatingLostFoundItemId = signal<string | null>(null);
-  deletingLostFoundItemId = signal<string | null>(null);
+  updatingId = signal<string | null>(null);
+  deletingId = signal<string | null>(null);
 
-  lostFoundForm = this.fb.group({
+  form = this.fb.group({
     description: ['', Validators.required],
     imageUrl: [''],
     contactInfo: [''],
   });
 
-  addLostFoundItem(): void {
-    if (this.lostFoundForm.invalid || this.savingLostFoundItem()) {
-      this.lostFoundForm.markAllAsTouched();
+  add(): void {
+    if (this.form.invalid || this.saving()) {
+      this.form.markAllAsTouched();
       return;
     }
 
-    const value = this.lostFoundForm.getRawValue();
+    const value = this.form.getRawValue();
 
-    this.savingLostFoundItem.set(true);
-    this.lostFoundError.set(null);
+    this.saving.set(true);
+    this.error.set(null);
 
     this.tournamentsApi
       .createLostFoundItem(this.tournamentId, {
@@ -58,8 +67,8 @@ export class TournamentManageLostFoundComponent {
       })
       .subscribe({
         next: () => {
-          this.savingLostFoundItem.set(false);
-          this.lostFoundForm.reset({
+          this.saving.set(false);
+          this.form.reset({
             description: '',
             imageUrl: '',
             contactInfo: '',
@@ -67,17 +76,17 @@ export class TournamentManageLostFoundComponent {
           this.changed.emit();
         },
         error: (err) => {
-          this.lostFoundError.set(
+          this.error.set(
             apiErrorMessage(err, this.i18n.t('Could not add this item.')),
           );
-          this.savingLostFoundItem.set(false);
+          this.saving.set(false);
         },
       });
   }
 
-  toggleLostFoundClaimed(item: TournamentLostFoundItem): void {
-    this.updatingLostFoundItemId.set(item.id);
-    this.lostFoundError.set(null);
+  toggleClaimed(item: TournamentLostFoundItem): void {
+    this.updatingId.set(item.id);
+    this.error.set(null);
 
     this.tournamentsApi
       .updateLostFoundItem(this.tournamentId, item.id, {
@@ -85,34 +94,34 @@ export class TournamentManageLostFoundComponent {
       })
       .subscribe({
         next: () => {
-          this.updatingLostFoundItemId.set(null);
+          this.updatingId.set(null);
           this.changed.emit();
         },
         error: (err) => {
-          this.lostFoundError.set(
+          this.error.set(
             apiErrorMessage(err, this.i18n.t('Could not update this item.')),
           );
-          this.updatingLostFoundItemId.set(null);
+          this.updatingId.set(null);
         },
       });
   }
 
-  deleteLostFoundItem(itemId: string): void {
-    this.deletingLostFoundItemId.set(itemId);
-    this.lostFoundError.set(null);
+  remove(itemId: string): void {
+    this.deletingId.set(itemId);
+    this.error.set(null);
 
     this.tournamentsApi
       .deleteLostFoundItem(this.tournamentId, itemId)
       .subscribe({
         next: () => {
-          this.deletingLostFoundItemId.set(null);
+          this.deletingId.set(null);
           this.changed.emit();
         },
         error: (err) => {
-          this.lostFoundError.set(
+          this.error.set(
             apiErrorMessage(err, this.i18n.t('Could not remove this item.')),
           );
-          this.deletingLostFoundItemId.set(null);
+          this.deletingId.set(null);
         },
       });
   }

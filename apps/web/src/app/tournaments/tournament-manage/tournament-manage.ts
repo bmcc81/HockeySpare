@@ -46,6 +46,23 @@ import { AlertComponent } from '../../shared/ui/alert';
 import { StateMessageComponent } from '../../shared/ui/state-message';
 import { StatusBadgeComponent } from '../../shared/ui/status-badge';
 
+/**
+ * Organizer page for one tournament (`/tournaments/:id/manage`).
+ *
+ * This component owns the tournament itself and everything that depends on
+ * shared state: details, schedule and scoring, teams, brackets, registrations,
+ * payments, media, referees and co-organizers.
+ *
+ * Self-contained sections live in their own components and only talk to this
+ * one through `[tournamentId]`, their list as an input, and `(changed)` (which
+ * calls `load()`):
+ *  - TournamentManageVenuesComponent, ...SponsorsComponent,
+ *    ...AnnouncementsComponent, ...InfoListingsComponent, ...LostFoundComponent
+ *  - TournamentManageApiAccessComponent, ...AuditLogComponent (load their own data)
+ *
+ * To split another section out, follow the same pattern: move its template,
+ * state and methods together, and replace `this.load()` with `changed.emit()`.
+ */
 @Component({
   selector: 'app-tournament-manage',
   standalone: true,

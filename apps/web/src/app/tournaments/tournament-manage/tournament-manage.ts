@@ -9,7 +9,6 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import {
   ScoresheetExtraction,
   ScoresheetPlayerExtraction,
-  Tournament,
   TournamentGame,
   TournamentGameStage,
   TournamentTeamPlayer,
@@ -34,10 +33,12 @@ import { TournamentManageBracketsComponent } from '../tournament-manage-brackets
 import { TournamentManageRegistrationsComponent } from '../tournament-manage-registrations/tournament-manage-registrations';
 import { TournamentManageReportsComponent } from '../tournament-manage-reports/tournament-manage-reports';
 import { TournamentManageMediaComponent } from '../tournament-manage-media/tournament-manage-media';
+import { TournamentManageDetailsComponent } from '../tournament-manage-details/tournament-manage-details';
 import { TournamentManageAuditLogComponent } from '../tournament-manage-audit-log/tournament-manage-audit-log';
 import { TournamentManageAuctionComponent } from '../tournament-manage-auction/tournament-manage-auction';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
 import { TournamentStateService } from './tournament-state.service';
+import { toDateTimeInputValue } from '../../shared/utils/date-input';
 import { trackById } from '../../shared/utils/track-by';
 import { apiErrorMessage } from '../../shared/utils/api-error';
 import { AlertComponent } from '../../shared/ui/alert';
@@ -85,6 +86,7 @@ import { StatusBadgeComponent } from '../../shared/ui/status-badge';
     TournamentManageInfoListingsComponent,
     TournamentManageLostFoundComponent,
     TournamentManageAuditLogComponent,
+    TournamentManageDetailsComponent,
     TournamentManageMediaComponent,
     TournamentManageReportsComponent,
     TournamentManageRegistrationsComponent,
@@ -115,9 +117,6 @@ export class TournamentManageComponent implements OnInit {
   readonly loading = this.state.loading;
   readonly error = this.state.error;
 
-  savingDetails = signal(false);
-  detailsSuccess = signal<string | null>(null);
-  hasSavedDetails = signal(false);
 
   savingGame = signal(false);
   gameError = signal<string | null>(null);
@@ -163,20 +162,6 @@ export class TournamentManageComponent implements OnInit {
   assigningRefereeGameId = signal<string | null>(null);
 
   showingQrGameId = signal<string | null>(null);
-
-  detailsForm = this.fb.group({
-    name: ['', [Validators.required, Validators.minLength(2)]],
-    description: [''],
-    rules: [''],
-    startDate: [''],
-    endDate: [''],
-    registrationMode: ['OPEN' as 'OPEN' | 'WAITLIST' | 'CLOSED'],
-    registrationDeadline: [''],
-    registrationFeeDollars: [0, [Validators.min(0)]],
-    contactName: [''],
-    contactEmail: ['', [Validators.email]],
-    contactPhone: [''],
-  });
 
   gameForm = this.fb.group({
     homeTeamId: [''],
@@ -242,107 +227,11 @@ export class TournamentManageComponent implements OnInit {
     );
   }
 
-  private toDateInputValue(value?: string | null): string {
-    if (!value) {
-      return '';
-    }
-
-    return value.slice(0, 10);
-  }
-
-  /**
-   * Dates come back from the API as UTC ISO strings, but a datetime-local
-   * input is wall-clock time in the browser's zone. Slicing the UTC string
-   * (the old behaviour) showed the wrong hour and shifted the time on save.
-   */
-  private toDateTimeInputValue(value?: string | null): string {
-    if (!value) {
-      return '';
-    }
-
-    const date = new Date(value);
-
-    if (Number.isNaN(date.getTime())) {
-      return '';
-    }
-
-    const pad = (n: number) => String(n).padStart(2, '0');
-
-    return (
-      `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` +
-      `T${pad(date.getHours())}:${pad(date.getMinutes())}`
-    );
-  }
-
   load(): void {
-    this.state.reload((tournament) => this.fillDetailsForm(tournament));
-  }
-
-  private fillDetailsForm(tournament: Tournament): void {
-    this.detailsForm.patchValue({
-      name: tournament.name,
-      description: tournament.description ?? '',
-      rules: tournament.rules ?? '',
-      startDate: this.toDateInputValue(tournament.startDate),
-      endDate: this.toDateInputValue(tournament.endDate),
-      registrationMode: tournament.registrationMode,
-      registrationDeadline: this.toDateTimeInputValue(tournament.registrationDeadline),
-      registrationFeeDollars: tournament.registrationFeeCents
-        ? tournament.registrationFeeCents / 100
-        : 0,
-      contactName: tournament.contactName ?? '',
-      contactEmail: tournament.contactEmail ?? '',
-      contactPhone: tournament.contactPhone ?? '',
-    });
+    this.state.reload();
   }
 
   readonly trackById = trackById;
-
-  saveDetails(): void {
-    if (this.detailsForm.invalid || this.savingDetails()) {
-      this.detailsForm.markAllAsTouched();
-      return;
-    }
-
-    const value = this.detailsForm.getRawValue();
-
-    this.savingDetails.set(true);
-    this.error.set(null);
-    this.detailsSuccess.set(null);
-
-    this.tournamentsApi
-      .update(this.tournamentId, {
-        name: value.name.trim(),
-        description: value.description.trim() || null,
-        rules: value.rules.trim() || null,
-        startDate: value.startDate || null,
-        endDate: value.endDate || null,
-        registrationMode: value.registrationMode,
-        registrationDeadline: value.registrationDeadline
-          ? new Date(value.registrationDeadline).toISOString()
-          : null,
-        registrationFeeCents: value.registrationFeeDollars
-          ? Math.round(Number(value.registrationFeeDollars) * 100)
-          : null,
-        contactName: value.contactName.trim() || null,
-        contactEmail: value.contactEmail.trim() || null,
-        contactPhone: value.contactPhone.trim() || null,
-      })
-      .subscribe({
-        next: (tournament) => {
-          this.tournament.set(tournament);
-          this.savingDetails.set(false);
-          this.detailsSuccess.set(this.i18n.t('Saved.'));
-          this.hasSavedDetails.set(true);
-        },
-        error: (err) => {
-          this.error.set(
-            apiErrorMessage(err, this.i18n.t('Could not save tournament details.')),
-          );
-          this.savingDetails.set(false);
-        },
-      });
-  }
 
   openAddGame(): void {
     this.editingGameId.set(null);
@@ -375,7 +264,7 @@ export class TournamentManageComponent implements OnInit {
       gameNumber: game.gameNumber ?? '',
       division: game.division ?? '',
       stage: game.stage ?? 'ROUND_ROBIN',
-      startsAt: this.toDateTimeInputValue(game.startsAt),
+      startsAt: toDateTimeInputValue(game.startsAt),
       arenaName: game.arenaName ?? '',
       notes: game.notes ?? '',
       livestreamUrl: game.livestreamUrl ?? '',

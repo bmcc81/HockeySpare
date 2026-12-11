@@ -36,6 +36,13 @@ export class TournamentStateService {
   tournamentId = '';
 
   readonly tournament = signal<Tournament | null>(null);
+
+  /**
+   * The tournament as of the last `reload()`. Unlike `tournament`, it is not
+   * touched when a section swaps in an updated copy (a logo upload, saving the
+   * details), so forms can refill from it without losing unsaved edits.
+   */
+  readonly loaded = signal<Tournament | null>(null);
   readonly loading = signal(false);
   readonly error = signal<string | null>(null);
 
@@ -81,11 +88,8 @@ export class TournamentStateService {
     this.tournamentId = tournamentId;
   }
 
-  /**
-   * Loads the tournament, then the organizer-only lists. `onLoaded` runs with
-   * the fresh tournament (the page uses it to fill the details form).
-   */
-  reload(onLoaded?: (tournament: Tournament) => void): void {
+  /** Loads the tournament, then the organizer-only lists. */
+  reload(): void {
     // Only the first load swaps the page for a spinner. Later reloads refresh
     // the data in place, so open panels (an expanded roster, a half-filled
     // form) are not torn down and the page does not jump back to the top.
@@ -95,7 +99,7 @@ export class TournamentStateService {
     this.api.getPublic(this.tournamentId).subscribe({
       next: (tournament) => {
         this.tournament.set(tournament);
-        onLoaded?.(tournament);
+        this.loaded.set(tournament);
         this.loading.set(false);
 
         if (this.isOwner()) {

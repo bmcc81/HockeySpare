@@ -101,6 +101,12 @@ async function mockApi(page: Page): Promise<void> {
       return json({ id: mediaDel[1], deleted: true });
     }
 
+    // --- details ---
+    if (path === `/tournaments/${TID}` && (method === 'PATCH' || method === 'PUT')) {
+      Object.assign(tournament, req.postDataJSON());
+      return json(tournament);
+    }
+
     // --- teams ---
     if (path === `/tournaments/${TID}/teams` && method === 'POST') {
       const team = { id: `tm${++seq}`, players: [], ...(req.postDataJSON() ?? {}) };
@@ -325,4 +331,29 @@ test('media: upload a rulebook, then add and remove a gallery photo', async ({ p
 
   await s.getByRole('button', { name: 'Remove' }).click();
   await expect(s.getByText('Media gallery (0)')).toBeVisible();
+});
+
+test('details: the form is prefilled, saves, and the button becomes Update', async ({ page }) => {
+  const s = page.locator('app-tournament-manage-details');
+  await expect(s.locator('[formControlName="name"]')).toHaveValue('Test Cup');
+  await expect(s.locator('[formControlName="startDate"]')).toHaveValue('2026-12-20');
+
+  await s.locator('[formControlName="name"]').fill('Winter Cup');
+  await s.getByRole('button', { name: 'Save', exact: true }).click();
+
+  await expect(s.getByText('Saved.')).toBeVisible();
+  await expect(s.getByRole('button', { name: 'Update' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Winter Cup' }).first()).toBeVisible();
+});
+
+test('details: unsaved edits survive a logo/rulebook upload', async ({ page }) => {
+  const details = page.locator('app-tournament-manage-details');
+  await details.locator('[formControlName="description"]').fill('Draft text');
+
+  await page
+    .locator('app-tournament-manage-media input[accept="application/pdf"]')
+    .setInputFiles({ name: 'r.pdf', mimeType: 'application/pdf', buffer: Buffer.from('x') });
+  await expect(page.getByRole('link', { name: 'Current rulebook PDF' })).toBeVisible();
+
+  await expect(details.locator('[formControlName="description"]')).toHaveValue('Draft text');
 });

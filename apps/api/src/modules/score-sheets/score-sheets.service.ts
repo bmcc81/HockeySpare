@@ -7,6 +7,7 @@ import {
 import { LeagueRole, ScoreSheetStatus } from '../../generated/prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { SuspensionLookupService } from '../suspensions/suspension-lookup.service';
+import { LineupsService } from '../lineups/lineups.service';
 import { UpdateScoreSheetDto } from './dto/update-score-sheet.dto';
 import { UpsertScoreSheetPlayerDto } from './dto/upsert-score-sheet-player.dto';
 
@@ -26,6 +27,7 @@ export class ScoreSheetsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly suspensions: SuspensionLookupService,
+    private readonly lineups: LineupsService,
   ) {}
 
   private readonly scoreSheetInclude = {
@@ -135,12 +137,23 @@ export class ScoreSheetsService {
         ? await this.suspensions.activeFor(scoreSheet.playerLines.map((line) => line.memberId))
         : new Map<string, unknown>();
 
+    // Where a team confirmed its lineup, flag the lines of players who are not in it.
+    // null means that team has no confirmed lineup, so there is nothing to compare against.
+    const lineups =
+      scoreSheet.status === ScoreSheetStatus.DRAFT
+        ? await this.lineups.confirmedForGame(scoreSheet.gameId)
+        : new Map<string, Set<string>>();
+
     return {
       ...scoreSheet,
-      playerLines: scoreSheet.playerLines.map((line) => ({
-        ...line,
-        suspended: suspended.has(line.memberId),
-      })),
+      playerLines: scoreSheet.playerLines.map((line) => {
+        const teamLineup = lineups.get(line.member.teamId);
+        return {
+          ...line,
+          suspended: suspended.has(line.memberId),
+          inLineup: teamLineup ? teamLineup.has(line.memberId) : null,
+        };
+      }),
     };
   }
 

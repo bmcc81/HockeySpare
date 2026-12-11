@@ -1544,6 +1544,8 @@
                     </div>
                   </div>
                 </div>
+
+                <app-game-lineup *ngIf="team" [gameId]="game.id" [teamId]="team.id" />
               </div>
             </div>
 

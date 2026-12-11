@@ -69,6 +69,8 @@ export const ModelName = {
   TeamGame: 'TeamGame',
   TeamGameInvite: 'TeamGameInvite',
   TeamGameAvailability: 'TeamGameAvailability',
+  GameLineup: 'GameLineup',
+  GameLineupPlayer: 'GameLineupPlayer',
   Notification: 'Notification',
   Booking: 'Booking',
   GameScoreSheet: 'GameScoreSheet',
@@ -400,6 +402,29 @@ export const TeamGameAvailabilityScalarFieldEnum = {
 } as const
 
 export type TeamGameAvailabilityScalarFieldEnum = (typeof TeamGameAvailabilityScalarFieldEnum)[keyof typeof TeamGameAvailabilityScalarFieldEnum]
+
+
+export const GameLineupScalarFieldEnum = {
+  id: 'id',
+  gameId: 'gameId',
+  teamId: 'teamId',
+  confirmedAt: 'confirmedAt',
+  confirmedById: 'confirmedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GameLineupScalarFieldEnum = (typeof GameLineupScalarFieldEnum)[keyof typeof GameLineupScalarFieldEnum]
+
+
+export const GameLineupPlayerScalarFieldEnum = {
+  id: 'id',
+  lineupId: 'lineupId',
+  memberId: 'memberId',
+  createdAt: 'createdAt'
+} as const
+
+export type GameLineupPlayerScalarFieldEnum = (typeof GameLineupPlayerScalarFieldEnum)[keyof typeof GameLineupPlayerScalarFieldEnum]
 
 
 export const NotificationScalarFieldEnum = {

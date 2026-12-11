@@ -3,6 +3,7 @@ export * from './player-offers';
 export * from './bookings';
 export * from './leagues';
 export * from './scoresheets';
+export * from './lineups';
 export * from './tournaments';
 export * from './payments';
 export * from './auctions';

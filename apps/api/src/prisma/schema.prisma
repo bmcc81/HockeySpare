@@ -77,6 +77,7 @@ enum NotificationType {
   TEAM_GAME_REMINDER
   TEAM_MEMBER_ADDED
   LEAGUE_ANNOUNCEMENT
+  GAME_LINEUP
 }
 
 enum TeamMemberType {
@@ -195,6 +196,7 @@ model User {
   auctionBidderProfiles     TournamentAuctionBidder[]
   leagueAnnouncements       LeagueAnnouncement[]      @relation("LeagueAnnouncementAuthor")
   suspensionsIssued         LeagueSuspension[]        @relation("LeagueSuspensionIssuer")
+  lineupsConfirmed          GameLineup[]              @relation("GameLineupConfirmer")
 }
 
 model League {
@@ -307,6 +309,7 @@ model Team {
   stripeOnboardingUrl  String?
 
   scoreSheets GameScoreSheet[]
+  lineups     GameLineup[]
 
   createdBy     User?         @relation("CreatedTeams", fields: [createdById], references: [id], onDelete: SetNull)
   league        League?       @relation(fields: [leagueId], references: [id], onDelete: SetNull)
@@ -360,6 +363,7 @@ model TeamMember {
   memberFees            MemberFee[]
   gameScoreSheetPlayers GameScoreSheetPlayer[]
   suspensions           LeagueSuspension[]
+  lineupSpots           GameLineupPlayer[]
 
   @@index([teamId, memberType])
   @@index([teamId, role])
@@ -465,6 +469,7 @@ model TeamGame {
   availabilities TeamGameAvailability[]
   gameScoreSheet GameScoreSheet?
   autoRequests   Request[]
+  lineups        GameLineup[]
 
   @@index([leagueId, startsAt])
   @@index([teamId, startsAt])
@@ -501,6 +506,38 @@ model TeamGameAvailability {
 
   @@unique([gameId, memberId])
   @@index([gameId, status])
+}
+
+/// The players a team has picked for one game. One lineup per team per game; a captain or
+/// general manager builds it and confirms it. Until it is confirmed it is a draft.
+model GameLineup {
+  id            String    @id @default(cuid())
+  gameId        String
+  teamId        String
+  confirmedAt   DateTime?
+  confirmedById String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  game        TeamGame           @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  team        Team               @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  confirmedBy User?              @relation("GameLineupConfirmer", fields: [confirmedById], references: [id], onDelete: SetNull)
+  players     GameLineupPlayer[]
+
+  @@unique([gameId, teamId])
+}
+
+model GameLineupPlayer {
+  id        String   @id @default(cuid())
+  lineupId  String
+  memberId  String
+  createdAt DateTime @default(now())
+
+  lineup GameLineup @relation(fields: [lineupId], references: [id], onDelete: Cascade)
+  member TeamMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([lineupId, memberId])
+  @@index([memberId])
 }
 
 model Notification {

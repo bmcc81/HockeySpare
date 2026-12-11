@@ -130,6 +130,17 @@ export type TeamGameInvite = Prisma.TeamGameInviteModel
  */
 export type TeamGameAvailability = Prisma.TeamGameAvailabilityModel
 /**
+ * Model GameLineup
+ * The players a team has picked for one game. One lineup per team per game; a captain or
+ * general manager builds it and confirms it. Until it is confirmed it is a draft.
+ */
+export type GameLineup = Prisma.GameLineupModel
+/**
+ * Model GameLineupPlayer
+ * 
+ */
+export type GameLineupPlayer = Prisma.GameLineupPlayerModel
+/**
  * Model Notification
  * 
  */

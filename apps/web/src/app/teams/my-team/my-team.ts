@@ -19,6 +19,7 @@ import {
   PaymentsStatus,
 } from '@hockeyspare/contracts';
 import { TeamService } from '../../core/services/team';
+import { GameLineupComponent } from '../game-lineup/game-lineup';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { initials } from '../../shared/utils/initials';
@@ -30,7 +31,7 @@ import { StatusBadgeComponent } from '../../shared/ui/status-badge';
 @Component({
   selector: 'app-my-team',
   standalone: true,
-  imports: [StatusBadgeComponent, StateMessageComponent, AlertComponent, CommonModule, ReactiveFormsModule, TranslatePipe, LocalDatePipe],
+  imports: [StatusBadgeComponent, StateMessageComponent, AlertComponent, GameLineupComponent, CommonModule, ReactiveFormsModule, TranslatePipe, LocalDatePipe],
   templateUrl: './my-team.html',
   styleUrl: './my-team.scss',
 })

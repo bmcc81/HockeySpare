@@ -74,6 +74,8 @@ export interface ScoreSheetPlayerLineDto {
   member: ScoreSheetMemberDto;
   /** True while the player is suspended (draft sheets only). */
   suspended?: boolean;
+  /** False when the team confirmed a lineup and this player is not in it; null when it has none. Draft sheets only. */
+  inLineup?: boolean | null;
 }
 
 export interface GameScoreSheetDto {

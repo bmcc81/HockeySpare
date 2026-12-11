@@ -223,6 +223,7 @@ export type TeamWhereInput = {
   stripePayoutsEnabled?: Prisma.BoolFilter<"Team"> | boolean
   stripeOnboardingUrl?: Prisma.StringNullableFilter<"Team"> | string | null
   scoreSheets?: Prisma.GameScoreSheetListRelationFilter
+  lineups?: Prisma.GameLineupListRelationFilter
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   league?: Prisma.XOR<Prisma.LeagueNullableScalarRelationFilter, Prisma.LeagueWhereInput> | null
   members?: Prisma.TeamMemberListRelationFilter
@@ -246,6 +247,7 @@ export type TeamOrderByWithRelationInput = {
   stripePayoutsEnabled?: Prisma.SortOrder
   stripeOnboardingUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   scoreSheets?: Prisma.GameScoreSheetOrderByRelationAggregateInput
+  lineups?: Prisma.GameLineupOrderByRelationAggregateInput
   createdBy?: Prisma.UserOrderByWithRelationInput
   league?: Prisma.LeagueOrderByWithRelationInput
   members?: Prisma.TeamMemberOrderByRelationAggregateInput
@@ -272,6 +274,7 @@ export type TeamWhereUniqueInput = Prisma.AtLeast<{
   stripePayoutsEnabled?: Prisma.BoolFilter<"Team"> | boolean
   stripeOnboardingUrl?: Prisma.StringNullableFilter<"Team"> | string | null
   scoreSheets?: Prisma.GameScoreSheetListRelationFilter
+  lineups?: Prisma.GameLineupListRelationFilter
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   league?: Prisma.XOR<Prisma.LeagueNullableScalarRelationFilter, Prisma.LeagueWhereInput> | null
   members?: Prisma.TeamMemberListRelationFilter
@@ -325,6 +328,7 @@ export type TeamCreateInput = {
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
   scoreSheets?: Prisma.GameScoreSheetCreateNestedManyWithoutTeamInput
+  lineups?: Prisma.GameLineupCreateNestedManyWithoutTeamInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedTeamsInput
   league?: Prisma.LeagueCreateNestedOneWithoutTeamsInput
   members?: Prisma.TeamMemberCreateNestedManyWithoutTeamInput
@@ -348,6 +352,7 @@ export type TeamUncheckedCreateInput = {
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
   scoreSheets?: Prisma.GameScoreSheetUncheckedCreateNestedManyWithoutTeamInput
+  lineups?: Prisma.GameLineupUncheckedCreateNestedManyWithoutTeamInput
   members?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutTeamInput
   games?: Prisma.TeamGameUncheckedCreateNestedManyWithoutTeamInput
   opponentGames?: Prisma.TeamGameUncheckedCreateNestedManyWithoutOpponentTeamInput
@@ -367,6 +372,7 @@ export type TeamUpdateInput = {
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scoreSheets?: Prisma.GameScoreSheetUpdateManyWithoutTeamNestedInput
+  lineups?: Prisma.GameLineupUpdateManyWithoutTeamNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedTeamsNestedInput
   league?: Prisma.LeagueUpdateOneWithoutTeamsNestedInput
   members?: Prisma.TeamMemberUpdateManyWithoutTeamNestedInput
@@ -390,6 +396,7 @@ export type TeamUncheckedUpdateInput = {
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scoreSheets?: Prisma.GameScoreSheetUncheckedUpdateManyWithoutTeamNestedInput
+  lineups?: Prisma.GameLineupUncheckedUpdateManyWithoutTeamNestedInput
   members?: Prisma.TeamMemberUncheckedUpdateManyWithoutTeamNestedInput
   games?: Prisma.TeamGameUncheckedUpdateManyWithoutTeamNestedInput
   opponentGames?: Prisma.TeamGameUncheckedUpdateManyWithoutOpponentTeamNestedInput
@@ -679,6 +686,20 @@ export type TeamUpdateOneWithoutOpponentGamesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TeamUpdateToOneWithWhereWithoutOpponentGamesInput, Prisma.TeamUpdateWithoutOpponentGamesInput>, Prisma.TeamUncheckedUpdateWithoutOpponentGamesInput>
 }
 
+export type TeamCreateNestedOneWithoutLineupsInput = {
+  create?: Prisma.XOR<Prisma.TeamCreateWithoutLineupsInput, Prisma.TeamUncheckedCreateWithoutLineupsInput>
+  connectOrCreate?: Prisma.TeamCreateOrConnectWithoutLineupsInput
+  connect?: Prisma.TeamWhereUniqueInput
+}
+
+export type TeamUpdateOneRequiredWithoutLineupsNestedInput = {
+  create?: Prisma.XOR<Prisma.TeamCreateWithoutLineupsInput, Prisma.TeamUncheckedCreateWithoutLineupsInput>
+  connectOrCreate?: Prisma.TeamCreateOrConnectWithoutLineupsInput
+  upsert?: Prisma.TeamUpsertWithoutLineupsInput
+  connect?: Prisma.TeamWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TeamUpdateToOneWithWhereWithoutLineupsInput, Prisma.TeamUpdateWithoutLineupsInput>, Prisma.TeamUncheckedUpdateWithoutLineupsInput>
+}
+
 export type TeamCreateNestedOneWithoutScoreSheetsInput = {
   create?: Prisma.XOR<Prisma.TeamCreateWithoutScoreSheetsInput, Prisma.TeamUncheckedCreateWithoutScoreSheetsInput>
   connectOrCreate?: Prisma.TeamCreateOrConnectWithoutScoreSheetsInput
@@ -703,6 +724,7 @@ export type TeamCreateWithoutCreatedByInput = {
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
   scoreSheets?: Prisma.GameScoreSheetCreateNestedManyWithoutTeamInput
+  lineups?: Prisma.GameLineupCreateNestedManyWithoutTeamInput
   league?: Prisma.LeagueCreateNestedOneWithoutTeamsInput
   members?: Prisma.TeamMemberCreateNestedManyWithoutTeamInput
   games?: Prisma.TeamGameCreateNestedManyWithoutTeamInput
@@ -724,6 +746,7 @@ export type TeamUncheckedCreateWithoutCreatedByInput = {
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
   scoreSheets?: Prisma.GameScoreSheetUncheckedCreateNestedManyWithoutTeamInput
+  lineups?: Prisma.GameLineupUncheckedCreateNestedManyWithoutTeamInput
   members?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutTeamInput
   games?: Prisma.TeamGameUncheckedCreateNestedManyWithoutTeamInput
   opponentGames?: Prisma.TeamGameUncheckedCreateNestedManyWithoutOpponentTeamInput
@@ -785,6 +808,7 @@ export type TeamCreateWithoutLeagueInput = {
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
   scoreSheets?: Prisma.GameScoreSheetCreateNestedManyWithoutTeamInput
+  lineups?: Prisma.GameLineupCreateNestedManyWithoutTeamInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedTeamsInput
   members?: Prisma.TeamMemberCreateNestedManyWithoutTeamInput
   games?: Prisma.TeamGameCreateNestedManyWithoutTeamInput
@@ -806,6 +830,7 @@ export type TeamUncheckedCreateWithoutLeagueInput = {
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
   scoreSheets?: Prisma.GameScoreSheetUncheckedCreateNestedManyWithoutTeamInput
+  lineups?: Prisma.GameLineupUncheckedCreateNestedManyWithoutTeamInput
   members?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutTeamInput
   games?: Prisma.TeamGameUncheckedCreateNestedManyWithoutTeamInput
   opponentGames?: Prisma.TeamGameUncheckedCreateNestedManyWithoutOpponentTeamInput
@@ -851,6 +876,7 @@ export type TeamCreateWithoutMessagesInput = {
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
   scoreSheets?: Prisma.GameScoreSheetCreateNestedManyWithoutTeamInput
+  lineups?: Prisma.GameLineupCreateNestedManyWithoutTeamInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedTeamsInput
   league?: Prisma.LeagueCreateNestedOneWithoutTeamsInput
   members?: Prisma.TeamMemberCreateNestedManyWithoutTeamInput
@@ -873,6 +899,7 @@ export type TeamUncheckedCreateWithoutMessagesInput = {
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
   scoreSheets?: Prisma.GameScoreSheetUncheckedCreateNestedManyWithoutTeamInput
+  lineups?: Prisma.GameLineupUncheckedCreateNestedManyWithoutTeamInput
   members?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutTeamInput
   games?: Prisma.TeamGameUncheckedCreateNestedManyWithoutTeamInput
   opponentGames?: Prisma.TeamGameUncheckedCreateNestedManyWithoutOpponentTeamInput
@@ -907,6 +934,7 @@ export type TeamUpdateWithoutMessagesInput = {
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scoreSheets?: Prisma.GameScoreSheetUpdateManyWithoutTeamNestedInput
+  lineups?: Prisma.GameLineupUpdateManyWithoutTeamNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedTeamsNestedInput
   league?: Prisma.LeagueUpdateOneWithoutTeamsNestedInput
   members?: Prisma.TeamMemberUpdateManyWithoutTeamNestedInput
@@ -929,6 +957,7 @@ export type TeamUncheckedUpdateWithoutMessagesInput = {
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scoreSheets?: Prisma.GameScoreSheetUncheckedUpdateManyWithoutTeamNestedInput
+  lineups?: Prisma.GameLineupUncheckedUpdateManyWithoutTeamNestedInput
   members?: Prisma.TeamMemberUncheckedUpdateManyWithoutTeamNestedInput
   games?: Prisma.TeamGameUncheckedUpdateManyWithoutTeamNestedInput
   opponentGames?: Prisma.TeamGameUncheckedUpdateManyWithoutOpponentTeamNestedInput
@@ -947,6 +976,7 @@ export type TeamCreateWithoutMembersInput = {
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
   scoreSheets?: Prisma.GameScoreSheetCreateNestedManyWithoutTeamInput
+  lineups?: Prisma.GameLineupCreateNestedManyWithoutTeamInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedTeamsInput
   league?: Prisma.LeagueCreateNestedOneWithoutTeamsInput
   games?: Prisma.TeamGameCreateNestedManyWithoutTeamInput
@@ -969,6 +999,7 @@ export type TeamUncheckedCreateWithoutMembersInput = {
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
   scoreSheets?: Prisma.GameScoreSheetUncheckedCreateNestedManyWithoutTeamInput
+  lineups?: Prisma.GameLineupUncheckedCreateNestedManyWithoutTeamInput
   games?: Prisma.TeamGameUncheckedCreateNestedManyWithoutTeamInput
   opponentGames?: Prisma.TeamGameUncheckedCreateNestedManyWithoutOpponentTeamInput
   playerStats?: Prisma.PlayerStatUncheckedCreateNestedManyWithoutTeamInput
@@ -1003,6 +1034,7 @@ export type TeamUpdateWithoutMembersInput = {
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scoreSheets?: Prisma.GameScoreSheetUpdateManyWithoutTeamNestedInput
+  lineups?: Prisma.GameLineupUpdateManyWithoutTeamNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedTeamsNestedInput
   league?: Prisma.LeagueUpdateOneWithoutTeamsNestedInput
   games?: Prisma.TeamGameUpdateManyWithoutTeamNestedInput
@@ -1025,6 +1057,7 @@ export type TeamUncheckedUpdateWithoutMembersInput = {
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scoreSheets?: Prisma.GameScoreSheetUncheckedUpdateManyWithoutTeamNestedInput
+  lineups?: Prisma.GameLineupUncheckedUpdateManyWithoutTeamNestedInput
   games?: Prisma.TeamGameUncheckedUpdateManyWithoutTeamNestedInput
   opponentGames?: Prisma.TeamGameUncheckedUpdateManyWithoutOpponentTeamNestedInput
   playerStats?: Prisma.PlayerStatUncheckedUpdateManyWithoutTeamNestedInput
@@ -1043,6 +1076,7 @@ export type TeamCreateWithoutPlayerStatsInput = {
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
   scoreSheets?: Prisma.GameScoreSheetCreateNestedManyWithoutTeamInput
+  lineups?: Prisma.GameLineupCreateNestedManyWithoutTeamInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedTeamsInput
   league?: Prisma.LeagueCreateNestedOneWithoutTeamsInput
   members?: Prisma.TeamMemberCreateNestedManyWithoutTeamInput
@@ -1065,6 +1099,7 @@ export type TeamUncheckedCreateWithoutPlayerStatsInput = {
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
   scoreSheets?: Prisma.GameScoreSheetUncheckedCreateNestedManyWithoutTeamInput
+  lineups?: Prisma.GameLineupUncheckedCreateNestedManyWithoutTeamInput
   members?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutTeamInput
   games?: Prisma.TeamGameUncheckedCreateNestedManyWithoutTeamInput
   opponentGames?: Prisma.TeamGameUncheckedCreateNestedManyWithoutOpponentTeamInput
@@ -1099,6 +1134,7 @@ export type TeamUpdateWithoutPlayerStatsInput = {
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scoreSheets?: Prisma.GameScoreSheetUpdateManyWithoutTeamNestedInput
+  lineups?: Prisma.GameLineupUpdateManyWithoutTeamNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedTeamsNestedInput
   league?: Prisma.LeagueUpdateOneWithoutTeamsNestedInput
   members?: Prisma.TeamMemberUpdateManyWithoutTeamNestedInput
@@ -1121,6 +1157,7 @@ export type TeamUncheckedUpdateWithoutPlayerStatsInput = {
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scoreSheets?: Prisma.GameScoreSheetUncheckedUpdateManyWithoutTeamNestedInput
+  lineups?: Prisma.GameLineupUncheckedUpdateManyWithoutTeamNestedInput
   members?: Prisma.TeamMemberUncheckedUpdateManyWithoutTeamNestedInput
   games?: Prisma.TeamGameUncheckedUpdateManyWithoutTeamNestedInput
   opponentGames?: Prisma.TeamGameUncheckedUpdateManyWithoutOpponentTeamNestedInput
@@ -1139,6 +1176,7 @@ export type TeamCreateWithoutMemberFeesInput = {
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
   scoreSheets?: Prisma.GameScoreSheetCreateNestedManyWithoutTeamInput
+  lineups?: Prisma.GameLineupCreateNestedManyWithoutTeamInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedTeamsInput
   league?: Prisma.LeagueCreateNestedOneWithoutTeamsInput
   members?: Prisma.TeamMemberCreateNestedManyWithoutTeamInput
@@ -1161,6 +1199,7 @@ export type TeamUncheckedCreateWithoutMemberFeesInput = {
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
   scoreSheets?: Prisma.GameScoreSheetUncheckedCreateNestedManyWithoutTeamInput
+  lineups?: Prisma.GameLineupUncheckedCreateNestedManyWithoutTeamInput
   members?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutTeamInput
   games?: Prisma.TeamGameUncheckedCreateNestedManyWithoutTeamInput
   opponentGames?: Prisma.TeamGameUncheckedCreateNestedManyWithoutOpponentTeamInput
@@ -1195,6 +1234,7 @@ export type TeamUpdateWithoutMemberFeesInput = {
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scoreSheets?: Prisma.GameScoreSheetUpdateManyWithoutTeamNestedInput
+  lineups?: Prisma.GameLineupUpdateManyWithoutTeamNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedTeamsNestedInput
   league?: Prisma.LeagueUpdateOneWithoutTeamsNestedInput
   members?: Prisma.TeamMemberUpdateManyWithoutTeamNestedInput
@@ -1217,6 +1257,7 @@ export type TeamUncheckedUpdateWithoutMemberFeesInput = {
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scoreSheets?: Prisma.GameScoreSheetUncheckedUpdateManyWithoutTeamNestedInput
+  lineups?: Prisma.GameLineupUncheckedUpdateManyWithoutTeamNestedInput
   members?: Prisma.TeamMemberUncheckedUpdateManyWithoutTeamNestedInput
   games?: Prisma.TeamGameUncheckedUpdateManyWithoutTeamNestedInput
   opponentGames?: Prisma.TeamGameUncheckedUpdateManyWithoutOpponentTeamNestedInput
@@ -1235,6 +1276,7 @@ export type TeamCreateWithoutPaymentsInput = {
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
   scoreSheets?: Prisma.GameScoreSheetCreateNestedManyWithoutTeamInput
+  lineups?: Prisma.GameLineupCreateNestedManyWithoutTeamInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedTeamsInput
   league?: Prisma.LeagueCreateNestedOneWithoutTeamsInput
   members?: Prisma.TeamMemberCreateNestedManyWithoutTeamInput
@@ -1257,6 +1299,7 @@ export type TeamUncheckedCreateWithoutPaymentsInput = {
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
   scoreSheets?: Prisma.GameScoreSheetUncheckedCreateNestedManyWithoutTeamInput
+  lineups?: Prisma.GameLineupUncheckedCreateNestedManyWithoutTeamInput
   members?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutTeamInput
   games?: Prisma.TeamGameUncheckedCreateNestedManyWithoutTeamInput
   opponentGames?: Prisma.TeamGameUncheckedCreateNestedManyWithoutOpponentTeamInput
@@ -1291,6 +1334,7 @@ export type TeamUpdateWithoutPaymentsInput = {
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scoreSheets?: Prisma.GameScoreSheetUpdateManyWithoutTeamNestedInput
+  lineups?: Prisma.GameLineupUpdateManyWithoutTeamNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedTeamsNestedInput
   league?: Prisma.LeagueUpdateOneWithoutTeamsNestedInput
   members?: Prisma.TeamMemberUpdateManyWithoutTeamNestedInput
@@ -1313,6 +1357,7 @@ export type TeamUncheckedUpdateWithoutPaymentsInput = {
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scoreSheets?: Prisma.GameScoreSheetUncheckedUpdateManyWithoutTeamNestedInput
+  lineups?: Prisma.GameLineupUncheckedUpdateManyWithoutTeamNestedInput
   members?: Prisma.TeamMemberUncheckedUpdateManyWithoutTeamNestedInput
   games?: Prisma.TeamGameUncheckedUpdateManyWithoutTeamNestedInput
   opponentGames?: Prisma.TeamGameUncheckedUpdateManyWithoutOpponentTeamNestedInput
@@ -1331,6 +1376,7 @@ export type TeamCreateWithoutGamesInput = {
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
   scoreSheets?: Prisma.GameScoreSheetCreateNestedManyWithoutTeamInput
+  lineups?: Prisma.GameLineupCreateNestedManyWithoutTeamInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedTeamsInput
   league?: Prisma.LeagueCreateNestedOneWithoutTeamsInput
   members?: Prisma.TeamMemberCreateNestedManyWithoutTeamInput
@@ -1353,6 +1399,7 @@ export type TeamUncheckedCreateWithoutGamesInput = {
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
   scoreSheets?: Prisma.GameScoreSheetUncheckedCreateNestedManyWithoutTeamInput
+  lineups?: Prisma.GameLineupUncheckedCreateNestedManyWithoutTeamInput
   members?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutTeamInput
   opponentGames?: Prisma.TeamGameUncheckedCreateNestedManyWithoutOpponentTeamInput
   playerStats?: Prisma.PlayerStatUncheckedCreateNestedManyWithoutTeamInput
@@ -1376,6 +1423,7 @@ export type TeamCreateWithoutOpponentGamesInput = {
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
   scoreSheets?: Prisma.GameScoreSheetCreateNestedManyWithoutTeamInput
+  lineups?: Prisma.GameLineupCreateNestedManyWithoutTeamInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedTeamsInput
   league?: Prisma.LeagueCreateNestedOneWithoutTeamsInput
   members?: Prisma.TeamMemberCreateNestedManyWithoutTeamInput
@@ -1398,6 +1446,7 @@ export type TeamUncheckedCreateWithoutOpponentGamesInput = {
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
   scoreSheets?: Prisma.GameScoreSheetUncheckedCreateNestedManyWithoutTeamInput
+  lineups?: Prisma.GameLineupUncheckedCreateNestedManyWithoutTeamInput
   members?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutTeamInput
   games?: Prisma.TeamGameUncheckedCreateNestedManyWithoutTeamInput
   playerStats?: Prisma.PlayerStatUncheckedCreateNestedManyWithoutTeamInput
@@ -1432,6 +1481,7 @@ export type TeamUpdateWithoutGamesInput = {
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scoreSheets?: Prisma.GameScoreSheetUpdateManyWithoutTeamNestedInput
+  lineups?: Prisma.GameLineupUpdateManyWithoutTeamNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedTeamsNestedInput
   league?: Prisma.LeagueUpdateOneWithoutTeamsNestedInput
   members?: Prisma.TeamMemberUpdateManyWithoutTeamNestedInput
@@ -1454,6 +1504,7 @@ export type TeamUncheckedUpdateWithoutGamesInput = {
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scoreSheets?: Prisma.GameScoreSheetUncheckedUpdateManyWithoutTeamNestedInput
+  lineups?: Prisma.GameLineupUncheckedUpdateManyWithoutTeamNestedInput
   members?: Prisma.TeamMemberUncheckedUpdateManyWithoutTeamNestedInput
   opponentGames?: Prisma.TeamGameUncheckedUpdateManyWithoutOpponentTeamNestedInput
   playerStats?: Prisma.PlayerStatUncheckedUpdateManyWithoutTeamNestedInput
@@ -1483,6 +1534,7 @@ export type TeamUpdateWithoutOpponentGamesInput = {
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scoreSheets?: Prisma.GameScoreSheetUpdateManyWithoutTeamNestedInput
+  lineups?: Prisma.GameLineupUpdateManyWithoutTeamNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedTeamsNestedInput
   league?: Prisma.LeagueUpdateOneWithoutTeamsNestedInput
   members?: Prisma.TeamMemberUpdateManyWithoutTeamNestedInput
@@ -1505,8 +1557,109 @@ export type TeamUncheckedUpdateWithoutOpponentGamesInput = {
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scoreSheets?: Prisma.GameScoreSheetUncheckedUpdateManyWithoutTeamNestedInput
+  lineups?: Prisma.GameLineupUncheckedUpdateManyWithoutTeamNestedInput
   members?: Prisma.TeamMemberUncheckedUpdateManyWithoutTeamNestedInput
   games?: Prisma.TeamGameUncheckedUpdateManyWithoutTeamNestedInput
+  playerStats?: Prisma.PlayerStatUncheckedUpdateManyWithoutTeamNestedInput
+  memberFees?: Prisma.MemberFeeUncheckedUpdateManyWithoutTeamNestedInput
+  messages?: Prisma.TeamMessageUncheckedUpdateManyWithoutTeamNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTeamNestedInput
+}
+
+export type TeamCreateWithoutLineupsInput = {
+  id?: string
+  name: string
+  joinCode?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeAccountId?: string | null
+  stripePayoutsEnabled?: boolean
+  stripeOnboardingUrl?: string | null
+  scoreSheets?: Prisma.GameScoreSheetCreateNestedManyWithoutTeamInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedTeamsInput
+  league?: Prisma.LeagueCreateNestedOneWithoutTeamsInput
+  members?: Prisma.TeamMemberCreateNestedManyWithoutTeamInput
+  games?: Prisma.TeamGameCreateNestedManyWithoutTeamInput
+  opponentGames?: Prisma.TeamGameCreateNestedManyWithoutOpponentTeamInput
+  playerStats?: Prisma.PlayerStatCreateNestedManyWithoutTeamInput
+  memberFees?: Prisma.MemberFeeCreateNestedManyWithoutTeamInput
+  messages?: Prisma.TeamMessageCreateNestedManyWithoutTeamInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTeamInput
+}
+
+export type TeamUncheckedCreateWithoutLineupsInput = {
+  id?: string
+  name: string
+  createdById?: string | null
+  leagueId?: string | null
+  joinCode?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeAccountId?: string | null
+  stripePayoutsEnabled?: boolean
+  stripeOnboardingUrl?: string | null
+  scoreSheets?: Prisma.GameScoreSheetUncheckedCreateNestedManyWithoutTeamInput
+  members?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutTeamInput
+  games?: Prisma.TeamGameUncheckedCreateNestedManyWithoutTeamInput
+  opponentGames?: Prisma.TeamGameUncheckedCreateNestedManyWithoutOpponentTeamInput
+  playerStats?: Prisma.PlayerStatUncheckedCreateNestedManyWithoutTeamInput
+  memberFees?: Prisma.MemberFeeUncheckedCreateNestedManyWithoutTeamInput
+  messages?: Prisma.TeamMessageUncheckedCreateNestedManyWithoutTeamInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTeamInput
+}
+
+export type TeamCreateOrConnectWithoutLineupsInput = {
+  where: Prisma.TeamWhereUniqueInput
+  create: Prisma.XOR<Prisma.TeamCreateWithoutLineupsInput, Prisma.TeamUncheckedCreateWithoutLineupsInput>
+}
+
+export type TeamUpsertWithoutLineupsInput = {
+  update: Prisma.XOR<Prisma.TeamUpdateWithoutLineupsInput, Prisma.TeamUncheckedUpdateWithoutLineupsInput>
+  create: Prisma.XOR<Prisma.TeamCreateWithoutLineupsInput, Prisma.TeamUncheckedCreateWithoutLineupsInput>
+  where?: Prisma.TeamWhereInput
+}
+
+export type TeamUpdateToOneWithWhereWithoutLineupsInput = {
+  where?: Prisma.TeamWhereInput
+  data: Prisma.XOR<Prisma.TeamUpdateWithoutLineupsInput, Prisma.TeamUncheckedUpdateWithoutLineupsInput>
+}
+
+export type TeamUpdateWithoutLineupsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  joinCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scoreSheets?: Prisma.GameScoreSheetUpdateManyWithoutTeamNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedTeamsNestedInput
+  league?: Prisma.LeagueUpdateOneWithoutTeamsNestedInput
+  members?: Prisma.TeamMemberUpdateManyWithoutTeamNestedInput
+  games?: Prisma.TeamGameUpdateManyWithoutTeamNestedInput
+  opponentGames?: Prisma.TeamGameUpdateManyWithoutOpponentTeamNestedInput
+  playerStats?: Prisma.PlayerStatUpdateManyWithoutTeamNestedInput
+  memberFees?: Prisma.MemberFeeUpdateManyWithoutTeamNestedInput
+  messages?: Prisma.TeamMessageUpdateManyWithoutTeamNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTeamNestedInput
+}
+
+export type TeamUncheckedUpdateWithoutLineupsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leagueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scoreSheets?: Prisma.GameScoreSheetUncheckedUpdateManyWithoutTeamNestedInput
+  members?: Prisma.TeamMemberUncheckedUpdateManyWithoutTeamNestedInput
+  games?: Prisma.TeamGameUncheckedUpdateManyWithoutTeamNestedInput
+  opponentGames?: Prisma.TeamGameUncheckedUpdateManyWithoutOpponentTeamNestedInput
   playerStats?: Prisma.PlayerStatUncheckedUpdateManyWithoutTeamNestedInput
   memberFees?: Prisma.MemberFeeUncheckedUpdateManyWithoutTeamNestedInput
   messages?: Prisma.TeamMessageUncheckedUpdateManyWithoutTeamNestedInput
@@ -1522,6 +1675,7 @@ export type TeamCreateWithoutScoreSheetsInput = {
   stripeAccountId?: string | null
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
+  lineups?: Prisma.GameLineupCreateNestedManyWithoutTeamInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedTeamsInput
   league?: Prisma.LeagueCreateNestedOneWithoutTeamsInput
   members?: Prisma.TeamMemberCreateNestedManyWithoutTeamInput
@@ -1544,6 +1698,7 @@ export type TeamUncheckedCreateWithoutScoreSheetsInput = {
   stripeAccountId?: string | null
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: string | null
+  lineups?: Prisma.GameLineupUncheckedCreateNestedManyWithoutTeamInput
   members?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutTeamInput
   games?: Prisma.TeamGameUncheckedCreateNestedManyWithoutTeamInput
   opponentGames?: Prisma.TeamGameUncheckedCreateNestedManyWithoutOpponentTeamInput
@@ -1578,6 +1733,7 @@ export type TeamUpdateWithoutScoreSheetsInput = {
   stripeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lineups?: Prisma.GameLineupUpdateManyWithoutTeamNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedTeamsNestedInput
   league?: Prisma.LeagueUpdateOneWithoutTeamsNestedInput
   members?: Prisma.TeamMemberUpdateManyWithoutTeamNestedInput
@@ -1600,6 +1756,7 @@ export type TeamUncheckedUpdateWithoutScoreSheetsInput = {
   stripeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lineups?: Prisma.GameLineupUncheckedUpdateManyWithoutTeamNestedInput
   members?: Prisma.TeamMemberUncheckedUpdateManyWithoutTeamNestedInput
   games?: Prisma.TeamGameUncheckedUpdateManyWithoutTeamNestedInput
   opponentGames?: Prisma.TeamGameUncheckedUpdateManyWithoutOpponentTeamNestedInput
@@ -1631,6 +1788,7 @@ export type TeamUpdateWithoutCreatedByInput = {
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scoreSheets?: Prisma.GameScoreSheetUpdateManyWithoutTeamNestedInput
+  lineups?: Prisma.GameLineupUpdateManyWithoutTeamNestedInput
   league?: Prisma.LeagueUpdateOneWithoutTeamsNestedInput
   members?: Prisma.TeamMemberUpdateManyWithoutTeamNestedInput
   games?: Prisma.TeamGameUpdateManyWithoutTeamNestedInput
@@ -1652,6 +1810,7 @@ export type TeamUncheckedUpdateWithoutCreatedByInput = {
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scoreSheets?: Prisma.GameScoreSheetUncheckedUpdateManyWithoutTeamNestedInput
+  lineups?: Prisma.GameLineupUncheckedUpdateManyWithoutTeamNestedInput
   members?: Prisma.TeamMemberUncheckedUpdateManyWithoutTeamNestedInput
   games?: Prisma.TeamGameUncheckedUpdateManyWithoutTeamNestedInput
   opponentGames?: Prisma.TeamGameUncheckedUpdateManyWithoutOpponentTeamNestedInput
@@ -1695,6 +1854,7 @@ export type TeamUpdateWithoutLeagueInput = {
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scoreSheets?: Prisma.GameScoreSheetUpdateManyWithoutTeamNestedInput
+  lineups?: Prisma.GameLineupUpdateManyWithoutTeamNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedTeamsNestedInput
   members?: Prisma.TeamMemberUpdateManyWithoutTeamNestedInput
   games?: Prisma.TeamGameUpdateManyWithoutTeamNestedInput
@@ -1716,6 +1876,7 @@ export type TeamUncheckedUpdateWithoutLeagueInput = {
   stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   stripeOnboardingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scoreSheets?: Prisma.GameScoreSheetUncheckedUpdateManyWithoutTeamNestedInput
+  lineups?: Prisma.GameLineupUncheckedUpdateManyWithoutTeamNestedInput
   members?: Prisma.TeamMemberUncheckedUpdateManyWithoutTeamNestedInput
   games?: Prisma.TeamGameUncheckedUpdateManyWithoutTeamNestedInput
   opponentGames?: Prisma.TeamGameUncheckedUpdateManyWithoutOpponentTeamNestedInput
@@ -1744,6 +1905,7 @@ export type TeamUncheckedUpdateManyWithoutLeagueInput = {
 
 export type TeamCountOutputType = {
   scoreSheets: number
+  lineups: number
   members: number
   games: number
   opponentGames: number
@@ -1755,6 +1917,7 @@ export type TeamCountOutputType = {
 
 export type TeamCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   scoreSheets?: boolean | TeamCountOutputTypeCountScoreSheetsArgs
+  lineups?: boolean | TeamCountOutputTypeCountLineupsArgs
   members?: boolean | TeamCountOutputTypeCountMembersArgs
   games?: boolean | TeamCountOutputTypeCountGamesArgs
   opponentGames?: boolean | TeamCountOutputTypeCountOpponentGamesArgs
@@ -1779,6 +1942,13 @@ export type TeamCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
  */
 export type TeamCountOutputTypeCountScoreSheetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.GameScoreSheetWhereInput
+}
+
+/**
+ * TeamCountOutputType without action
+ */
+export type TeamCountOutputTypeCountLineupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GameLineupWhereInput
 }
 
 /**
@@ -1843,6 +2013,7 @@ export type TeamSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   stripePayoutsEnabled?: boolean
   stripeOnboardingUrl?: boolean
   scoreSheets?: boolean | Prisma.Team$scoreSheetsArgs<ExtArgs>
+  lineups?: boolean | Prisma.Team$lineupsArgs<ExtArgs>
   createdBy?: boolean | Prisma.Team$createdByArgs<ExtArgs>
   league?: boolean | Prisma.Team$leagueArgs<ExtArgs>
   members?: boolean | Prisma.Team$membersArgs<ExtArgs>
@@ -1901,6 +2072,7 @@ export type TeamSelectScalar = {
 export type TeamOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "createdById" | "leagueId" | "joinCode" | "createdAt" | "updatedAt" | "stripeAccountId" | "stripePayoutsEnabled" | "stripeOnboardingUrl", ExtArgs["result"]["team"]>
 export type TeamInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   scoreSheets?: boolean | Prisma.Team$scoreSheetsArgs<ExtArgs>
+  lineups?: boolean | Prisma.Team$lineupsArgs<ExtArgs>
   createdBy?: boolean | Prisma.Team$createdByArgs<ExtArgs>
   league?: boolean | Prisma.Team$leagueArgs<ExtArgs>
   members?: boolean | Prisma.Team$membersArgs<ExtArgs>
@@ -1925,6 +2097,7 @@ export type $TeamPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "Team"
   objects: {
     scoreSheets: Prisma.$GameScoreSheetPayload<ExtArgs>[]
+    lineups: Prisma.$GameLineupPayload<ExtArgs>[]
     createdBy: Prisma.$UserPayload<ExtArgs> | null
     league: Prisma.$LeaguePayload<ExtArgs> | null
     members: Prisma.$TeamMemberPayload<ExtArgs>[]
@@ -2341,6 +2514,7 @@ readonly fields: TeamFieldRefs;
 export interface Prisma__TeamClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   scoreSheets<T extends Prisma.Team$scoreSheetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Team$scoreSheetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GameScoreSheetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  lineups<T extends Prisma.Team$lineupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Team$lineupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GameLineupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdBy<T extends Prisma.Team$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Team$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   league<T extends Prisma.Team$leagueArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Team$leagueArgs<ExtArgs>>): Prisma.Prisma__LeagueClient<runtime.Types.Result.GetResult<Prisma.$LeaguePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   members<T extends Prisma.Team$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Team$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2811,6 +2985,30 @@ export type Team$scoreSheetsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.GameScoreSheetScalarFieldEnum | Prisma.GameScoreSheetScalarFieldEnum[]
+}
+
+/**
+ * Team.lineups
+ */
+export type Team$lineupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GameLineup
+   */
+  select?: Prisma.GameLineupSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GameLineup
+   */
+  omit?: Prisma.GameLineupOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GameLineupInclude<ExtArgs> | null
+  where?: Prisma.GameLineupWhereInput
+  orderBy?: Prisma.GameLineupOrderByWithRelationInput | Prisma.GameLineupOrderByWithRelationInput[]
+  cursor?: Prisma.GameLineupWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GameLineupScalarFieldEnum | Prisma.GameLineupScalarFieldEnum[]
 }
 
 /**

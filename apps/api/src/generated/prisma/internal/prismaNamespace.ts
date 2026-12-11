@@ -415,6 +415,8 @@ export const ModelName = {
   TeamGame: 'TeamGame',
   TeamGameInvite: 'TeamGameInvite',
   TeamGameAvailability: 'TeamGameAvailability',
+  GameLineup: 'GameLineup',
+  GameLineupPlayer: 'GameLineupPlayer',
   Notification: 'Notification',
   Booking: 'Booking',
   GameScoreSheet: 'GameScoreSheet',
@@ -466,7 +468,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "request" | "requestResponse" | "playerOffer" | "user" | "league" | "leagueAnnouncement" | "leagueSuspension" | "leagueArena" | "leagueMember" | "team" | "teamMessage" | "teamMember" | "playerStat" | "memberFee" | "payment" | "teamGame" | "teamGameInvite" | "teamGameAvailability" | "notification" | "booking" | "gameScoreSheet" | "gameScoreSheetPlayer" | "helpArticle" | "tournament" | "tournamentMediaAsset" | "tournamentApiKey" | "tournamentWebhook" | "tournamentSlugAlias" | "tournamentCoOrganizer" | "tournamentAuditLogEntry" | "tournamentAnnouncement" | "tournamentVenue" | "tournamentReferee" | "tournamentGameReferee" | "tournamentVolunteerShift" | "tournamentVolunteerSignup" | "tournamentInfoListing" | "tournamentLostFoundItem" | "tournamentGame" | "tournamentRegistration" | "tournamentTeam" | "tournamentBracket" | "tournamentBracketMatch" | "tournamentTeamPlayer" | "tournamentGamePlayerStat" | "tournamentPayment" | "tournamentSponsor" | "tournamentAuction" | "tournamentAuctionItem" | "tournamentAuctionBidder" | "tournamentAuctionBid" | "tournamentAuctionPayment" | "tournamentTeamFollow" | "tournamentGameReminder"
+    modelProps: "request" | "requestResponse" | "playerOffer" | "user" | "league" | "leagueAnnouncement" | "leagueSuspension" | "leagueArena" | "leagueMember" | "team" | "teamMessage" | "teamMember" | "playerStat" | "memberFee" | "payment" | "teamGame" | "teamGameInvite" | "teamGameAvailability" | "gameLineup" | "gameLineupPlayer" | "notification" | "booking" | "gameScoreSheet" | "gameScoreSheetPlayer" | "helpArticle" | "tournament" | "tournamentMediaAsset" | "tournamentApiKey" | "tournamentWebhook" | "tournamentSlugAlias" | "tournamentCoOrganizer" | "tournamentAuditLogEntry" | "tournamentAnnouncement" | "tournamentVenue" | "tournamentReferee" | "tournamentGameReferee" | "tournamentVolunteerShift" | "tournamentVolunteerSignup" | "tournamentInfoListing" | "tournamentLostFoundItem" | "tournamentGame" | "tournamentRegistration" | "tournamentTeam" | "tournamentBracket" | "tournamentBracketMatch" | "tournamentTeamPlayer" | "tournamentGamePlayerStat" | "tournamentPayment" | "tournamentSponsor" | "tournamentAuction" | "tournamentAuctionItem" | "tournamentAuctionBidder" | "tournamentAuctionBid" | "tournamentAuctionPayment" | "tournamentTeamFollow" | "tournamentGameReminder"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1799,6 +1801,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.TeamGameAvailabilityCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.TeamGameAvailabilityCountAggregateOutputType> | number
+        }
+      }
+    }
+    GameLineup: {
+      payload: Prisma.$GameLineupPayload<ExtArgs>
+      fields: Prisma.GameLineupFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GameLineupFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GameLineupFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPayload>
+        }
+        findFirst: {
+          args: Prisma.GameLineupFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GameLineupFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPayload>
+        }
+        findMany: {
+          args: Prisma.GameLineupFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPayload>[]
+        }
+        create: {
+          args: Prisma.GameLineupCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPayload>
+        }
+        createMany: {
+          args: Prisma.GameLineupCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GameLineupCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPayload>[]
+        }
+        delete: {
+          args: Prisma.GameLineupDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPayload>
+        }
+        update: {
+          args: Prisma.GameLineupUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPayload>
+        }
+        deleteMany: {
+          args: Prisma.GameLineupDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GameLineupUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GameLineupUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPayload>[]
+        }
+        upsert: {
+          args: Prisma.GameLineupUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPayload>
+        }
+        aggregate: {
+          args: Prisma.GameLineupAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGameLineup>
+        }
+        groupBy: {
+          args: Prisma.GameLineupGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GameLineupGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GameLineupCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GameLineupCountAggregateOutputType> | number
+        }
+      }
+    }
+    GameLineupPlayer: {
+      payload: Prisma.$GameLineupPlayerPayload<ExtArgs>
+      fields: Prisma.GameLineupPlayerFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GameLineupPlayerFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPlayerPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GameLineupPlayerFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPlayerPayload>
+        }
+        findFirst: {
+          args: Prisma.GameLineupPlayerFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPlayerPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GameLineupPlayerFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPlayerPayload>
+        }
+        findMany: {
+          args: Prisma.GameLineupPlayerFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPlayerPayload>[]
+        }
+        create: {
+          args: Prisma.GameLineupPlayerCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPlayerPayload>
+        }
+        createMany: {
+          args: Prisma.GameLineupPlayerCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GameLineupPlayerCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPlayerPayload>[]
+        }
+        delete: {
+          args: Prisma.GameLineupPlayerDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPlayerPayload>
+        }
+        update: {
+          args: Prisma.GameLineupPlayerUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPlayerPayload>
+        }
+        deleteMany: {
+          args: Prisma.GameLineupPlayerDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GameLineupPlayerUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GameLineupPlayerUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPlayerPayload>[]
+        }
+        upsert: {
+          args: Prisma.GameLineupPlayerUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameLineupPlayerPayload>
+        }
+        aggregate: {
+          args: Prisma.GameLineupPlayerAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGameLineupPlayer>
+        }
+        groupBy: {
+          args: Prisma.GameLineupPlayerGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GameLineupPlayerGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GameLineupPlayerCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GameLineupPlayerCountAggregateOutputType> | number
         }
       }
     }
@@ -4784,6 +4934,29 @@ export const TeamGameAvailabilityScalarFieldEnum = {
 export type TeamGameAvailabilityScalarFieldEnum = (typeof TeamGameAvailabilityScalarFieldEnum)[keyof typeof TeamGameAvailabilityScalarFieldEnum]
 
 
+export const GameLineupScalarFieldEnum = {
+  id: 'id',
+  gameId: 'gameId',
+  teamId: 'teamId',
+  confirmedAt: 'confirmedAt',
+  confirmedById: 'confirmedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GameLineupScalarFieldEnum = (typeof GameLineupScalarFieldEnum)[keyof typeof GameLineupScalarFieldEnum]
+
+
+export const GameLineupPlayerScalarFieldEnum = {
+  id: 'id',
+  lineupId: 'lineupId',
+  memberId: 'memberId',
+  createdAt: 'createdAt'
+} as const
+
+export type GameLineupPlayerScalarFieldEnum = (typeof GameLineupPlayerScalarFieldEnum)[keyof typeof GameLineupPlayerScalarFieldEnum]
+
+
 export const NotificationScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -5963,6 +6136,8 @@ export type GlobalOmitConfig = {
   teamGame?: Prisma.TeamGameOmit
   teamGameInvite?: Prisma.TeamGameInviteOmit
   teamGameAvailability?: Prisma.TeamGameAvailabilityOmit
+  gameLineup?: Prisma.GameLineupOmit
+  gameLineupPlayer?: Prisma.GameLineupPlayerOmit
   notification?: Prisma.NotificationOmit
   booking?: Prisma.BookingOmit
   gameScoreSheet?: Prisma.GameScoreSheetOmit

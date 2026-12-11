@@ -13,6 +13,7 @@ import {
   TeamMember,
 } from '@hockeyspare/contracts';
 import { Observable } from 'rxjs';
+import { LeagueImportReport } from '../../leagues/league-import/league-import-report';
 import { LeagueArenaDto } from '@hockeyspare/contracts';
 
 @Injectable({
@@ -114,5 +115,27 @@ export class LeaguesApiService {
       `/api/leagues/${leagueId}/teams/${teamId}/members/${memberId}/role`,
       { role },
     );
+  }
+
+  downloadImportTemplate(leagueId: string): Observable<Blob> {
+    return this.http.get(`/api/leagues/${leagueId}/import/template`, { responseType: 'blob' });
+  }
+
+  /** With `dryRun` the server only reports what it would do. */
+  importSpreadsheet(
+    leagueId: string,
+    file: File,
+    dryRun: boolean,
+    timeZone: string,
+    /** Language of the messages the server sends back. */
+    lang: 'en' | 'fr' = 'en',
+    sendInvites = false,
+  ): Observable<LeagueImportReport> {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    return this.http.post<LeagueImportReport>(`/api/leagues/${leagueId}/import`, formData, {
+      params: { dryRun: String(dryRun), timeZone, lang, sendInvites: String(sendInvites) },
+    });
   }
 }

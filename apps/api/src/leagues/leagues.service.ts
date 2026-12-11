@@ -1032,7 +1032,7 @@ export class LeaguesService {
     return { created, skipped };
   }
 
-  private async sendMemberInviteEmail(params: {
+  async sendMemberInviteEmail(params: {
     email: string;
     displayName: string;
     memberType: string;
@@ -1095,7 +1095,7 @@ export class LeaguesService {
     });
   }
 
-  private async assertUserIsLeagueManager(
+  async assertUserIsLeagueManager(
     userId: string,
     leagueId: string,
   ): Promise<void> {

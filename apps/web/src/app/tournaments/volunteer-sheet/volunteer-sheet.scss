@@ -1,0 +1,107 @@
+:host {
+    display: block;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    color: #111;
+  }
+
+  .sheet-header {
+    border-bottom: 3px solid #111;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .sheet-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  .day {
+    margin-bottom: 2rem;
+    break-inside: avoid;
+  }
+
+  .day-heading {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table.grid {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 0.9rem;
+  }
+
+  table.grid th,
+  table.grid td {
+    border: 1px solid #999;
+    padding: 0.4rem 0.5rem;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  table.grid th {
+    background: #eee;
+    font-weight: 700;
+  }
+
+  table.grid th.time,
+  table.grid td.time {
+    width: 7.5rem;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shift + .shift {
+    margin-top: 0.6rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed #bbb;
+  }
+
+  .role {
+    font-weight: 700;
+  }
+
+  .name {
+    line-height: 1.35;
+  }
+
+  .blank {
+    height: 1.4rem;
+    border-bottom: 1px solid #777;
+  }
+
+  .muted {
+    color: #666;
+  }
+
+  @media print {
+    :host {
+      max-width: none;
+      padding: 0;
+    }
+
+    .no-print {
+      display: none !important;
+    }
+
+    table.grid {
+      font-size: 0.8rem;
+    }
+
+    .table-wrap {
+      overflow: visible;
+    }
+
+    tr {
+      break-inside: avoid;
+    }
+  }

@@ -35,6 +35,7 @@ type SaveState = 'saving' | 'saved' | 'error';
   standalone: true,
   imports: [StatusBadgeComponent, StateMessageComponent, AlertComponent, CommonModule, RouterLink, TranslatePipe, LocalDatePipe],
   templateUrl: './tournament-scores.html',
+  styleUrl: './tournament-scores.scss',
 })
 export class TournamentScoresComponent implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);

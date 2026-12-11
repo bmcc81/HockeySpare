@@ -17,6 +17,7 @@ const CLOCK_TICK_MS = 1000;
   standalone: true,
   imports: [CommonModule, TranslatePipe, LocalDatePipe, QrCodeComponent],
   templateUrl: './tournament-scoreboard.html',
+  styleUrl: './tournament-scoreboard.scss',
 })
 export class TournamentScoreboardComponent implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);

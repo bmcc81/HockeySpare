@@ -1,0 +1,92 @@
+:host {
+    display: block;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    color: #111;
+  }
+
+  .no-print {
+    margin-bottom: 1.5rem;
+  }
+
+  .program-header {
+    text-align: center;
+    border-bottom: 3px solid #111;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .program-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+  }
+
+  .program-section {
+    margin-bottom: 2rem;
+    page-break-inside: avoid;
+  }
+
+  .program-section h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 0.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .day-heading {
+    font-weight: 700;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  table.program-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  table.program-table th,
+  table.program-table td {
+    text-align: left;
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid #ddd;
+    vertical-align: middle;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem 2rem;
+  }
+
+  .sponsor-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .sponsor-list img {
+    max-height: 50px;
+    max-width: 140px;
+  }
+
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+
+    :host {
+      padding: 0;
+    }
+
+    a {
+      color: #111;
+      text-decoration: none;
+    }
+  }

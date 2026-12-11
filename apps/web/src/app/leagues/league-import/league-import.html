@@ -1,0 +1,148 @@
+<h2>{{ 'Import from a spreadsheet' | t }}</h2>
+<p class="text-secondary small mb-2">
+  {{ 'Set up your arenas, teams, players and games in a spreadsheet, and add past results and player stats, then load them all at once instead of typing them in one by one.' | t }}
+</p>
+
+<ol class="small mb-2 ps-3" data-testid="import-steps">
+  <li>{{ 'Download the template and open it in Excel, Google Sheets or Numbers.' | t }}</li>
+  <li>{{ 'Fill in the sheets you need and leave the others empty. Keep the sheet names and column headings as they are.' | t }}</li>
+  <li>{{ 'Save it as an .xlsx file. In Google Sheets, use File > Download > Microsoft Excel (.xlsx).' | t }}</li>
+  <li>{{ 'Choose the file below. You get a preview of what will happen, and nothing is saved yet.' | t }}</li>
+  <li>{{ 'If the preview lists problems, fix those rows in your spreadsheet and choose the file again. Otherwise press Import.' | t }}</li>
+</ol>
+
+<details class="small mb-3" data-testid="import-guide">
+  <summary class="fw-semibold">{{ 'Guide to each sheet, and tips' | t }}</summary>
+
+  <ul class="mt-2 mb-0 ps-3">
+    <li><strong>Arenas</strong>: {{ 'the rinks. Only the name is required.' | t }}</li>
+    <li><strong>Teams</strong>: {{ 'one row per new team. Teams already in this league are matched by name, so you do not need to list them again.' | t }}</li>
+    <li><strong>Players</strong>: {{ 'one row per player, with the team name written exactly as on the Teams sheet, and an email. A player whose email matches an existing account is linked to it. Position is Goalie, Defense or Forward, Type is Regular or Spare, and Role is Player, Captain or General manager; all three can be left empty.' | t }}</li>
+    <li><strong>Games</strong>: {{ 'the schedule. Date, start time, home team and away team are required.' | t }}</li>
+    <li><strong>Results</strong>: {{ 'the final score of a game that has been played. Repeat the date, start time and both teams exactly as on the Games sheet. Period scores are optional, but if you fill in any, they must add up to the final score.' | t }}</li>
+    <li><strong>Player stats</strong>: {{ 'one row per player per game, with goals, assists, penalty minutes and plus/minus. Each row needs a Results row for the same game, and the league must have a season set.' | t }}</li>
+    <li>{{ 'Dates look like 2026-12-20. Times look like 19:30 or 7:30 PM, in the local time of the arena.' | t }}</li>
+    <li>{{ 'Importing is safe to repeat. Anything already in the league is skipped, and a game that already has a result is never changed.' | t }}</li>
+    <li>{{ 'If any row has a problem, nothing at all is imported. The list tells you the sheet and row number of each one.' | t }}</li>
+    <li>{{ 'Limits: 2 MB and 2,000 rows per sheet.' | t }}</li>
+  </ul>
+</details>
+
+<p class="small mb-2">
+  <a routerLink="/help" [queryParams]="{ article: 'import-league-spreadsheet' }" data-testid="import-help-link">{{ 'Read the full guide' | t }}</a>
+</p>
+
+<app-alert *ngIf="error()" class="py-2 mb-2">{{ error() }}</app-alert>
+
+<div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+  <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="downloading()" (click)="downloadTemplate()">
+    {{ downloading() ? ('Downloading...' | t) : ('Download template (.xlsx)' | t) }}
+  </button>
+
+  <label class="btn btn-sm btn-outline-primary mb-0" [class.disabled]="previewing() || importing()">
+    {{ 'Choose filled-in file' | t }}
+    <input
+      type="file"
+      hidden
+      accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      [disabled]="previewing() || importing()"
+      (change)="fileSelected($event)"
+    />
+  </label>
+
+  <span class="small text-secondary" *ngIf="file() as f">{{ f.name }}</span>
+</div>
+
+<p class="small text-secondary mb-2">{{ 'Times in the sheet are read in this time zone:' | t }} {{ timeZone }}</p>
+
+<div class="form-check mb-2">
+  <input
+    id="importSendInvites"
+    type="checkbox"
+    class="form-check-input"
+    data-testid="import-send-invites"
+    [checked]="sendInvites()"
+    [disabled]="previewing() || importing()"
+    (change)="setSendInvites($any($event.target).checked)"
+  />
+  <label class="form-check-label small" for="importSendInvites">
+    {{ 'Email an invitation to each player that is added' | t }}
+  </label>
+</div>
+
+<div *ngIf="previewing()" class="small text-secondary">{{ 'Checking the file...' | t }}</div>
+
+<div class="alert alert-success py-2" role="status" *ngIf="imported() as done" data-testid="import-done">
+  <strong>{{ 'Imported.' | t }}</strong>
+  {{ done.counts.arenas.add }} {{ 'arenas' | t }},
+  {{ done.counts.teams.add }} {{ 'teams' | t }},
+  {{ done.counts.players.add }} {{ 'players' | t }},
+  {{ done.counts.games.add }} {{ 'games' | t }},
+  {{ done.counts.results.add }} {{ 'results' | t }},
+  {{ done.counts.stats.add }} {{ 'player stat lines' | t }}.
+  <span *ngIf="done.invites > 0">{{ done.invites }} {{ 'invitations sent' | t }}.</span>
+</div>
+
+<ng-container *ngIf="report() as r">
+  <app-alert *ngIf="r.errors.length > 0" class="mb-2">
+    <strong>{{ 'Nothing was imported. Fix these rows in the spreadsheet and choose the file again:' | t }}</strong>
+    <ul class="mb-0 mt-1 small">
+      <li *ngFor="let e of r.errors">
+        <span *ngIf="e.sheet">{{ e.sheet }}<span *ngIf="e.row"> · {{ 'row' | t }} {{ e.row }}</span>: </span>{{ e.message }}
+      </li>
+    </ul>
+  </app-alert>
+
+  <ng-container *ngIf="r.ok">
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-2">
+        <thead>
+          <tr>
+            <th></th>
+            <th class="text-end">{{ 'Will be added' | t }}</th>
+            <th class="text-end">{{ 'Already there (skipped)' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of rows" [attr.data-testid]="'import-row-' + row">
+            <td>
+              {{
+                row === 'arenas' ? ('Arenas' | t)
+                : row === 'teams' ? ('Teams' | t)
+                : row === 'players' ? ('Players' | t)
+                : row === 'games' ? ('Games' | t)
+                : row === 'results' ? ('Results' | t)
+                : ('Player stats' | t)
+              }}
+            </td>
+            <td class="text-end">{{ r.counts[row].add }}</td>
+            <td class="text-end">{{ r.counts[row].skip }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="small mb-2" *ngIf="sendInvites() && r.invites > 0" data-testid="import-invites">
+      {{ r.invites }} {{ 'invitation emails will be sent after the import.' | t }}
+    </p>
+
+    <app-alert *ngIf="r.warnings.length > 0" tone="warning" class="py-2 mb-2">
+      <ul class="mb-0 small">
+        <li *ngFor="let w of r.warnings">
+          <span *ngIf="w.sheet">{{ w.sheet }}<span *ngIf="w.row"> · {{ 'row' | t }} {{ w.row }}</span>: </span>{{ w.message }}
+        </li>
+      </ul>
+    </app-alert>
+
+    <p class="small text-secondary" *ngIf="!hasChanges(r)">{{ 'There is nothing new in this file.' | t }}</p>
+
+    <div class="d-flex gap-2">
+      <button type="button" class="btn btn-primary btn-sm" [disabled]="importing() || !hasChanges(r)" (click)="runImport()">
+        {{ importing() ? ('Importing...' | t) : ('Import' | t) }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="importing()" (click)="cancel()">
+        {{ 'Cancel' | t }}
+      </button>
+    </div>
+  </ng-container>
+</ng-container>

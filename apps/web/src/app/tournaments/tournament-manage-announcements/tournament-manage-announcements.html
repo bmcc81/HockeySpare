@@ -1,0 +1,65 @@
+<div class="card-body">
+  <h2 class="h5">{{ 'Announcements (' | t }}{{ announcements.length }})</h2>
+
+  <app-alert *ngIf="announcementError()" class="py-2">
+    {{ announcementError() }}
+  </app-alert>
+
+  <form
+    [formGroup]="announcementForm"
+    (ngSubmit)="addAnnouncement()"
+    class="d-flex gap-2 align-items-start mb-3"
+  >
+    <select class="form-select form-select-sm" style="max-width: 140px" formControlName="type">
+      <option value="GENERAL">{{ 'General' | t }}</option>
+      <option value="WEATHER">{{ 'Weather alert' | t }}</option>
+    </select>
+
+    <textarea
+      class="form-control"
+      formControlName="body"
+      rows="2"
+      [placeholder]="'Post an update for everyone viewing this tournament...' | t"
+    ></textarea>
+
+    <button
+      type="submit"
+      class="btn btn-primary btn-sm"
+      [disabled]="announcementForm.invalid || savingAnnouncement()"
+    >
+      {{ savingAnnouncement() ? '...' : ('Post' | t) }}
+    </button>
+  </form>
+  <div class="form-text mb-3">
+    {{ 'To post in English and French, write both on each line, separated by " | " (English | Français). Visitors see their own language. The first line of a longer post becomes its heading.' | t }}
+  </div>
+
+  <app-state-message *ngIf="announcements.length === 0" kind="empty" class="py-2">
+    {{ 'No announcements yet.' | t }}
+  </app-state-message>
+
+  <div class="d-flex flex-column gap-2">
+    <div
+      class="border rounded p-2 d-flex justify-content-between align-items-start gap-2"
+      [class.border-danger]="announcement.type === 'WEATHER'"
+      *ngFor="let announcement of announcements; trackBy: trackById"
+    >
+      <div>
+        <app-status-badge *ngIf="announcement.type === 'WEATHER'" tone="danger" class="mb-1">{{ 'Weather alert' | t }}</app-status-badge>
+        <div style="white-space: pre-line">{{ announcement.body }}</div>
+        <div class="text-secondary small">
+          {{ announcement.createdAt | ldate: 'medium' }}
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-sm btn-outline-danger flex-shrink-0"
+        [disabled]="deletingAnnouncementId() === announcement.id"
+        (click)="deleteAnnouncement(announcement.id)"
+      >
+        {{ deletingAnnouncementId() === announcement.id ? '...' : ('Remove' | t) }}
+      </button>
+    </div>
+  </div>
+</div>

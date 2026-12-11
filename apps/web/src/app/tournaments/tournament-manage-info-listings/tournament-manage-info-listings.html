@@ -1,0 +1,98 @@
+<div class="card-body">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <h2 class="h5 mb-0">{{ 'Hotels, merch & vendors (' | t }}{{ listings.length }})</h2>
+
+    <button
+      type="button"
+      class="btn btn-sm btn-primary"
+      *ngIf="!showInfoListingForm()"
+      (click)="openAddInfoListing()"
+    >
+      {{ 'Add listing' | t }}
+    </button>
+  </div>
+
+  <app-alert *ngIf="infoListingError()" class="py-2 mt-3">
+    {{ infoListingError() }}
+  </app-alert>
+
+  <form
+    [formGroup]="infoListingForm"
+    (ngSubmit)="saveInfoListing()"
+    class="row g-2 mt-1"
+    *ngIf="showInfoListingForm()"
+  >
+    <div class="col-12 col-md-3">
+      <label class="form-label">{{ 'Category' | t }}</label>
+      <select class="form-select" formControlName="category">
+        <option value="HOTEL">{{ 'Hotel' | t }}</option>
+        <option value="MERCHANDISE">{{ 'Merchandise' | t }}</option>
+        <option value="VENDOR">{{ 'Vendor' | t }}</option>
+      </select>
+    </div>
+    <div class="col-12 col-md-4">
+      <label class="form-label">{{ 'Title' | t }}</label>
+      <input class="form-control" formControlName="title" />
+    </div>
+    <div class="col-12 col-md-5">
+      <label class="form-label">{{ 'Link' | t }}</label>
+      <input class="form-control" formControlName="url" [placeholder]="'Optional' | t" />
+    </div>
+    <div class="col-12">
+      <label class="form-label">{{ 'Description' | t }}</label>
+      <textarea class="form-control" formControlName="description" rows="2"></textarea>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+      <button
+        type="submit"
+        class="btn btn-primary btn-sm"
+        [disabled]="infoListingForm.invalid || savingInfoListing()"
+      >
+        {{ savingInfoListing() ? ('Saving...' | t) : (editingInfoListingId() ? ('Save' | t) : ('Add listing' | t)) }}
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-outline-secondary btn-sm"
+        (click)="cancelInfoListingEdit()"
+      >
+        {{ 'Cancel' | t }}
+      </button>
+    </div>
+  </form>
+
+  <div class="d-flex flex-column gap-2 mt-3" *ngIf="listings.length > 0">
+    <div
+      class="border rounded p-2 d-flex justify-content-between align-items-start gap-2"
+      *ngFor="let listing of listings; trackBy: trackById"
+    >
+      <div>
+        <app-status-badge tone="secondary">{{ listing.category }}</app-status-badge>
+        <strong class="ms-1">{{ listing.title }}</strong>
+        <div class="text-secondary small" *ngIf="listing.description">{{ listing.description }}</div>
+        <div class="small" *ngIf="listing.url">
+          <a [href]="listing.url" target="_blank" rel="noopener">{{ listing.url }}</a>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 flex-shrink-0">
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-secondary"
+          (click)="openEditInfoListing(listing)"
+        >
+          {{ 'Edit' | t }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-danger"
+          [disabled]="deletingInfoListingId() === listing.id"
+          (click)="deleteInfoListing(listing.id)"
+        >
+          {{ deletingInfoListingId() === listing.id ? '...' : ('Remove' | t) }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

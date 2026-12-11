@@ -181,54 +181,7 @@
 
         <div class="card mb-4" *ngIf="isOwner">
           <div class="card-body">
-            <h2 class="h5">{{ 'Payments' | t }}</h2>
-
-            <app-alert *ngIf="paymentError()" class="py-2">
-              {{ paymentError() }}
-            </app-alert>
-
-            <div *ngIf="paymentSuccessMessage()" class="alert alert-success py-2">
-              {{ paymentSuccessMessage() }}
-            </div>
-
-            <app-state-message *ngIf="paymentsStatusLoading()" kind="loading">
-              {{ 'Loading payment settings...' | t }}
-            </app-state-message>
-
-            <ng-container *ngIf="!paymentsStatusLoading()">
-              <div
-                *ngIf="paymentsStatus()?.connected && paymentsStatus()?.payoutsEnabled"
-                class="d-flex align-items-center gap-2"
-              >
-                <app-status-badge tone="success" pill>{{ 'Connected' | t }}</app-status-badge>
-                <span class="text-secondary small">
-                  {{ 'Registration fees go directly to your connected bank account.' | t }}
-                </span>
-              </div>
-
-              <div
-                *ngIf="!(paymentsStatus()?.connected && paymentsStatus()?.payoutsEnabled)"
-              >
-                <p class="text-secondary small mb-2">
-                  {{ 'Connect a Stripe account so teams can pay their registration fee online, straight into your own bank account.' | t }}
-                </p>
-
-                <button
-                  type="button"
-                  class="btn btn-primary btn-sm"
-                  [disabled]="connectingStripe()"
-                  (click)="connectStripe()"
-                >
-                  {{
-                    connectingStripe()
-                      ? ('Redirecting...' | t)
-                      : paymentsStatus()?.connected
-                        ? ('Finish connecting Stripe' | t)
-                        : ('Connect Stripe' | t)
-                  }}
-                </button>
-              </div>
-            </ng-container>
+            <app-tournament-manage-payments />
           </div>
         </div>
 
@@ -1437,60 +1390,7 @@
 
     <div class="card mt-4" *ngIf="isPrimaryOwner">
       <div class="card-body">
-        <h2 class="h5">{{ 'Co-organizers (' | t }}{{ coOrganizers().length }})</h2>
-        <p class="text-secondary small">
-          {{ 'Co-organizers can manage every part of this tournament except inviting/removing other co-organizers.' | t }}
-        </p>
-
-        <app-alert *ngIf="coOrganizerError()" class="py-2">
-          {{ coOrganizerError() }}
-        </app-alert>
-
-        <form
-          [formGroup]="coOrganizerForm"
-          (ngSubmit)="addCoOrganizer()"
-          class="row g-2 align-items-end mb-3"
-        >
-          <div class="col-12 col-md-6">
-            <label class="form-label">{{ 'Their HockeySpare account email' | t }}</label>
-            <input class="form-control" formControlName="email" />
-          </div>
-
-          <div class="col-12 col-md-3">
-            <button
-              type="submit"
-              class="btn btn-primary btn-sm w-100"
-              [disabled]="coOrganizerForm.invalid || addingCoOrganizer()"
-            >
-              {{ addingCoOrganizer() ? '...' : ('Add' | t) }}
-            </button>
-          </div>
-        </form>
-
-        <app-state-message *ngIf="coOrganizers().length === 0" kind="empty" class="py-2">
-          {{ 'No co-organizers yet.' | t }}
-        </app-state-message>
-
-        <div class="d-flex flex-column gap-2">
-          <div
-            class="d-flex justify-content-between align-items-center border rounded p-2"
-            *ngFor="let co of coOrganizers(); trackBy: trackById"
-          >
-            <div>
-              {{ co.user.firstName || co.user.lastName ? (co.user.firstName + ' ' + co.user.lastName) : co.user.email }}
-              <span class="text-secondary small ms-1">{{ co.user.email }}</span>
-            </div>
-
-            <button
-              type="button"
-              class="btn btn-sm btn-outline-danger"
-              [disabled]="removingCoOrganizerId() === co.id"
-              (click)="removeCoOrganizer(co.id)"
-            >
-              {{ removingCoOrganizerId() === co.id ? '...' : ('Remove' | t) }}
-            </button>
-          </div>
-        </div>
+        <app-tournament-manage-co-organizers />
       </div>
     </div>
 

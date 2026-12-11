@@ -1,0 +1,48 @@
+<h2 class="h5">{{ 'Payments' | t }}</h2>
+
+<app-alert *ngIf="error()" class="py-2">
+  {{ error() }}
+</app-alert>
+
+<div *ngIf="successMessage()" class="alert alert-success py-2">
+  {{ successMessage() }}
+</div>
+
+<app-state-message *ngIf="paymentsStatusLoading()" kind="loading">
+  {{ 'Loading payment settings...' | t }}
+</app-state-message>
+
+<ng-container *ngIf="!paymentsStatusLoading()">
+  <div
+    *ngIf="paymentsStatus()?.connected && paymentsStatus()?.payoutsEnabled"
+    class="d-flex align-items-center gap-2"
+  >
+    <app-status-badge tone="success" pill>{{ 'Connected' | t }}</app-status-badge>
+    <span class="text-secondary small">
+      {{ 'Registration fees go directly to your connected bank account.' | t }}
+    </span>
+  </div>
+
+  <div
+    *ngIf="!(paymentsStatus()?.connected && paymentsStatus()?.payoutsEnabled)"
+  >
+    <p class="text-secondary small mb-2">
+      {{ 'Connect a Stripe account so teams can pay their registration fee online, straight into your own bank account.' | t }}
+    </p>
+
+    <button
+      type="button"
+      class="btn btn-primary btn-sm"
+      [disabled]="connecting()"
+      (click)="connect()"
+    >
+      {{
+        connecting()
+          ? ('Redirecting...' | t)
+          : paymentsStatus()?.connected
+            ? ('Finish connecting Stripe' | t)
+            : ('Connect Stripe' | t)
+      }}
+    </button>
+  </div>
+</ng-container>

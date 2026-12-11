@@ -39,6 +39,8 @@ import { TournamentManageInfoListingsComponent } from '../tournament-manage-info
 import { TournamentManageLostFoundComponent } from '../tournament-manage-lost-found/tournament-manage-lost-found';
 import { TournamentManageRefereesComponent } from '../tournament-manage-referees/tournament-manage-referees';
 import { GameRefereeAssignmentComponent } from '../game-referee-assignment/game-referee-assignment';
+import { TournamentManagePaymentsComponent } from '../tournament-manage-payments/tournament-manage-payments';
+import { TournamentManageCoOrganizersComponent } from '../tournament-manage-co-organizers/tournament-manage-co-organizers';
 import { TournamentManageAuditLogComponent } from '../tournament-manage-audit-log/tournament-manage-audit-log';
 import { TournamentManageAuctionComponent } from '../tournament-manage-auction/tournament-manage-auction';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
@@ -85,6 +87,8 @@ import { StatusBadgeComponent } from '../../shared/ui/status-badge';
     TournamentManageInfoListingsComponent,
     TournamentManageLostFoundComponent,
     TournamentManageAuditLogComponent,
+    TournamentManagePaymentsComponent,
+    TournamentManageCoOrganizersComponent,
     TournamentManageRefereesComponent,
     GameRefereeAssignmentComponent,
     VolunteerManagerComponent,
@@ -147,11 +151,6 @@ export class TournamentManageComponent implements OnInit {
   savingStatPlayerId = signal<string | null>(null);
   statError = signal<string | null>(null);
 
-  readonly paymentsStatus = this.state.paymentsStatus;
-  readonly paymentsStatusLoading = this.state.paymentsStatusLoading;
-  connectingStripe = signal(false);
-  paymentSuccessMessage = signal<string | null>(null);
-  paymentError = signal<string | null>(null);
 
   showBracketBuilder = signal(false);
   bracketSeedTeamIds = signal<string[]>([]);
@@ -163,10 +162,6 @@ export class TournamentManageComponent implements OnInit {
   savingMatchSchedule = signal(false);
   scheduleMatchError = signal<string | null>(null);
 
-  readonly coOrganizers = this.state.coOrganizers;
-  addingCoOrganizer = signal(false);
-  coOrganizerError = signal<string | null>(null);
-  removingCoOrganizerId = signal<string | null>(null);
 
   readonly payments = this.state.payments;
 
@@ -243,10 +238,6 @@ export class TournamentManageComponent implements OnInit {
     jerseyNumber: [''],
   });
 
-  coOrganizerForm = this.fb.group({
-    email: ['', [Validators.required, Validators.email]],
-  });
-
   bracketForm = this.fb.group({
     name: ['Playoffs', Validators.required],
     division: [''],
@@ -274,12 +265,6 @@ export class TournamentManageComponent implements OnInit {
   ngOnInit(): void {
     this.state.init(this.tournamentId);
     this.load();
-
-    const params = this.route.snapshot.queryParamMap;
-
-    if (params.get('stripeReturn') === '1') {
-      this.handleStripeReturn();
-    }
 
     this.gameForm.controls.homeTeamId.valueChanges.subscribe((teamId) => {
       this.syncGameTeamName('home', teamId);
@@ -357,44 +342,6 @@ export class TournamentManageComponent implements OnInit {
       contactName: tournament.contactName ?? '',
       contactEmail: tournament.contactEmail ?? '',
       contactPhone: tournament.contactPhone ?? '',
-    });
-  }
-
-  private handleStripeReturn(): void {
-    this.tournamentsApi.refreshStripeStatus(this.tournamentId).subscribe({
-      next: (status) => {
-        this.paymentsStatus.set(status);
-
-        this.paymentSuccessMessage.set(
-          status.payoutsEnabled
-            ? this.i18n.t('Stripe account connected. You can now collect registration payments.')
-            : this.i18n.t('Stripe onboarding is not finished yet. Connect again to continue.'),
-        );
-      },
-      error: () => {
-        this.paymentError.set(this.i18n.t('Could not confirm Stripe connection status.'));
-      },
-    });
-  }
-
-  connectStripe(): void {
-    if (this.connectingStripe()) {
-      return;
-    }
-
-    this.connectingStripe.set(true);
-    this.paymentError.set(null);
-
-    this.tournamentsApi.connectStripe(this.tournamentId).subscribe({
-      next: (result) => {
-        window.location.href = result.url;
-      },
-      error: (err) => {
-        this.connectingStripe.set(false);
-        this.paymentError.set(
-          apiErrorMessage(err, this.i18n.t('Could not start Stripe onboarding.')),
-        );
-      },
     });
   }
 
@@ -1079,54 +1026,6 @@ export class TournamentManageComponent implements OnInit {
             apiErrorMessage(err, this.i18n.t('Could not schedule this match.')),
           );
           this.savingMatchSchedule.set(false);
-        },
-      });
-  }
-
-  addCoOrganizer(): void {
-    if (this.coOrganizerForm.invalid || this.addingCoOrganizer()) {
-      this.coOrganizerForm.markAllAsTouched();
-      return;
-    }
-
-    const value = this.coOrganizerForm.getRawValue();
-
-    this.addingCoOrganizer.set(true);
-    this.coOrganizerError.set(null);
-
-    this.tournamentsApi
-      .addCoOrganizer(this.tournamentId, { email: value.email.trim() })
-      .subscribe({
-        next: () => {
-          this.addingCoOrganizer.set(false);
-          this.coOrganizerForm.reset({ email: '' });
-          this.state.refreshCoOrganizers();
-        },
-        error: (err) => {
-          this.coOrganizerError.set(
-            apiErrorMessage(err, this.i18n.t('Could not add this co-organizer.')),
-          );
-          this.addingCoOrganizer.set(false);
-        },
-      });
-  }
-
-  removeCoOrganizer(coOrganizerId: string): void {
-    this.removingCoOrganizerId.set(coOrganizerId);
-    this.coOrganizerError.set(null);
-
-    this.tournamentsApi
-      .removeCoOrganizer(this.tournamentId, coOrganizerId)
-      .subscribe({
-        next: () => {
-          this.removingCoOrganizerId.set(null);
-          this.state.refreshCoOrganizers();
-        },
-        error: (err) => {
-          this.coOrganizerError.set(
-            apiErrorMessage(err, this.i18n.t('Could not remove this co-organizer.')),
-          );
-          this.removingCoOrganizerId.set(null);
         },
       });
   }

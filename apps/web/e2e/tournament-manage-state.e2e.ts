@@ -26,7 +26,7 @@ async function mockApi(page: Page): Promise<void> {
   const coOrganizers: Record<string, unknown>[] = [];
   const teams = tournament['teams'] as Record<string, unknown>[];
   const registrations: Record<string, unknown>[] = [
-    { id: 'reg1', teamName: 'Wolves', division: 'A', contactName: 'Wendy', contactEmail: 'w@x.com', contactPhone: '', notes: '', status: 'WAITLISTED', paid: false },
+    { id: 'reg1', teamName: 'Wolves', division: 'A', contactName: 'Wendy', contactEmail: 'w@x.com', contactPhone: '', notes: '', status: 'WAITLISTED', paid: false, createdAt: '2026-12-01T10:00:00Z' },
   ];
   let seq = 0;
 
@@ -281,6 +281,7 @@ test('reports: exports the registrations as a CSV file', async ({ page }) => {
   const s = page.locator('app-tournament-manage-reports');
   await expect(s.getByRole('button', { name: 'Export teams CSV' })).toBeDisabled();
 
+  await expect(s.getByRole('button', { name: 'Export registrations CSV' })).toBeEnabled();
   const [download] = await Promise.all([
     page.waitForEvent('download'),
     s.getByRole('button', { name: 'Export registrations CSV' }).click(),

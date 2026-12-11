@@ -14,6 +14,7 @@ import { StateMessageComponent } from '../../shared/ui/state-message';
   standalone: true,
   imports: [StateMessageComponent, CommonModule, QrCodeComponent, TranslatePipe, LocalDatePipe],
   templateUrl: './tournament-program.html',
+  styleUrl: './tournament-program.scss',
 })
 export class TournamentProgramComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);

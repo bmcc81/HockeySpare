@@ -17,28 +17,7 @@ import { I18nService } from './i18n.service';
       {{ i18n.lang() === 'fr' ? 'EN' : 'FR' }}
     </button>
   `,
-  styles: [
-    `
-      .lang-toggle {
-        border: 1px solid currentColor;
-        border-radius: 999px;
-        background: transparent;
-        color: inherit;
-        font: inherit;
-        font-size: 0.8rem;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        line-height: 1;
-        padding: 0.4rem 0.7rem;
-        min-width: 2.6rem;
-        cursor: pointer;
-      }
-      .lang-toggle:hover,
-      .lang-toggle:focus-visible {
-        background: rgba(127, 127, 127, 0.18);
-      }
-    `,
-  ],
+  styleUrl: './language-toggle.scss',
 })
 export class LanguageToggleComponent {
   readonly i18n = inject(I18nService);

@@ -19,6 +19,7 @@ import { StateMessageComponent } from '../../shared/ui/state-message';
   standalone: true,
   imports: [StateMessageComponent, AlertComponent, CommonModule, RouterLink, TranslatePipe, LocalDatePipe],
   templateUrl: './volunteer-sheet.html',
+  styleUrl: './volunteer-sheet.scss',
 })
 export class VolunteerSheetComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);

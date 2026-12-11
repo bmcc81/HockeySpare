@@ -34,3 +34,8 @@ per sheet (`add` / `skip`) and `details` (`set` / `kept`).
 
 **Changing the layout:** edit `import-spec.ts`, then run `npm run build:import-template -w api` and commit
 the new `.xlsx`. A test fails if the committed file and the spec disagree.
+
+## Language of the messages
+
+`POST /api/tournaments/:id/import` takes an optional `lang=en|fr` query parameter (the web page sends the site language). The problem list, warnings and errors then come back in that language; anything else gives English. All the text is in `import/import-messages.ts`, one entry per message in both languages. Sheet names and column headings stay as written in the template.
+

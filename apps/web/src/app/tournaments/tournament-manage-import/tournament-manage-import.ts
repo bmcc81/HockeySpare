@@ -63,7 +63,7 @@ export class TournamentManageImportComponent {
       return;
     }
 
-    runAction(this.api.importSpreadsheet(this.state.tournamentId, file, true, this.timeZone), {
+    runAction(this.api.importSpreadsheet(this.state.tournamentId, file, true, this.timeZone, this.i18n.lang()), {
       busy: this.previewing,
       error: this.error,
       failMessage: this.i18n.t('Could not read this file.'),
@@ -78,7 +78,7 @@ export class TournamentManageImportComponent {
       return;
     }
 
-    runAction(this.api.importSpreadsheet(this.state.tournamentId, file, false, this.timeZone), {
+    runAction(this.api.importSpreadsheet(this.state.tournamentId, file, false, this.timeZone, this.i18n.lang()), {
       busy: this.importing,
       error: this.error,
       failMessage: this.i18n.t('Could not import this file.'),

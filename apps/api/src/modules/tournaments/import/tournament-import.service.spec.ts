@@ -57,8 +57,8 @@ function setup(overrides: { tournament?: Record<string, unknown>; existing?: Rec
   const tournaments = { assertCanManageTournament: jest.fn(async () => tournament) };
 
   const service = new TournamentImportService(prisma as never, tournaments as never);
-  const run = async (file: Buffer, dryRun = false) =>
-    service.run({ userId: 'u1', tournamentId: 't1', file, timeZone: 'America/Toronto', dryRun });
+  const run = async (file: Buffer, dryRun = false, lang?: 'en' | 'fr') =>
+    service.run({ userId: 'u1', tournamentId: 't1', file, timeZone: 'America/Toronto', dryRun, lang });
 
   return { run, created, tournaments };
 }
@@ -71,6 +71,21 @@ const fullFile = () =>
     Players: [PLAYERS_HEADER, ['Hawks', 'Sam', 'Goalie', 31], ['owls', 'Lee']],
     Games: [GAMES_HEADER, ['1', 'Round robin', 'A', 'Hawks', 'Owls', '2026-12-20', '14:30'], [null, 'Event', null, 'Opening ceremony', null, '2026-12-20', '09:00']],
   });
+
+describe('TournamentImportService in French', () => {
+  it('answers in French when asked, for problems in the file and for a file that cannot be read', async () => {
+    const { run } = setup();
+    const bad = await workbook({ Teams: [TEAMS_HEADER, ['Hawks'], ['hawks']] });
+    const report = await run(bad, true, 'fr');
+    expect(report.errors[0].message).toMatch(/apparaît deux fois/);
+
+    const report2 = await run(await fullFile(), true, 'fr');
+    expect(report2.details).toEqual({ set: ['Description'], kept: ['Règlements'] });
+
+    await expect(run(Buffer.from('not a spreadsheet'), true, 'fr')).rejects.toThrow(/Impossible de lire ce fichier/);
+    await expect(run(Buffer.from('not a spreadsheet'), true)).rejects.toThrow(/could not be read/);
+  });
+});
 
 describe('TournamentImportService', () => {
   it('a preview reports what would happen and writes nothing', async () => {

@@ -3,9 +3,12 @@ import {
   Injectable,
   InternalServerErrorException,
   NotFoundException,
+  ForbiddenException,
   ServiceUnavailableException,
+  UnauthorizedException,
 } from '@nestjs/common';
 import OpenAI from 'openai';
+import { isAppAdmin } from '../common/is-app-admin';
 import { PrismaService } from '../prisma/prisma.service';
 import { AskHelpDto } from './dto/ask-help.dto';
 import {
@@ -236,6 +239,17 @@ export class AiService {
     }
 
     return JSON.parse(text) as ScoresheetExtraction;
+  }
+
+  /** Throws unless the signed-in user is an app admin (checked in the database). */
+  async assertAppAdmin(userId: string | undefined): Promise<void> {
+    if (!userId) {
+      throw new UnauthorizedException();
+    }
+
+    if (!(await isAppAdmin(this.prisma, userId))) {
+      throw new ForbiddenException('Only an admin can re-seed the help articles.');
+    }
   }
 
   async seedHelpArticles(): Promise<{ count: number }> {

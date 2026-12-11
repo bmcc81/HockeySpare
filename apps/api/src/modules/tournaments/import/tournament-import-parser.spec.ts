@@ -146,3 +146,34 @@ describe('parseTournamentWorkbook', () => {
     expect(r.warnings[0].message).toMatch(/no data rows/);
   });
 });
+
+describe('French messages', () => {
+  const sheets = (games: unknown[][]) => [
+    { sheet: 'Teams', data: [['Team name'], ['Wolves'], ['Bears']] },
+    {
+      sheet: 'Games',
+      data: [['Home team', 'Away team', 'Date', 'Start time', 'Arena', 'Stage'], ...games],
+    },
+  ];
+
+  it('reports problems in French when asked, with sheet and row unchanged', () => {
+    const en = parseTournamentWorkbook(sheets([['Wolves', 'Wolves', '2026-12-20', '14:30']]) as never, 'UTC');
+    const fr = parseTournamentWorkbook(sheets([['Wolves', 'Wolves', '2026-12-20', '14:30']]) as never, 'UTC', 'fr');
+    expect(en.errors[0].message).toBe('Home and away team are the same.');
+    expect(fr.errors[0]).toEqual({ sheet: 'Games', row: 2, message: 'Les équipes locale et visiteuse sont identiques.' });
+  });
+
+  it('puts values and French spacing into composed messages', () => {
+    const fr = parseTournamentWorkbook(sheets([['Wolves', 'Bears', 'pas une date', '14:30']]) as never, 'UTC', 'fr');
+    expect(fr.errors[0].message).toBe('Date : Utilisez une date comme 2026-12-20.');
+  });
+
+  it('translates the not-a-template and no-rows messages', () => {
+    expect(parseTournamentWorkbook([{ sheet: 'Autre', data: [['x']] }] as never, 'UTC', 'fr').errors[0].message).toMatch(/ne ressemble pas au modèle/);
+  });
+
+  it('falls back to English for an unknown language', () => {
+    const r = parseTournamentWorkbook(sheets([['Wolves', 'Wolves', '2026-12-20', '14:30']]) as never, 'UTC', 'de' as never);
+    expect(r.errors[0].message).toBe('Home and away team are the same.');
+  });
+});

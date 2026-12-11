@@ -10,7 +10,7 @@ const counts = (over: Record<string, { add: number; skip: number }> = {}) => ({
 });
 
 interface Calls {
-  imports: { dryRun: string | null; timeZone: string | null }[];
+  imports: { dryRun: string | null; timeZone: string | null; lang: string | null }[];
 }
 
 async function mockApi(page: Page, report: (dryRun: boolean) => unknown): Promise<Calls> {
@@ -35,7 +35,7 @@ async function mockApi(page: Page, report: (dryRun: boolean) => unknown): Promis
     if (path === `/tournaments/${TID}/import` && req.method() === 'POST') {
       const url = new URL(req.url());
       const dryRun = url.searchParams.get('dryRun');
-      calls.imports.push({ dryRun, timeZone: url.searchParams.get('timeZone') });
+      calls.imports.push({ dryRun, timeZone: url.searchParams.get('timeZone'), lang: url.searchParams.get('lang') });
       return json(report(dryRun === 'true'), 201);
     }
 
@@ -84,6 +84,7 @@ test('import: previews, then imports the same file for real', async ({ page }) =
   expect(calls.imports).toHaveLength(1);
   expect(calls.imports[0].dryRun).toBe('true');
   expect(calls.imports[0].timeZone).toBeTruthy();
+  expect(calls.imports[0].lang).toBe('en');
 
   await s.getByRole('button', { name: 'Import', exact: true }).click();
   await expect(s.getByText('Imported.', { exact: true })).toBeVisible();
@@ -162,4 +163,14 @@ test('import: the instructions are in French when the site is in French', async 
   await expect(s.getByRole('heading', { name: 'Importer depuis une feuille de calcul' })).toBeVisible();
   await expect(s.getByTestId('import-steps')).toContainText('Téléchargez le modèle');
   await expect(s.getByTestId('import-guide').getByText('Guide de chaque feuille, et conseils')).toBeVisible();
+});
+
+test('import: asks the server for French messages when the site is in French', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('hs.lang', 'fr'));
+  const calls = await mockApi(page, () => ({}));
+  await page.goto(`/tournaments/${TID}/manage`);
+
+  await page.locator('app-tournament-manage-import input[type="file"]').setInputFiles(FILE);
+  await expect.poll(() => calls.imports.length).toBe(1);
+  expect(calls.imports[0].lang).toBe('fr');
 });

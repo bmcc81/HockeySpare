@@ -11,6 +11,6 @@ Where it is used:
 
 1. Edit `help-seed.ts`. Keep slugs stable: the old English slugs are the database row keys. Write only what the app really does and use the button names shown on screen.
 2. Add a French version in the same entry.
-3. After the deploy, run `POST /api/ai/help/seed` once so the Help AI picks up the new text. The Help page needs nothing.
+3. After the deploy, run `POST /api/ai/help/seed` once so the Help AI picks up the new text. The Help page needs nothing. The seed needs an admin login: sign in with `POST /api/auth/login`, then send the returned token as `Authorization: Bearer <token>`. A request without it gets 401, and a non-admin account gets 403.
 
 French rows are stored in the `HelpArticle` table with the slug `<slug>:fr`, so no migration is needed.

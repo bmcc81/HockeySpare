@@ -1,0 +1,69 @@
+<h2>{{ 'Announcements' | t }}</h2>
+
+<app-alert *ngIf="error()" class="py-2 mb-2">{{ error() }}</app-alert>
+
+<form *ngIf="canManage" class="mb-3" data-testid="announcement-form" (submit)="$event.preventDefault(); post()">
+  <input
+    type="text"
+    class="form-control mb-2"
+    maxlength="120"
+    data-testid="announcement-title"
+    [placeholder]="'Title' | t"
+    [value]="title()"
+    (input)="title.set($any($event.target).value)"
+  />
+  <textarea
+    class="form-control mb-2"
+    rows="3"
+    maxlength="4000"
+    data-testid="announcement-body"
+    [placeholder]="'Write your announcement' | t"
+    [value]="body()"
+    (input)="body.set($any($event.target).value)"
+  ></textarea>
+
+  <div class="d-flex flex-wrap gap-3 mb-2 small">
+    <label class="form-check">
+      <input type="checkbox" class="form-check-input" [checked]="pinned()" (change)="pinned.set($any($event.target).checked)" />
+      <span class="form-check-label">{{ 'Pin to the top' | t }}</span>
+    </label>
+    <label class="form-check">
+      <input type="checkbox" class="form-check-input" data-testid="announcement-app" [checked]="notifyByApp()" (change)="notifyByApp.set($any($event.target).checked)" />
+      <span class="form-check-label">{{ 'Notify members in the app' | t }}</span>
+    </label>
+    <label class="form-check">
+      <input type="checkbox" class="form-check-input" data-testid="announcement-email" [checked]="notifyByEmail()" (change)="notifyByEmail.set($any($event.target).checked)" />
+      <span class="form-check-label">{{ 'Also send by email' | t }}</span>
+    </label>
+  </div>
+
+  <button type="submit" class="btn btn-primary btn-sm" data-testid="announcement-post" [disabled]="!canPost">
+    {{ posting() ? ('Posting...' | t) : ('Post' | t) }}
+  </button>
+
+  <p class="small text-success mt-2 mb-0" *ngIf="result() as r" data-testid="announcement-result">
+    {{ 'Posted.' | t }} {{ r.app }} {{ 'notified in the app' | t }}, {{ r.email }} {{ 'emailed' | t }}.
+  </p>
+</form>
+
+<p class="text-secondary small mb-0" *ngIf="!loading() && items().length === 0">{{ 'No announcements yet.' | t }}</p>
+
+<article class="announcement-item py-2 border-top" *ngFor="let a of items(); trackBy: trackById" data-testid="announcement-item">
+  <div class="d-flex justify-content-between gap-2 align-items-start">
+    <div>
+      <h3 class="h6 mb-0">
+        <span class="badge text-bg-secondary me-1" *ngIf="a.pinned">{{ 'Pinned' | t }}</span>{{ a.title }}
+      </h3>
+      <div class="small text-secondary">
+        {{ a.createdAt | ldate: 'MMM d, y, h:mm a' }}<span *ngIf="a.authorName"> · {{ a.authorName }}</span>
+      </div>
+    </div>
+    <div class="d-flex gap-1" *ngIf="canManage">
+      <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="busyId() === a.id" (click)="togglePin(a)">
+        {{ a.pinned ? ('Unpin' | t) : ('Pin' | t) }}
+      </button>
+      <button type="button" class="btn btn-sm btn-outline-danger" [disabled]="busyId() === a.id" (click)="remove(a)">{{ 'Delete' | t }}</button>
+    </div>
+  </div>
+  <p class="mb-0 mt-1" style="white-space: pre-wrap; overflow-wrap: anywhere">{{ a.body }}</p>
+</article>

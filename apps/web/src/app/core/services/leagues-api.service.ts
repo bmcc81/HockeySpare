@@ -1,9 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import {
+  CreateLeagueAnnouncementInput,
+  CreateLeagueAnnouncementResult,
   CreateLeagueGameInput,
   CreateLeagueInput,
   CreateLeagueTeamInput,
+  LeagueAnnouncementDto,
   LeagueDto,
   TeamDto,
   TeamGameDto,
@@ -125,6 +128,22 @@ export class LeaguesApiService {
 
   setVisibility(leagueId: string, isPublic: boolean): Observable<{ id: string; isPublic: boolean }> {
     return this.http.patch<{ id: string; isPublic: boolean }>(`/api/leagues/${leagueId}/visibility`, { isPublic });
+  }
+
+  listAnnouncements(leagueId: string): Observable<LeagueAnnouncementDto[]> {
+    return this.http.get<LeagueAnnouncementDto[]>(`/api/leagues/${leagueId}/announcements`);
+  }
+
+  createAnnouncement(leagueId: string, input: CreateLeagueAnnouncementInput): Observable<CreateLeagueAnnouncementResult> {
+    return this.http.post<CreateLeagueAnnouncementResult>(`/api/leagues/${leagueId}/announcements`, input);
+  }
+
+  setAnnouncementPinned(leagueId: string, announcementId: string, pinned: boolean): Observable<{ id: string; pinned: boolean }> {
+    return this.http.patch<{ id: string; pinned: boolean }>(`/api/leagues/${leagueId}/announcements/${announcementId}/pin`, { pinned });
+  }
+
+  deleteAnnouncement(leagueId: string, announcementId: string): Observable<{ deleted: boolean }> {
+    return this.http.delete<{ deleted: boolean }>(`/api/leagues/${leagueId}/announcements/${announcementId}`);
   }
 
   downloadImportTemplate(leagueId: string): Observable<Blob> {

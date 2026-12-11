@@ -16,7 +16,7 @@ const game = (id: string, startsAt: string) => ({
   arena: { name: 'Rink 1' },
 });
 
-function setup(opts: { league?: unknown; stats?: unknown[] } = {}) {
+function setup(opts: { league?: unknown; stats?: unknown[]; announcements?: unknown[] } = {}) {
   const calls: Record<string, any> = {};
   const prisma = {
     league: { findUnique: async () => (opts.league === undefined ? { id: 'l1', name: 'Metro', season: '2026-2027', isPublic: true } : opts.league) },
@@ -25,6 +25,7 @@ function setup(opts: { league?: unknown; stats?: unknown[] } = {}) {
       findMany: async (a: unknown) => ((calls.sheets = a), [{ teamScore: 4, opponentScore: 2, game: game('g1', '2026-12-01T00:00:00Z') }]),
     },
     playerStat: { findMany: async (a: unknown) => ((calls.stats = a), opts.stats ?? []) },
+    leagueAnnouncement: { findMany: async (a: unknown) => ((calls.announcements = a), opts.announcements ?? []) },
   };
   const leagues = { computeStandings: jest.fn(async () => [{ teamId: 't1', teamName: 'Hawks', points: 2 }]) };
   return { service: new PublicLeagueService(prisma as never, leagues as never), calls, leagues };
@@ -78,6 +79,17 @@ describe('PublicLeagueService', () => {
     const { leaders } = await service.get('l1', NOW);
     expect(calls.stats.where).toEqual({ leagueId: 'l1' });
     expect(leaders).toEqual([{ playerName: 'Ann', teamName: 'Hawks', gamesPlayed: 2, goals: 3, assists: 1, points: 4, penaltyMins: 0 }]);
+  });
+
+  it('includes announcements, pinned first, without the author', async () => {
+    const posts = [{ id: 'a1', title: 'Playoffs', body: 'Starts Friday', pinned: true, createdAt: NOW }];
+    const { service, calls } = setup({ announcements: posts });
+    const r = await service.get('l1', NOW);
+
+    expect(r.announcements).toEqual(posts);
+    expect(calls.announcements.where).toEqual({ leagueId: 'l1' });
+    expect(calls.announcements.orderBy).toEqual([{ pinned: 'desc' }, { createdAt: 'desc' }]);
+    expect(Object.keys(calls.announcements.select)).not.toContain('authorId');
   });
 
   it('exposes no contact details', async () => {

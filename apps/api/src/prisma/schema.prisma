@@ -76,6 +76,7 @@ enum NotificationType {
   REQUEST_DECLINED
   TEAM_GAME_REMINDER
   TEAM_MEMBER_ADDED
+  LEAGUE_ANNOUNCEMENT
 }
 
 enum TeamMemberType {
@@ -192,6 +193,7 @@ model User {
   coOrganizedTournaments    TournamentCoOrganizer[]
   tournamentAuditLogEntries TournamentAuditLogEntry[]
   auctionBidderProfiles     TournamentAuctionBidder[]
+  leagueAnnouncements       LeagueAnnouncement[]      @relation("LeagueAnnouncementAuthor")
 }
 
 model League {
@@ -213,6 +215,25 @@ model League {
   arenas      LeagueArena[]
   games       TeamGame[]
   tournaments Tournament[]
+  announcements LeagueAnnouncement[]
+}
+
+// A post from a league manager. Shown on the league page and, when asked,
+// sent to members by app notification and email. Pinned posts stay on top.
+model LeagueAnnouncement {
+  id        String   @id @default(cuid())
+  leagueId  String
+  authorId  String?
+  title     String
+  body      String
+  pinned    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  league League @relation(fields: [leagueId], references: [id], onDelete: Cascade)
+  author User?  @relation("LeagueAnnouncementAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([leagueId, pinned, createdAt])
 }
 
 model LeagueArena {

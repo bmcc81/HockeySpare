@@ -56,6 +56,7 @@ export const ModelName = {
   PlayerOffer: 'PlayerOffer',
   User: 'User',
   League: 'League',
+  LeagueAnnouncement: 'LeagueAnnouncement',
   LeagueArena: 'LeagueArena',
   LeagueMember: 'LeagueMember',
   Team: 'Team',
@@ -200,6 +201,20 @@ export const LeagueScalarFieldEnum = {
 } as const
 
 export type LeagueScalarFieldEnum = (typeof LeagueScalarFieldEnum)[keyof typeof LeagueScalarFieldEnum]
+
+
+export const LeagueAnnouncementScalarFieldEnum = {
+  id: 'id',
+  leagueId: 'leagueId',
+  authorId: 'authorId',
+  title: 'title',
+  body: 'body',
+  pinned: 'pinned',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LeagueAnnouncementScalarFieldEnum = (typeof LeagueAnnouncementScalarFieldEnum)[keyof typeof LeagueAnnouncementScalarFieldEnum]
 
 
 export const LeagueArenaScalarFieldEnum = {

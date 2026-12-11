@@ -68,3 +68,23 @@ h2 {
     color: #64748b;
   }
 }
+
+.announcement {
+  padding: 0.75rem 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.3);
+
+  &:first-of-type {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

@@ -41,6 +41,7 @@ import { TournamentManageRefereesComponent } from '../tournament-manage-referees
 import { GameRefereeAssignmentComponent } from '../game-referee-assignment/game-referee-assignment';
 import { TournamentManagePaymentsComponent } from '../tournament-manage-payments/tournament-manage-payments';
 import { TournamentManageCoOrganizersComponent } from '../tournament-manage-co-organizers/tournament-manage-co-organizers';
+import { TournamentManageTeamsComponent } from '../tournament-manage-teams/tournament-manage-teams';
 import { TournamentManageAuditLogComponent } from '../tournament-manage-audit-log/tournament-manage-audit-log';
 import { TournamentManageAuctionComponent } from '../tournament-manage-auction/tournament-manage-auction';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
@@ -87,6 +88,7 @@ import { StatusBadgeComponent } from '../../shared/ui/status-badge';
     TournamentManageInfoListingsComponent,
     TournamentManageLostFoundComponent,
     TournamentManageAuditLogComponent,
+    TournamentManageTeamsComponent,
     TournamentManagePaymentsComponent,
     TournamentManageCoOrganizersComponent,
     TournamentManageRefereesComponent,
@@ -129,15 +131,7 @@ export class TournamentManageComponent implements OnInit {
   savingScore = signal(false);
   scoreError = signal<string | null>(null);
 
-  savingTeam = signal(false);
-  teamError = signal<string | null>(null);
-  editingTeamId = signal<string | null>(null);
-  deletingTeamId = signal<string | null>(null);
 
-  rosterTeamId = signal<string | null>(null);
-  savingPlayer = signal(false);
-  playerError = signal<string | null>(null);
-  deletingPlayerId = signal<string | null>(null);
 
   creatingTeamFromRegistrationId = signal<string | null>(null);
 
@@ -223,19 +217,6 @@ export class TournamentManageComponent implements OnInit {
     homeScore: [0, [Validators.required, Validators.min(0)]],
     awayScore: [0, [Validators.required, Validators.min(0)]],
     status: ['LIVE' as 'SCHEDULED' | 'LIVE' | 'FINAL', Validators.required],
-  });
-
-  teamForm = this.fb.group({
-    name: ['', Validators.required],
-    division: [''],
-    logoUrl: [''],
-    coachName: [''],
-  });
-
-  playerForm = this.fb.group({
-    displayName: ['', Validators.required],
-    position: ['' as TournamentPlayerPosition | ''],
-    jerseyNumber: [''],
   });
 
   bracketForm = this.fb.group({
@@ -594,85 +575,6 @@ export class TournamentManageComponent implements OnInit {
       });
   }
 
-  openAddTeam(): void {
-    this.editingTeamId.set(null);
-    this.teamError.set(null);
-    this.teamForm.reset({ name: '', division: '', logoUrl: '', coachName: '' });
-  }
-
-  openEditTeam(team: TournamentTeam): void {
-    this.editingTeamId.set(team.id);
-    this.teamError.set(null);
-    this.teamForm.reset({
-      name: team.name,
-      division: team.division ?? '',
-      logoUrl: team.logoUrl ?? '',
-      coachName: team.coachName ?? '',
-    });
-  }
-
-  cancelTeamEdit(): void {
-    this.editingTeamId.set(null);
-    this.teamError.set(null);
-  }
-
-  saveTeam(): void {
-    if (this.teamForm.invalid || this.savingTeam()) {
-      this.teamForm.markAllAsTouched();
-      return;
-    }
-
-    const value = this.teamForm.getRawValue();
-    const editingId = this.editingTeamId();
-
-    this.savingTeam.set(true);
-    this.teamError.set(null);
-
-    const request = editingId
-      ? this.tournamentsApi.updateTeam(this.tournamentId, editingId, {
-          name: value.name.trim(),
-          division: value.division.trim() || null,
-          logoUrl: value.logoUrl.trim() || null,
-          coachName: value.coachName.trim() || null,
-        })
-      : this.tournamentsApi.addTeam(this.tournamentId, {
-          name: value.name.trim(),
-          division: value.division.trim() || null,
-          logoUrl: value.logoUrl.trim() || null,
-          coachName: value.coachName.trim() || null,
-        });
-
-    request.subscribe({
-      next: () => {
-        this.savingTeam.set(false);
-        this.editingTeamId.set(null);
-        this.load();
-      },
-      error: (err) => {
-        this.teamError.set(apiErrorMessage(err, this.i18n.t('Could not save this team.')));
-        this.savingTeam.set(false);
-      },
-    });
-  }
-
-  deleteTeam(teamId: string): void {
-    this.deletingTeamId.set(teamId);
-    this.teamError.set(null);
-
-    this.tournamentsApi.deleteTeam(this.tournamentId, teamId).subscribe({
-      next: () => {
-        this.deletingTeamId.set(null);
-        this.load();
-      },
-      error: (err) => {
-        this.teamError.set(
-          apiErrorMessage(err, this.i18n.t('Could not remove this team.')),
-        );
-        this.deletingTeamId.set(null);
-      },
-    });
-  }
-
   createTeamFromRegistration(registrationId: string): void {
     this.creatingTeamFromRegistrationId.set(registrationId);
     this.error.set(null);
@@ -699,68 +601,6 @@ export class TournamentManageComponent implements OnInit {
         (team) => team.registrationId === registrationId,
       ) ?? false
     );
-  }
-
-  openRoster(teamId: string): void {
-    this.rosterTeamId.set(this.rosterTeamId() === teamId ? null : teamId);
-    this.playerError.set(null);
-    this.playerForm.reset({ displayName: '', position: '', jerseyNumber: '' });
-  }
-
-  addTeamPlayer(teamId: string): void {
-    if (this.playerForm.invalid || this.savingPlayer()) {
-      this.playerForm.markAllAsTouched();
-      return;
-    }
-
-    const value = this.playerForm.getRawValue();
-
-    this.savingPlayer.set(true);
-    this.playerError.set(null);
-
-    this.tournamentsApi
-      .addTeamPlayer(this.tournamentId, teamId, {
-        displayName: value.displayName.trim(),
-        position: value.position || null,
-        jerseyNumber: value.jerseyNumber ? Number(value.jerseyNumber) : null,
-      })
-      .subscribe({
-        next: () => {
-          this.savingPlayer.set(false);
-          this.playerForm.reset({
-            displayName: '',
-            position: '',
-            jerseyNumber: '',
-          });
-          this.load();
-        },
-        error: (err: any) => {
-          this.playerError.set(
-            apiErrorMessage(err, this.i18n.t('Could not add this player.')),
-          );
-          this.savingPlayer.set(false);
-        },
-      });
-  }
-
-  removeTeamPlayer(teamId: string, playerId: string): void {
-    this.deletingPlayerId.set(playerId);
-    this.playerError.set(null);
-
-    this.tournamentsApi
-      .removeTeamPlayer(this.tournamentId, teamId, playerId)
-      .subscribe({
-        next: () => {
-          this.deletingPlayerId.set(null);
-          this.load();
-        },
-        error: (err) => {
-          this.playerError.set(
-            apiErrorMessage(err, this.i18n.t('Could not remove this player.')),
-          );
-          this.deletingPlayerId.set(null);
-        },
-      });
   }
 
   gameRosterPlayers(game: TournamentGame): TournamentTeamPlayer[] {

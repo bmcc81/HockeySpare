@@ -31,7 +31,7 @@ do not close open panels or scroll the page to the top.
 
 There are three kinds of section:
 
-- **Shared-state sections** (referees, teams, brackets, payments, co-organizers,
+- **Shared-state sections** (referees, teams, brackets, registrations, payments, co-organizers,
   per-game referee assignment) inject the service and read its signals. The
   ones that change the tournament itself (teams, brackets) emit `(changed)`
   and the page answers with `load()`. The ones that only change a shared list

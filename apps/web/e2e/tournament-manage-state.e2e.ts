@@ -24,6 +24,10 @@ async function mockApi(page: Page): Promise<void> {
   ];
   const referees: Record<string, unknown>[] = [];
   const coOrganizers: Record<string, unknown>[] = [];
+  const teams = tournament['teams'] as Record<string, unknown>[];
+  const registrations: Record<string, unknown>[] = [
+    { id: 'reg1', teamName: 'Wolves', division: 'A', contactName: 'Wendy', contactEmail: 'w@x.com', contactPhone: '', notes: '', status: 'WAITLISTED', paid: false },
+  ];
   let seq = 0;
 
   await page.route('**/api/**', async (route) => {
@@ -63,8 +67,26 @@ async function mockApi(page: Page): Promise<void> {
       }
     }
 
+    // --- registrations ---
+    if (path === `/tournaments/${TID}/registrations` && method === 'GET') return json(registrations);
+    const regTeam = path.match(new RegExp(`^/tournaments/${TID}/registrations/(\\w+)/team$`));
+    if (regTeam && method === 'POST') {
+      const team = { id: `tm${++seq}`, name: 'Wolves', registrationId: regTeam[1], players: [] };
+      teams.push(team);
+      return json(team, 201);
+    }
+    const reg = path.match(new RegExp(`^/tournaments/${TID}/registrations/(\\w+)$`));
+    if (reg && method === 'PATCH') {
+      const r = registrations.find((x) => x['id'] === reg[1]) as Record<string, unknown>;
+      Object.assign(r, req.postDataJSON());
+      return json(r);
+    }
+    if (reg && method === 'DELETE') {
+      registrations.splice(registrations.findIndex((x) => x['id'] === reg[1]), 1);
+      return json({ id: reg[1], deleted: true });
+    }
+
     // --- teams ---
-    const teams = tournament['teams'] as Record<string, unknown>[];
     if (path === `/tournaments/${TID}/teams` && method === 'POST') {
       const team = { id: `tm${++seq}`, players: [], ...(req.postDataJSON() ?? {}) };
       teams.push(team);
@@ -237,4 +259,20 @@ test('co-organizers: invite and remove', async ({ page }) => {
 test('payments: shows the Stripe connect call to action when not connected', async ({ page }) => {
   const s = page.locator('app-tournament-manage-payments');
   await expect(s.getByRole('button', { name: 'Connect Stripe' })).toBeVisible();
+});
+
+test('registrations: confirm, create a team (appears in Teams), then remove', async ({ page }) => {
+  const s = page.locator('app-tournament-manage-registrations');
+  await expect(s.getByRole('heading', { name: 'Registrations (1)' })).toBeVisible();
+  await expect(s.getByText('Waitlisted')).toBeVisible();
+
+  await s.getByRole('button', { name: 'Confirm' }).click();
+  await expect(s.getByText('Confirmed')).toBeVisible();
+
+  await s.getByRole('button', { name: 'Create team' }).click();
+  await expect(s.getByText('Team created')).toBeVisible();
+  await expect(page.locator('app-tournament-manage-teams').getByText('Wolves')).toBeVisible();
+
+  await s.getByRole('button', { name: 'Remove' }).click();
+  await expect(s.getByText('No teams have registered yet.')).toBeVisible();
 });

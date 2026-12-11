@@ -13,6 +13,32 @@ export interface LeagueDto {
   arenas?: LeagueArenaDto[];
 }
 
+/** A post from a league manager. */
+export interface LeagueAnnouncementDto {
+  id: string;
+  leagueId: string;
+  title: string;
+  body: string;
+  pinned: boolean;
+  createdAt: string;
+  authorName: string | null;
+}
+
+export interface CreateLeagueAnnouncementInput {
+  title: string;
+  body: string;
+  pinned?: boolean;
+  /** Notify league members in the app. On unless set to false. */
+  notifyByApp?: boolean;
+  /** Email everyone in the league who has an address. Off unless set to true. */
+  notifyByEmail?: boolean;
+}
+
+export interface CreateLeagueAnnouncementResult {
+  announcement: { id: string };
+  sent: { app: number; email: number };
+}
+
 export interface LeagueArenaDto {
   id: string;
   leagueId: string;

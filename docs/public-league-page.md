@@ -10,6 +10,7 @@ not exist both answer 404, so the page cannot be used to find out which leagues 
 
 **What is shown:** league name and season; standings (finalized score sheets only); games from now on that have no result;
 the 30 most recent finalized results; up to 20 scoring leaders for the league's season (all seasons if none is set).
+**Announcements:** the 10 latest (pinned first), title, body and date only, no author. See `docs/league-announcements.md`.
 **Never shown:** emails, phone numbers, user ids, rosters, members, fees. A test fails if those words appear in the payload.
 
 **Database:** adds `League.isPublic` (default false). Apply it before deploying the API:

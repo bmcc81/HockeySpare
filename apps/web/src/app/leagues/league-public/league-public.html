@@ -9,6 +9,17 @@
       <p class="subtitle" *ngIf="l.season">{{ l.season }}</p>
     </header>
 
+    <div class="card-box" *ngIf="l.announcements?.length" data-testid="public-announcements">
+      <h2>{{ 'Announcements' | t }}</h2>
+      <article class="announcement" *ngFor="let a of l.announcements; trackBy: trackById">
+        <h3>
+          <span class="badge text-bg-secondary me-1" *ngIf="a.pinned">{{ 'Pinned' | t }}</span>{{ a.title }}
+        </h3>
+        <div class="small text-secondary">{{ a.createdAt | ldate: 'MMM d, y' }}</div>
+        <p class="mb-0">{{ a.body }}</p>
+      </article>
+    </div>
+
     <div class="card-box">
       <h2>{{ 'Standings' | t }}</h2>
       <p class="text-secondary small mb-0" *ngIf="l.standings.length === 0">{{ 'No teams yet.' | t }}</p>

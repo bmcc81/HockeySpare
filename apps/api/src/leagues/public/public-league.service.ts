@@ -29,6 +29,7 @@ export interface PublicLeagueLeader {
 const UPCOMING_LIMIT = 50;
 const RESULTS_LIMIT = 30;
 const LEADERS_LIMIT = 20;
+const ANNOUNCEMENTS_LIMIT = 10;
 
 /**
  * What anyone with the link may see about a league that has turned its public
@@ -53,7 +54,7 @@ export class PublicLeagueService {
       throw new NotFoundException('League not found.');
     }
 
-    const [standings, upcoming, sheets, stats] = await Promise.all([
+    const [standings, upcoming, sheets, stats, announcements] = await Promise.all([
       this.leagues.computeStandings(leagueId),
       this.prisma.teamGame.findMany({
         where: { leagueId, startsAt: { gte: now }, gameScoreSheet: null },
@@ -100,6 +101,13 @@ export class PublicLeagueService {
           member: { select: { displayName: true } },
           team: { select: { name: true } },
         },
+      }),
+      // Pinned first, then newest. The author is not shown.
+      this.prisma.leagueAnnouncement.findMany({
+        where: { leagueId },
+        orderBy: [{ pinned: 'desc' }, { createdAt: 'desc' }],
+        take: ANNOUNCEMENTS_LIMIT,
+        select: { id: true, title: true, body: true, pinned: true, createdAt: true },
       }),
     ]);
 
@@ -152,6 +160,7 @@ export class PublicLeagueService {
       upcoming: upcoming.map(toGame),
       results,
       leaders,
+      announcements,
     };
   }
 }

@@ -402,6 +402,7 @@ export const ModelName = {
   PlayerOffer: 'PlayerOffer',
   User: 'User',
   League: 'League',
+  LeagueAnnouncement: 'LeagueAnnouncement',
   LeagueArena: 'LeagueArena',
   LeagueMember: 'LeagueMember',
   Team: 'Team',
@@ -464,7 +465,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "request" | "requestResponse" | "playerOffer" | "user" | "league" | "leagueArena" | "leagueMember" | "team" | "teamMessage" | "teamMember" | "playerStat" | "memberFee" | "payment" | "teamGame" | "teamGameInvite" | "teamGameAvailability" | "notification" | "booking" | "gameScoreSheet" | "gameScoreSheetPlayer" | "helpArticle" | "tournament" | "tournamentMediaAsset" | "tournamentApiKey" | "tournamentWebhook" | "tournamentSlugAlias" | "tournamentCoOrganizer" | "tournamentAuditLogEntry" | "tournamentAnnouncement" | "tournamentVenue" | "tournamentReferee" | "tournamentGameReferee" | "tournamentVolunteerShift" | "tournamentVolunteerSignup" | "tournamentInfoListing" | "tournamentLostFoundItem" | "tournamentGame" | "tournamentRegistration" | "tournamentTeam" | "tournamentBracket" | "tournamentBracketMatch" | "tournamentTeamPlayer" | "tournamentGamePlayerStat" | "tournamentPayment" | "tournamentSponsor" | "tournamentAuction" | "tournamentAuctionItem" | "tournamentAuctionBidder" | "tournamentAuctionBid" | "tournamentAuctionPayment" | "tournamentTeamFollow" | "tournamentGameReminder"
+    modelProps: "request" | "requestResponse" | "playerOffer" | "user" | "league" | "leagueAnnouncement" | "leagueArena" | "leagueMember" | "team" | "teamMessage" | "teamMember" | "playerStat" | "memberFee" | "payment" | "teamGame" | "teamGameInvite" | "teamGameAvailability" | "notification" | "booking" | "gameScoreSheet" | "gameScoreSheetPlayer" | "helpArticle" | "tournament" | "tournamentMediaAsset" | "tournamentApiKey" | "tournamentWebhook" | "tournamentSlugAlias" | "tournamentCoOrganizer" | "tournamentAuditLogEntry" | "tournamentAnnouncement" | "tournamentVenue" | "tournamentReferee" | "tournamentGameReferee" | "tournamentVolunteerShift" | "tournamentVolunteerSignup" | "tournamentInfoListing" | "tournamentLostFoundItem" | "tournamentGame" | "tournamentRegistration" | "tournamentTeam" | "tournamentBracket" | "tournamentBracketMatch" | "tournamentTeamPlayer" | "tournamentGamePlayerStat" | "tournamentPayment" | "tournamentSponsor" | "tournamentAuction" | "tournamentAuctionItem" | "tournamentAuctionBidder" | "tournamentAuctionBid" | "tournamentAuctionPayment" | "tournamentTeamFollow" | "tournamentGameReminder"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -835,6 +836,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.LeagueCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.LeagueCountAggregateOutputType> | number
+        }
+      }
+    }
+    LeagueAnnouncement: {
+      payload: Prisma.$LeagueAnnouncementPayload<ExtArgs>
+      fields: Prisma.LeagueAnnouncementFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LeagueAnnouncementFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueAnnouncementPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LeagueAnnouncementFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueAnnouncementPayload>
+        }
+        findFirst: {
+          args: Prisma.LeagueAnnouncementFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueAnnouncementPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LeagueAnnouncementFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueAnnouncementPayload>
+        }
+        findMany: {
+          args: Prisma.LeagueAnnouncementFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueAnnouncementPayload>[]
+        }
+        create: {
+          args: Prisma.LeagueAnnouncementCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueAnnouncementPayload>
+        }
+        createMany: {
+          args: Prisma.LeagueAnnouncementCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LeagueAnnouncementCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueAnnouncementPayload>[]
+        }
+        delete: {
+          args: Prisma.LeagueAnnouncementDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueAnnouncementPayload>
+        }
+        update: {
+          args: Prisma.LeagueAnnouncementUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueAnnouncementPayload>
+        }
+        deleteMany: {
+          args: Prisma.LeagueAnnouncementDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LeagueAnnouncementUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LeagueAnnouncementUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueAnnouncementPayload>[]
+        }
+        upsert: {
+          args: Prisma.LeagueAnnouncementUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueAnnouncementPayload>
+        }
+        aggregate: {
+          args: Prisma.LeagueAnnouncementAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLeagueAnnouncement>
+        }
+        groupBy: {
+          args: Prisma.LeagueAnnouncementGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeagueAnnouncementGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LeagueAnnouncementCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeagueAnnouncementCountAggregateOutputType> | number
         }
       }
     }
@@ -4436,6 +4511,20 @@ export const LeagueScalarFieldEnum = {
 export type LeagueScalarFieldEnum = (typeof LeagueScalarFieldEnum)[keyof typeof LeagueScalarFieldEnum]
 
 
+export const LeagueAnnouncementScalarFieldEnum = {
+  id: 'id',
+  leagueId: 'leagueId',
+  authorId: 'authorId',
+  title: 'title',
+  body: 'body',
+  pinned: 'pinned',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LeagueAnnouncementScalarFieldEnum = (typeof LeagueAnnouncementScalarFieldEnum)[keyof typeof LeagueAnnouncementScalarFieldEnum]
+
+
 export const LeagueArenaScalarFieldEnum = {
   id: 'id',
   leagueId: 'leagueId',
@@ -5770,6 +5859,7 @@ export type GlobalOmitConfig = {
   playerOffer?: Prisma.PlayerOfferOmit
   user?: Prisma.UserOmit
   league?: Prisma.LeagueOmit
+  leagueAnnouncement?: Prisma.LeagueAnnouncementOmit
   leagueArena?: Prisma.LeagueArenaOmit
   leagueMember?: Prisma.LeagueMemberOmit
   team?: Prisma.TeamOmit

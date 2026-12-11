@@ -43,6 +43,11 @@ export type User = Prisma.UserModel
  */
 export type League = Prisma.LeagueModel
 /**
+ * Model LeagueAnnouncement
+ * 
+ */
+export type LeagueAnnouncement = Prisma.LeagueAnnouncementModel
+/**
  * Model LeagueArena
  * 
  */

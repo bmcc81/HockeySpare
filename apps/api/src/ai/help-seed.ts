@@ -371,6 +371,18 @@ export const HELP_ARTICLES: HelpArticle[] = [
     },
   },
   {
+    slug: 'league-announcements',
+    category: 'leagues',
+    en: {
+      title: 'Post announcements to your league',
+      content: `League managers can post announcements from the league page, in the Announcements box. Write a title and a message, then choose Post. Tick Pin to the top to keep a post above newer ones. By default everyone in the league (league members and team members) gets an in-app notification; tick Also send by email to email everyone who has an address on file, including players who were invited but have not signed up yet. You are never notified of your own post. Everyone in the league can read the announcements on the league page. If the league has a public page, the latest announcements appear there too, so only post what you are happy for anyone with the link to read. You can pin, unpin or delete a post at any time.`,
+    },
+    fr: {
+      title: `Publier des annonces pour votre ligue`,
+      content: `Les gestionnaires de ligue peuvent publier des annonces depuis la page de la ligue, dans la boîte Annonces. Écrivez un titre et un message, puis choisissez Publier. Cochez Épingler en haut pour garder une annonce au-dessus des plus récentes. Par défaut, toutes les personnes de la ligue (membres de la ligue et membres d'équipe) reçoivent une notification dans l'application; cochez Envoyer aussi par courriel pour écrire à toutes celles qui ont une adresse au dossier, y compris les joueurs invités qui ne se sont pas encore inscrits. Vous ne recevez jamais de notification pour votre propre annonce. Toutes les personnes de la ligue peuvent lire les annonces sur la page de la ligue. Si la ligue a une page publique, les dernières annonces y apparaissent aussi; ne publiez donc que ce que vous acceptez de laisser lire à quiconque a le lien. Vous pouvez épingler, désépingler ou supprimer une annonce à tout moment.`,
+    },
+  },
+  {
     slug: 'import-league-spreadsheet',
     category: 'leagues',
     en: {

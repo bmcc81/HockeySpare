@@ -36,6 +36,14 @@ export interface PublicLeagueLeader {
   penaltyMins: number;
 }
 
+export interface PublicLeagueAnnouncement {
+  id: string;
+  title: string;
+  body: string;
+  pinned: boolean;
+  createdAt: string;
+}
+
 export interface PublicLeague {
   id: string;
   name: string;
@@ -44,6 +52,7 @@ export interface PublicLeague {
   upcoming: PublicLeagueGame[];
   results: PublicLeagueResult[];
   leaders: PublicLeagueLeader[];
+  announcements: PublicLeagueAnnouncement[];
 }
 
 /** The address anyone can use to open a league's public page. */

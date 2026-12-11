@@ -11,6 +11,7 @@ import { StripeModule } from '../stripe/stripe.module';
 import { TournamentsModule } from '../tournaments/tournaments.module';
 import { TournamentAuctionsModule } from '../tournament-auctions/tournament-auctions.module';
 import { FileStorageModule } from '../file-storage/file-storage.module';
+import { SuspensionsModule } from '../suspensions/suspensions.module';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { FileStorageModule } from '../file-storage/file-storage.module';
     TournamentsModule,
     TournamentAuctionsModule,
     FileStorageModule,
+    SuspensionsModule,
   ],
   controllers: [TeamsController, PaymentsWebhookController],
   providers: [TeamsService],

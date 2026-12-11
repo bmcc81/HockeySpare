@@ -383,6 +383,18 @@ export const HELP_ARTICLES: HelpArticle[] = [
     },
   },
   {
+    slug: 'league-suspensions',
+    category: 'leagues',
+    en: {
+      title: 'Suspend a player in your league',
+      content: `League managers can record suspensions from the league page, in the Suspensions box. Choose the player, write a reason, then choose how long: for a number of games, until a day, or until you lift it. A games suspension counts the games the player's team finishes in the league from the start date; only games with a finalized scoresheet count. A suspended player is not asked to fill in when a regular teammate cannot play, and the scoresheet shows a Suspended tag and a warning if they are on it, so check the lineup before you finalize. Lift a suspension to end it early; it stays in the list as a record. Delete it only to fix a mistake. Only league managers can see suspensions, and players are not told.`,
+    },
+    fr: {
+      title: `Suspendre un joueur de votre ligue`,
+      content: `Les gestionnaires de ligue peuvent inscrire des suspensions depuis la page de la ligue, dans la boîte Suspensions. Choisissez le joueur, écrivez un motif, puis choisissez la durée : un nombre de matchs, jusqu'à une date, ou jusqu'à ce que vous la leviez. Une suspension en matchs compte les matchs que l'équipe du joueur termine dans la ligue à partir de la date de début; seuls les matchs dont la feuille de pointage est finalisée comptent. Un joueur suspendu n'est pas sollicité quand un coéquipier régulier ne peut pas jouer, et la feuille de pointage affiche une étiquette Suspendu et un avertissement s'il y figure; vérifiez donc l'alignement avant de finaliser. Levez une suspension pour y mettre fin plus tôt; elle reste dans la liste comme trace. Ne la supprimez que pour corriger une erreur. Seuls les gestionnaires de ligue voient les suspensions, et les joueurs n'en sont pas avisés.`,
+    },
+  },
+  {
     slug: 'import-league-spreadsheet',
     category: 'leagues',
     en: {

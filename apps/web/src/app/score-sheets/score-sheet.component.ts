@@ -226,6 +226,11 @@ export class ScoreSheetComponent implements OnInit {
       });
   }
 
+  /** True when someone on a draft sheet is suspended: the timekeeper checks before finalizing. */
+  hasSuspendedPlayers(): boolean {
+    return !!this.scoreSheet?.playerLines.some((line) => line.suspended);
+  }
+
   setScoreSheet(scoreSheet: GameScoreSheetDto): void {
     this.scoreSheet = scoreSheet;
 

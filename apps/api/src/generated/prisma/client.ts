@@ -70,6 +70,11 @@ export type League = Prisma.LeagueModel
  */
 export type LeagueAnnouncement = Prisma.LeagueAnnouncementModel
 /**
+ * Model LeagueSuspension
+ * 
+ */
+export type LeagueSuspension = Prisma.LeagueSuspensionModel
+/**
  * Model LeagueArena
  * 
  */

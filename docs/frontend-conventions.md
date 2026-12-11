@@ -18,14 +18,27 @@ Prefer these over copy-pasting the Bootstrap markup.
 
 ## Splitting up a big page (tournament-manage)
 
-`tournaments/tournament-manage` owns the tournament and everything that shares
-state (schedule, teams, brackets, registrations, payments, media, referees,
-co-organizers). Sections that don't share state live next to it as
-`tournament-manage-<section>/`:
+`tournaments/tournament-manage` is the page shell. It keeps the details form,
+the schedule and scoring of games, registrations, media and the CSV exports.
+Everything else is its own component next to it, `tournament-manage-<section>/`.
 
+Data that several sections use lives in `TournamentStateService`
+(`tournament-manage/tournament-state.service.ts`). The page provides it, so each
+visit gets a fresh copy. It holds the tournament, registrations, referees,
+payments, co-organizers, and the `isOwner` / `isPrimaryOwner` checks. Its
+`reload()` only shows the full-page spinner on the first load, so later reloads
+do not close open panels or scroll the page to the top.
+
+There are three kinds of section:
+
+- **Shared-state sections** (referees, teams, brackets, payments, co-organizers,
+  per-game referee assignment) inject the service and read its signals. The
+  ones that change the tournament itself (teams, brackets) emit `(changed)`
+  and the page answers with `load()`. The ones that only change a shared list
+  (referees, co-organizers) call the service's `refresh...()` method.
 - **List-style sections** (venues, sponsors, announcements, info listings,
   lost & found) take `[tournamentId]` and their list as inputs, do their own
-  API calls, and emit `(changed)`. The parent answers with `load()`.
+  API calls, and emit `(changed)`. The page answers with `load()`.
 - **Self-loading sections** (API access, audit log) take only `[tournamentId]`
   and fetch their own data.
 
@@ -39,10 +52,10 @@ Conventions inside a section component:
 - Class, inputs and outputs carry a short doc comment.
 
 To split another section out: move its template, signals, forms and methods
-together; replace `this.load()` with `this.changed.emit()`; add it to the
-parent's `imports`; run the build and the browser tests. If a section reads or
-writes state that other sections also use (referees feed the schedule,
-co-organizers feed the owner check), it needs a shared service first.
+together; replace `this.load()` with `this.changed.emit()` (or a service
+`refresh...()`); add it to the page's `imports`; run the build and the browser
+tests. If the section needs a list that only the page loads today, add that list
+and its `refresh...()` to `TournamentStateService` first.
 
 ## Tests
 

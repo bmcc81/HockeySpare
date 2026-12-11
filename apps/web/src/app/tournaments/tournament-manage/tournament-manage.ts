@@ -7,26 +7,14 @@ import {
 } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import {
-  FileStorageStatus,
   ScoresheetExtraction,
-  ScoresheetOcrStatus,
   ScoresheetPlayerExtraction,
   Tournament,
-  TournamentBracket,
-  TournamentBracketMatch,
-  TournamentCoOrganizer,
   TournamentGame,
   TournamentGameStage,
-  TournamentPaymentRow,
-  TournamentPaymentsStatus,
-  TournamentPlayerPosition,
-  TournamentReferee,
-  TournamentRegistration,
-  TournamentTeam,
   TournamentTeamPlayer,
 } from '@hockeyspare/contracts';
 import { TournamentsApiService } from '../../core/services/tournaments-api.service';
-import { AuthStateService } from '../../auth/auth-state.service';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { QrCodeComponent } from '../shared/qr-code/qr-code';
 import { VolunteerManagerComponent } from '../shared/volunteer-manager/volunteer-manager';
@@ -56,19 +44,25 @@ import { StatusBadgeComponent } from '../../shared/ui/status-badge';
 /**
  * Organizer page for one tournament (`/tournaments/:id/manage`).
  *
- * This component owns the tournament itself and everything that depends on
- * shared state: details, schedule and scoring, teams, brackets, registrations,
- * payments, media, referees and co-organizers.
+ * This component is the page shell. It owns what only the page itself needs:
+ * the details form, the schedule and scoring of games (with per-game stats,
+ * QR codes and scoresheet scanning), registrations, media and branding,
+ * and the CSV exports.
  *
- * Self-contained sections live in their own components and only talk to this
- * one through `[tournamentId]`, their list as an input, and `(changed)` (which
- * calls `load()`):
- *  - TournamentManageVenuesComponent, ...SponsorsComponent,
- *    ...AnnouncementsComponent, ...InfoListingsComponent, ...LostFoundComponent
- *  - TournamentManageApiAccessComponent, ...AuditLogComponent (load their own data)
+ * Data that several sections share (the tournament, registrations, referees,
+ * payments, co-organizers, and who may manage) lives in `TournamentStateService`,
+ * provided here, so each section reads it directly instead of through inputs.
  *
- * To split another section out, follow the same pattern: move its template,
- * state and methods together, and replace `this.load()` with `changed.emit()`.
+ * Every other section is its own component:
+ *  - Reads the shared state: ...RefereesComponent, GameRefereeAssignmentComponent,
+ *    ...TeamsComponent, ...BracketsComponent, ...PaymentsComponent,
+ *    ...CoOrganizersComponent. The ones that edit the tournament emit
+ *    `(changed)`, which calls `load()`.
+ *  - Take `[tournamentId]` plus their list: ...VenuesComponent, ...SponsorsComponent,
+ *    ...AnnouncementsComponent, ...InfoListingsComponent, ...LostFoundComponent.
+ *  - Load their own data: ...ApiAccessComponent, ...AuditLogComponent.
+ *
+ * To split another section out, follow `docs/frontend-conventions.md`.
  */
 @Component({
   selector: 'app-tournament-manage',
@@ -107,7 +101,6 @@ export class TournamentManageComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly tournamentsApi = inject(TournamentsApiService);
-  private readonly authState = inject(AuthStateService);
   private readonly i18n = inject(I18nService);
   private readonly state = inject(TournamentStateService);
 

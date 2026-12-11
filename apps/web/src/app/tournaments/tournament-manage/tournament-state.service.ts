@@ -86,7 +86,10 @@ export class TournamentStateService {
    * the fresh tournament (the page uses it to fill the details form).
    */
   reload(onLoaded?: (tournament: Tournament) => void): void {
-    this.loading.set(true);
+    // Only the first load swaps the page for a spinner. Later reloads refresh
+    // the data in place, so open panels (an expanded roster, a half-filled
+    // form) are not torn down and the page does not jump back to the top.
+    this.loading.set(this.tournament() === null);
     this.error.set(null);
 
     this.api.getPublic(this.tournamentId).subscribe({

@@ -6,7 +6,7 @@ import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { TournamentsApiService } from '../../core/services/tournaments-api.service';
 import { AlertComponent } from '../../shared/ui/alert';
 import { StateMessageComponent } from '../../shared/ui/state-message';
-import { apiErrorMessage } from '../../shared/utils/api-error';
+import { runAction } from '../../shared/utils/run-action';
 import { trackById } from '../../shared/utils/track-by';
 import { TournamentStateService } from '../tournament-manage/tournament-state.service';
 
@@ -40,37 +40,29 @@ export class TournamentManageCoOrganizersComponent {
       return;
     }
 
-    this.adding.set(true);
-    this.error.set(null);
-
-    this.api
-      .addCoOrganizer(this.state.tournamentId, { email: this.form.getRawValue().email.trim() })
-      .subscribe({
-        next: () => {
-          this.adding.set(false);
+    runAction(
+      this.api.addCoOrganizer(this.state.tournamentId, {
+        email: this.form.getRawValue().email.trim(),
+      }),
+      {
+        busy: this.adding,
+        error: this.error,
+        failMessage: this.i18n.t('Could not add this co-organizer.'),
+        onSuccess: () => {
           this.form.reset({ email: '' });
           this.state.refreshCoOrganizers();
         },
-        error: (err) => {
-          this.error.set(apiErrorMessage(err, this.i18n.t('Could not add this co-organizer.')));
-          this.adding.set(false);
-        },
-      });
+      },
+    );
   }
 
   remove(coOrganizerId: string): void {
-    this.removingId.set(coOrganizerId);
-    this.error.set(null);
-
-    this.api.removeCoOrganizer(this.state.tournamentId, coOrganizerId).subscribe({
-      next: () => {
-        this.removingId.set(null);
-        this.state.refreshCoOrganizers();
-      },
-      error: (err) => {
-        this.error.set(apiErrorMessage(err, this.i18n.t('Could not remove this co-organizer.')));
-        this.removingId.set(null);
-      },
+    runAction(this.api.removeCoOrganizer(this.state.tournamentId, coOrganizerId), {
+      busy: this.removingId,
+      id: coOrganizerId,
+      error: this.error,
+      failMessage: this.i18n.t('Could not remove this co-organizer.'),
+      onSuccess: () => this.state.refreshCoOrganizers(),
     });
   }
 }

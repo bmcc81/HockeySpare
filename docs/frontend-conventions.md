@@ -46,9 +46,13 @@ Conventions inside a section component:
 
 - Short member names: `form`, `saving`, `error`, `editingId`, `deletingId`,
   and verbs like `save()`, `remove()`, `openEdit()`, `cancelEdit()`.
-- Every request does: set `saving`/`deletingId`, clear `error`, call the API,
-  then on success reset state and `changed.emit()`, on failure set `error`
-  with `apiErrorMessage(err, this.i18n.t('Could not ...'))`.
+- Save, delete and update buttons go through `runAction()`
+  (`shared/utils/run-action.ts`). It marks the busy signal, clears `error`,
+  sends the request, then on success switches busy off and calls `onSuccess`
+  (reset the form, `changed.emit()`), on failure shows the server message or
+  your `failMessage`. Use `busy: this.saving` for a flag, or
+  `busy: this.deletingId, id` for a per-row id. Validation and building the
+  payload stay in the component.
 - Class, inputs and outputs carry a short doc comment.
 
 To split another section out: move its template, signals, forms and methods

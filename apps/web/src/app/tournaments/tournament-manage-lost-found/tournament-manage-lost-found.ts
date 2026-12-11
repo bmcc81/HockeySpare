@@ -7,7 +7,7 @@ import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { TournamentsApiService } from '../../core/services/tournaments-api.service';
 import { AlertComponent } from '../../shared/ui/alert';
 import { StateMessageComponent } from '../../shared/ui/state-message';
-import { apiErrorMessage } from '../../shared/utils/api-error';
+import { runAction } from '../../shared/utils/run-action';
 import { trackById } from '../../shared/utils/track-by';
 
 /**
@@ -56,73 +56,46 @@ export class TournamentManageLostFoundComponent {
 
     const value = this.form.getRawValue();
 
-    this.saving.set(true);
-    this.error.set(null);
-
-    this.tournamentsApi
-      .createLostFoundItem(this.tournamentId, {
+    runAction(
+      this.tournamentsApi.createLostFoundItem(this.tournamentId, {
         description: value.description.trim(),
         imageUrl: value.imageUrl.trim() || null,
         contactInfo: value.contactInfo.trim() || null,
-      })
-      .subscribe({
-        next: () => {
-          this.saving.set(false);
-          this.form.reset({
-            description: '',
-            imageUrl: '',
-            contactInfo: '',
-          });
+      }),
+      {
+        busy: this.saving,
+        error: this.error,
+        failMessage: this.i18n.t('Could not add this item.'),
+        onSuccess: () => {
+          this.form.reset({ description: '', imageUrl: '', contactInfo: '' });
           this.changed.emit();
         },
-        error: (err) => {
-          this.error.set(
-            apiErrorMessage(err, this.i18n.t('Could not add this item.')),
-          );
-          this.saving.set(false);
-        },
-      });
+      },
+    );
   }
 
   toggleClaimed(item: TournamentLostFoundItem): void {
-    this.updatingId.set(item.id);
-    this.error.set(null);
-
-    this.tournamentsApi
-      .updateLostFoundItem(this.tournamentId, item.id, {
+    runAction(
+      this.tournamentsApi.updateLostFoundItem(this.tournamentId, item.id, {
         status: item.status === 'CLAIMED' ? 'UNCLAIMED' : 'CLAIMED',
-      })
-      .subscribe({
-        next: () => {
-          this.updatingId.set(null);
-          this.changed.emit();
-        },
-        error: (err) => {
-          this.error.set(
-            apiErrorMessage(err, this.i18n.t('Could not update this item.')),
-          );
-          this.updatingId.set(null);
-        },
-      });
+      }),
+      {
+        busy: this.updatingId,
+        id: item.id,
+        error: this.error,
+        failMessage: this.i18n.t('Could not update this item.'),
+        onSuccess: () => this.changed.emit(),
+      },
+    );
   }
 
   remove(itemId: string): void {
-    this.deletingId.set(itemId);
-    this.error.set(null);
-
-    this.tournamentsApi
-      .deleteLostFoundItem(this.tournamentId, itemId)
-      .subscribe({
-        next: () => {
-          this.deletingId.set(null);
-          this.changed.emit();
-        },
-        error: (err) => {
-          this.error.set(
-            apiErrorMessage(err, this.i18n.t('Could not remove this item.')),
-          );
-          this.deletingId.set(null);
-        },
-      });
+    runAction(this.tournamentsApi.deleteLostFoundItem(this.tournamentId, itemId), {
+      busy: this.deletingId,
+      id: itemId,
+      error: this.error,
+      failMessage: this.i18n.t('Could not remove this item.'),
+      onSuccess: () => this.changed.emit(),
+    });
   }
 }

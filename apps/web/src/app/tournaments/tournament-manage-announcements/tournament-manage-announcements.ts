@@ -8,7 +8,7 @@ import { TournamentsApiService } from '../../core/services/tournaments-api.servi
 import { AlertComponent } from '../../shared/ui/alert';
 import { StateMessageComponent } from '../../shared/ui/state-message';
 import { StatusBadgeComponent } from '../../shared/ui/status-badge';
-import { apiErrorMessage } from '../../shared/utils/api-error';
+import { runAction } from '../../shared/utils/run-action';
 import { trackById } from '../../shared/utils/track-by';
 
 /**
@@ -55,44 +55,30 @@ export class TournamentManageAnnouncementsComponent {
 
     const value = this.form.getRawValue();
 
-    this.saving.set(true);
-    this.error.set(null);
-
-    this.tournamentsApi
-      .addAnnouncement(this.tournamentId, {
+    runAction(
+      this.tournamentsApi.addAnnouncement(this.tournamentId, {
         body: value.body.trim(),
         type: value.type,
-      })
-      .subscribe({
-        next: () => {
-          this.saving.set(false);
+      }),
+      {
+        busy: this.saving,
+        error: this.error,
+        failMessage: this.i18n.t('Could not post this announcement.'),
+        onSuccess: () => {
           this.form.reset({ body: '', type: 'GENERAL' });
           this.changed.emit();
         },
-        error: (err) => {
-          this.error.set(
-            apiErrorMessage(err, this.i18n.t('Could not post this announcement.')),
-          );
-          this.saving.set(false);
-        },
-      });
+      },
+    );
   }
 
   remove(announcementId: string): void {
-    this.deletingId.set(announcementId);
-    this.error.set(null);
-
-    this.tournamentsApi
-      .deleteAnnouncement(this.tournamentId, announcementId)
-      .subscribe({
-        next: () => {
-          this.deletingId.set(null);
-          this.changed.emit();
-        },
-        error: () => {
-          this.error.set(this.i18n.t('Could not remove this announcement.'));
-          this.deletingId.set(null);
-        },
-      });
+    runAction(this.tournamentsApi.deleteAnnouncement(this.tournamentId, announcementId), {
+      busy: this.deletingId,
+      id: announcementId,
+      error: this.error,
+      failMessage: this.i18n.t('Could not remove this announcement.'),
+      onSuccess: () => this.changed.emit(),
+    });
   }
 }

@@ -6,7 +6,7 @@ import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { TournamentsApiService } from '../../core/services/tournaments-api.service';
 import { AlertComponent } from '../../shared/ui/alert';
 import { StateMessageComponent } from '../../shared/ui/state-message';
-import { apiErrorMessage } from '../../shared/utils/api-error';
+import { runAction } from '../../shared/utils/run-action';
 import { trackById } from '../../shared/utils/track-by';
 import { TournamentStateService } from '../tournament-manage/tournament-state.service';
 
@@ -44,41 +44,31 @@ export class TournamentManageRefereesComponent {
 
     const value = this.form.getRawValue();
 
-    this.saving.set(true);
-    this.error.set(null);
-
-    this.api
-      .createReferee(this.state.tournamentId, {
+    runAction(
+      this.api.createReferee(this.state.tournamentId, {
         name: value.name.trim(),
         email: value.email.trim() || null,
         phone: value.phone.trim() || null,
-      })
-      .subscribe({
-        next: () => {
-          this.saving.set(false);
+      }),
+      {
+        busy: this.saving,
+        error: this.error,
+        failMessage: this.i18n.t('Could not add this referee.'),
+        onSuccess: () => {
           this.form.reset({ name: '', email: '', phone: '' });
           this.state.refreshReferees();
         },
-        error: (err) => {
-          this.error.set(apiErrorMessage(err, this.i18n.t('Could not add this referee.')));
-          this.saving.set(false);
-        },
-      });
+      },
+    );
   }
 
   remove(refereeId: string): void {
-    this.deletingId.set(refereeId);
-    this.error.set(null);
-
-    this.api.deleteReferee(this.state.tournamentId, refereeId).subscribe({
-      next: () => {
-        this.deletingId.set(null);
-        this.state.refreshReferees();
-      },
-      error: (err) => {
-        this.error.set(apiErrorMessage(err, this.i18n.t('Could not remove this referee.')));
-        this.deletingId.set(null);
-      },
+    runAction(this.api.deleteReferee(this.state.tournamentId, refereeId), {
+      busy: this.deletingId,
+      id: refereeId,
+      error: this.error,
+      failMessage: this.i18n.t('Could not remove this referee.'),
+      onSuccess: () => this.state.refreshReferees(),
     });
   }
 }

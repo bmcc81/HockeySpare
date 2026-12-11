@@ -7,7 +7,7 @@ import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { TournamentsApiService } from '../../core/services/tournaments-api.service';
 import { AlertComponent } from '../../shared/ui/alert';
 import { StateMessageComponent } from '../../shared/ui/state-message';
-import { apiErrorMessage } from '../../shared/utils/api-error';
+import { runAction } from '../../shared/utils/run-action';
 import { trackById } from '../../shared/utils/track-by';
 import { TournamentStateService } from '../tournament-manage/tournament-state.service';
 
@@ -88,39 +88,28 @@ export class TournamentManageTeamsComponent {
       coachName: value.coachName.trim() || null,
     };
 
-    this.saving.set(true);
-    this.error.set(null);
-
     const request = editingId
       ? this.api.updateTeam(this.state.tournamentId, editingId, input)
       : this.api.addTeam(this.state.tournamentId, input);
 
-    request.subscribe({
-      next: () => {
-        this.saving.set(false);
+    runAction(request, {
+      busy: this.saving,
+      error: this.error,
+      failMessage: this.i18n.t('Could not save this team.'),
+      onSuccess: () => {
         this.editingId.set(null);
         this.changed.emit();
-      },
-      error: (err) => {
-        this.error.set(apiErrorMessage(err, this.i18n.t('Could not save this team.')));
-        this.saving.set(false);
       },
     });
   }
 
   remove(teamId: string): void {
-    this.deletingId.set(teamId);
-    this.error.set(null);
-
-    this.api.deleteTeam(this.state.tournamentId, teamId).subscribe({
-      next: () => {
-        this.deletingId.set(null);
-        this.changed.emit();
-      },
-      error: (err) => {
-        this.error.set(apiErrorMessage(err, this.i18n.t('Could not remove this team.')));
-        this.deletingId.set(null);
-      },
+    runAction(this.api.deleteTeam(this.state.tournamentId, teamId), {
+      busy: this.deletingId,
+      id: teamId,
+      error: this.error,
+      failMessage: this.i18n.t('Could not remove this team.'),
+      onSuccess: () => this.changed.emit(),
     });
   }
 
@@ -138,41 +127,31 @@ export class TournamentManageTeamsComponent {
 
     const value = this.playerForm.getRawValue();
 
-    this.savingPlayer.set(true);
-    this.playerError.set(null);
-
-    this.api
-      .addTeamPlayer(this.state.tournamentId, teamId, {
+    runAction(
+      this.api.addTeamPlayer(this.state.tournamentId, teamId, {
         displayName: value.displayName.trim(),
         position: value.position || null,
         jerseyNumber: value.jerseyNumber ? Number(value.jerseyNumber) : null,
-      })
-      .subscribe({
-        next: () => {
-          this.savingPlayer.set(false);
+      }),
+      {
+        busy: this.savingPlayer,
+        error: this.playerError,
+        failMessage: this.i18n.t('Could not add this player.'),
+        onSuccess: () => {
           this.playerForm.reset({ displayName: '', position: '', jerseyNumber: '' });
           this.changed.emit();
         },
-        error: (err) => {
-          this.playerError.set(apiErrorMessage(err, this.i18n.t('Could not add this player.')));
-          this.savingPlayer.set(false);
-        },
-      });
+      },
+    );
   }
 
   removePlayer(teamId: string, playerId: string): void {
-    this.deletingPlayerId.set(playerId);
-    this.playerError.set(null);
-
-    this.api.removeTeamPlayer(this.state.tournamentId, teamId, playerId).subscribe({
-      next: () => {
-        this.deletingPlayerId.set(null);
-        this.changed.emit();
-      },
-      error: (err) => {
-        this.playerError.set(apiErrorMessage(err, this.i18n.t('Could not remove this player.')));
-        this.deletingPlayerId.set(null);
-      },
+    runAction(this.api.removeTeamPlayer(this.state.tournamentId, teamId, playerId), {
+      busy: this.deletingPlayerId,
+      id: playerId,
+      error: this.playerError,
+      failMessage: this.i18n.t('Could not remove this player.'),
+      onSuccess: () => this.changed.emit(),
     });
   }
 }

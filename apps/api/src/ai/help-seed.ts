@@ -55,4 +55,11 @@ export const HOCKEYSPARE_HELP_ARTICLES = [
     content:
       'League managers can add arenas to a league by entering the arena name and address. Games can then be scheduled at those arenas.',
   },
+  {
+    slug: 'import-tournament-spreadsheet',
+    title: 'Import a tournament from a spreadsheet',
+    category: 'tournaments',
+    content:
+      'Organizers can load venues, teams, players and games from a spreadsheet instead of typing them in. Open the tournament, go to Manage, find Import from a spreadsheet, and click Download template. Fill in the Venues, Teams, Players and Games sheets (and the Tournament sheet for the description, dates, contact and fee) in Excel, Google Sheets or Numbers. Keep the sheet names and column headings. Team names on the Players and Games sheets must match the Teams sheet. Dates look like 2026-12-20 and times like 14:30, in the arena local time. Save as .xlsx, choose the file on the Manage page, and review the preview. If any row has a problem, nothing is imported and each problem is listed with its sheet and row number; fix them and choose the file again. When the preview is clean, click Import. Importing again is safe: anything already in the tournament is skipped.',
+  },
 ];

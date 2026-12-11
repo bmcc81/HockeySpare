@@ -7,26 +7,14 @@ import {
 } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import {
-  FileStorageStatus,
   ScoresheetExtraction,
-  ScoresheetOcrStatus,
   ScoresheetPlayerExtraction,
   Tournament,
-  TournamentBracket,
-  TournamentBracketMatch,
-  TournamentCoOrganizer,
   TournamentGame,
   TournamentGameStage,
-  TournamentPaymentRow,
-  TournamentPaymentsStatus,
-  TournamentPlayerPosition,
-  TournamentReferee,
-  TournamentRegistration,
-  TournamentTeam,
   TournamentTeamPlayer,
 } from '@hockeyspare/contracts';
 import { TournamentsApiService } from '../../core/services/tournaments-api.service';
-import { AuthStateService } from '../../auth/auth-state.service';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { QrCodeComponent } from '../shared/qr-code/qr-code';
 import { VolunteerManagerComponent } from '../shared/volunteer-manager/volunteer-manager';
@@ -37,9 +25,16 @@ import { TournamentManageSponsorsComponent } from '../tournament-manage-sponsors
 import { TournamentManageAnnouncementsComponent } from '../tournament-manage-announcements/tournament-manage-announcements';
 import { TournamentManageInfoListingsComponent } from '../tournament-manage-info-listings/tournament-manage-info-listings';
 import { TournamentManageLostFoundComponent } from '../tournament-manage-lost-found/tournament-manage-lost-found';
+import { TournamentManageRefereesComponent } from '../tournament-manage-referees/tournament-manage-referees';
+import { GameRefereeAssignmentComponent } from '../game-referee-assignment/game-referee-assignment';
+import { TournamentManagePaymentsComponent } from '../tournament-manage-payments/tournament-manage-payments';
+import { TournamentManageCoOrganizersComponent } from '../tournament-manage-co-organizers/tournament-manage-co-organizers';
+import { TournamentManageTeamsComponent } from '../tournament-manage-teams/tournament-manage-teams';
+import { TournamentManageBracketsComponent } from '../tournament-manage-brackets/tournament-manage-brackets';
 import { TournamentManageAuditLogComponent } from '../tournament-manage-audit-log/tournament-manage-audit-log';
 import { TournamentManageAuctionComponent } from '../tournament-manage-auction/tournament-manage-auction';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
+import { TournamentStateService } from './tournament-state.service';
 import { trackById } from '../../shared/utils/track-by';
 import { apiErrorMessage } from '../../shared/utils/api-error';
 import { AlertComponent } from '../../shared/ui/alert';
@@ -49,19 +44,25 @@ import { StatusBadgeComponent } from '../../shared/ui/status-badge';
 /**
  * Organizer page for one tournament (`/tournaments/:id/manage`).
  *
- * This component owns the tournament itself and everything that depends on
- * shared state: details, schedule and scoring, teams, brackets, registrations,
- * payments, media, referees and co-organizers.
+ * This component is the page shell. It owns what only the page itself needs:
+ * the details form, the schedule and scoring of games (with per-game stats,
+ * QR codes and scoresheet scanning), registrations, media and branding,
+ * and the CSV exports.
  *
- * Self-contained sections live in their own components and only talk to this
- * one through `[tournamentId]`, their list as an input, and `(changed)` (which
- * calls `load()`):
- *  - TournamentManageVenuesComponent, ...SponsorsComponent,
- *    ...AnnouncementsComponent, ...InfoListingsComponent, ...LostFoundComponent
- *  - TournamentManageApiAccessComponent, ...AuditLogComponent (load their own data)
+ * Data that several sections share (the tournament, registrations, referees,
+ * payments, co-organizers, and who may manage) lives in `TournamentStateService`,
+ * provided here, so each section reads it directly instead of through inputs.
  *
- * To split another section out, follow the same pattern: move its template,
- * state and methods together, and replace `this.load()` with `changed.emit()`.
+ * Every other section is its own component:
+ *  - Reads the shared state: ...RefereesComponent, GameRefereeAssignmentComponent,
+ *    ...TeamsComponent, ...BracketsComponent, ...PaymentsComponent,
+ *    ...CoOrganizersComponent. The ones that edit the tournament emit
+ *    `(changed)`, which calls `load()`.
+ *  - Take `[tournamentId]` plus their list: ...VenuesComponent, ...SponsorsComponent,
+ *    ...AnnouncementsComponent, ...InfoListingsComponent, ...LostFoundComponent.
+ *  - Load their own data: ...ApiAccessComponent, ...AuditLogComponent.
+ *
+ * To split another section out, follow `docs/frontend-conventions.md`.
  */
 @Component({
   selector: 'app-tournament-manage',
@@ -82,25 +83,32 @@ import { StatusBadgeComponent } from '../../shared/ui/status-badge';
     TournamentManageInfoListingsComponent,
     TournamentManageLostFoundComponent,
     TournamentManageAuditLogComponent,
+    TournamentManageBracketsComponent,
+    TournamentManageTeamsComponent,
+    TournamentManagePaymentsComponent,
+    TournamentManageCoOrganizersComponent,
+    TournamentManageRefereesComponent,
+    GameRefereeAssignmentComponent,
     VolunteerManagerComponent,
     ThankYouManagerComponent,
     TranslatePipe,
     LocalDatePipe,
   ],
   templateUrl: './tournament-manage.html',
+  providers: [TournamentStateService],
 })
 export class TournamentManageComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly tournamentsApi = inject(TournamentsApiService);
-  private readonly authState = inject(AuthStateService);
   private readonly i18n = inject(I18nService);
+  private readonly state = inject(TournamentStateService);
 
   tournamentId = this.route.snapshot.paramMap.get('id') ?? '';
 
-  tournament = signal<Tournament | null>(null);
-  loading = signal(false);
-  error = signal<string | null>(null);
+  readonly tournament = this.state.tournament;
+  readonly loading = this.state.loading;
+  readonly error = this.state.error;
 
   savingDetails = signal(false);
   detailsSuccess = signal<string | null>(null);
@@ -111,22 +119,14 @@ export class TournamentManageComponent implements OnInit {
   editingGameId = signal<string | null>(null);
   deletingGameId = signal<string | null>(null);
 
-  registrations = signal<TournamentRegistration[]>([]);
+  readonly registrations = this.state.registrations;
   deletingRegistrationId = signal<string | null>(null);
 
   scoreEditorGameId = signal<string | null>(null);
   savingScore = signal(false);
   scoreError = signal<string | null>(null);
 
-  savingTeam = signal(false);
-  teamError = signal<string | null>(null);
-  editingTeamId = signal<string | null>(null);
-  deletingTeamId = signal<string | null>(null);
 
-  rosterTeamId = signal<string | null>(null);
-  savingPlayer = signal(false);
-  playerError = signal<string | null>(null);
-  deletingPlayerId = signal<string | null>(null);
 
   creatingTeamFromRegistrationId = signal<string | null>(null);
 
@@ -140,31 +140,13 @@ export class TournamentManageComponent implements OnInit {
   savingStatPlayerId = signal<string | null>(null);
   statError = signal<string | null>(null);
 
-  paymentsStatus = signal<TournamentPaymentsStatus | null>(null);
-  paymentsStatusLoading = signal(false);
-  connectingStripe = signal(false);
-  paymentSuccessMessage = signal<string | null>(null);
-  paymentError = signal<string | null>(null);
 
-  showBracketBuilder = signal(false);
-  bracketSeedTeamIds = signal<string[]>([]);
-  creatingBracket = signal(false);
-  bracketError = signal<string | null>(null);
-  deletingBracketId = signal<string | null>(null);
 
-  schedulingMatchKey = signal<string | null>(null);
-  savingMatchSchedule = signal(false);
-  scheduleMatchError = signal<string | null>(null);
 
-  coOrganizers = signal<TournamentCoOrganizer[]>([]);
-  coOrganizerUserIds = signal<string[]>([]);
-  addingCoOrganizer = signal(false);
-  coOrganizerError = signal<string | null>(null);
-  removingCoOrganizerId = signal<string | null>(null);
 
-  payments = signal<TournamentPaymentRow[]>([]);
+  readonly payments = this.state.payments;
 
-  fileStorageStatus = signal<FileStorageStatus | null>(null);
+  readonly fileStorageStatus = this.state.fileStorageStatus;
   uploadingLogo = signal(false);
   logoError = signal<string | null>(null);
   uploadingRulebook = signal(false);
@@ -174,7 +156,7 @@ export class TournamentManageComponent implements OnInit {
   mediaError = signal<string | null>(null);
   deletingMediaAssetId = signal<string | null>(null);
 
-  scoresheetOcrStatus = signal<ScoresheetOcrStatus | null>(null);
+  readonly scoresheetOcrStatus = this.state.scoresheetOcrStatus;
   scanningScoresheetGameId = signal<string | null>(null);
   scoresheetError = signal<{ gameId: string; message: string } | null>(null);
   lastExtraction = signal<{
@@ -183,12 +165,8 @@ export class TournamentManageComponent implements OnInit {
     unmatchedPlayers: ScoresheetPlayerExtraction[];
   } | null>(null);
 
-  referees = signal<TournamentReferee[]>([]);
-  savingReferee = signal(false);
-  refereeError = signal<string | null>(null);
-  deletingRefereeId = signal<string | null>(null);
+  readonly referees = this.state.referees;
   assigningRefereeGameId = signal<string | null>(null);
-  selectedRefereeToAssign = signal<Record<string, string>>({});
 
   showingQrGameId = signal<string | null>(null);
 
@@ -222,71 +200,19 @@ export class TournamentManageComponent implements OnInit {
     livestreamUrl: [''],
   });
 
-  refereeForm = this.fb.group({
-    name: ['', Validators.required],
-    email: [''],
-    phone: [''],
-  });
-
   scoreForm = this.fb.group({
     homeScore: [0, [Validators.required, Validators.min(0)]],
     awayScore: [0, [Validators.required, Validators.min(0)]],
     status: ['LIVE' as 'SCHEDULED' | 'LIVE' | 'FINAL', Validators.required],
   });
 
-  teamForm = this.fb.group({
-    name: ['', Validators.required],
-    division: [''],
-    logoUrl: [''],
-    coachName: [''],
-  });
-
-  playerForm = this.fb.group({
-    displayName: ['', Validators.required],
-    position: ['' as TournamentPlayerPosition | ''],
-    jerseyNumber: [''],
-  });
-
-  coOrganizerForm = this.fb.group({
-    email: ['', [Validators.required, Validators.email]],
-  });
-
-  bracketForm = this.fb.group({
-    name: ['Playoffs', Validators.required],
-    division: [''],
-  });
-
-  matchScheduleForm = this.fb.group({
-    startsAt: ['', Validators.required],
-    arenaName: [''],
-    notes: [''],
-  });
-
   get isOwner(): boolean {
-    const userId = this.authState.user()?.id;
-    if (!userId) {
-      return false;
-    }
-
-    if (this.authState.isAdmin()) {
-      return true;
-    }
-
-    if (this.tournament()?.createdById === userId) {
-      return true;
-    }
-
-    return this.coOrganizerUserIds().includes(userId);
+    return this.state.isOwner();
   }
 
   /** Only the tournament creator (or an admin) can invite/remove co-organizers. */
   get isPrimaryOwner(): boolean {
-    const userId = this.authState.user()?.id;
-    if (!userId) {
-      return false;
-    }
-
-    return this.authState.isAdmin() || this.tournament()?.createdById === userId;
+    return this.state.isPrimaryOwner();
   }
 
   get publicUrl(): string {
@@ -294,13 +220,8 @@ export class TournamentManageComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.state.init(this.tournamentId);
     this.load();
-
-    const params = this.route.snapshot.queryParamMap;
-
-    if (params.get('stripeReturn') === '1') {
-      this.handleStripeReturn();
-    }
 
     this.gameForm.controls.homeTeamId.valueChanges.subscribe((teamId) => {
       this.syncGameTeamName('home', teamId);
@@ -360,181 +281,24 @@ export class TournamentManageComponent implements OnInit {
   }
 
   load(): void {
-    this.loading.set(true);
-    this.error.set(null);
-
-    this.tournamentsApi.getPublic(this.tournamentId).subscribe({
-      next: (tournament) => {
-        this.tournament.set(tournament);
-
-        this.detailsForm.patchValue({
-          name: tournament.name,
-          description: tournament.description ?? '',
-          rules: tournament.rules ?? '',
-          startDate: this.toDateInputValue(tournament.startDate),
-          endDate: this.toDateInputValue(tournament.endDate),
-          registrationMode: tournament.registrationMode,
-          registrationDeadline: this.toDateTimeInputValue(
-            tournament.registrationDeadline,
-          ),
-          registrationFeeDollars: tournament.registrationFeeCents
-            ? tournament.registrationFeeCents / 100
-            : 0,
-          contactName: tournament.contactName ?? '',
-          contactEmail: tournament.contactEmail ?? '',
-          contactPhone: tournament.contactPhone ?? '',
-        });
-
-        this.loading.set(false);
-
-        if (this.isOwner) {
-          this.loadRegistrations();
-          this.loadPaymentsStatus();
-          this.loadPayments();
-          this.loadCoOrganizers();
-          this.loadFileStorageStatus();
-          this.loadScoresheetOcrStatus();
-          this.loadReferees();
-        } else if (this.authState.user()?.id) {
-          // Not the creator, but might be a co-organizer - probing the
-          // co-organizer list is itself owner-or-co-organizer gated, so a
-          // 403 here just means "not authorized," which is expected.
-          this.loadCoOrganizers(true);
-        }
-      },
-      error: () => {
-        this.error.set(this.i18n.t('Could not load this tournament.'));
-        this.loading.set(false);
-      },
-    });
+    this.state.reload((tournament) => this.fillDetailsForm(tournament));
   }
 
-  private loadCoOrganizers(probingAccess = false): void {
-    this.tournamentsApi.listCoOrganizers(this.tournamentId).subscribe({
-      next: (coOrganizers) => {
-        this.coOrganizers.set(coOrganizers);
-        this.coOrganizerUserIds.set(coOrganizers.map((c) => c.user.id));
-
-        if (probingAccess && this.isOwner) {
-          this.loadRegistrations();
-          this.loadPaymentsStatus();
-          this.loadPayments();
-          this.loadFileStorageStatus();
-          this.loadScoresheetOcrStatus();
-          this.loadReferees();
-        }
-      },
-      error: () => {
-        this.coOrganizers.set([]);
-      },
-    });
-  }
-
-  private loadFileStorageStatus(): void {
-    this.tournamentsApi.getFileStorageStatus(this.tournamentId).subscribe({
-      next: (status) => {
-        this.fileStorageStatus.set(status);
-      },
-      error: () => {
-        this.fileStorageStatus.set(null);
-      },
-    });
-  }
-
-  private loadScoresheetOcrStatus(): void {
-    this.tournamentsApi.getScoresheetOcrStatus(this.tournamentId).subscribe({
-      next: (status) => {
-        this.scoresheetOcrStatus.set(status);
-      },
-      error: () => {
-        this.scoresheetOcrStatus.set(null);
-      },
-    });
-  }
-
-  private loadReferees(): void {
-    this.tournamentsApi.listReferees(this.tournamentId).subscribe({
-      next: (referees) => {
-        this.referees.set(referees);
-      },
-      error: () => {
-        this.referees.set([]);
-      },
-    });
-  }
-
-  private loadPayments(): void {
-    this.tournamentsApi.listPayments(this.tournamentId).subscribe({
-      next: (payments) => {
-        this.payments.set(payments);
-      },
-      error: () => {
-        this.payments.set([]);
-      },
-    });
-  }
-
-  private loadRegistrations(): void {
-    this.tournamentsApi.listRegistrations(this.tournamentId).subscribe({
-      next: (registrations) => {
-        this.registrations.set(registrations);
-      },
-      error: () => {
-        this.registrations.set([]);
-      },
-    });
-  }
-
-  private loadPaymentsStatus(): void {
-    this.paymentsStatusLoading.set(true);
-
-    this.tournamentsApi.getPaymentsStatus(this.tournamentId).subscribe({
-      next: (status) => {
-        this.paymentsStatus.set(status);
-        this.paymentsStatusLoading.set(false);
-      },
-      error: () => {
-        this.paymentsStatus.set(null);
-        this.paymentsStatusLoading.set(false);
-      },
-    });
-  }
-
-  private handleStripeReturn(): void {
-    this.tournamentsApi.refreshStripeStatus(this.tournamentId).subscribe({
-      next: (status) => {
-        this.paymentsStatus.set(status);
-
-        this.paymentSuccessMessage.set(
-          status.payoutsEnabled
-            ? this.i18n.t('Stripe account connected. You can now collect registration payments.')
-            : this.i18n.t('Stripe onboarding is not finished yet. Connect again to continue.'),
-        );
-      },
-      error: () => {
-        this.paymentError.set(this.i18n.t('Could not confirm Stripe connection status.'));
-      },
-    });
-  }
-
-  connectStripe(): void {
-    if (this.connectingStripe()) {
-      return;
-    }
-
-    this.connectingStripe.set(true);
-    this.paymentError.set(null);
-
-    this.tournamentsApi.connectStripe(this.tournamentId).subscribe({
-      next: (result) => {
-        window.location.href = result.url;
-      },
-      error: (err) => {
-        this.connectingStripe.set(false);
-        this.paymentError.set(
-          apiErrorMessage(err, this.i18n.t('Could not start Stripe onboarding.')),
-        );
-      },
+  private fillDetailsForm(tournament: Tournament): void {
+    this.detailsForm.patchValue({
+      name: tournament.name,
+      description: tournament.description ?? '',
+      rules: tournament.rules ?? '',
+      startDate: this.toDateInputValue(tournament.startDate),
+      endDate: this.toDateInputValue(tournament.endDate),
+      registrationMode: tournament.registrationMode,
+      registrationDeadline: this.toDateTimeInputValue(tournament.registrationDeadline),
+      registrationFeeDollars: tournament.registrationFeeCents
+        ? tournament.registrationFeeCents / 100
+        : 0,
+      contactName: tournament.contactName ?? '',
+      contactEmail: tournament.contactEmail ?? '',
+      contactPhone: tournament.contactPhone ?? '',
     });
   }
 
@@ -552,7 +316,7 @@ export class TournamentManageComponent implements OnInit {
       .subscribe({
         next: () => {
           this.savingRegistrationId.set(null);
-          this.loadRegistrations();
+          this.state.refreshRegistrations();
         },
         error: (err) => {
           this.error.set(
@@ -572,7 +336,7 @@ export class TournamentManageComponent implements OnInit {
       .subscribe({
         next: () => {
           this.deletingRegistrationId.set(null);
-          this.loadRegistrations();
+          this.state.refreshRegistrations();
         },
         error: () => {
           this.error.set(this.i18n.t('Could not remove this registration.'));
@@ -787,85 +551,6 @@ export class TournamentManageComponent implements OnInit {
       });
   }
 
-  openAddTeam(): void {
-    this.editingTeamId.set(null);
-    this.teamError.set(null);
-    this.teamForm.reset({ name: '', division: '', logoUrl: '', coachName: '' });
-  }
-
-  openEditTeam(team: TournamentTeam): void {
-    this.editingTeamId.set(team.id);
-    this.teamError.set(null);
-    this.teamForm.reset({
-      name: team.name,
-      division: team.division ?? '',
-      logoUrl: team.logoUrl ?? '',
-      coachName: team.coachName ?? '',
-    });
-  }
-
-  cancelTeamEdit(): void {
-    this.editingTeamId.set(null);
-    this.teamError.set(null);
-  }
-
-  saveTeam(): void {
-    if (this.teamForm.invalid || this.savingTeam()) {
-      this.teamForm.markAllAsTouched();
-      return;
-    }
-
-    const value = this.teamForm.getRawValue();
-    const editingId = this.editingTeamId();
-
-    this.savingTeam.set(true);
-    this.teamError.set(null);
-
-    const request = editingId
-      ? this.tournamentsApi.updateTeam(this.tournamentId, editingId, {
-          name: value.name.trim(),
-          division: value.division.trim() || null,
-          logoUrl: value.logoUrl.trim() || null,
-          coachName: value.coachName.trim() || null,
-        })
-      : this.tournamentsApi.addTeam(this.tournamentId, {
-          name: value.name.trim(),
-          division: value.division.trim() || null,
-          logoUrl: value.logoUrl.trim() || null,
-          coachName: value.coachName.trim() || null,
-        });
-
-    request.subscribe({
-      next: () => {
-        this.savingTeam.set(false);
-        this.editingTeamId.set(null);
-        this.load();
-      },
-      error: (err) => {
-        this.teamError.set(apiErrorMessage(err, this.i18n.t('Could not save this team.')));
-        this.savingTeam.set(false);
-      },
-    });
-  }
-
-  deleteTeam(teamId: string): void {
-    this.deletingTeamId.set(teamId);
-    this.teamError.set(null);
-
-    this.tournamentsApi.deleteTeam(this.tournamentId, teamId).subscribe({
-      next: () => {
-        this.deletingTeamId.set(null);
-        this.load();
-      },
-      error: (err) => {
-        this.teamError.set(
-          apiErrorMessage(err, this.i18n.t('Could not remove this team.')),
-        );
-        this.deletingTeamId.set(null);
-      },
-    });
-  }
-
   createTeamFromRegistration(registrationId: string): void {
     this.creatingTeamFromRegistrationId.set(registrationId);
     this.error.set(null);
@@ -892,68 +577,6 @@ export class TournamentManageComponent implements OnInit {
         (team) => team.registrationId === registrationId,
       ) ?? false
     );
-  }
-
-  openRoster(teamId: string): void {
-    this.rosterTeamId.set(this.rosterTeamId() === teamId ? null : teamId);
-    this.playerError.set(null);
-    this.playerForm.reset({ displayName: '', position: '', jerseyNumber: '' });
-  }
-
-  addTeamPlayer(teamId: string): void {
-    if (this.playerForm.invalid || this.savingPlayer()) {
-      this.playerForm.markAllAsTouched();
-      return;
-    }
-
-    const value = this.playerForm.getRawValue();
-
-    this.savingPlayer.set(true);
-    this.playerError.set(null);
-
-    this.tournamentsApi
-      .addTeamPlayer(this.tournamentId, teamId, {
-        displayName: value.displayName.trim(),
-        position: value.position || null,
-        jerseyNumber: value.jerseyNumber ? Number(value.jerseyNumber) : null,
-      })
-      .subscribe({
-        next: () => {
-          this.savingPlayer.set(false);
-          this.playerForm.reset({
-            displayName: '',
-            position: '',
-            jerseyNumber: '',
-          });
-          this.load();
-        },
-        error: (err: any) => {
-          this.playerError.set(
-            apiErrorMessage(err, this.i18n.t('Could not add this player.')),
-          );
-          this.savingPlayer.set(false);
-        },
-      });
-  }
-
-  removeTeamPlayer(teamId: string, playerId: string): void {
-    this.deletingPlayerId.set(playerId);
-    this.playerError.set(null);
-
-    this.tournamentsApi
-      .removeTeamPlayer(this.tournamentId, teamId, playerId)
-      .subscribe({
-        next: () => {
-          this.deletingPlayerId.set(null);
-          this.load();
-        },
-        error: (err) => {
-          this.playerError.set(
-            apiErrorMessage(err, this.i18n.t('Could not remove this player.')),
-          );
-          this.deletingPlayerId.set(null);
-        },
-      });
   }
 
   gameRosterPlayers(game: TournamentGame): TournamentTeamPlayer[] {
@@ -1039,234 +662,6 @@ export class TournamentManageComponent implements OnInit {
             apiErrorMessage(err, this.i18n.t('Could not save this stat line.')),
           );
           this.savingStatPlayerId.set(null);
-        },
-      });
-  }
-
-  openBracketBuilder(): void {
-    this.showBracketBuilder.set(true);
-    this.bracketSeedTeamIds.set([]);
-    this.bracketError.set(null);
-    this.bracketForm.reset({ name: 'Playoffs', division: '' });
-  }
-
-  cancelBracketBuilder(): void {
-    this.showBracketBuilder.set(false);
-    this.bracketSeedTeamIds.set([]);
-    this.bracketError.set(null);
-  }
-
-  isSeeded(teamId: string): boolean {
-    return this.bracketSeedTeamIds().includes(teamId);
-  }
-
-  toggleSeedTeam(teamId: string): void {
-    this.bracketSeedTeamIds.update((ids) =>
-      ids.includes(teamId)
-        ? ids.filter((id) => id !== teamId)
-        : [...ids, teamId],
-    );
-  }
-
-  moveSeedTeam(index: number, direction: -1 | 1): void {
-    this.bracketSeedTeamIds.update((ids) => {
-      const target = index + direction;
-
-      if (target < 0 || target >= ids.length) {
-        return ids;
-      }
-
-      const next = [...ids];
-      [next[index], next[target]] = [next[target], next[index]];
-      return next;
-    });
-  }
-
-  teamNameById(teamId: string): string {
-    return (
-      this.tournament()?.teams.find((team) => team.id === teamId)?.name ??
-      this.i18n.t('Unknown team')
-    );
-  }
-
-  createBracket(): void {
-    if (this.bracketForm.invalid || this.creatingBracket()) {
-      this.bracketForm.markAllAsTouched();
-      return;
-    }
-
-    const seedTeamIds = this.bracketSeedTeamIds();
-
-    if (seedTeamIds.length < 2) {
-      this.bracketError.set(this.i18n.t('Select at least 2 teams to seed a bracket.'));
-      return;
-    }
-
-    const value = this.bracketForm.getRawValue();
-
-    this.creatingBracket.set(true);
-    this.bracketError.set(null);
-
-    this.tournamentsApi
-      .createBracket(this.tournamentId, {
-        name: value.name.trim(),
-        division: value.division.trim() || null,
-        teamIds: seedTeamIds,
-      })
-      .subscribe({
-        next: () => {
-          this.creatingBracket.set(false);
-          this.showBracketBuilder.set(false);
-          this.bracketSeedTeamIds.set([]);
-          this.load();
-        },
-        error: (err) => {
-          this.bracketError.set(
-            apiErrorMessage(err, this.i18n.t('Could not create this bracket.')),
-          );
-          this.creatingBracket.set(false);
-        },
-      });
-  }
-
-  deleteBracket(bracketId: string): void {
-    this.deletingBracketId.set(bracketId);
-    this.bracketError.set(null);
-
-    this.tournamentsApi.deleteBracket(this.tournamentId, bracketId).subscribe({
-      next: () => {
-        this.deletingBracketId.set(null);
-        this.load();
-      },
-      error: (err) => {
-        this.bracketError.set(
-          apiErrorMessage(err, this.i18n.t('Could not remove this bracket.')),
-        );
-        this.deletingBracketId.set(null);
-      },
-    });
-  }
-
-  matchesByRound(bracket: TournamentBracket): TournamentBracketMatch[][] {
-    const rounds = new Map<number, TournamentBracketMatch[]>();
-
-    for (const match of bracket.matches) {
-      const roundMatches = rounds.get(match.round) ?? [];
-      roundMatches.push(match);
-      rounds.set(match.round, roundMatches);
-    }
-
-    return Array.from(rounds.keys())
-      .sort((a, b) => a - b)
-      .map((round) =>
-        (rounds.get(round) ?? []).sort((a, b) => a.position - b.position),
-      );
-  }
-
-  roundLabel(roundIndex: number, totalRounds: number): string {
-    const remaining = totalRounds - roundIndex;
-
-    if (remaining === 1) return this.i18n.t('Final@@round');
-    if (remaining === 2) return this.i18n.t('Semifinals');
-    if (remaining === 3) return this.i18n.t('Quarterfinals');
-    return this.i18n.t('Round {n}', { n: roundIndex + 1 });
-  }
-
-  canScheduleMatch(match: TournamentBracketMatch): boolean {
-    return !!match.team1Id && !!match.team2Id && !match.gameId && !match.isBye;
-  }
-
-  openScheduleMatch(match: TournamentBracketMatch): void {
-    this.schedulingMatchKey.set(`${match.bracketId}:${match.id}`);
-    this.scheduleMatchError.set(null);
-    this.matchScheduleForm.reset({ startsAt: '', arenaName: '', notes: '' });
-  }
-
-  cancelScheduleMatch(): void {
-    this.schedulingMatchKey.set(null);
-    this.scheduleMatchError.set(null);
-  }
-
-  isSchedulingMatch(match: TournamentBracketMatch): boolean {
-    return this.schedulingMatchKey() === `${match.bracketId}:${match.id}`;
-  }
-
-  saveMatchSchedule(match: TournamentBracketMatch): void {
-    if (this.matchScheduleForm.invalid || this.savingMatchSchedule()) {
-      this.matchScheduleForm.markAllAsTouched();
-      return;
-    }
-
-    const value = this.matchScheduleForm.getRawValue();
-
-    this.savingMatchSchedule.set(true);
-    this.scheduleMatchError.set(null);
-
-    this.tournamentsApi
-      .scheduleMatchGame(this.tournamentId, match.bracketId, match.id, {
-        startsAt: new Date(value.startsAt).toISOString(),
-        arenaName: value.arenaName.trim() || null,
-        notes: value.notes.trim() || null,
-      })
-      .subscribe({
-        next: () => {
-          this.savingMatchSchedule.set(false);
-          this.schedulingMatchKey.set(null);
-          this.load();
-        },
-        error: (err) => {
-          this.scheduleMatchError.set(
-            apiErrorMessage(err, this.i18n.t('Could not schedule this match.')),
-          );
-          this.savingMatchSchedule.set(false);
-        },
-      });
-  }
-
-  addCoOrganizer(): void {
-    if (this.coOrganizerForm.invalid || this.addingCoOrganizer()) {
-      this.coOrganizerForm.markAllAsTouched();
-      return;
-    }
-
-    const value = this.coOrganizerForm.getRawValue();
-
-    this.addingCoOrganizer.set(true);
-    this.coOrganizerError.set(null);
-
-    this.tournamentsApi
-      .addCoOrganizer(this.tournamentId, { email: value.email.trim() })
-      .subscribe({
-        next: () => {
-          this.addingCoOrganizer.set(false);
-          this.coOrganizerForm.reset({ email: '' });
-          this.loadCoOrganizers();
-        },
-        error: (err) => {
-          this.coOrganizerError.set(
-            apiErrorMessage(err, this.i18n.t('Could not add this co-organizer.')),
-          );
-          this.addingCoOrganizer.set(false);
-        },
-      });
-  }
-
-  removeCoOrganizer(coOrganizerId: string): void {
-    this.removingCoOrganizerId.set(coOrganizerId);
-    this.coOrganizerError.set(null);
-
-    this.tournamentsApi
-      .removeCoOrganizer(this.tournamentId, coOrganizerId)
-      .subscribe({
-        next: () => {
-          this.removingCoOrganizerId.set(null);
-          this.loadCoOrganizers();
-        },
-        error: (err) => {
-          this.coOrganizerError.set(
-            apiErrorMessage(err, this.i18n.t('Could not remove this co-organizer.')),
-          );
-          this.removingCoOrganizerId.set(null);
         },
       });
   }
@@ -1566,108 +961,10 @@ export class TournamentManageComponent implements OnInit {
 
   // --- Referees ---
 
-  addReferee(): void {
-    if (this.refereeForm.invalid || this.savingReferee()) {
-      this.refereeForm.markAllAsTouched();
-      return;
-    }
-
-    const value = this.refereeForm.getRawValue();
-
-    this.savingReferee.set(true);
-    this.refereeError.set(null);
-
-    this.tournamentsApi
-      .createReferee(this.tournamentId, {
-        name: value.name.trim(),
-        email: value.email.trim() || null,
-        phone: value.phone.trim() || null,
-      })
-      .subscribe({
-        next: () => {
-          this.savingReferee.set(false);
-          this.refereeForm.reset({ name: '', email: '', phone: '' });
-          this.loadReferees();
-        },
-        error: (err) => {
-          this.refereeError.set(
-            apiErrorMessage(err, this.i18n.t('Could not add this referee.')),
-          );
-          this.savingReferee.set(false);
-        },
-      });
-  }
-
-  deleteReferee(refereeId: string): void {
-    this.deletingRefereeId.set(refereeId);
-    this.refereeError.set(null);
-
-    this.tournamentsApi.deleteReferee(this.tournamentId, refereeId).subscribe({
-      next: () => {
-        this.deletingRefereeId.set(null);
-        this.loadReferees();
-      },
-      error: (err) => {
-        this.refereeError.set(
-          apiErrorMessage(err, this.i18n.t('Could not remove this referee.')),
-        );
-        this.deletingRefereeId.set(null);
-      },
-    });
-  }
-
   toggleAssignReferee(gameId: string): void {
     this.assigningRefereeGameId.set(
       this.assigningRefereeGameId() === gameId ? null : gameId,
     );
-    this.refereeError.set(null);
-  }
-
-  updateSelectedRefereeToAssign(gameId: string, event: Event): void {
-    const select = event.target as HTMLSelectElement;
-    this.selectedRefereeToAssign.update((map) => ({
-      ...map,
-      [gameId]: select.value,
-    }));
-  }
-
-  assignReferee(gameId: string): void {
-    const refereeId = this.selectedRefereeToAssign()[gameId];
-
-    if (!refereeId) {
-      return;
-    }
-
-    this.refereeError.set(null);
-
-    this.tournamentsApi
-      .assignRefereeToGame(this.tournamentId, gameId, { refereeId })
-      .subscribe({
-        next: () => {
-          this.assigningRefereeGameId.set(null);
-          this.load();
-        },
-        error: (err) => {
-          this.refereeError.set(
-            apiErrorMessage(err, this.i18n.t('Could not assign this referee.')),
-          );
-        },
-      });
-  }
-
-  unassignReferee(gameId: string, assignmentId: string): void {
-    this.tournamentsApi
-      .unassignRefereeFromGame(this.tournamentId, gameId, assignmentId)
-      .subscribe({
-        next: () => {
-          this.load();
-        },
-        error: (err) => {
-          this.refereeError.set(
-            apiErrorMessage(err, this.i18n.t('Could not remove this referee assignment.')),
-          );
-        },
-      });
   }
 
   // --- Volunteers (the shifts themselves live in the volunteer manager) ---

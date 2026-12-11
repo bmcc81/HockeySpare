@@ -1,0 +1,240 @@
+import { expect, Page, test } from '@playwright/test';
+import { apiPath, emptyTournament, jsonReply, signInAsOwner, TID } from './support';
+
+/**
+ * Sections that read from the shared TournamentStateService (referees, and the
+ * teams / brackets / payments sections after them). They prove that a change
+ * in one section shows up in the others without a page reload.
+ */
+async function mockApi(page: Page): Promise<void> {
+  const tournament = emptyTournament();
+  tournament['games'] = [
+    {
+      id: 'g1',
+      homeTeamName: 'Hawks',
+      awayTeamName: 'Owls',
+      stage: 'POOL',
+      startsAt: '2026-12-20T15:00:00Z',
+      homeScore: null,
+      awayScore: null,
+      status: 'SCHEDULED',
+      refereeAssignments: [],
+      playerStats: [],
+    },
+  ];
+  const referees: Record<string, unknown>[] = [];
+  const coOrganizers: Record<string, unknown>[] = [];
+  let seq = 0;
+
+  await page.route('**/api/**', async (route) => {
+    const req = route.request();
+    const path = apiPath(route);
+    const method = req.method();
+    const json = jsonReply(route);
+    const games = tournament['games'] as Record<string, unknown>[];
+
+    if (path === `/tournaments/${TID}` && method === 'GET') return json(tournament);
+
+    if (path === `/tournaments/${TID}/referees`) {
+      if (method === 'GET') return json(referees);
+      const r = { id: `r${++seq}`, ...(req.postDataJSON() ?? {}) };
+      referees.push(r);
+      return json(r, 201);
+    }
+
+    const del = path.match(new RegExp(`^/tournaments/${TID}/referees/(\\w+)$`));
+    if (del && method === 'DELETE') {
+      referees.splice(referees.findIndex((r) => r['id'] === del[1]), 1);
+      return json({ id: del[1], deleted: true });
+    }
+
+    const assign = path.match(new RegExp(`^/tournaments/${TID}/games/g1/referees(?:/(\\w+))?$`));
+    if (assign) {
+      const list = games[0]['refereeAssignments'] as Record<string, unknown>[];
+      if (method === 'POST') {
+        const referee = referees.find((r) => r['id'] === req.postDataJSON().refereeId);
+        const a = { id: `a${++seq}`, referee };
+        list.push(a);
+        return json(a, 201);
+      }
+      if (method === 'DELETE') {
+        list.splice(0, list.length);
+        return json({ id: assign[1], deleted: true });
+      }
+    }
+
+    // --- teams ---
+    const teams = tournament['teams'] as Record<string, unknown>[];
+    if (path === `/tournaments/${TID}/teams` && method === 'POST') {
+      const team = { id: `tm${++seq}`, players: [], ...(req.postDataJSON() ?? {}) };
+      teams.push(team);
+      return json(team, 201);
+    }
+    const teamDel = path.match(new RegExp(`^/tournaments/${TID}/teams/(\\w+)$`));
+    if (teamDel && method === 'DELETE') {
+      teams.splice(teams.findIndex((t) => t['id'] === teamDel[1]), 1);
+      return json({ id: teamDel[1], deleted: true });
+    }
+    const playerAdd = path.match(new RegExp(`^/tournaments/${TID}/teams/(\\w+)/players$`));
+    if (playerAdd && method === 'POST') {
+      const team = teams.find((t) => t['id'] === playerAdd[1]) as Record<string, unknown[]>;
+      const player = { id: `p${++seq}`, ...(req.postDataJSON() ?? {}) };
+      team['players'].push(player);
+      return json(player, 201);
+    }
+
+    // --- brackets ---
+    const brackets = tournament['brackets'] as Record<string, unknown>[];
+    if (path === `/tournaments/${TID}/brackets` && method === 'POST') {
+      const body = req.postDataJSON() as { name: string; teamIds: string[] };
+      const id = `b${++seq}`;
+      const bracket = {
+        id,
+        name: body.name,
+        division: null,
+        matches: [
+          {
+            id: 'm1', bracketId: id, round: 1, position: 1,
+            team1Id: body.teamIds[0], team2Id: body.teamIds[1],
+            team1: teams.find((t) => t['id'] === body.teamIds[0]),
+            team2: teams.find((t) => t['id'] === body.teamIds[1]),
+            isBye: false, gameId: null, game: null, winnerTeamId: null,
+          },
+        ],
+      };
+      brackets.push(bracket);
+      return json(bracket, 201);
+    }
+    const bracketDel = path.match(new RegExp(`^/tournaments/${TID}/brackets/(\\w+)$`));
+    if (bracketDel && method === 'DELETE') {
+      brackets.splice(brackets.findIndex((b) => b['id'] === bracketDel[1]), 1);
+      return json({ id: bracketDel[1], deleted: true });
+    }
+
+    // --- co-organizers ---
+    if (path === `/tournaments/${TID}/co-organizers`) {
+      if (method === 'GET') return json(coOrganizers);
+      const email = (req.postDataJSON() as { email: string }).email;
+      const co = { id: `c${++seq}`, user: { id: `u${seq}`, email, firstName: 'Casey', lastName: 'Co' } };
+      coOrganizers.push(co);
+      return json(co, 201);
+    }
+    const coDel = path.match(new RegExp(`^/tournaments/${TID}/co-organizers/(\\w+)$`));
+    if (coDel && method === 'DELETE') {
+      coOrganizers.splice(coOrganizers.findIndex((c) => c['id'] === coDel[1]), 1);
+      return json({ id: coDel[1], deleted: true });
+    }
+
+    // --- payments ---
+    if (path === `/tournaments/${TID}/payments/status`) {
+      return json({ connected: false, payoutsEnabled: false });
+    }
+
+    return json({ message: 'not mocked' }, 404);
+  });
+}
+
+test.beforeEach(async ({ page }) => {
+  await signInAsOwner(page);
+  await mockApi(page);
+  await page.goto(`/tournaments/${TID}/manage`);
+  await expect(page.locator('app-tournament-manage-referees')).toBeVisible();
+});
+
+test('referees: add and remove from the roster', async ({ page }) => {
+  const s = page.locator('app-tournament-manage-referees');
+  await s.locator('[formControlName="name"]').fill('Pat Whistle');
+  await s.getByRole('button', { name: 'Add', exact: true }).click();
+  await expect(s.getByText('Pat Whistle')).toBeVisible();
+  await expect(s.getByRole('heading', { name: 'Referees (1)' })).toBeVisible();
+  await expect(s.locator('[formControlName="name"]')).toHaveValue('');
+
+  await s.getByRole('button', { name: 'Remove' }).click();
+  await expect(s.getByText('No referees added yet.')).toBeVisible();
+});
+
+test('referees: a roster change reaches the game assignment panel and an assignment sticks', async ({
+  page,
+}) => {
+  // Nobody on the roster yet, so the game's Refs button is disabled.
+  const refs = page.getByRole('button', { name: /^Refs/ });
+  await expect(refs).toBeDisabled();
+
+  const roster = page.locator('app-tournament-manage-referees');
+  await roster.locator('[formControlName="name"]').fill('Pat Whistle');
+  await roster.getByRole('button', { name: 'Add', exact: true }).click();
+  await expect(refs).toBeEnabled();
+
+  await refs.click();
+  const panel = page.locator('app-game-referee-assignment');
+  await panel.locator('select').selectOption({ label: 'Pat Whistle' });
+  await panel.getByRole('button', { name: 'Assign' }).click();
+
+  // The panel closes and the game row now shows one assigned referee.
+  await expect(panel).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Refs (1)' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Refs (1)' }).click();
+  await expect(page.locator('app-game-referee-assignment app-status-badge')).toContainText('Pat Whistle');
+});
+
+test('teams: add a team, add a player to its roster, remove the team', async ({ page }) => {
+  const s = page.locator('app-tournament-manage-teams');
+  await s.locator('[formControlName="name"]').first().fill('Hawks');
+  await s.getByRole('button', { name: 'Add', exact: true }).click();
+  await expect(s.getByRole('heading', { name: 'Teams (1)' })).toBeVisible();
+  await expect(s.getByText('0 player(s)')).toBeVisible();
+
+  await s.getByRole('button', { name: 'Roster' }).click();
+  await s.locator('[formControlName="displayName"]').fill('Sam Skater');
+  await s.getByRole('button', { name: 'Add player' }).click();
+  await expect(s.getByText('1 player(s)')).toBeVisible();
+  await expect(s.getByRole('cell', { name: 'Sam Skater' })).toBeVisible();
+
+  await s.getByRole('button', { name: 'Remove', exact: true }).first().click();
+  await expect(s.getByText('No teams yet.', { exact: false })).toBeVisible();
+});
+
+test('brackets: a team added in the teams section can be seeded into a bracket', async ({ page }) => {
+  const teams = page.locator('app-tournament-manage-teams');
+  for (const name of ['Hawks', 'Owls']) {
+    await teams.locator('[formControlName="name"]').first().fill(name);
+    await teams.getByRole('button', { name: 'Add', exact: true }).click();
+    await expect(teams.getByText(name, { exact: true })).toBeVisible();
+  }
+
+  const s = page.locator('app-tournament-manage-brackets');
+  await s.getByRole('button', { name: 'New bracket' }).click();
+  await s.getByRole('button', { name: 'Hawks' }).click();
+  await s.getByRole('button', { name: 'Owls' }).click();
+  await s.getByRole('button', { name: 'Create bracket' }).click();
+
+  await expect(s.getByRole('heading', { name: 'Playoff Brackets (1)' })).toBeVisible();
+  await expect(s.getByRole('button', { name: 'Schedule game' })).toBeVisible();
+
+  await s.getByRole('button', { name: 'Remove bracket' }).click();
+  await expect(s.getByText('No brackets yet.')).toBeVisible();
+});
+
+test('brackets: needs at least two seeded teams', async ({ page }) => {
+  const s = page.locator('app-tournament-manage-brackets');
+  await s.getByRole('button', { name: 'New bracket' }).click();
+  await s.getByRole('button', { name: 'Create bracket' }).click();
+  await expect(s.getByText('Select at least 2 teams to seed a bracket.')).toBeVisible();
+});
+
+test('co-organizers: invite and remove', async ({ page }) => {
+  const s = page.locator('app-tournament-manage-co-organizers');
+  await s.locator('[formControlName="email"]').fill('casey@x.com');
+  await s.getByRole('button', { name: 'Add', exact: true }).click();
+  await expect(s.getByText('casey@x.com')).toBeVisible();
+  await expect(s.getByRole('heading', { name: 'Co-organizers (1)' })).toBeVisible();
+
+  await s.getByRole('button', { name: 'Remove' }).click();
+  await expect(s.getByText('No co-organizers yet.')).toBeVisible();
+});
+
+test('payments: shows the Stripe connect call to action when not connected', async ({ page }) => {
+  const s = page.locator('app-tournament-manage-payments');
+  await expect(s.getByRole('button', { name: 'Connect Stripe' })).toBeVisible();
+});

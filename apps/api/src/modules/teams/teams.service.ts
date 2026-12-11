@@ -2009,7 +2009,11 @@ export class TeamsService {
     let accountId = team.stripeAccountId;
 
     if (!accountId) {
-      accountId = await this.stripeService.createConnectedAccount(team.name);
+      const owner = await this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { email: true },
+      });
+      accountId = await this.stripeService.createConnectedAccount(team.name, owner?.email ?? '');
 
       await this.prisma.team.update({
         where: { id: team.id },

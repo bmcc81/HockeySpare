@@ -2245,7 +2245,14 @@ export class TournamentsService {
     let accountId = tournament.stripeAccountId;
 
     if (!accountId) {
-      accountId = await this.stripeService.createConnectedAccount(tournament.name);
+      const owner = await this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { email: true },
+      });
+      accountId = await this.stripeService.createConnectedAccount(
+        tournament.name,
+        owner?.email ?? '',
+      );
 
       await this.prisma.tournament.update({
         where: { id: tournament.id },

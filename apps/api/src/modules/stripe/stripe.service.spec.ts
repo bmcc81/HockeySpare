@@ -16,10 +16,11 @@ describe('StripeService connected accounts (Accounts v2)', () => {
   it('creates a v2 account that takes card payments and has an Express dashboard', async () => {
     accountsCreate.mockResolvedValue({ id: 'acct_123' });
 
-    await expect(service.createConnectedAccount('  Eagles ')).resolves.toBe('acct_123');
+    await expect(service.createConnectedAccount('  Eagles ', 'cap@example.com')).resolves.toBe('acct_123');
 
     const params = accountsCreate.mock.calls[0][0];
     expect(params.display_name).toBe('Eagles');
+    expect(params.contact_email).toBe('cap@example.com');
     expect(params.dashboard).toBe('express');
     expect(params.identity.country).toBe('ca');
     expect(params.defaults.currency).toBe('cad');
@@ -35,10 +36,10 @@ describe('StripeService connected accounts (Accounts v2)', () => {
 
   it('shortens very long names and leaves a blank name out', async () => {
     accountsCreate.mockResolvedValue({ id: 'acct_1' });
-    await service.createConnectedAccount('x'.repeat(300));
+    await service.createConnectedAccount('x'.repeat(300), 'a@b.c');
     expect(accountsCreate.mock.calls[0][0].display_name).toHaveLength(100);
 
-    await service.createConnectedAccount('   ');
+    await service.createConnectedAccount('   ', 'a@b.c');
     expect(accountsCreate.mock.calls[1][0].display_name).toBeUndefined();
   });
 

@@ -186,7 +186,7 @@ export type TournamentTeamGroupByOutputType = {
   _max: TournamentTeamMaxAggregateOutputType | null
 }
 
-type GetTournamentTeamGroupByPayload<T extends TournamentTeamGroupByArgs> = Prisma.PrismaPromise<
+export type GetTournamentTeamGroupByPayload<T extends TournamentTeamGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<TournamentTeamGroupByOutputType, T['by']> &
       {

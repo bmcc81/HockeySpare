@@ -220,7 +220,7 @@ export type TournamentVolunteerShiftGroupByOutputType = {
   _max: TournamentVolunteerShiftMaxAggregateOutputType | null
 }
 
-type GetTournamentVolunteerShiftGroupByPayload<T extends TournamentVolunteerShiftGroupByArgs> = Prisma.PrismaPromise<
+export type GetTournamentVolunteerShiftGroupByPayload<T extends TournamentVolunteerShiftGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<TournamentVolunteerShiftGroupByOutputType, T['by']> &
       {

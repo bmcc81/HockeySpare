@@ -165,7 +165,7 @@ export type TournamentAuditLogEntryGroupByOutputType = {
   _max: TournamentAuditLogEntryMaxAggregateOutputType | null
 }
 
-type GetTournamentAuditLogEntryGroupByPayload<T extends TournamentAuditLogEntryGroupByArgs> = Prisma.PrismaPromise<
+export type GetTournamentAuditLogEntryGroupByPayload<T extends TournamentAuditLogEntryGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<TournamentAuditLogEntryGroupByOutputType, T['by']> &
       {

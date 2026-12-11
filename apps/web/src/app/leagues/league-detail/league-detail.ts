@@ -26,6 +26,7 @@ import { trackById } from '../../shared/utils/track-by';
 import { initials } from '../../shared/utils/initials';
 import { apiErrorMessage } from '../../shared/utils/api-error';
 import { AlertComponent } from '../../shared/ui/alert';
+import { publicLeagueUrl } from '../league-public/public-league';
 import { LeagueImportComponent } from '../league-import/league-import';
 import { StatusBadgeComponent } from '../../shared/ui/status-badge';
 
@@ -254,6 +255,42 @@ export class LeagueDetailComponent {
     this.setupAutoGameTitle();
     this.load();
     this.loadStandings();
+  }
+
+  readonly savingVisibility = signal(false);
+  readonly visibilityError = signal<string | null>(null);
+  readonly linkCopied = signal(false);
+
+  /** The address of this league's public page. */
+  readonly publicUrl = computed(() => publicLeagueUrl(window.location.origin, this.leagueId));
+
+  setPublic(isPublic: boolean): void {
+    const league = this.league();
+
+    if (!league || this.savingVisibility()) {
+      return;
+    }
+
+    this.savingVisibility.set(true);
+    this.visibilityError.set(null);
+
+    this.leaguesApi.setVisibility(this.leagueId, isPublic).subscribe({
+      next: (result) => {
+        this.league.set({ ...league, isPublic: result.isPublic });
+        this.savingVisibility.set(false);
+      },
+      error: () => {
+        this.visibilityError.set(this.i18n.t('Could not change who can see this league.'));
+        this.savingVisibility.set(false);
+      },
+    });
+  }
+
+  copyPublicLink(): void {
+    navigator.clipboard?.writeText(this.publicUrl()).then(() => {
+      this.linkCopied.set(true);
+      setTimeout(() => this.linkCopied.set(false), 2000);
+    });
   }
 
   canManageLeague = computed(() => {

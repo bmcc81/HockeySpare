@@ -1202,6 +1202,11 @@ export class LeaguesService {
   async getStandings(userId: string, leagueId: string) {
     await this.assertUserCanAccessLeague(userId, leagueId);
 
+    return this.computeStandings(leagueId);
+  }
+
+  /** Standings from finalized score sheets. No access check: callers do that. */
+  async computeStandings(leagueId: string) {
     const teams = await this.prisma.team.findMany({
       where: { leagueId },
       select: { id: true, name: true },
@@ -1309,6 +1314,17 @@ export class LeaguesService {
       }
 
       return a.teamName.localeCompare(b.teamName);
+    });
+  }
+
+  /** Turns the public league page on or off. League managers only. */
+  async setPublic(userId: string, leagueId: string, isPublic: boolean) {
+    await this.assertUserIsLeagueManager(userId, leagueId);
+
+    return this.prisma.league.update({
+      where: { id: leagueId },
+      data: { isPublic },
+      select: { id: true, isPublic: true },
     });
   }
 

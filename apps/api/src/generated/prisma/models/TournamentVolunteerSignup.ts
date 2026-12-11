@@ -165,7 +165,7 @@ export type TournamentVolunteerSignupGroupByOutputType = {
   _max: TournamentVolunteerSignupMaxAggregateOutputType | null
 }
 
-type GetTournamentVolunteerSignupGroupByPayload<T extends TournamentVolunteerSignupGroupByArgs> = Prisma.PrismaPromise<
+export type GetTournamentVolunteerSignupGroupByPayload<T extends TournamentVolunteerSignupGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<TournamentVolunteerSignupGroupByOutputType, T['by']> &
       {

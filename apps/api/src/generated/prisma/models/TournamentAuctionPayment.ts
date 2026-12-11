@@ -227,7 +227,7 @@ export type TournamentAuctionPaymentGroupByOutputType = {
   _max: TournamentAuctionPaymentMaxAggregateOutputType | null
 }
 
-type GetTournamentAuctionPaymentGroupByPayload<T extends TournamentAuctionPaymentGroupByArgs> = Prisma.PrismaPromise<
+export type GetTournamentAuctionPaymentGroupByPayload<T extends TournamentAuctionPaymentGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<TournamentAuctionPaymentGroupByOutputType, T['by']> &
       {

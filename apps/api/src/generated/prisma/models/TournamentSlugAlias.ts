@@ -145,7 +145,7 @@ export type TournamentSlugAliasGroupByOutputType = {
   _max: TournamentSlugAliasMaxAggregateOutputType | null
 }
 
-type GetTournamentSlugAliasGroupByPayload<T extends TournamentSlugAliasGroupByArgs> = Prisma.PrismaPromise<
+export type GetTournamentSlugAliasGroupByPayload<T extends TournamentSlugAliasGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<TournamentSlugAliasGroupByOutputType, T['by']> &
       {

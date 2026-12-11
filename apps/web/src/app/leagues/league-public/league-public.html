@@ -1,0 +1,110 @@
+<section class="league-public">
+  <div *ngIf="loading()" class="card-box" data-testid="public-loading">{{ 'Loading league...' | t }}</div>
+  <app-alert *ngIf="error()" data-testid="public-error">{{ error() }}</app-alert>
+
+  <ng-container *ngIf="league() as l">
+    <header class="hero">
+      <p class="eyebrow">{{ 'League' | t }}</p>
+      <h1 data-testid="public-name">{{ l.name }}</h1>
+      <p class="subtitle" *ngIf="l.season">{{ l.season }}</p>
+    </header>
+
+    <div class="card-box">
+      <h2>{{ 'Standings' | t }}</h2>
+      <p class="text-secondary small mb-0" *ngIf="l.standings.length === 0">{{ 'No teams yet.' | t }}</p>
+      <div class="table-responsive" *ngIf="l.standings.length > 0">
+        <table class="table table-sm align-middle mb-0" data-testid="public-standings">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>{{ 'Team' | t }}</th>
+              <th class="text-end" title="{{ 'Games played' | t }}">{{ 'GP' | t }}</th>
+              <th class="text-end">{{ 'W' | t }}</th>
+              <th class="text-end">{{ 'L' | t }}</th>
+              <th class="text-end">{{ 'T' | t }}</th>
+              <th class="text-end">{{ 'GF' | t }}</th>
+              <th class="text-end">{{ 'GA' | t }}</th>
+              <th class="text-end">{{ 'GD' | t }}</th>
+              <th class="text-end">{{ 'Pts' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of l.standings; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td class="fw-semibold">{{ row.teamName }}</td>
+              <td class="text-end">{{ row.gamesPlayed }}</td>
+              <td class="text-end">{{ row.wins }}</td>
+              <td class="text-end">{{ row.losses }}</td>
+              <td class="text-end">{{ row.ties }}</td>
+              <td class="text-end">{{ row.goalsFor }}</td>
+              <td class="text-end">{{ row.goalsAgainst }}</td>
+              <td class="text-end">{{ row.goalDifferential }}</td>
+              <td class="text-end fw-bold">{{ row.points }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card-box">
+        <h2>{{ 'Upcoming games' | t }}</h2>
+        <p class="text-secondary small mb-0" *ngIf="l.upcoming.length === 0">{{ 'No upcoming games.' | t }}</p>
+        <ul class="game-list" data-testid="public-upcoming">
+          <li *ngFor="let g of l.upcoming; trackBy: trackById">
+            <div class="when">{{ g.startsAt | ldate: 'EEE, MMM d, y, h:mm a' }}</div>
+            <div class="teams">{{ g.home }} <span class="text-secondary">{{ 'vs' | t }}</span> {{ g.away }}</div>
+            <div class="small text-secondary" *ngIf="g.arena">{{ g.arena }}</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card-box">
+        <h2>{{ 'Recent results' | t }}</h2>
+        <p class="text-secondary small mb-0" *ngIf="l.results.length === 0">{{ 'No results yet.' | t }}</p>
+        <ul class="game-list" data-testid="public-results">
+          <li *ngFor="let g of l.results; trackBy: trackById">
+            <div class="when">{{ g.startsAt | ldate: 'EEE, MMM d, y' }}</div>
+            <div class="teams">
+              <span [class.fw-bold]="g.homeScore > g.awayScore">{{ g.home }} {{ g.homeScore }}</span>
+              <span class="text-secondary"> - </span>
+              <span [class.fw-bold]="g.awayScore > g.homeScore">{{ g.awayScore }} {{ g.away }}</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card-box" *ngIf="l.leaders.length > 0">
+      <h2>{{ 'Scoring leaders' | t }}</h2>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0" data-testid="public-leaders">
+          <thead>
+            <tr>
+              <th>{{ 'Player' | t }}</th>
+              <th>{{ 'Team' | t }}</th>
+              <th class="text-end">{{ 'GP' | t }}</th>
+              <th class="text-end">{{ 'G' | t }}</th>
+              <th class="text-end">{{ 'A' | t }}</th>
+              <th class="text-end">{{ 'Pts' | t }}</th>
+              <th class="text-end">{{ 'PIM' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of l.leaders">
+              <td class="fw-semibold">{{ p.playerName }}</td>
+              <td>{{ p.teamName }}</td>
+              <td class="text-end">{{ p.gamesPlayed }}</td>
+              <td class="text-end">{{ p.goals }}</td>
+              <td class="text-end">{{ p.assists }}</td>
+              <td class="text-end fw-bold">{{ p.points }}</td>
+              <td class="text-end">{{ p.penaltyMins }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="text-secondary small text-center">{{ 'Powered by HockeySpare' | t }}</p>
+  </ng-container>
+</section>

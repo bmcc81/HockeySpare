@@ -193,7 +193,7 @@ export type TeamGroupByOutputType = {
   _max: TeamMaxAggregateOutputType | null
 }
 
-type GetTeamGroupByPayload<T extends TeamGroupByArgs> = Prisma.PrismaPromise<
+export type GetTeamGroupByPayload<T extends TeamGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<TeamGroupByOutputType, T['by']> &
       {
@@ -577,10 +577,6 @@ export type TeamUncheckedUpdateManyWithoutLeagueNestedInput = {
   update?: Prisma.TeamUpdateWithWhereUniqueWithoutLeagueInput | Prisma.TeamUpdateWithWhereUniqueWithoutLeagueInput[]
   updateMany?: Prisma.TeamUpdateManyWithWhereWithoutLeagueInput | Prisma.TeamUpdateManyWithWhereWithoutLeagueInput[]
   deleteMany?: Prisma.TeamScalarWhereInput | Prisma.TeamScalarWhereInput[]
-}
-
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
 }
 
 export type TeamCreateNestedOneWithoutMessagesInput = {

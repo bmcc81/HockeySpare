@@ -203,7 +203,7 @@ export type RequestResponseGroupByOutputType = {
   _max: RequestResponseMaxAggregateOutputType | null
 }
 
-type GetRequestResponseGroupByPayload<T extends RequestResponseGroupByArgs> = Prisma.PrismaPromise<
+export type GetRequestResponseGroupByPayload<T extends RequestResponseGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<RequestResponseGroupByOutputType, T['by']> &
       {

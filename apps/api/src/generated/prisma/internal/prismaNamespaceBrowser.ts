@@ -194,6 +194,7 @@ export const LeagueScalarFieldEnum = {
   id: 'id',
   name: 'name',
   season: 'season',
+  isPublic: 'isPublic',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

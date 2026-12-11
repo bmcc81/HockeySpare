@@ -172,7 +172,7 @@ export type TournamentSponsorGroupByOutputType = {
   _max: TournamentSponsorMaxAggregateOutputType | null
 }
 
-type GetTournamentSponsorGroupByPayload<T extends TournamentSponsorGroupByArgs> = Prisma.PrismaPromise<
+export type GetTournamentSponsorGroupByPayload<T extends TournamentSponsorGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<TournamentSponsorGroupByOutputType, T['by']> &
       {

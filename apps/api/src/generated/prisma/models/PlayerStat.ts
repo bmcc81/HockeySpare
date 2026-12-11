@@ -257,7 +257,7 @@ export type PlayerStatGroupByOutputType = {
   _max: PlayerStatMaxAggregateOutputType | null
 }
 
-type GetPlayerStatGroupByPayload<T extends PlayerStatGroupByArgs> = Prisma.PrismaPromise<
+export type GetPlayerStatGroupByPayload<T extends PlayerStatGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<PlayerStatGroupByOutputType, T['by']> &
       {

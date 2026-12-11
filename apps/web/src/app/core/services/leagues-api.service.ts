@@ -13,8 +13,9 @@ import {
   TeamMember,
 } from '@hockeyspare/contracts';
 import { Observable } from 'rxjs';
-import { LeagueImportReport } from '../../leagues/league-import/league-import-report';
 import { LeagueArenaDto } from '@hockeyspare/contracts';
+import { PublicLeague } from '../../leagues/league-public/public-league';
+import { LeagueImportReport } from '../../leagues/league-import/league-import-report';
 
 @Injectable({
   providedIn: 'root',
@@ -115,6 +116,15 @@ export class LeaguesApiService {
       `/api/leagues/${leagueId}/teams/${teamId}/members/${memberId}/role`,
       { role },
     );
+  }
+
+  /** The public league page's data. No login; 404 unless the league turned it on. */
+  getPublic(leagueId: string): Observable<PublicLeague> {
+    return this.http.get<PublicLeague>(`/api/public/leagues/${leagueId}`);
+  }
+
+  setVisibility(leagueId: string, isPublic: boolean): Observable<{ id: string; isPublic: boolean }> {
+    return this.http.patch<{ id: string; isPublic: boolean }>(`/api/leagues/${leagueId}/visibility`, { isPublic });
   }
 
   downloadImportTemplate(leagueId: string): Observable<Blob> {

@@ -198,6 +198,9 @@ model League {
   id        String   @id @default(cuid())
   name      String
   season    String?
+  // When true, anyone with the link can see the schedule, standings, scores and
+  // leaders on the public league page. Off until a league manager turns it on.
+  isPublic  Boolean  @default(false)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

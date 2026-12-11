@@ -158,7 +158,7 @@ export type TournamentMediaAssetGroupByOutputType = {
   _max: TournamentMediaAssetMaxAggregateOutputType | null
 }
 
-type GetTournamentMediaAssetGroupByPayload<T extends TournamentMediaAssetGroupByArgs> = Prisma.PrismaPromise<
+export type GetTournamentMediaAssetGroupByPayload<T extends TournamentMediaAssetGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<TournamentMediaAssetGroupByOutputType, T['by']> &
       {

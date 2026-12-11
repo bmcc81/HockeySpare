@@ -165,7 +165,7 @@ export type TournamentWebhookGroupByOutputType = {
   _max: TournamentWebhookMaxAggregateOutputType | null
 }
 
-type GetTournamentWebhookGroupByPayload<T extends TournamentWebhookGroupByArgs> = Prisma.PrismaPromise<
+export type GetTournamentWebhookGroupByPayload<T extends TournamentWebhookGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<TournamentWebhookGroupByOutputType, T['by']> &
       {

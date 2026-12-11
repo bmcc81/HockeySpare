@@ -359,6 +359,18 @@ export const HELP_ARTICLES: HelpArticle[] = [
     },
   },
   {
+    slug: 'league-public-page',
+    category: 'leagues',
+    en: {
+      title: 'Share your league on a public page',
+      content: `League managers can give their league a public page that anyone with the link can open, without an account. On the league page, find Public page and tick Show this league on a public page. Copy the link and share it with players, parents and fans. The page shows the standings, upcoming games, recent results and scoring leaders, and updates as results are entered. Emails, phone numbers and rosters are never shown. Untick the box at any time and the link stops working.`,
+    },
+    fr: {
+      title: `Partager votre ligue sur une page publique`,
+      content: `Les gestionnaires de ligue peuvent donner à leur ligue une page publique que toute personne ayant le lien peut ouvrir, sans compte. Sur la page de la ligue, trouvez Page publique et cochez Afficher cette ligue sur une page publique. Copiez le lien et partagez-le avec les joueurs, les parents et les partisans. La page affiche le classement, les prochains matchs, les résultats récents et les meneurs au pointage, et se met à jour à mesure que les résultats sont saisis. Les courriels, numéros de téléphone et alignements ne sont jamais affichés. Décochez la case à tout moment et le lien cesse de fonctionner.`,
+    },
+  },
+  {
     slug: 'import-league-spreadsheet',
     category: 'leagues',
     en: {

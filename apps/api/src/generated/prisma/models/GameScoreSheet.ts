@@ -333,7 +333,7 @@ export type GameScoreSheetGroupByOutputType = {
   _max: GameScoreSheetMaxAggregateOutputType | null
 }
 
-type GetGameScoreSheetGroupByPayload<T extends GameScoreSheetGroupByArgs> = Prisma.PrismaPromise<
+export type GetGameScoreSheetGroupByPayload<T extends GameScoreSheetGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<GameScoreSheetGroupByOutputType, T['by']> &
       {

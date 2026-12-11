@@ -150,6 +150,11 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'help',
+    loadComponent: () =>
+      import('./help-center/help-center').then((m) => m.HelpCenterComponent),
+  },
+  {
     path: 'help-ai',
     loadComponent: () =>
       import('./help-ai/help-ai.component').then(

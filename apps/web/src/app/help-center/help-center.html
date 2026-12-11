@@ -1,0 +1,51 @@
+<section class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-9">
+      <h1 class="h3 mb-1">{{ 'Help center' | t }}</h1>
+      <p class="text-secondary">
+        {{ 'Step-by-step guides for teams, spare requests, leagues and tournaments.' | t }}
+        <a routerLink="/help-ai" data-testid="ask-ai-link">{{ 'Can’t find it? Ask the Help AI.' | t }}</a>
+      </p>
+
+      <input
+        type="search"
+        class="form-control mb-4"
+        data-testid="help-search"
+        [value]="query()"
+        (input)="onSearch($event)"
+        [attr.aria-label]="'Search the help articles' | t"
+        [placeholder]="'Search the help articles' | t"
+      />
+
+      <app-alert *ngIf="failed()">{{ 'Could not load the help articles. Please try again.' | t }}</app-alert>
+      <p *ngIf="loading()" class="text-secondary">{{ 'Loading...' | t }}</p>
+
+      <p *ngIf="!loading() && !failed() && !hasResults()" class="text-secondary" data-testid="help-empty">
+        {{ 'No articles match your search.' | t }}
+      </p>
+
+      <nav *ngIf="!query().trim() && groups().length > 1" class="d-flex flex-wrap gap-2 mb-4" [attr.aria-label]="'Help topics' | t">
+        <a *ngFor="let g of groups()" class="btn btn-sm btn-outline-secondary" [href]="'#help-cat-' + g.category">
+          {{ g.label | t }}
+        </a>
+      </nav>
+
+      <div *ngFor="let g of groups()" class="mb-4" [id]="'help-cat-' + g.category">
+        <h2 class="h5 mb-2">{{ g.label | t }}</h2>
+
+        <details
+          *ngFor="let article of g.articles"
+          class="card mb-2"
+          [id]="'help-' + article.slug"
+          [attr.data-testid]="'help-article-' + article.slug"
+          [open]="isOpen(article)"
+        >
+          <summary class="card-body py-2 fw-semibold" style="cursor: pointer">{{ article.title }}</summary>
+          <div class="card-body pt-0">
+            <p *ngFor="let p of paragraphs(article)" class="mb-2">{{ p }}</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>

@@ -4,6 +4,15 @@ import { Observable } from 'rxjs';
 
 export interface AskHelpRequest {
   question: string;
+  /** Language of the question and the answer. */
+  lang?: 'en' | 'fr';
+}
+
+export interface HelpArticle {
+  slug: string;
+  category: string;
+  title: string;
+  content: string;
 }
 
 export interface HelpSource {
@@ -42,6 +51,10 @@ export class AiHelpService {
 
   askHelp(payload: AskHelpRequest): Observable<AskHelpResponse> {
     return this.http.post<AskHelpResponse>('/api/ai/help/ask', payload);
+  }
+
+  listHelpArticles(lang: 'en' | 'fr'): Observable<HelpArticle[]> {
+    return this.http.get<HelpArticle[]>('/api/ai/help/articles', { params: { lang } });
   }
 
   generateSpareMessage(

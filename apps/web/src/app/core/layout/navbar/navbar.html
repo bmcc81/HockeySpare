@@ -141,6 +141,15 @@
         }
 
         <a
+          routerLink="/help"
+          routerLinkActive="active"
+          class="nav-link"
+          (click)="closeAll()"
+        >
+          {{ 'Help' | t }}
+        </a>
+
+        <a
           routerLink="/help-ai"
           routerLinkActive="active"
           class="nav-link"

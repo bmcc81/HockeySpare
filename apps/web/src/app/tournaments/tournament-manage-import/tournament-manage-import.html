@@ -3,6 +3,10 @@
   {{ 'Download the template, fill in your venues, teams, players and games, then upload it. You see a preview before anything is saved. Rows already in the tournament are skipped.' | t }}
 </p>
 
+<p class="small mb-2">
+  <a routerLink="/help" [queryParams]="{ article: 'import-tournament-spreadsheet' }" data-testid="import-help-link">{{ 'Read the full guide' | t }}</a>
+</p>
+
 <app-alert *ngIf="error()" class="py-2 mb-2">{{ error() }}</app-alert>
 
 <div class="d-flex flex-wrap gap-2 align-items-center mb-2">

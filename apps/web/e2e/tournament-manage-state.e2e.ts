@@ -26,7 +26,7 @@ async function mockApi(page: Page): Promise<void> {
   const coOrganizers: Record<string, unknown>[] = [];
   const teams = tournament['teams'] as Record<string, unknown>[];
   const registrations: Record<string, unknown>[] = [
-    { id: 'reg1', teamName: 'Wolves', division: 'A', contactName: 'Wendy', contactEmail: 'w@x.com', contactPhone: '', notes: '', status: 'WAITLISTED', paid: false },
+    { id: 'reg1', teamName: 'Wolves', division: 'A', contactName: 'Wendy', contactEmail: 'w@x.com', contactPhone: '', notes: '', status: 'WAITLISTED', paid: false, createdAt: '2026-12-01T10:00:00Z' },
   ];
   let seq = 0;
 
@@ -84,6 +84,27 @@ async function mockApi(page: Page): Promise<void> {
     if (reg && method === 'DELETE') {
       registrations.splice(registrations.findIndex((x) => x['id'] === reg[1]), 1);
       return json({ id: reg[1], deleted: true });
+    }
+
+    // --- media ---
+    if (path === `/tournaments/${TID}/rulebook` && method === 'POST') {
+      tournament['rulebookUrl'] = 'https://files.example/rules.pdf';
+      return json(tournament);
+    }
+    if (path === `/tournaments/${TID}/media` && method === 'POST') {
+      (tournament['mediaAssets'] as unknown[]).push({ id: `ma${++seq}`, url: 'https://files.example/a.jpg', caption: 'Opening faceoff' });
+      return json({}, 201);
+    }
+    const mediaDel = path.match(new RegExp(`^/tournaments/${TID}/media/(\\w+)$`));
+    if (mediaDel && method === 'DELETE') {
+      tournament['mediaAssets'] = (tournament['mediaAssets'] as { id: string }[]).filter((a) => a.id !== mediaDel[1]);
+      return json({ id: mediaDel[1], deleted: true });
+    }
+
+    // --- details ---
+    if (path === `/tournaments/${TID}` && (method === 'PATCH' || method === 'PUT')) {
+      Object.assign(tournament, req.postDataJSON());
+      return json(tournament);
     }
 
     // --- teams ---
@@ -275,4 +296,64 @@ test('registrations: confirm, create a team (appears in Teams), then remove', as
 
   await s.getByRole('button', { name: 'Remove' }).click();
   await expect(s.getByText('No teams have registered yet.')).toBeVisible();
+});
+
+test('reports: exports the registrations as a CSV file', async ({ page }) => {
+  const s = page.locator('app-tournament-manage-reports');
+  await expect(s.getByRole('button', { name: 'Export teams CSV' })).toBeDisabled();
+
+  await expect(s.getByRole('button', { name: 'Export registrations CSV' })).toBeEnabled();
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    s.getByRole('button', { name: 'Export registrations CSV' }).click(),
+  ]);
+
+  expect(download.suggestedFilename()).toBe('registrations-t1.csv');
+  const chunks: Buffer[] = [];
+  for await (const chunk of (await download.createReadStream()) as AsyncIterable<Buffer>) chunks.push(chunk);
+  const lines = Buffer.concat(chunks).toString('utf8').split('\n');
+  expect(lines[0]).toBe('Team Name,Division,Contact Name,Contact Email,Contact Phone,Status,Paid,Submitted');
+  expect(lines[1]).toContain('Wolves,A,Wendy,w@x.com');
+});
+
+test('media: upload a rulebook, then add and remove a gallery photo', async ({ page }) => {
+  const s = page.locator('app-tournament-manage-media');
+  const file = (name: string, mimeType: string) => ({ name, mimeType, buffer: Buffer.from('x') });
+
+  await s.locator('input[accept="application/pdf"]').setInputFiles(file('rules.pdf', 'application/pdf'));
+  await expect(s.getByRole('link', { name: 'Current rulebook PDF' })).toBeVisible();
+
+  await s.getByPlaceholder('Caption (optional)').fill('Opening faceoff');
+  await s.locator('input[accept="image/png,image/jpeg,image/webp"]').last().setInputFiles(file('a.jpg', 'image/jpeg'));
+  await expect(s.getByText('Media gallery (1)')).toBeVisible();
+  await expect(s.getByText('Opening faceoff')).toBeVisible();
+  await expect(s.getByPlaceholder('Caption (optional)')).toHaveValue('');
+
+  await s.getByRole('button', { name: 'Remove' }).click();
+  await expect(s.getByText('Media gallery (0)')).toBeVisible();
+});
+
+test('details: the form is prefilled, saves, and the button becomes Update', async ({ page }) => {
+  const s = page.locator('app-tournament-manage-details');
+  await expect(s.locator('[formControlName="name"]')).toHaveValue('Test Cup');
+  await expect(s.locator('[formControlName="startDate"]')).toHaveValue('2026-12-20');
+
+  await s.locator('[formControlName="name"]').fill('Winter Cup');
+  await s.getByRole('button', { name: 'Save', exact: true }).click();
+
+  await expect(s.getByText('Saved.')).toBeVisible();
+  await expect(s.getByRole('button', { name: 'Update' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Winter Cup' }).first()).toBeVisible();
+});
+
+test('details: unsaved edits survive a logo/rulebook upload', async ({ page }) => {
+  const details = page.locator('app-tournament-manage-details');
+  await details.locator('[formControlName="description"]').fill('Draft text');
+
+  await page
+    .locator('app-tournament-manage-media input[accept="application/pdf"]')
+    .setInputFiles({ name: 'r.pdf', mimeType: 'application/pdf', buffer: Buffer.from('x') });
+  await expect(page.getByRole('link', { name: 'Current rulebook PDF' })).toBeVisible();
+
+  await expect(details.locator('[formControlName="description"]')).toHaveValue('Draft text');
 });

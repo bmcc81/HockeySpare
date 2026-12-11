@@ -1,0 +1,126 @@
+<h2 class="h5">{{ 'Details & Rules' | t }}</h2>
+
+<app-alert *ngIf="error()" class="py-2">
+  {{ error() }}
+</app-alert>
+
+<div *ngIf="success()" class="alert alert-success py-2">
+  {{ success() }}
+</div>
+
+<form
+  [formGroup]="form"
+  (ngSubmit)="save()"
+  *ngIf="isOwner"
+>
+  <div class="mb-3">
+    <label class="form-label">{{ 'Name' | t }}</label>
+    <input class="form-control" formControlName="name" />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">{{ 'Description' | t }}</label>
+    <textarea
+      class="form-control"
+      formControlName="description"
+      rows="2"
+    ></textarea>
+  </div>
+
+  <div class="row g-2 mb-3">
+    <div class="col-6">
+      <label class="form-label">{{ 'Start date' | t }}</label>
+      <input
+        type="date"
+        class="form-control"
+        formControlName="startDate"
+      />
+    </div>
+
+    <div class="col-6">
+      <label class="form-label">{{ 'End date' | t }}</label>
+      <input
+        type="date"
+        class="form-control"
+        formControlName="endDate"
+      />
+    </div>
+  </div>
+
+  <div class="row g-2 mb-3">
+    <div class="col-6">
+      <label class="form-label">{{ 'Registration' | t }}</label>
+      <select
+        class="form-select"
+        formControlName="registrationMode"
+      >
+        <option value="OPEN">{{ 'Open' | t }}</option>
+        <option value="WAITLIST">{{ 'Waitlist' | t }}</option>
+        <option value="CLOSED">{{ 'Closed' | t }}</option>
+      </select>
+    </div>
+
+    <div class="col-6">
+      <label class="form-label">{{ 'Registration deadline' | t }}</label>
+      <input
+        type="datetime-local"
+        class="form-control"
+        formControlName="registrationDeadline"
+      />
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">{{ 'Registration fee ($)' | t }}</label>
+    <input
+      type="number"
+      min="0"
+      step="1"
+      class="form-control"
+      formControlName="registrationFeeDollars"
+    />
+    <div class="form-text">
+      {{ 'Leave at 0 for free registration. Requires Stripe to be connected below before teams will be asked to pay.' | t }}
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">{{ 'Rules' | t }}</label>
+    <textarea
+      class="form-control"
+      formControlName="rules"
+      rows="8"
+    ></textarea>
+  </div>
+
+  <hr />
+
+  <div class="mb-2 text-secondary small text-uppercase fw-semibold">
+    {{ 'Public contact info' | t }}
+  </div>
+
+  <div class="row g-2 mb-3">
+    <div class="col-12 col-md-4">
+      <label class="form-label">{{ 'Contact name' | t }}</label>
+      <input class="form-control" formControlName="contactName" />
+    </div>
+
+    <div class="col-12 col-md-4">
+      <label class="form-label">{{ 'Contact email' | t }}</label>
+      <input class="form-control" formControlName="contactEmail" />
+    </div>
+
+    <div class="col-12 col-md-4">
+      <label class="form-label">{{ 'Contact phone' | t }}</label>
+      <input class="form-control" formControlName="contactPhone" />
+    </div>
+  </div>
+
+  <button
+    type="submit"
+    class="btn btn-primary btn-sm"
+    [disabled]="form.invalid || saving()"
+  >
+    {{ saving() ? ('Saving...' | t) : (hasSaved() ? ('Update' | t) : ('Save' | t)) }}
+  </button>
+</form>

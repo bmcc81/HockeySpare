@@ -1,0 +1,57 @@
+<app-alert *ngIf="error()" class="py-2 mb-2">
+  {{ error() }}
+</app-alert>
+
+<form
+  [formGroup]="form"
+  (ngSubmit)="save()"
+  class="row g-2 align-items-end"
+>
+  <div class="col-6 col-md-2">
+    <label class="form-label">{{ 'Home score' | t }}</label>
+    <input
+      class="form-control"
+      type="number"
+      formControlName="homeScore"
+    />
+  </div>
+
+  <div class="col-6 col-md-2">
+    <label class="form-label">{{ 'Away score' | t }}</label>
+    <input
+      class="form-control"
+      type="number"
+      formControlName="awayScore"
+    />
+  </div>
+
+  <div class="col-12 col-md-3">
+    <label class="form-label">{{ 'Status' | t }}</label>
+    <select class="form-select" formControlName="status">
+      <option value="LIVE">{{ 'Live' | t }}</option>
+      <option value="FINAL">{{ 'Final' | t }}</option>
+      <option value="SCHEDULED">{{ 'Not started' | t }}</option>
+    </select>
+  </div>
+
+  <div class="col-12 col-md-2 d-flex gap-2">
+    <button
+      class="btn btn-primary btn-sm w-100"
+      type="submit"
+      [disabled]="saving()"
+    >
+      {{ saving() ? ('Saving...' | t) : ('Save' | t) }}
+    </button>
+  </div>
+
+  <div class="col-12">
+    <button
+      class="btn btn-outline-secondary btn-sm"
+      type="button"
+      (click)="closed.emit()"
+      [disabled]="saving()"
+    >
+      {{ 'Cancel' | t }}
+    </button>
+  </div>
+</form>

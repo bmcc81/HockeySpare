@@ -1,0 +1,202 @@
+<tr>
+  <td>
+    <app-status-badge *ngIf="game.gameNumber" tone="secondary" class="me-1">{{ game.gameNumber }}</app-status-badge>
+    <ng-container *ngIf="game.stage === 'EVENT'; else manageMatchup">{{ game.homeTeamName }}</ng-container>
+    <ng-template #manageMatchup>{{ game.homeTeamName }} {{ 'vs' | t }} {{ game.awayTeamName }}</ng-template>
+    <app-status-badge *ngIf="game.stage === 'EXHIBITION'" tone="warning" class="ms-1">{{ 'Exhibition' | t }}</app-status-badge>
+    <app-status-badge *ngIf="game.stage === 'PLAYOFF'" tone="info" class="ms-1">{{ 'Playoff' | t }}</app-status-badge>
+  </td>
+  <td>{{ game.startsAt | ldate: 'short' }}</td>
+  <td>{{ game.arenaName || 'TBD' }}</td>
+  <td>
+    <ng-container *ngIf="game.status === 'SCHEDULED'">
+      <span class="text-secondary">{{ 'Not started' | t }}</span>
+    </ng-container>
+    <ng-container *ngIf="game.status !== 'SCHEDULED'">
+      {{ game.homeScore ?? 0 }} - {{ game.awayScore ?? 0 }}
+      <span
+        class="badge rounded-pill ms-1"
+        [class.text-bg-danger]="game.status === 'LIVE'"
+        [class.text-bg-secondary]="game.status === 'FINAL'"
+      >
+        {{ game.status === 'LIVE' ? ('LIVE' | t) : ('Final' | t) }}
+      </span>
+    </ng-container>
+  </td>
+  <td class="text-end" *ngIf="isOwner()">
+    <button
+      class="btn btn-sm btn-outline-primary me-2"
+      type="button"
+      (click)="showScore.set(!showScore())"
+    >
+      {{ 'Score' | t }}
+    </button>
+
+    <button
+      *ngIf="roster().length > 0"
+      class="btn btn-sm btn-outline-primary me-2"
+      type="button"
+      (click)="showStats.set(!showStats())"
+    >
+      {{ 'Stats' | t }}
+    </button>
+
+    <span
+      class="d-inline-block me-2"
+      *ngIf="scoresheetOcrStatus()?.configured"
+      [title]="'Scan a photo of the paper scoresheet to pre-fill the score and stats' | t"
+    >
+      <label
+        class="btn btn-sm btn-outline-primary mb-0"
+        [class.disabled]="scanning()"
+      >
+        {{ scanning() ? ('Scanning...' | t) : ('Scan scoresheet' | t) }}
+        <input
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          hidden
+          [disabled]="scanning()"
+          (change)="scan($event)"
+        />
+      </label>
+    </span>
+
+    <a
+      *ngIf="game.scoresheetPhotoUrl"
+      [href]="game.scoresheetPhotoUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-sm btn-outline-secondary me-2"
+    >
+      {{ 'Photo' | t }}
+    </a>
+
+    <button
+      class="btn btn-sm btn-outline-secondary me-2"
+      type="button"
+      [disabled]="referees().length === 0"
+      [title]="referees().length === 0 ? ('Add referees to the roster first' | t) : ''"
+      (click)="showRefs.set(!showRefs())"
+    >
+      Refs{{ game.refereeAssignments && game.refereeAssignments.length > 0 ? ' (' + game.refereeAssignments.length + ')' : '' }}
+    </button>
+
+    <button
+      class="btn btn-sm btn-outline-secondary me-2"
+      type="button"
+      (click)="showQr.set(!showQr())"
+    >
+      {{ 'QR' | t }}
+    </button>
+
+    <button
+      class="btn btn-sm btn-outline-secondary me-2"
+      type="button"
+      (click)="edit.emit(game)"
+    >
+      {{ 'Edit' | t }}
+    </button>
+
+    <button
+      class="btn btn-sm btn-outline-danger"
+      type="button"
+      [disabled]="deleting()"
+      (click)="remove()"
+    >
+      {{ deleting() ? ('Removing...' | t) :
+      ('Remove' | t) }}
+    </button>
+  </td>
+</tr>
+
+<tr *ngIf="error()">
+  <td colspan="5" class="bg-transparent">
+    <app-alert class="py-2 mb-0">{{ error() }}</app-alert>
+  </td>
+</tr>
+
+<tr *ngIf="showRefs()">
+  <td colspan="5" class="bg-transparent">
+    <app-game-referee-assignment
+      [game]="game"
+      (changed)="changed.emit()"
+      (closed)="showRefs.set(false)"
+    />
+  </td>
+</tr>
+
+<tr *ngIf="showQr()">
+  <td colspan="5" class="bg-transparent">
+    <div class="d-flex align-items-center gap-3">
+      <app-qr-code [value]="qrValue()" [size]="120" />
+      <div class="small">
+        <div class="text-secondary">
+          {{ 'Scan to jump straight to this game on the public schedule.' | t }}
+        </div>
+        <a [href]="qrValue()" target="_blank" rel="noopener">{{ qrValue() }}</a>
+      </div>
+    </div>
+  </td>
+</tr>
+
+<tr *ngIf="scanError()">
+  <td colspan="5" class="bg-transparent">
+    <app-alert class="py-2 mb-0">{{ scanError() }}</app-alert>
+  </td>
+</tr>
+
+<tr *ngIf="extraction() as ex">
+  <td colspan="5" class="bg-transparent">
+    <div class="alert alert-info py-2 mb-0">
+      <div class="d-flex justify-content-between align-items-start gap-2">
+        <div>
+          <strong>{{ 'Scoresheet scanned' | t }}</strong>
+          <app-status-badge tone="secondary" class="ms-1">
+            {{ ex.extraction.confidence }} {{ 'confidence' | t }}
+          </app-status-badge>
+          <div class="small mt-1">
+            {{ 'Score and stats below were pre-filled from the photo — review before saving.' | t }}
+          </div>
+          <div class="small text-secondary mt-1" *ngIf="ex.extraction.notes">
+            {{ 'AI note:' | t }} {{ ex.extraction.notes }}
+          </div>
+          <div class="small text-danger mt-1" *ngIf="ex.unmatchedPlayers.length > 0">
+            {{ 'Could not match to the roster (check spelling or add them as players first):' | t }}
+            <span *ngFor="let p of ex.unmatchedPlayers; let last = last">
+              {{ p.name }} ({{ p.goals }}G {{ p.assists }}A {{ p.penaltyMinutes }}{{ 'PIM)' | t }}{{ last ? '' : ', ' }}
+            </span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          [attr.aria-label]="'Dismiss' | t"
+          (click)="extraction.set(null)"
+        ></button>
+      </div>
+    </div>
+  </td>
+</tr>
+
+<tr *ngIf="isOwner() && showScore()">
+  <td colspan="5" class="bg-transparent">
+    <app-game-score-editor
+      [game]="game"
+      [prefill]="scorePrefill()"
+      (saved)="changed.emit()"
+      (closed)="showScore.set(false)"
+    />
+  </td>
+</tr>
+
+<tr *ngIf="isOwner() && showStats()">
+  <td colspan="5" class="bg-transparent">
+    <app-game-stat-editor
+      [game]="game"
+      [roster]="roster()"
+      [prefill]="statPrefill()"
+      (changed)="changed.emit()"
+    />
+  </td>
+</tr>

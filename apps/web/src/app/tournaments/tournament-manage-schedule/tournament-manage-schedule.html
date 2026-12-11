@@ -1,0 +1,42 @@
+<div class="card mb-4" *ngIf="isOwner()">
+  <div class="card-body">
+    <app-tournament-manage-game-form
+      [game]="editing()"
+      (saved)="editing.set(null); changed.emit()"
+      (cancelled)="editing.set(null)"
+    />
+  </div>
+</div>
+
+<div class="card" *ngIf="tournament() as t">
+  <div class="card-body">
+    <h2 class="h5">{{ 'Schedule (' | t }}{{ t.games.length }})</h2>
+
+    <app-state-message *ngIf="t.games.length === 0" kind="empty" class="py-3">
+      {{ 'No games scheduled yet.' | t }}
+    </app-state-message>
+
+    <div class="table-responsive" *ngIf="t.games.length > 0">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>{{ 'Matchup' | t }}</th>
+            <th>{{ 'Time' | t }}</th>
+            <th>{{ 'Arena' | t }}</th>
+            <th>{{ 'Score' | t }}</th>
+            <th *ngIf="isOwner()"></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <app-tournament-manage-game-row
+            *ngFor="let game of t.games; trackBy: trackById"
+            [game]="game"
+            (edit)="editing.set($event)"
+            (changed)="changed.emit()"
+          />
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

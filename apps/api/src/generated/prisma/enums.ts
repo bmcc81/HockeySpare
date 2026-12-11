@@ -107,7 +107,8 @@ export const NotificationType = {
   REQUEST_DECLINED: 'REQUEST_DECLINED',
   TEAM_GAME_REMINDER: 'TEAM_GAME_REMINDER',
   TEAM_MEMBER_ADDED: 'TEAM_MEMBER_ADDED',
-  LEAGUE_ANNOUNCEMENT: 'LEAGUE_ANNOUNCEMENT'
+  LEAGUE_ANNOUNCEMENT: 'LEAGUE_ANNOUNCEMENT',
+  GAME_LINEUP: 'GAME_LINEUP'
 } as const
 
 export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]

@@ -395,6 +395,18 @@ export const HELP_ARTICLES: HelpArticle[] = [
     },
   },
   {
+    slug: 'game-lineup',
+    category: 'teams',
+    en: {
+      title: 'Confirm your lineup for a game',
+      content: `Captains and general managers choose who plays on the My Team page, in the Lineup box under each game. The box lists your players and spares with their reply (Available, Unavailable, Needs a spare, or No reply). Tick the players who will play, or choose Pick everyone available, then choose Confirm lineup. Confirming tells each player with the app on that they are in. Until you confirm, the lineup is a draft that only managers can see. After you confirm, players on your team can see who is in. If you change a confirmed lineup, only the players added or removed are told. Choose Reopen to turn it back into a draft without telling anyone. A suspended player cannot be picked, and a lineup closes when the game's scoresheet is finalized. League managers can also set a team's lineup. On the scoresheet, a player who is not in their team's confirmed lineup gets a Not in lineup tag and a warning, so the timekeeper can check before finalizing.`,
+    },
+    fr: {
+      title: `Confirmer votre alignement pour un match`,
+      content: `Les capitaines et les directeurs généraux choisissent qui joue sur la page Mon équipe, dans la boîte Alignement sous chaque match. La boîte liste vos joueurs et substituts avec leur réponse (Disponible, Indisponible, Cherche un substitut ou Aucune réponse). Cochez les joueurs qui joueront, ou choisissez Choisir tous les disponibles, puis Confirmer l'alignement. La confirmation avertit chaque joueur qui a l'application de son inclusion. Tant que vous ne confirmez pas, l'alignement est un brouillon que seuls les gestionnaires voient. Après la confirmation, les joueurs de votre équipe voient qui est inclus. Si vous modifiez un alignement confirmé, seuls les joueurs ajoutés ou retirés sont avertis. Choisissez Rouvrir pour le remettre en brouillon sans avertir personne. Un joueur suspendu ne peut pas être choisi, et l'alignement se ferme quand la feuille de pointage du match est finalisée. Les gestionnaires de ligue peuvent aussi définir l'alignement d'une équipe. Sur la feuille de pointage, un joueur absent de l'alignement confirmé de son équipe reçoit une étiquette Absent de l'alignement et un avertissement, pour que le marqueur vérifie avant de finaliser.`,
+    },
+  },
+  {
     slug: 'import-league-spreadsheet',
     category: 'leagues',
     en: {

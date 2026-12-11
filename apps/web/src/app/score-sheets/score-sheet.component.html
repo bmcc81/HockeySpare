@@ -262,6 +262,9 @@
           </app-status-badge>
         </div>
 
+        <app-alert tone="warning" *ngIf="hasPlayersOutsideLineup()" data-testid="lineup-warning">
+          {{ 'Some players on this scoresheet are not in their team\'s confirmed lineup. Remove them or check the lineup before you finalize.' | t }}
+        </app-alert>
         <app-alert tone="warning" *ngIf="hasSuspendedPlayers()" data-testid="suspended-warning">
           {{ 'A suspended player is on this scoresheet. Check the lineup before you finalize.' | t }}
         </app-alert>
@@ -310,6 +313,7 @@
                       <div class="fw-semibold">
                         {{ item.line.member.displayName }}
                         <span class="badge text-bg-danger ms-1" *ngIf="item.line.suspended" data-testid="line-suspended">{{ 'Suspended' | t }}</span>
+                        <span class="badge text-bg-warning ms-1" *ngIf="item.line.inLineup === false" data-testid="line-not-in-lineup">{{ 'Not in lineup' | t }}</span>
                       </div>
                       <div class="text-secondary small">
                         {{ item.line.member.memberType | t }}

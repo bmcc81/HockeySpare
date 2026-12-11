@@ -14,6 +14,7 @@ import { BookingsModule } from './modules/bookings/bookings.module';
 import { EmailModule } from './email/email.module';
 import { LeaguesModule } from './leagues/leagues.module';
 import { ScoreSheetsModule } from './modules/score-sheets/score-sheets.module';
+import { LineupsModule } from './modules/lineups/lineups.module';
 import { AiModule } from './ai/ai.module';
 import { TournamentsModule } from './modules/tournaments/tournaments.module';
 import { TournamentAuctionsModule } from './modules/tournament-auctions/tournament-auctions.module';
@@ -23,6 +24,7 @@ import { TournamentAuctionsModule } from './modules/tournament-auctions/tourname
     ConfigModule.forRoot({ isGlobal: true }),
     AuthModule,
     ScoreSheetsModule,
+    LineupsModule,
     PrismaModule,
     RequestsModule,
     PlayerOffersModule,

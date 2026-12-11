@@ -238,6 +238,7 @@ export type TeamGameWhereInput = {
   availabilities?: Prisma.TeamGameAvailabilityListRelationFilter
   gameScoreSheet?: Prisma.XOR<Prisma.GameScoreSheetNullableScalarRelationFilter, Prisma.GameScoreSheetWhereInput> | null
   autoRequests?: Prisma.RequestListRelationFilter
+  lineups?: Prisma.GameLineupListRelationFilter
 }
 
 export type TeamGameOrderByWithRelationInput = {
@@ -260,6 +261,7 @@ export type TeamGameOrderByWithRelationInput = {
   availabilities?: Prisma.TeamGameAvailabilityOrderByRelationAggregateInput
   gameScoreSheet?: Prisma.GameScoreSheetOrderByWithRelationInput
   autoRequests?: Prisma.RequestOrderByRelationAggregateInput
+  lineups?: Prisma.GameLineupOrderByRelationAggregateInput
 }
 
 export type TeamGameWhereUniqueInput = Prisma.AtLeast<{
@@ -285,6 +287,7 @@ export type TeamGameWhereUniqueInput = Prisma.AtLeast<{
   availabilities?: Prisma.TeamGameAvailabilityListRelationFilter
   gameScoreSheet?: Prisma.XOR<Prisma.GameScoreSheetNullableScalarRelationFilter, Prisma.GameScoreSheetWhereInput> | null
   autoRequests?: Prisma.RequestListRelationFilter
+  lineups?: Prisma.GameLineupListRelationFilter
 }, "id">
 
 export type TeamGameOrderByWithAggregationInput = {
@@ -337,6 +340,7 @@ export type TeamGameCreateInput = {
   availabilities?: Prisma.TeamGameAvailabilityCreateNestedManyWithoutGameInput
   gameScoreSheet?: Prisma.GameScoreSheetCreateNestedOneWithoutGameInput
   autoRequests?: Prisma.RequestCreateNestedManyWithoutTeamGameInput
+  lineups?: Prisma.GameLineupCreateNestedManyWithoutGameInput
 }
 
 export type TeamGameUncheckedCreateInput = {
@@ -355,6 +359,7 @@ export type TeamGameUncheckedCreateInput = {
   availabilities?: Prisma.TeamGameAvailabilityUncheckedCreateNestedManyWithoutGameInput
   gameScoreSheet?: Prisma.GameScoreSheetUncheckedCreateNestedOneWithoutGameInput
   autoRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutTeamGameInput
+  lineups?: Prisma.GameLineupUncheckedCreateNestedManyWithoutGameInput
 }
 
 export type TeamGameUpdateInput = {
@@ -373,6 +378,7 @@ export type TeamGameUpdateInput = {
   availabilities?: Prisma.TeamGameAvailabilityUpdateManyWithoutGameNestedInput
   gameScoreSheet?: Prisma.GameScoreSheetUpdateOneWithoutGameNestedInput
   autoRequests?: Prisma.RequestUpdateManyWithoutTeamGameNestedInput
+  lineups?: Prisma.GameLineupUpdateManyWithoutGameNestedInput
 }
 
 export type TeamGameUncheckedUpdateInput = {
@@ -391,6 +397,7 @@ export type TeamGameUncheckedUpdateInput = {
   availabilities?: Prisma.TeamGameAvailabilityUncheckedUpdateManyWithoutGameNestedInput
   gameScoreSheet?: Prisma.GameScoreSheetUncheckedUpdateOneWithoutGameNestedInput
   autoRequests?: Prisma.RequestUncheckedUpdateManyWithoutTeamGameNestedInput
+  lineups?: Prisma.GameLineupUncheckedUpdateManyWithoutGameNestedInput
 }
 
 export type TeamGameCreateManyInput = {
@@ -705,6 +712,20 @@ export type TeamGameUpdateOneRequiredWithoutAvailabilitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TeamGameUpdateToOneWithWhereWithoutAvailabilitiesInput, Prisma.TeamGameUpdateWithoutAvailabilitiesInput>, Prisma.TeamGameUncheckedUpdateWithoutAvailabilitiesInput>
 }
 
+export type TeamGameCreateNestedOneWithoutLineupsInput = {
+  create?: Prisma.XOR<Prisma.TeamGameCreateWithoutLineupsInput, Prisma.TeamGameUncheckedCreateWithoutLineupsInput>
+  connectOrCreate?: Prisma.TeamGameCreateOrConnectWithoutLineupsInput
+  connect?: Prisma.TeamGameWhereUniqueInput
+}
+
+export type TeamGameUpdateOneRequiredWithoutLineupsNestedInput = {
+  create?: Prisma.XOR<Prisma.TeamGameCreateWithoutLineupsInput, Prisma.TeamGameUncheckedCreateWithoutLineupsInput>
+  connectOrCreate?: Prisma.TeamGameCreateOrConnectWithoutLineupsInput
+  upsert?: Prisma.TeamGameUpsertWithoutLineupsInput
+  connect?: Prisma.TeamGameWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TeamGameUpdateToOneWithWhereWithoutLineupsInput, Prisma.TeamGameUpdateWithoutLineupsInput>, Prisma.TeamGameUncheckedUpdateWithoutLineupsInput>
+}
+
 export type TeamGameCreateNestedOneWithoutGameScoreSheetInput = {
   create?: Prisma.XOR<Prisma.TeamGameCreateWithoutGameScoreSheetInput, Prisma.TeamGameUncheckedCreateWithoutGameScoreSheetInput>
   connectOrCreate?: Prisma.TeamGameCreateOrConnectWithoutGameScoreSheetInput
@@ -734,6 +755,7 @@ export type TeamGameCreateWithoutAutoRequestsInput = {
   invites?: Prisma.TeamGameInviteCreateNestedManyWithoutGameInput
   availabilities?: Prisma.TeamGameAvailabilityCreateNestedManyWithoutGameInput
   gameScoreSheet?: Prisma.GameScoreSheetCreateNestedOneWithoutGameInput
+  lineups?: Prisma.GameLineupCreateNestedManyWithoutGameInput
 }
 
 export type TeamGameUncheckedCreateWithoutAutoRequestsInput = {
@@ -751,6 +773,7 @@ export type TeamGameUncheckedCreateWithoutAutoRequestsInput = {
   invites?: Prisma.TeamGameInviteUncheckedCreateNestedManyWithoutGameInput
   availabilities?: Prisma.TeamGameAvailabilityUncheckedCreateNestedManyWithoutGameInput
   gameScoreSheet?: Prisma.GameScoreSheetUncheckedCreateNestedOneWithoutGameInput
+  lineups?: Prisma.GameLineupUncheckedCreateNestedManyWithoutGameInput
 }
 
 export type TeamGameCreateOrConnectWithoutAutoRequestsInput = {
@@ -784,6 +807,7 @@ export type TeamGameUpdateWithoutAutoRequestsInput = {
   invites?: Prisma.TeamGameInviteUpdateManyWithoutGameNestedInput
   availabilities?: Prisma.TeamGameAvailabilityUpdateManyWithoutGameNestedInput
   gameScoreSheet?: Prisma.GameScoreSheetUpdateOneWithoutGameNestedInput
+  lineups?: Prisma.GameLineupUpdateManyWithoutGameNestedInput
 }
 
 export type TeamGameUncheckedUpdateWithoutAutoRequestsInput = {
@@ -801,6 +825,7 @@ export type TeamGameUncheckedUpdateWithoutAutoRequestsInput = {
   invites?: Prisma.TeamGameInviteUncheckedUpdateManyWithoutGameNestedInput
   availabilities?: Prisma.TeamGameAvailabilityUncheckedUpdateManyWithoutGameNestedInput
   gameScoreSheet?: Prisma.GameScoreSheetUncheckedUpdateOneWithoutGameNestedInput
+  lineups?: Prisma.GameLineupUncheckedUpdateManyWithoutGameNestedInput
 }
 
 export type TeamGameCreateWithoutLeagueInput = {
@@ -818,6 +843,7 @@ export type TeamGameCreateWithoutLeagueInput = {
   availabilities?: Prisma.TeamGameAvailabilityCreateNestedManyWithoutGameInput
   gameScoreSheet?: Prisma.GameScoreSheetCreateNestedOneWithoutGameInput
   autoRequests?: Prisma.RequestCreateNestedManyWithoutTeamGameInput
+  lineups?: Prisma.GameLineupCreateNestedManyWithoutGameInput
 }
 
 export type TeamGameUncheckedCreateWithoutLeagueInput = {
@@ -835,6 +861,7 @@ export type TeamGameUncheckedCreateWithoutLeagueInput = {
   availabilities?: Prisma.TeamGameAvailabilityUncheckedCreateNestedManyWithoutGameInput
   gameScoreSheet?: Prisma.GameScoreSheetUncheckedCreateNestedOneWithoutGameInput
   autoRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutTeamGameInput
+  lineups?: Prisma.GameLineupUncheckedCreateNestedManyWithoutGameInput
 }
 
 export type TeamGameCreateOrConnectWithoutLeagueInput = {
@@ -895,6 +922,7 @@ export type TeamGameCreateWithoutArenaInput = {
   availabilities?: Prisma.TeamGameAvailabilityCreateNestedManyWithoutGameInput
   gameScoreSheet?: Prisma.GameScoreSheetCreateNestedOneWithoutGameInput
   autoRequests?: Prisma.RequestCreateNestedManyWithoutTeamGameInput
+  lineups?: Prisma.GameLineupCreateNestedManyWithoutGameInput
 }
 
 export type TeamGameUncheckedCreateWithoutArenaInput = {
@@ -912,6 +940,7 @@ export type TeamGameUncheckedCreateWithoutArenaInput = {
   availabilities?: Prisma.TeamGameAvailabilityUncheckedCreateNestedManyWithoutGameInput
   gameScoreSheet?: Prisma.GameScoreSheetUncheckedCreateNestedOneWithoutGameInput
   autoRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutTeamGameInput
+  lineups?: Prisma.GameLineupUncheckedCreateNestedManyWithoutGameInput
 }
 
 export type TeamGameCreateOrConnectWithoutArenaInput = {
@@ -955,6 +984,7 @@ export type TeamGameCreateWithoutTeamInput = {
   availabilities?: Prisma.TeamGameAvailabilityCreateNestedManyWithoutGameInput
   gameScoreSheet?: Prisma.GameScoreSheetCreateNestedOneWithoutGameInput
   autoRequests?: Prisma.RequestCreateNestedManyWithoutTeamGameInput
+  lineups?: Prisma.GameLineupCreateNestedManyWithoutGameInput
 }
 
 export type TeamGameUncheckedCreateWithoutTeamInput = {
@@ -972,6 +1002,7 @@ export type TeamGameUncheckedCreateWithoutTeamInput = {
   availabilities?: Prisma.TeamGameAvailabilityUncheckedCreateNestedManyWithoutGameInput
   gameScoreSheet?: Prisma.GameScoreSheetUncheckedCreateNestedOneWithoutGameInput
   autoRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutTeamGameInput
+  lineups?: Prisma.GameLineupUncheckedCreateNestedManyWithoutGameInput
 }
 
 export type TeamGameCreateOrConnectWithoutTeamInput = {
@@ -999,6 +1030,7 @@ export type TeamGameCreateWithoutOpponentTeamInput = {
   availabilities?: Prisma.TeamGameAvailabilityCreateNestedManyWithoutGameInput
   gameScoreSheet?: Prisma.GameScoreSheetCreateNestedOneWithoutGameInput
   autoRequests?: Prisma.RequestCreateNestedManyWithoutTeamGameInput
+  lineups?: Prisma.GameLineupCreateNestedManyWithoutGameInput
 }
 
 export type TeamGameUncheckedCreateWithoutOpponentTeamInput = {
@@ -1016,6 +1048,7 @@ export type TeamGameUncheckedCreateWithoutOpponentTeamInput = {
   availabilities?: Prisma.TeamGameAvailabilityUncheckedCreateNestedManyWithoutGameInput
   gameScoreSheet?: Prisma.GameScoreSheetUncheckedCreateNestedOneWithoutGameInput
   autoRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutTeamGameInput
+  lineups?: Prisma.GameLineupUncheckedCreateNestedManyWithoutGameInput
 }
 
 export type TeamGameCreateOrConnectWithoutOpponentTeamInput = {
@@ -1075,6 +1108,7 @@ export type TeamGameCreateWithoutInvitesInput = {
   availabilities?: Prisma.TeamGameAvailabilityCreateNestedManyWithoutGameInput
   gameScoreSheet?: Prisma.GameScoreSheetCreateNestedOneWithoutGameInput
   autoRequests?: Prisma.RequestCreateNestedManyWithoutTeamGameInput
+  lineups?: Prisma.GameLineupCreateNestedManyWithoutGameInput
 }
 
 export type TeamGameUncheckedCreateWithoutInvitesInput = {
@@ -1092,6 +1126,7 @@ export type TeamGameUncheckedCreateWithoutInvitesInput = {
   availabilities?: Prisma.TeamGameAvailabilityUncheckedCreateNestedManyWithoutGameInput
   gameScoreSheet?: Prisma.GameScoreSheetUncheckedCreateNestedOneWithoutGameInput
   autoRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutTeamGameInput
+  lineups?: Prisma.GameLineupUncheckedCreateNestedManyWithoutGameInput
 }
 
 export type TeamGameCreateOrConnectWithoutInvitesInput = {
@@ -1125,6 +1160,7 @@ export type TeamGameUpdateWithoutInvitesInput = {
   availabilities?: Prisma.TeamGameAvailabilityUpdateManyWithoutGameNestedInput
   gameScoreSheet?: Prisma.GameScoreSheetUpdateOneWithoutGameNestedInput
   autoRequests?: Prisma.RequestUpdateManyWithoutTeamGameNestedInput
+  lineups?: Prisma.GameLineupUpdateManyWithoutGameNestedInput
 }
 
 export type TeamGameUncheckedUpdateWithoutInvitesInput = {
@@ -1142,6 +1178,7 @@ export type TeamGameUncheckedUpdateWithoutInvitesInput = {
   availabilities?: Prisma.TeamGameAvailabilityUncheckedUpdateManyWithoutGameNestedInput
   gameScoreSheet?: Prisma.GameScoreSheetUncheckedUpdateOneWithoutGameNestedInput
   autoRequests?: Prisma.RequestUncheckedUpdateManyWithoutTeamGameNestedInput
+  lineups?: Prisma.GameLineupUncheckedUpdateManyWithoutGameNestedInput
 }
 
 export type TeamGameCreateWithoutAvailabilitiesInput = {
@@ -1159,6 +1196,7 @@ export type TeamGameCreateWithoutAvailabilitiesInput = {
   invites?: Prisma.TeamGameInviteCreateNestedManyWithoutGameInput
   gameScoreSheet?: Prisma.GameScoreSheetCreateNestedOneWithoutGameInput
   autoRequests?: Prisma.RequestCreateNestedManyWithoutTeamGameInput
+  lineups?: Prisma.GameLineupCreateNestedManyWithoutGameInput
 }
 
 export type TeamGameUncheckedCreateWithoutAvailabilitiesInput = {
@@ -1176,6 +1214,7 @@ export type TeamGameUncheckedCreateWithoutAvailabilitiesInput = {
   invites?: Prisma.TeamGameInviteUncheckedCreateNestedManyWithoutGameInput
   gameScoreSheet?: Prisma.GameScoreSheetUncheckedCreateNestedOneWithoutGameInput
   autoRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutTeamGameInput
+  lineups?: Prisma.GameLineupUncheckedCreateNestedManyWithoutGameInput
 }
 
 export type TeamGameCreateOrConnectWithoutAvailabilitiesInput = {
@@ -1209,6 +1248,7 @@ export type TeamGameUpdateWithoutAvailabilitiesInput = {
   invites?: Prisma.TeamGameInviteUpdateManyWithoutGameNestedInput
   gameScoreSheet?: Prisma.GameScoreSheetUpdateOneWithoutGameNestedInput
   autoRequests?: Prisma.RequestUpdateManyWithoutTeamGameNestedInput
+  lineups?: Prisma.GameLineupUpdateManyWithoutGameNestedInput
 }
 
 export type TeamGameUncheckedUpdateWithoutAvailabilitiesInput = {
@@ -1224,6 +1264,95 @@ export type TeamGameUncheckedUpdateWithoutAvailabilitiesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invites?: Prisma.TeamGameInviteUncheckedUpdateManyWithoutGameNestedInput
+  gameScoreSheet?: Prisma.GameScoreSheetUncheckedUpdateOneWithoutGameNestedInput
+  autoRequests?: Prisma.RequestUncheckedUpdateManyWithoutTeamGameNestedInput
+  lineups?: Prisma.GameLineupUncheckedUpdateManyWithoutGameNestedInput
+}
+
+export type TeamGameCreateWithoutLineupsInput = {
+  id?: string
+  title: string
+  startsAt: Date | string
+  opponent?: string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  league?: Prisma.LeagueCreateNestedOneWithoutGamesInput
+  team: Prisma.TeamCreateNestedOneWithoutGamesInput
+  opponentTeam?: Prisma.TeamCreateNestedOneWithoutOpponentGamesInput
+  arena?: Prisma.LeagueArenaCreateNestedOneWithoutGamesInput
+  invites?: Prisma.TeamGameInviteCreateNestedManyWithoutGameInput
+  availabilities?: Prisma.TeamGameAvailabilityCreateNestedManyWithoutGameInput
+  gameScoreSheet?: Prisma.GameScoreSheetCreateNestedOneWithoutGameInput
+  autoRequests?: Prisma.RequestCreateNestedManyWithoutTeamGameInput
+}
+
+export type TeamGameUncheckedCreateWithoutLineupsInput = {
+  id?: string
+  leagueId?: string | null
+  teamId: string
+  opponentTeamId?: string | null
+  arenaId?: string | null
+  title: string
+  startsAt: Date | string
+  opponent?: string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  invites?: Prisma.TeamGameInviteUncheckedCreateNestedManyWithoutGameInput
+  availabilities?: Prisma.TeamGameAvailabilityUncheckedCreateNestedManyWithoutGameInput
+  gameScoreSheet?: Prisma.GameScoreSheetUncheckedCreateNestedOneWithoutGameInput
+  autoRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutTeamGameInput
+}
+
+export type TeamGameCreateOrConnectWithoutLineupsInput = {
+  where: Prisma.TeamGameWhereUniqueInput
+  create: Prisma.XOR<Prisma.TeamGameCreateWithoutLineupsInput, Prisma.TeamGameUncheckedCreateWithoutLineupsInput>
+}
+
+export type TeamGameUpsertWithoutLineupsInput = {
+  update: Prisma.XOR<Prisma.TeamGameUpdateWithoutLineupsInput, Prisma.TeamGameUncheckedUpdateWithoutLineupsInput>
+  create: Prisma.XOR<Prisma.TeamGameCreateWithoutLineupsInput, Prisma.TeamGameUncheckedCreateWithoutLineupsInput>
+  where?: Prisma.TeamGameWhereInput
+}
+
+export type TeamGameUpdateToOneWithWhereWithoutLineupsInput = {
+  where?: Prisma.TeamGameWhereInput
+  data: Prisma.XOR<Prisma.TeamGameUpdateWithoutLineupsInput, Prisma.TeamGameUncheckedUpdateWithoutLineupsInput>
+}
+
+export type TeamGameUpdateWithoutLineupsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  opponent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  league?: Prisma.LeagueUpdateOneWithoutGamesNestedInput
+  team?: Prisma.TeamUpdateOneRequiredWithoutGamesNestedInput
+  opponentTeam?: Prisma.TeamUpdateOneWithoutOpponentGamesNestedInput
+  arena?: Prisma.LeagueArenaUpdateOneWithoutGamesNestedInput
+  invites?: Prisma.TeamGameInviteUpdateManyWithoutGameNestedInput
+  availabilities?: Prisma.TeamGameAvailabilityUpdateManyWithoutGameNestedInput
+  gameScoreSheet?: Prisma.GameScoreSheetUpdateOneWithoutGameNestedInput
+  autoRequests?: Prisma.RequestUpdateManyWithoutTeamGameNestedInput
+}
+
+export type TeamGameUncheckedUpdateWithoutLineupsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leagueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  teamId?: Prisma.StringFieldUpdateOperationsInput | string
+  opponentTeamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arenaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  opponent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  invites?: Prisma.TeamGameInviteUncheckedUpdateManyWithoutGameNestedInput
+  availabilities?: Prisma.TeamGameAvailabilityUncheckedUpdateManyWithoutGameNestedInput
   gameScoreSheet?: Prisma.GameScoreSheetUncheckedUpdateOneWithoutGameNestedInput
   autoRequests?: Prisma.RequestUncheckedUpdateManyWithoutTeamGameNestedInput
 }
@@ -1243,6 +1372,7 @@ export type TeamGameCreateWithoutGameScoreSheetInput = {
   invites?: Prisma.TeamGameInviteCreateNestedManyWithoutGameInput
   availabilities?: Prisma.TeamGameAvailabilityCreateNestedManyWithoutGameInput
   autoRequests?: Prisma.RequestCreateNestedManyWithoutTeamGameInput
+  lineups?: Prisma.GameLineupCreateNestedManyWithoutGameInput
 }
 
 export type TeamGameUncheckedCreateWithoutGameScoreSheetInput = {
@@ -1260,6 +1390,7 @@ export type TeamGameUncheckedCreateWithoutGameScoreSheetInput = {
   invites?: Prisma.TeamGameInviteUncheckedCreateNestedManyWithoutGameInput
   availabilities?: Prisma.TeamGameAvailabilityUncheckedCreateNestedManyWithoutGameInput
   autoRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutTeamGameInput
+  lineups?: Prisma.GameLineupUncheckedCreateNestedManyWithoutGameInput
 }
 
 export type TeamGameCreateOrConnectWithoutGameScoreSheetInput = {
@@ -1293,6 +1424,7 @@ export type TeamGameUpdateWithoutGameScoreSheetInput = {
   invites?: Prisma.TeamGameInviteUpdateManyWithoutGameNestedInput
   availabilities?: Prisma.TeamGameAvailabilityUpdateManyWithoutGameNestedInput
   autoRequests?: Prisma.RequestUpdateManyWithoutTeamGameNestedInput
+  lineups?: Prisma.GameLineupUpdateManyWithoutGameNestedInput
 }
 
 export type TeamGameUncheckedUpdateWithoutGameScoreSheetInput = {
@@ -1310,6 +1442,7 @@ export type TeamGameUncheckedUpdateWithoutGameScoreSheetInput = {
   invites?: Prisma.TeamGameInviteUncheckedUpdateManyWithoutGameNestedInput
   availabilities?: Prisma.TeamGameAvailabilityUncheckedUpdateManyWithoutGameNestedInput
   autoRequests?: Prisma.RequestUncheckedUpdateManyWithoutTeamGameNestedInput
+  lineups?: Prisma.GameLineupUncheckedUpdateManyWithoutGameNestedInput
 }
 
 export type TeamGameCreateManyLeagueInput = {
@@ -1340,6 +1473,7 @@ export type TeamGameUpdateWithoutLeagueInput = {
   availabilities?: Prisma.TeamGameAvailabilityUpdateManyWithoutGameNestedInput
   gameScoreSheet?: Prisma.GameScoreSheetUpdateOneWithoutGameNestedInput
   autoRequests?: Prisma.RequestUpdateManyWithoutTeamGameNestedInput
+  lineups?: Prisma.GameLineupUpdateManyWithoutGameNestedInput
 }
 
 export type TeamGameUncheckedUpdateWithoutLeagueInput = {
@@ -1357,6 +1491,7 @@ export type TeamGameUncheckedUpdateWithoutLeagueInput = {
   availabilities?: Prisma.TeamGameAvailabilityUncheckedUpdateManyWithoutGameNestedInput
   gameScoreSheet?: Prisma.GameScoreSheetUncheckedUpdateOneWithoutGameNestedInput
   autoRequests?: Prisma.RequestUncheckedUpdateManyWithoutTeamGameNestedInput
+  lineups?: Prisma.GameLineupUncheckedUpdateManyWithoutGameNestedInput
 }
 
 export type TeamGameUncheckedUpdateManyWithoutLeagueInput = {
@@ -1400,6 +1535,7 @@ export type TeamGameUpdateWithoutArenaInput = {
   availabilities?: Prisma.TeamGameAvailabilityUpdateManyWithoutGameNestedInput
   gameScoreSheet?: Prisma.GameScoreSheetUpdateOneWithoutGameNestedInput
   autoRequests?: Prisma.RequestUpdateManyWithoutTeamGameNestedInput
+  lineups?: Prisma.GameLineupUpdateManyWithoutGameNestedInput
 }
 
 export type TeamGameUncheckedUpdateWithoutArenaInput = {
@@ -1417,6 +1553,7 @@ export type TeamGameUncheckedUpdateWithoutArenaInput = {
   availabilities?: Prisma.TeamGameAvailabilityUncheckedUpdateManyWithoutGameNestedInput
   gameScoreSheet?: Prisma.GameScoreSheetUncheckedUpdateOneWithoutGameNestedInput
   autoRequests?: Prisma.RequestUncheckedUpdateManyWithoutTeamGameNestedInput
+  lineups?: Prisma.GameLineupUncheckedUpdateManyWithoutGameNestedInput
 }
 
 export type TeamGameUncheckedUpdateManyWithoutArenaInput = {
@@ -1473,6 +1610,7 @@ export type TeamGameUpdateWithoutTeamInput = {
   availabilities?: Prisma.TeamGameAvailabilityUpdateManyWithoutGameNestedInput
   gameScoreSheet?: Prisma.GameScoreSheetUpdateOneWithoutGameNestedInput
   autoRequests?: Prisma.RequestUpdateManyWithoutTeamGameNestedInput
+  lineups?: Prisma.GameLineupUpdateManyWithoutGameNestedInput
 }
 
 export type TeamGameUncheckedUpdateWithoutTeamInput = {
@@ -1490,6 +1628,7 @@ export type TeamGameUncheckedUpdateWithoutTeamInput = {
   availabilities?: Prisma.TeamGameAvailabilityUncheckedUpdateManyWithoutGameNestedInput
   gameScoreSheet?: Prisma.GameScoreSheetUncheckedUpdateOneWithoutGameNestedInput
   autoRequests?: Prisma.RequestUncheckedUpdateManyWithoutTeamGameNestedInput
+  lineups?: Prisma.GameLineupUncheckedUpdateManyWithoutGameNestedInput
 }
 
 export type TeamGameUncheckedUpdateManyWithoutTeamInput = {
@@ -1520,6 +1659,7 @@ export type TeamGameUpdateWithoutOpponentTeamInput = {
   availabilities?: Prisma.TeamGameAvailabilityUpdateManyWithoutGameNestedInput
   gameScoreSheet?: Prisma.GameScoreSheetUpdateOneWithoutGameNestedInput
   autoRequests?: Prisma.RequestUpdateManyWithoutTeamGameNestedInput
+  lineups?: Prisma.GameLineupUpdateManyWithoutGameNestedInput
 }
 
 export type TeamGameUncheckedUpdateWithoutOpponentTeamInput = {
@@ -1537,6 +1677,7 @@ export type TeamGameUncheckedUpdateWithoutOpponentTeamInput = {
   availabilities?: Prisma.TeamGameAvailabilityUncheckedUpdateManyWithoutGameNestedInput
   gameScoreSheet?: Prisma.GameScoreSheetUncheckedUpdateOneWithoutGameNestedInput
   autoRequests?: Prisma.RequestUncheckedUpdateManyWithoutTeamGameNestedInput
+  lineups?: Prisma.GameLineupUncheckedUpdateManyWithoutGameNestedInput
 }
 
 export type TeamGameUncheckedUpdateManyWithoutOpponentTeamInput = {
@@ -1561,12 +1702,14 @@ export type TeamGameCountOutputType = {
   invites: number
   availabilities: number
   autoRequests: number
+  lineups: number
 }
 
 export type TeamGameCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   invites?: boolean | TeamGameCountOutputTypeCountInvitesArgs
   availabilities?: boolean | TeamGameCountOutputTypeCountAvailabilitiesArgs
   autoRequests?: boolean | TeamGameCountOutputTypeCountAutoRequestsArgs
+  lineups?: boolean | TeamGameCountOutputTypeCountLineupsArgs
 }
 
 /**
@@ -1600,6 +1743,13 @@ export type TeamGameCountOutputTypeCountAutoRequestsArgs<ExtArgs extends runtime
   where?: Prisma.RequestWhereInput
 }
 
+/**
+ * TeamGameCountOutputType without action
+ */
+export type TeamGameCountOutputTypeCountLineupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GameLineupWhereInput
+}
+
 
 export type TeamGameSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1621,6 +1771,7 @@ export type TeamGameSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   availabilities?: boolean | Prisma.TeamGame$availabilitiesArgs<ExtArgs>
   gameScoreSheet?: boolean | Prisma.TeamGame$gameScoreSheetArgs<ExtArgs>
   autoRequests?: boolean | Prisma.TeamGame$autoRequestsArgs<ExtArgs>
+  lineups?: boolean | Prisma.TeamGame$lineupsArgs<ExtArgs>
   _count?: boolean | Prisma.TeamGameCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["teamGame"]>
 
@@ -1684,6 +1835,7 @@ export type TeamGameInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   availabilities?: boolean | Prisma.TeamGame$availabilitiesArgs<ExtArgs>
   gameScoreSheet?: boolean | Prisma.TeamGame$gameScoreSheetArgs<ExtArgs>
   autoRequests?: boolean | Prisma.TeamGame$autoRequestsArgs<ExtArgs>
+  lineups?: boolean | Prisma.TeamGame$lineupsArgs<ExtArgs>
   _count?: boolean | Prisma.TeamGameCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TeamGameIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1710,6 +1862,7 @@ export type $TeamGamePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     availabilities: Prisma.$TeamGameAvailabilityPayload<ExtArgs>[]
     gameScoreSheet: Prisma.$GameScoreSheetPayload<ExtArgs> | null
     autoRequests: Prisma.$RequestPayload<ExtArgs>[]
+    lineups: Prisma.$GameLineupPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2125,6 +2278,7 @@ export interface Prisma__TeamGameClient<T, Null = never, ExtArgs extends runtime
   availabilities<T extends Prisma.TeamGame$availabilitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TeamGame$availabilitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamGameAvailabilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   gameScoreSheet<T extends Prisma.TeamGame$gameScoreSheetArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TeamGame$gameScoreSheetArgs<ExtArgs>>): Prisma.Prisma__GameScoreSheetClient<runtime.Types.Result.GetResult<Prisma.$GameScoreSheetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   autoRequests<T extends Prisma.TeamGame$autoRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TeamGame$autoRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  lineups<T extends Prisma.TeamGame$lineupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TeamGame$lineupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GameLineupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2711,6 +2865,30 @@ export type TeamGame$autoRequestsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.RequestScalarFieldEnum | Prisma.RequestScalarFieldEnum[]
+}
+
+/**
+ * TeamGame.lineups
+ */
+export type TeamGame$lineupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GameLineup
+   */
+  select?: Prisma.GameLineupSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GameLineup
+   */
+  omit?: Prisma.GameLineupOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GameLineupInclude<ExtArgs> | null
+  where?: Prisma.GameLineupWhereInput
+  orderBy?: Prisma.GameLineupOrderByWithRelationInput | Prisma.GameLineupOrderByWithRelationInput[]
+  cursor?: Prisma.GameLineupWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GameLineupScalarFieldEnum | Prisma.GameLineupScalarFieldEnum[]
 }
 
 /**

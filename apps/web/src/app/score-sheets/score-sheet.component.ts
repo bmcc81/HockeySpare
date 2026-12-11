@@ -226,6 +226,11 @@ export class ScoreSheetComponent implements OnInit {
       });
   }
 
+  /** True when a team confirmed its lineup and someone on the sheet for that team is not in it. */
+  hasPlayersOutsideLineup(): boolean {
+    return !!this.scoreSheet?.playerLines.some((line) => line.inLineup === false);
+  }
+
   /** True when someone on a draft sheet is suspended: the timekeeper checks before finalizing. */
   hasSuspendedPlayers(): boolean {
     return !!this.scoreSheet?.playerLines.some((line) => line.suspended);

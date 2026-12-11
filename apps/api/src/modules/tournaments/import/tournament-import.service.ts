@@ -1,8 +1,9 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../prisma/prisma.service';
 import { TournamentsService } from '../tournaments.service';
-import { isValidTimeZone } from './local-time';
-import { readWorkbook } from './read-workbook';
+import { isValidTimeZone } from '../../../common/spreadsheet-import/local-time';
+import { MAX_FILE_BYTES } from '../../../common/spreadsheet-import/types';
+import { readWorkbook } from '../../../common/spreadsheet-import/read-workbook';
 import { DETAIL_LABELS_FR, ImportLang, importMessage } from './import-messages';
 import { ImportIssue, ParsedImport, normalize, parseTournamentWorkbook } from './tournament-import-parser';
 
@@ -36,7 +37,6 @@ const DETAIL_LABELS: Record<string, string> = {
   registrationFeeCents: 'Registration fee',
 };
 
-const MAX_FILE_BYTES = 2 * 1024 * 1024;
 
 /**
  * Imports a filled-in template into an existing tournament. It only adds:

@@ -1,4 +1,4 @@
-import type { RawSheet } from './tournament-import-parser';
+import type { RawSheet } from './types';
 
 interface ReadExcelFile {
   default: (input: Buffer) => Promise<{ sheet: string; data: unknown[][] }[]>;

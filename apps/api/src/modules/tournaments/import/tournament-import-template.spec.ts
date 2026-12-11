@@ -1,7 +1,7 @@
 import ExcelJS from 'exceljs';
 import { join } from 'node:path';
 import { COLUMNS, DETAIL_FIELDS, SHEET } from './import-spec';
-import { readWorkbook } from './read-workbook';
+import { readWorkbook } from '../../../common/spreadsheet-import/read-workbook';
 import { parseTournamentWorkbook } from './tournament-import-parser';
 import { readFile } from 'node:fs/promises';
 

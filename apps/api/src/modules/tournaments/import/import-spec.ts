@@ -3,6 +3,8 @@
  * builder (scripts/build-import-template.ts) writes it and the parser reads
  * it, and a test checks that the committed .xlsx still matches.
  */
+import type { ColumnSpec } from '../../../common/spreadsheet-import/types';
+
 export const SHEET = {
   instructions: 'Instructions',
   details: 'Tournament',
@@ -11,17 +13,6 @@ export const SHEET = {
   players: 'Players',
   games: 'Games',
 } as const;
-
-export interface ColumnSpec {
-  key: string;
-  header: string;
-  required?: boolean;
-  width: number;
-  /** Shown as a cell note on the header. */
-  help: string;
-  /** Allowed values, offered as a dropdown. */
-  options?: string[];
-}
 
 export const STAGE_OPTIONS = ['Round robin', 'Playoff', 'Exhibition', 'Event'];
 export const POSITION_OPTIONS = ['Goalie', 'Defense', 'Forward'];

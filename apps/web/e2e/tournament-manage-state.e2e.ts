@@ -86,6 +86,21 @@ async function mockApi(page: Page): Promise<void> {
       return json({ id: reg[1], deleted: true });
     }
 
+    // --- media ---
+    if (path === `/tournaments/${TID}/rulebook` && method === 'POST') {
+      tournament['rulebookUrl'] = 'https://files.example/rules.pdf';
+      return json(tournament);
+    }
+    if (path === `/tournaments/${TID}/media` && method === 'POST') {
+      (tournament['mediaAssets'] as unknown[]).push({ id: `ma${++seq}`, url: 'https://files.example/a.jpg', caption: 'Opening faceoff' });
+      return json({}, 201);
+    }
+    const mediaDel = path.match(new RegExp(`^/tournaments/${TID}/media/(\\w+)$`));
+    if (mediaDel && method === 'DELETE') {
+      tournament['mediaAssets'] = (tournament['mediaAssets'] as { id: string }[]).filter((a) => a.id !== mediaDel[1]);
+      return json({ id: mediaDel[1], deleted: true });
+    }
+
     // --- teams ---
     if (path === `/tournaments/${TID}/teams` && method === 'POST') {
       const team = { id: `tm${++seq}`, players: [], ...(req.postDataJSON() ?? {}) };
@@ -293,4 +308,21 @@ test('reports: exports the registrations as a CSV file', async ({ page }) => {
   const lines = Buffer.concat(chunks).toString('utf8').split('\n');
   expect(lines[0]).toBe('Team Name,Division,Contact Name,Contact Email,Contact Phone,Status,Paid,Submitted');
   expect(lines[1]).toContain('Wolves,A,Wendy,w@x.com');
+});
+
+test('media: upload a rulebook, then add and remove a gallery photo', async ({ page }) => {
+  const s = page.locator('app-tournament-manage-media');
+  const file = (name: string, mimeType: string) => ({ name, mimeType, buffer: Buffer.from('x') });
+
+  await s.locator('input[accept="application/pdf"]').setInputFiles(file('rules.pdf', 'application/pdf'));
+  await expect(s.getByRole('link', { name: 'Current rulebook PDF' })).toBeVisible();
+
+  await s.getByPlaceholder('Caption (optional)').fill('Opening faceoff');
+  await s.locator('input[accept="image/png,image/jpeg,image/webp"]').last().setInputFiles(file('a.jpg', 'image/jpeg'));
+  await expect(s.getByText('Media gallery (1)')).toBeVisible();
+  await expect(s.getByText('Opening faceoff')).toBeVisible();
+  await expect(s.getByPlaceholder('Caption (optional)')).toHaveValue('');
+
+  await s.getByRole('button', { name: 'Remove' }).click();
+  await expect(s.getByText('Media gallery (0)')).toBeVisible();
 });

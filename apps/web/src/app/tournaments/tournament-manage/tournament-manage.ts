@@ -33,6 +33,7 @@ import { TournamentManageTeamsComponent } from '../tournament-manage-teams/tourn
 import { TournamentManageBracketsComponent } from '../tournament-manage-brackets/tournament-manage-brackets';
 import { TournamentManageRegistrationsComponent } from '../tournament-manage-registrations/tournament-manage-registrations';
 import { TournamentManageReportsComponent } from '../tournament-manage-reports/tournament-manage-reports';
+import { TournamentManageMediaComponent } from '../tournament-manage-media/tournament-manage-media';
 import { TournamentManageAuditLogComponent } from '../tournament-manage-audit-log/tournament-manage-audit-log';
 import { TournamentManageAuctionComponent } from '../tournament-manage-auction/tournament-manage-auction';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
@@ -84,6 +85,7 @@ import { StatusBadgeComponent } from '../../shared/ui/status-badge';
     TournamentManageInfoListingsComponent,
     TournamentManageLostFoundComponent,
     TournamentManageAuditLogComponent,
+    TournamentManageMediaComponent,
     TournamentManageReportsComponent,
     TournamentManageRegistrationsComponent,
     TournamentManageBracketsComponent,
@@ -147,15 +149,6 @@ export class TournamentManageComponent implements OnInit {
 
   readonly payments = this.state.payments;
 
-  readonly fileStorageStatus = this.state.fileStorageStatus;
-  uploadingLogo = signal(false);
-  logoError = signal<string | null>(null);
-  uploadingRulebook = signal(false);
-  rulebookError = signal<string | null>(null);
-  mediaCaptionDraft = signal('');
-  uploadingMedia = signal(false);
-  mediaError = signal<string | null>(null);
-  deletingMediaAssetId = signal<string | null>(null);
 
   readonly scoresheetOcrStatus = this.state.scoresheetOcrStatus;
   scanningScoresheetGameId = signal<string | null>(null);
@@ -594,113 +587,6 @@ export class TournamentManageComponent implements OnInit {
           this.savingStatPlayerId.set(null);
         },
       });
-  }
-
-  onLogoFileSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
-
-    if (!file) {
-      return;
-    }
-
-    this.uploadingLogo.set(true);
-    this.logoError.set(null);
-
-    this.tournamentsApi.uploadLogo(this.tournamentId, file).subscribe({
-      next: (tournament) => {
-        this.tournament.set(tournament);
-        this.uploadingLogo.set(false);
-        input.value = '';
-      },
-      error: (err) => {
-        this.logoError.set(
-          apiErrorMessage(err, this.i18n.t('Could not upload this logo.')),
-        );
-        this.uploadingLogo.set(false);
-        input.value = '';
-      },
-    });
-  }
-
-  onRulebookFileSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
-
-    if (!file) {
-      return;
-    }
-
-    this.uploadingRulebook.set(true);
-    this.rulebookError.set(null);
-
-    this.tournamentsApi.uploadRulebook(this.tournamentId, file).subscribe({
-      next: (tournament) => {
-        this.tournament.set(tournament);
-        this.uploadingRulebook.set(false);
-        input.value = '';
-      },
-      error: (err) => {
-        this.rulebookError.set(
-          apiErrorMessage(err, this.i18n.t('Could not upload the rulebook.')),
-        );
-        this.uploadingRulebook.set(false);
-        input.value = '';
-      },
-    });
-  }
-
-  updateMediaCaptionDraft(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.mediaCaptionDraft.set(input.value);
-  }
-
-  onMediaFileSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
-
-    if (!file) {
-      return;
-    }
-
-    this.uploadingMedia.set(true);
-    this.mediaError.set(null);
-
-    this.tournamentsApi
-      .addMediaAsset(this.tournamentId, file, this.mediaCaptionDraft().trim() || undefined)
-      .subscribe({
-        next: () => {
-          this.uploadingMedia.set(false);
-          this.mediaCaptionDraft.set('');
-          input.value = '';
-          this.load();
-        },
-        error: (err) => {
-          this.mediaError.set(
-            apiErrorMessage(err, this.i18n.t('Could not upload this photo.')),
-          );
-          this.uploadingMedia.set(false);
-          input.value = '';
-        },
-      });
-  }
-
-  deleteMediaAsset(assetId: string): void {
-    this.deletingMediaAssetId.set(assetId);
-    this.mediaError.set(null);
-
-    this.tournamentsApi.deleteMediaAsset(this.tournamentId, assetId).subscribe({
-      next: () => {
-        this.deletingMediaAssetId.set(null);
-        this.load();
-      },
-      error: (err) => {
-        this.mediaError.set(
-          apiErrorMessage(err, this.i18n.t('Could not remove this photo.')),
-        );
-        this.deletingMediaAssetId.set(null);
-      },
-    });
   }
 
   scanScoresheetFileSelected(game: TournamentGame, event: Event): void {

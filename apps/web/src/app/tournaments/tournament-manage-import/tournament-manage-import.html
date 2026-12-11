@@ -1,7 +1,31 @@
 <h2 class="h5">{{ 'Import from a spreadsheet' | t }}</h2>
-<p class="text-secondary small">
-  {{ 'Download the template, fill in your venues, teams, players and games, then upload it. You see a preview before anything is saved. Rows already in the tournament are skipped.' | t }}
+<p class="text-secondary small mb-2">
+  {{ 'Set up your venues, teams, players and games in a spreadsheet, then load them all at once instead of typing them in one by one.' | t }}
 </p>
+
+<ol class="small mb-2 ps-3" data-testid="import-steps">
+  <li>{{ 'Download the template and open it in Excel, Google Sheets or Numbers.' | t }}</li>
+  <li>{{ 'Fill in the sheets you need and leave the others empty. Keep the sheet names and column headings as they are.' | t }}</li>
+  <li>{{ 'Save it as an .xlsx file. In Google Sheets, use File > Download > Microsoft Excel (.xlsx).' | t }}</li>
+  <li>{{ 'Choose the file below. You get a preview of what will happen, and nothing is saved yet.' | t }}</li>
+  <li>{{ 'If the preview lists problems, fix those rows in your spreadsheet and choose the file again. Otherwise press Import.' | t }}</li>
+</ol>
+
+<details class="small mb-3" data-testid="import-guide">
+  <summary class="fw-semibold">{{ 'Guide to each sheet, and tips' | t }}</summary>
+
+  <ul class="mt-2 mb-0 ps-3">
+    <li><strong>Tournament</strong>: {{ 'description, rules, dates, contact and registration fee. Only fields that are still empty in the tournament are filled in; existing ones are never overwritten.' | t }}</li>
+    <li><strong>Venues</strong>: {{ 'the rinks and arenas. Only the name is required.' | t }}</li>
+    <li><strong>Teams</strong>: {{ 'one row per team. The name is required and must be different for each team.' | t }}</li>
+    <li><strong>Players</strong>: {{ 'one row per player, with the team name written exactly as on the Teams sheet. Position is Goalie, Defense or Forward, and can be left empty.' | t }}</li>
+    <li><strong>Games</strong>: {{ 'the schedule. Home team, date and start time are required, and so is the away team unless the stage is Event (such as an opening ceremony, which only needs a title). Write team names exactly as on the Teams sheet so each game is linked to its teams.' | t }}</li>
+    <li>{{ 'Dates look like 2026-12-20. Times look like 14:30 or 2:30 PM, in the local time of the arena.' | t }}</li>
+    <li>{{ 'Importing is safe to repeat. Anything already in the tournament (same venue or team name, same player on a team, same game at the same time) is skipped, so you can load teams now and add games to the same file later.' | t }}</li>
+    <li>{{ 'If any row has a problem, nothing at all is imported. The list tells you the sheet and row number of each one.' | t }}</li>
+    <li>{{ 'Limits: 2 MB and 2,000 rows per sheet. Logos, photos, referees and sponsors are not part of the spreadsheet; add those on this page.' | t }}</li>
+  </ul>
+</details>
 
 <p class="small mb-2">
   <a routerLink="/help" [queryParams]="{ article: 'import-tournament-spreadsheet' }" data-testid="import-help-link">{{ 'Read the full guide' | t }}</a>

@@ -320,8 +320,7 @@ export const FR: Record<string, string> = {
   "Suggested from the standings — check, then save.": "Suggéré selon le classement — vérifiez, puis enregistrez.",
   "Pick the team(s) left blank.": "Choisissez la ou les équipes laissées vides.",
 
-  // ===================== Manage tournament (organizers) =====================
-  // --- header / general ---
+  // ===================== Manage tournament (organizers) ==============  // --- header / general ---
   "← Back to tournaments": "← Retour aux tournois",
   "Manage schedule and rules.": "Gérez le calendrier et les règlements.",
   "TV scoreboard": "Tableau d’affichage (télé)",
@@ -671,8 +670,7 @@ export const FR: Record<string, string> = {
   "Could not remove this webhook.": "Impossible de retirer ce webhook.",
   "Could not save tournament details.": "Impossible d’enregistrer les détails du tournoi.",
 
-  // ===================== Home page =====================
-  "Your community. Your game.": "Votre communauté. Votre sport.",
+  // ===================== Home page ==============  "Your community. Your game.": "Votre communauté. Votre sport.",
   "Less organizing.": "Moins d’organisation.",
   "More": "Plus de",
   "hockey.": "hockey.",
@@ -797,8 +795,7 @@ export const FR: Record<string, string> = {
   "Local": "Local",
   "Built for hockey communities": "Conçu pour les communautés de hockey",
 
-  // ===================== Create tournament =====================
-  "Create Tournament": "Créer le tournoi",
+  // ===================== Create tournament ==============  "Create Tournament": "Créer le tournoi",
   "Set up the tournament first. You can add the schedule and rules after it's created.":
     "Configurez d’abord le tournoi. Vous pourrez ajouter le calendrier et les règlements une fois qu’il sera créé.",
   "Tournament name": "Nom du tournoi",
@@ -808,8 +805,7 @@ export const FR: Record<string, string> = {
   "Tournament rules, format, tiebreakers, etc.": "Règlements du tournoi, format, bris d’égalité, etc.",
   "Could not create tournament.": "Impossible de créer le tournoi.",
 
-  // ===================== Silent auction =====================
-  "Silent auction": "Encan silencieux",
+  // ===================== Silent auction ==============  "Silent auction": "Encan silencieux",
   "Open public auction page": "Ouvrir la page publique de l’encan",
   "Run an online silent auction alongside this tournament - add items, take bids from anyone, and settle winners with card or cash.":
     "Tenez un encan silencieux en ligne en parallèle du tournoi — ajoutez des articles, recevez des mises de n’importe qui et réglez les gagnants par carte ou en argent comptant.",
@@ -856,8 +852,7 @@ export const FR: Record<string, string> = {
   "Something went wrong.": "Une erreur s’est produite.",
   "Loading auction…": "Chargement de l’encan…",
 
-  // ===================== Public auction & my bids =====================
-  "Back to tournament": "Retour au tournoi",
+  // ===================== Public auction & my bids ==============  "Back to tournament": "Retour au tournoi",
   "This auction has not opened yet. Check back soon.": "Cet encan n’est pas encore ouvert. Revenez bientôt.",
   "This auction has closed. Winning bids are shown below.": "Cet encan est terminé. Les mises gagnantes sont affichées ci-dessous.",
   "Donated by": "Donné par",
@@ -910,8 +905,7 @@ export const FR: Record<string, string> = {
   "LOST": "PERDU",
   "Public tournaments · Last 30 days": "Tournois publics · 30 derniers jours",
 
-  // ===================== Leagues, teams, requests, bookings, messages, scoresheet =====================
-  "← Back": "← Retour",
+  // ===================== Leagues, teams, requests, bookings, messages, scoresheet ==============  "← Back": "← Retour",
   "← Back to leagues": "← Retour aux ligues",
   "← All chats": "← Toutes les discussions",
   "← Back to Marketplace": "← Retour au babillard",
@@ -1448,7 +1442,6 @@ export const FR: Record<string, string> = {
   "To post in English and French, write both on each line, separated by \" | \" (English | Français). Visitors see their own language. The first line of a longer post becomes its heading.": "Pour publier en français et en anglais, écrivez les deux sur chaque ligne, séparés par « | » (English | Français). Chaque visiteur voit sa langue. La première ligne d’un long message devient son titre.",
   "Spreadsheet imported": "Feuille de calcul importée",
   "Import from a spreadsheet": "Importer depuis une feuille de calcul",
-  "Download the template, fill in your venues, teams, players and games, then upload it. You see a preview before anything is saved. Rows already in the tournament are skipped.": "Téléchargez le modèle, remplissez vos lieux, équipes, joueurs et matchs, puis téléversez-le. Un aperçu s'affiche avant toute sauvegarde. Les lignes déjà dans le tournoi sont ignorées.",
   "Download template (.xlsx)": "Télécharger le modèle (.xlsx)",
   "Downloading...": "Téléchargement...",
   "Choose filled-in file": "Choisir le fichier rempli",
@@ -1482,4 +1475,20 @@ export const FR: Record<string, string> = {
   "Leagues": "Ligues",
   "Score sheets": "Feuilles de pointage",
   "Read the full guide": "Lire le guide complet",
+  "Set up your venues, teams, players and games in a spreadsheet, then load them all at once instead of typing them in one by one.": "Préparez vos lieux, équipes, joueurs et matchs dans une feuille de calcul, puis chargez-les tous en une fois au lieu de les saisir un par un.",
+  "Download the template and open it in Excel, Google Sheets or Numbers.": "Téléchargez le modèle et ouvrez-le dans Excel, Google Sheets ou Numbers.",
+  "Fill in the sheets you need and leave the others empty. Keep the sheet names and column headings as they are.": "Remplissez les feuilles dont vous avez besoin et laissez les autres vides. Gardez les noms de feuille et les titres de colonne tels quels.",
+  "Save it as an .xlsx file. In Google Sheets, use File > Download > Microsoft Excel (.xlsx).": "Enregistrez-le en fichier .xlsx. Dans Google Sheets, utilisez Fichier > Télécharger > Microsoft Excel (.xlsx).",
+  "Choose the file below. You get a preview of what will happen, and nothing is saved yet.": "Choisissez le fichier ci-dessous. Un aperçu de ce qui va se passer s'affiche, et rien n'est encore sauvegardé.",
+  "If the preview lists problems, fix those rows in your spreadsheet and choose the file again. Otherwise press Import.": "Si l'aperçu signale des problèmes, corrigez ces lignes dans votre feuille de calcul et choisissez à nouveau le fichier. Sinon, appuyez sur Importer.",
+  "Guide to each sheet, and tips": "Guide de chaque feuille, et conseils",
+  "description, rules, dates, contact and registration fee. Only fields that are still empty in the tournament are filled in; existing ones are never overwritten.": "description, règlements, dates, contact et frais d'inscription. Seuls les champs encore vides dans le tournoi sont remplis; les champs existants ne sont jamais écrasés.",
+  "the rinks and arenas. Only the name is required.": "les arénas et patinoires. Seul le nom est obligatoire.",
+  "one row per team. The name is required and must be different for each team.": "une ligne par équipe. Le nom est obligatoire et doit être différent pour chaque équipe.",
+  "one row per player, with the team name written exactly as on the Teams sheet. Position is Goalie, Defense or Forward, and can be left empty.": "une ligne par joueur, avec le nom de l'équipe écrit exactement comme dans la feuille Teams. La position est Goalie, Defense ou Forward (gardien, défenseur ou attaquant), et peut rester vide.",
+  "the schedule. Home team, date and start time are required, and so is the away team unless the stage is Event (such as an opening ceremony, which only needs a title). Write team names exactly as on the Teams sheet so each game is linked to its teams.": "le calendrier. L'équipe locale, la date et l'heure de début sont obligatoires, tout comme l'équipe visiteuse sauf si l'étape est Event (par exemple une cérémonie d'ouverture, qui n'a besoin que d'un titre). Écrivez les noms d'équipe exactement comme dans la feuille Teams pour que chaque match soit lié à ses équipes.",
+  "Dates look like 2026-12-20. Times look like 14:30 or 2:30 PM, in the local time of the arena.": "Les dates ressemblent à 2026-12-20. Les heures ressemblent à 14:30 ou 2:30 PM, à l'heure locale de l'aréna.",
+  "Importing is safe to repeat. Anything already in the tournament (same venue or team name, same player on a team, same game at the same time) is skipped, so you can load teams now and add games to the same file later.": "L'importation peut être répétée sans risque. Tout ce qui est déjà dans le tournoi (même lieu ou nom d'équipe, même joueur dans une équipe, même match à la même heure) est ignoré; vous pouvez donc charger les équipes maintenant et ajouter des matchs au même fichier plus tard.",
+  "If any row has a problem, nothing at all is imported. The list tells you the sheet and row number of each one.": "Si une seule ligne comporte un problème, rien n'est importé. La liste indique la feuille et le numéro de ligne de chacune.",
+  "Limits: 2 MB and 2,000 rows per sheet. Logos, photos, referees and sponsors are not part of the spreadsheet; add those on this page.": "Limites : 2 Mo et 2 000 lignes par feuille. Les logos, photos, arbitres et commanditaires ne font pas partie de la feuille de calcul; ajoutez-les sur cette page.",
 };

@@ -15,7 +15,6 @@ import {
   TournamentAnnouncement,
   TournamentApiKey,
   TournamentApiKeyCreated,
-  TournamentAuditLogEntry,
   TournamentBracket,
   TournamentBracketMatch,
   TournamentCoOrganizer,
@@ -44,6 +43,7 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { QrCodeComponent } from '../shared/qr-code/qr-code';
 import { VolunteerManagerComponent } from '../shared/volunteer-manager/volunteer-manager';
 import { ThankYouManagerComponent } from '../shared/thank-you-manager/thank-you-manager';
+import { TournamentManageAuditLogComponent } from '../tournament-manage-audit-log/tournament-manage-audit-log';
 import { TournamentManageAuctionComponent } from '../tournament-manage-auction/tournament-manage-auction';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
 import { trackById } from '../../shared/utils/track-by';
@@ -51,58 +51,6 @@ import { apiErrorMessage } from '../../shared/utils/api-error';
 import { AlertComponent } from '../../shared/ui/alert';
 import { StateMessageComponent } from '../../shared/ui/state-message';
 import { StatusBadgeComponent } from '../../shared/ui/status-badge';
-
-/** Plain-language names for the audit log's action codes (translated when shown). */
-const AUDIT_ACTION_LABELS: Record<string, string> = {
-  ANNOUNCEMENT_DELETED: 'Announcement removed',
-  ANNOUNCEMENT_POSTED: 'Announcement posted',
-  API_KEY_CREATED: 'API key created',
-  API_KEY_REVOKED: 'API key revoked',
-  BRACKET_CREATED: 'Bracket created',
-  BRACKET_DELETED: 'Bracket removed',
-  CO_ORGANIZER_ADDED: 'Co-organizer added',
-  CO_ORGANIZER_REMOVED: 'Co-organizer removed',
-  FINAL_TEAMS_CLEARED: 'Final reset (semi-final changed)',
-  GAME_ADDED: 'Game added',
-  GAME_DELETED: 'Game deleted',
-  GAME_SCORE_UPDATED: 'Score updated',
-  GAME_TEAMS_SET: 'Teams set',
-  INFO_LISTING_ADDED: 'Listing added',
-  INFO_LISTING_REMOVED: 'Listing removed',
-  INFO_LISTING_UPDATED: 'Listing updated',
-  LOGO_UPLOADED: 'Logo uploaded',
-  LOST_FOUND_ITEM_ADDED: 'Lost & found item added',
-  LOST_FOUND_ITEM_REMOVED: 'Lost & found item removed',
-  LOST_FOUND_ITEM_UPDATED: 'Lost & found item updated',
-  MEDIA_ADDED: 'Photo added',
-  MEDIA_DELETED: 'Photo removed',
-  REFEREE_ADDED: 'Referee added',
-  REFEREE_ASSIGNED: 'Referee assigned',
-  REFEREE_REMOVED: 'Referee removed',
-  REFEREE_UNASSIGNED: 'Referee unassigned',
-  REGISTRATION_DELETED: 'Registration removed',
-  REGISTRATION_STATUS_CHANGED: 'Registration status changed',
-  RULEBOOK_UPLOADED: 'Rulebook uploaded',
-  SCORESHEET_SCANNED: 'Scoresheet scanned',
-  SPONSOR_ADDED: 'Sponsor added',
-  SPONSOR_DELETED: 'Sponsor removed',
-  SPONSOR_UPDATED: 'Sponsor updated',
-  TEAM_ADDED: 'Team added',
-  TEAM_DELETED: 'Team removed',
-  TEAM_UPDATED: 'Team updated',
-  TOURNAMENT_UPDATED: 'Tournament details updated',
-  VENUE_ADDED: 'Venue added',
-  VENUE_DELETED: 'Venue removed',
-  VENUE_UPDATED: 'Venue updated',
-  VOLUNTEER_ADDED: 'Volunteer added',
-  VOLUNTEER_REMOVED: 'Volunteer removed',
-  VOLUNTEER_SHIFT_ADDED: 'Volunteer shift added',
-  VOLUNTEER_SHIFT_REMOVED: 'Volunteer shift removed',
-  VOLUNTEER_SHIFT_UPDATED: 'Volunteer shift updated',
-  WEATHER_ALERT_POSTED: 'Weather alert posted',
-  WEBHOOK_ADDED: 'Webhook added',
-  WEBHOOK_REMOVED: 'Webhook removed',
-};
 
 @Component({
   selector: 'app-tournament-manage',
@@ -116,6 +64,7 @@ const AUDIT_ACTION_LABELS: Record<string, string> = {
     RouterLink,
     QrCodeComponent,
     TournamentManageAuctionComponent,
+    TournamentManageAuditLogComponent,
     VolunteerManagerComponent,
     ThankYouManagerComponent,
     TranslatePipe,
@@ -212,10 +161,6 @@ export class TournamentManageComponent implements OnInit {
   coOrganizerError = signal<string | null>(null);
   removingCoOrganizerId = signal<string | null>(null);
 
-  auditLog = signal<TournamentAuditLogEntry[]>([]);
-  showAuditLog = signal(false);
-  loadingAuditLog = signal(false);
-  auditFilter = signal('');
 
   payments = signal<TournamentPaymentRow[]>([]);
 
@@ -618,24 +563,6 @@ export class TournamentManageComponent implements OnInit {
         this.payments.set([]);
       },
     });
-  }
-
-  toggleAuditLog(): void {
-    this.showAuditLog.set(!this.showAuditLog());
-
-    if (this.showAuditLog() && this.auditLog().length === 0) {
-      this.loadingAuditLog.set(true);
-
-      this.tournamentsApi.listAuditLog(this.tournamentId).subscribe({
-        next: (entries) => {
-          this.auditLog.set(entries);
-          this.loadingAuditLog.set(false);
-        },
-        error: () => {
-          this.loadingAuditLog.set(false);
-        },
-      });
-    }
   }
 
   private loadRegistrations(): void {
@@ -1645,51 +1572,6 @@ export class TournamentManageComponent implements OnInit {
           this.removingCoOrganizerId.set(null);
         },
       });
-  }
-
-  /** Who made a change: their name, else their email, else "System". */
-  auditWho(entry: TournamentAuditLogEntry): string {
-    const user = entry.user;
-
-    if (!user) {
-      return this.i18n.t('System');
-    }
-
-    const name = `${user.firstName ?? ''} ${user.lastName ?? ''}`.trim();
-
-    return name || user.email || this.i18n.t('Unknown');
-  }
-
-  /** The audit action as readable text in the current language. */
-  actionLabel(action: string): string {
-    const label = AUDIT_ACTION_LABELS[action];
-    return label ? this.i18n.t(label) : action;
-  }
-
-  /** The log narrowed by a search box: matches who, action or detail (e.g. "A3" or a name). */
-  filteredAuditLog(): TournamentAuditLogEntry[] {
-    const query = this.auditFilter().trim().toLowerCase();
-
-    if (!query) {
-      return this.auditLog();
-    }
-
-    return this.auditLog().filter((entry) =>
-      [
-        this.auditWho(entry),
-        entry.user?.email ?? '',
-        entry.action,
-        this.actionLabel(entry.action),
-        entry.detail ?? '',
-      ]
-        .join(' ')
-        .toLowerCase()
-        .includes(query),
-    );
-  }
-
-  setAuditFilter(event: Event): void {
-    this.auditFilter.set((event.target as HTMLInputElement).value);
   }
 
   private csvEscape(value: string): string {

@@ -3,6 +3,7 @@ import {
   Injectable,
   InternalServerErrorException,
   NotFoundException,
+  ServiceUnavailableException,
 } from '@nestjs/common';
 import OpenAI from 'openai';
 import { PrismaService } from '../prisma/prisma.service';
@@ -361,23 +362,49 @@ Rules:
     };
   }
 
-  private async createEmbedding(text: string): Promise<number[]> {
-    const response = await fetch(`${this.ollamaBaseUrl}/api/embed`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: this.embeddingModel,
-        input: text,
-      }),
-    });
+  /**
+   * POSTs to Ollama and turns the usual failures into plain messages, so an
+   * admin sees "Ollama is not reachable" instead of a blank 500.
+   */
+  private async callOllama(
+    path: string,
+    model: string,
+    body: Record<string, unknown>,
+  ): Promise<Response> {
+    let response: Response;
+
+    try {
+      response = await fetch(`${this.ollamaBaseUrl}${path}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+    } catch {
+      throw new ServiceUnavailableException(
+        `Ollama is not reachable at ${this.ollamaBaseUrl}. Check that the Ollama service is running (set OLLAMA_BASE_URL if it runs elsewhere).`,
+      );
+    }
+
+    if (response.status === 404) {
+      throw new ServiceUnavailableException(
+        `Ollama does not have the model "${model}". Install it with: ollama pull ${model}`,
+      );
+    }
 
     if (!response.ok) {
       throw new InternalServerErrorException(
-        `Failed to create Ollama embedding. Status: ${response.status}`,
+        `Ollama request failed (${path}). Status: ${response.status}`,
       );
     }
+
+    return response;
+  }
+
+  private async createEmbedding(text: string): Promise<number[]> {
+    const response = await this.callOllama('/api/embed', this.embeddingModel, {
+      model: this.embeddingModel,
+      input: text,
+    });
 
     const data = (await response.json()) as OllamaEmbedResponse;
     const embedding = data.embeddings?.[0];
@@ -392,31 +419,19 @@ Rules:
   }
 
   private async generateChatAnswer(prompt: string): Promise<string> {
-    const response = await fetch(`${this.ollamaBaseUrl}/api/chat`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: this.chatModel,
-        stream: false,
-        messages: [
-          {
-            role: 'user',
-            content: prompt,
-          },
-        ],
-        options: {
-          temperature: 0.2,
+    const response = await this.callOllama('/api/chat', this.chatModel, {
+      model: this.chatModel,
+      stream: false,
+      messages: [
+        {
+          role: 'user',
+          content: prompt,
         },
-      }),
+      ],
+      options: {
+        temperature: 0.2,
+      },
     });
-
-    if (!response.ok) {
-      throw new InternalServerErrorException(
-        `Failed to generate Ollama chat answer. Status: ${response.status}`,
-      );
-    }
 
     const data = (await response.json()) as OllamaChatResponse;
     const answer = data.message?.content?.trim();

@@ -1,0 +1,126 @@
+<h2 class="h5">
+  {{ editingId() ? ('Edit game' | t) : ('Add game to schedule' | t) }}
+</h2>
+
+<app-alert *ngIf="error()" class="py-2">
+  {{ error() }}
+</app-alert>
+
+<form
+  [formGroup]="form"
+  (ngSubmit)="save()"
+  class="row g-2 align-items-end"
+>
+  <div class="col-12 col-md-3">
+    <label class="form-label">{{ 'Home team' | t }}</label>
+    <select class="form-select mb-1" formControlName="homeTeamId">
+      <option value="">{{ 'External / type below' | t }}</option>
+      <option
+        *ngFor="let team of teams(); trackBy: trackById"
+        [value]="team.id"
+      >
+        {{ team.name }}
+      </option>
+    </select>
+    <input
+      *ngIf="!form.controls.homeTeamId.value"
+      class="form-control"
+      formControlName="homeTeamName"
+      [placeholder]="'Opponent name' | t"
+    />
+  </div>
+
+  <div class="col-12 col-md-3">
+    <label class="form-label">{{ 'Away team' | t }}</label>
+    <select class="form-select mb-1" formControlName="awayTeamId">
+      <option value="">{{ 'External / type below' | t }}</option>
+      <option
+        *ngFor="let team of teams(); trackBy: trackById"
+        [value]="team.id"
+      >
+        {{ team.name }}
+      </option>
+    </select>
+    <input
+      *ngIf="!form.controls.awayTeamId.value"
+      class="form-control"
+      formControlName="awayTeamName"
+      [placeholder]="'Opponent name' | t"
+    />
+  </div>
+
+  <div class="col-12 col-md-3">
+    <label class="form-label">{{ 'Start time' | t }}</label>
+    <input
+      type="datetime-local"
+      class="form-control"
+      formControlName="startsAt"
+    />
+  </div>
+
+  <div class="col-12 col-md-3">
+    <label class="form-label">{{ 'Arena' | t }}</label>
+    <input class="form-control" formControlName="arenaName" />
+  </div>
+
+  <div class="col-6 col-md-2">
+    <label class="form-label">{{ 'Game #' | t }}</label>
+    <input
+      class="form-control"
+      formControlName="gameNumber"
+      [placeholder]="'e.g. A1' | t"
+    />
+  </div>
+
+  <div class="col-6 col-md-2">
+    <label class="form-label">{{ 'Division' | t }}</label>
+    <input
+      class="form-control"
+      formControlName="division"
+      [placeholder]="'e.g. 35B' | t"
+    />
+  </div>
+
+  <div class="col-12 col-md-3">
+    <label class="form-label">{{ 'Type' | t }}</label>
+    <select class="form-select" formControlName="stage">
+      <option value="ROUND_ROBIN">{{ 'Round robin (counts in standings)' | t }}</option>
+      <option value="PLAYOFF">{{ 'Playoff' | t }}</option>
+      <option value="EXHIBITION">{{ 'Exhibition' | t }}</option>
+      <option value="EVENT">{{ 'Event (ceremony, no teams)' | t }}</option>
+    </select>
+  </div>
+
+  <div class="col-12 col-md-6">
+    <label class="form-label">{{ 'Notes' | t }}</label>
+    <input class="form-control" formControlName="notes" />
+  </div>
+
+  <div class="col-12 col-md-6">
+    <label class="form-label">{{ 'Livestream URL' | t }}</label>
+    <input
+      class="form-control"
+      formControlName="livestreamUrl"
+      [placeholder]="'Optional - YouTube/Twitch link' | t"
+    />
+  </div>
+
+  <div class="col-12 d-flex gap-2 mt-2">
+    <button
+      type="submit"
+      class="btn btn-primary btn-sm"
+      [disabled]="form.invalid || saving()"
+    >
+      {{ saving() ? ('Saving...' | t) : (editingId() ? ('Save changes' | t) : ('Add game' | t)) }}
+    </button>
+
+    <button
+      *ngIf="editingId()"
+      type="button"
+      class="btn btn-outline-secondary btn-sm"
+      (click)="cancelEdit()"
+    >
+      {{ 'Cancel' | t }}
+    </button>
+  </div>
+</form>

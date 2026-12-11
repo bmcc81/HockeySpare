@@ -18,9 +18,9 @@ Prefer these over copy-pasting the Bootstrap markup.
 
 ## Splitting up a big page (tournament-manage)
 
-`tournaments/tournament-manage` is the page shell. It keeps the details form,
-the schedule and scoring of games, registrations, media and the CSV exports.
-Everything else is its own component next to it, `tournament-manage-<section>/`.
+`tournaments/tournament-manage` is the page shell: it loads the tournament,
+lays the sections out and reloads when one reports a change. Every section is
+its own component next to it, `tournament-manage-<section>/`.
 
 Data that several sections use lives in `TournamentStateService`
 (`tournament-manage/tournament-state.service.ts`). The page provides it, so each
@@ -31,8 +31,8 @@ do not close open panels or scroll the page to the top.
 
 There are three kinds of section:
 
-- **Shared-state sections** (referees, teams, brackets, registrations, payments, co-organizers,
-  per-game referee assignment) inject the service and read its signals. The
+- **Shared-state sections** (details, media, reports, schedule, referees, teams, brackets,
+  registrations, payments, co-organizers, per-game referee assignment) inject the service and read its signals. The
   ones that change the tournament itself (teams, brackets) emit `(changed)`
   and the page answers with `load()`. The ones that only change a shared list
   (referees, co-organizers) call the service's `refresh...()` method.
@@ -41,6 +41,14 @@ There are three kinds of section:
   API calls, and emit `(changed)`. The page answers with `load()`.
 - **Self-loading sections** (API access, audit log) take only `[tournamentId]`
   and fetch their own data.
+
+The schedule shows how a big section is split further. `tournament-manage-schedule`
+only joins its parts: the add/edit game form, one row component per game
+(`tournament-manage-game-row`, which also owns that row's QR, referee and
+scoresheet-scan panels), and the score and stat editors that open under a row.
+The stat maths (roster, drafts, applying a scoresheet scan) is plain functions in
+`game-stats.ts` with unit tests. A scan pre-fills the editors through a
+`[prefill]` input and never saves; the organizer still presses Save.
 
 Conventions inside a section component:
 

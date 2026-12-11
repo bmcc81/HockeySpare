@@ -1,0 +1,72 @@
+<app-alert *ngIf="error()" class="py-2 mb-2">
+  {{ error() }}
+</app-alert>
+
+<div class="table-responsive">
+  <table class="table table-sm align-middle mb-0">
+    <thead>
+      <tr>
+        <th>{{ 'Player' | t }}</th>
+        <th>{{ 'Team' | t }}</th>
+        <th style="width: 80px">G</th>
+        <th style="width: 80px">A</th>
+        <th style="width: 80px">{{ 'PIM' | t }}</th>
+        <th style="width: 80px">+/-</th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr
+        *ngFor="let player of roster; trackBy: trackById"
+      >
+        <td>{{ player.displayName }}</td>
+        <td class="text-secondary small">
+          {{ player.teamId === game.homeTeamId ? game.homeTeamName : game.awayTeamName }}
+        </td>
+        <td>
+          <input
+            type="number"
+            class="form-control form-control-sm"
+            [value]="drafts()[player.id]?.goals ?? 0"
+            (input)="updateDraft(player.id, 'goals', $event)"
+          />
+        </td>
+        <td>
+          <input
+            type="number"
+            class="form-control form-control-sm"
+            [value]="drafts()[player.id]?.assists ?? 0"
+            (input)="updateDraft(player.id, 'assists', $event)"
+          />
+        </td>
+        <td>
+          <input
+            type="number"
+            class="form-control form-control-sm"
+            [value]="drafts()[player.id]?.penaltyMins ?? 0"
+            (input)="updateDraft(player.id, 'penaltyMins', $event)"
+          />
+        </td>
+        <td>
+          <input
+            type="number"
+            class="form-control form-control-sm"
+            [value]="drafts()[player.id]?.plusMinus ?? 0"
+            (input)="updateDraft(player.id, 'plusMinus', $event)"
+          />
+        </td>
+        <td>
+          <button
+            type="button"
+            class="btn btn-outline-primary btn-sm"
+            [disabled]="savingPlayerId() === player.id"
+            (click)="save(player.id)"
+          >
+            {{ savingPlayerId() === player.id ? '...' : ('Save' | t) }}
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

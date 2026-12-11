@@ -26,6 +26,7 @@ import { UpsertMemberFeeDto } from './dto/upsert-member-fee.dto';
 import { CreateTeamMessageDto } from './dto/create-team-message.dto';
 import { StripeService } from '../stripe/stripe.service';
 import { FileStorageService } from '../file-storage/file-storage.service';
+import { SuspensionLookupService } from '../suspensions/suspension-lookup.service';
 import type Stripe from 'stripe';
 
 const ALLOWED_PHOTO_MIME_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
@@ -40,6 +41,7 @@ export class TeamsService {
     private readonly requestsService: RequestsService,
     private readonly stripeService: StripeService,
     private readonly fileStorageService: FileStorageService,
+    private readonly suspensions: SuspensionLookupService,
   ) {}
 
   private buildDisplayName(user: {
@@ -970,7 +972,7 @@ export class TeamsService {
       throw new NotFoundException('Game not found');
     }
 
-    const spares = await this.prisma.teamMember.findMany({
+    const allSpares = await this.prisma.teamMember.findMany({
       where: {
         teamId: args.teamId,
         memberType: TeamMemberType.SPARE,
@@ -981,6 +983,13 @@ export class TeamsService {
       },
     });
 
+    // A suspended player is not asked to fill in.
+    const suspendedSpares = await this.suspensions.activeFor(
+      allSpares.map((spare) => spare.id),
+    );
+    const spares = allSpares.filter((spare) => !suspendedSpares.has(spare.id));
+    const spareSuspendedSkippedCount = allSpares.length - spares.length;
+
     if (!spares.length) {
       return {
         spareInviteCount: 0,
@@ -989,6 +998,7 @@ export class TeamsService {
         spareSmsSkippedCount: 0,
         spareSmsFailedCount: 0,
         spareSkippedAlreadyNotifiedCount: 0,
+        spareSuspendedSkippedCount,
       };
     }
 
@@ -1022,6 +1032,7 @@ export class TeamsService {
         spareSmsSkippedCount: 0,
         spareSmsFailedCount: 0,
         spareSkippedAlreadyNotifiedCount: spares.length,
+        spareSuspendedSkippedCount,
       };
     }
 
@@ -1153,6 +1164,7 @@ export class TeamsService {
       spareSmsSkippedCount,
       spareSmsFailedCount,
       spareSkippedAlreadyNotifiedCount: spares.length - sparesToNotify.length,
+      spareSuspendedSkippedCount,
     };
   }
 

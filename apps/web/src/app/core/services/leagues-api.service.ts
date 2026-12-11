@@ -4,10 +4,12 @@ import {
   CreateLeagueAnnouncementInput,
   CreateLeagueAnnouncementResult,
   CreateLeagueGameInput,
+  CreateLeagueSuspensionInput,
   CreateLeagueInput,
   CreateLeagueTeamInput,
   LeagueAnnouncementDto,
   LeagueDto,
+  LeagueSuspensionDto,
   TeamDto,
   TeamGameDto,
   AddLeagueTeamMemberInput,
@@ -128,6 +130,22 @@ export class LeaguesApiService {
 
   setVisibility(leagueId: string, isPublic: boolean): Observable<{ id: string; isPublic: boolean }> {
     return this.http.patch<{ id: string; isPublic: boolean }>(`/api/leagues/${leagueId}/visibility`, { isPublic });
+  }
+
+  listSuspensions(leagueId: string): Observable<LeagueSuspensionDto[]> {
+    return this.http.get<LeagueSuspensionDto[]>(`/api/leagues/${leagueId}/suspensions`);
+  }
+
+  createSuspension(leagueId: string, input: CreateLeagueSuspensionInput): Observable<{ id: string }> {
+    return this.http.post<{ id: string }>(`/api/leagues/${leagueId}/suspensions`, input);
+  }
+
+  liftSuspension(leagueId: string, id: string): Observable<{ id: string }> {
+    return this.http.patch<{ id: string }>(`/api/leagues/${leagueId}/suspensions/${id}/lift`, {});
+  }
+
+  deleteSuspension(leagueId: string, id: string): Observable<{ deleted: boolean }> {
+    return this.http.delete<{ deleted: boolean }>(`/api/leagues/${leagueId}/suspensions/${id}`);
   }
 
   listAnnouncements(leagueId: string): Observable<LeagueAnnouncementDto[]> {

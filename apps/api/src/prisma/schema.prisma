@@ -194,6 +194,7 @@ model User {
   tournamentAuditLogEntries TournamentAuditLogEntry[]
   auctionBidderProfiles     TournamentAuctionBidder[]
   leagueAnnouncements       LeagueAnnouncement[]      @relation("LeagueAnnouncementAuthor")
+  suspensionsIssued         LeagueSuspension[]        @relation("LeagueSuspensionIssuer")
 }
 
 model League {
@@ -216,6 +217,7 @@ model League {
   games       TeamGame[]
   tournaments Tournament[]
   announcements LeagueAnnouncement[]
+  suspensions   LeagueSuspension[]
 }
 
 // A post from a league manager. Shown on the league page and, when asked,
@@ -234,6 +236,29 @@ model LeagueAnnouncement {
   author User?  @relation("LeagueAnnouncementAuthor", fields: [authorId], references: [id], onDelete: SetNull)
 
   @@index([leagueId, pinned, createdAt])
+}
+
+// A player kept out of a league's games. Counted in games (`games`: the team's
+// finalized games from `startsOn` on) or until a day (`endsOn`, inclusive), or
+// with neither, until a manager lifts it. A lifted suspension is kept as history.
+model LeagueSuspension {
+  id          String    @id @default(cuid())
+  leagueId    String
+  memberId    String
+  reason      String
+  startsOn    DateTime  @default(now())
+  games       Int?
+  endsOn      DateTime?
+  liftedAt    DateTime?
+  issuedById  String?
+  createdAt   DateTime  @default(now())
+
+  league   League    @relation(fields: [leagueId], references: [id], onDelete: Cascade)
+  member   TeamMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  issuedBy User?      @relation("LeagueSuspensionIssuer", fields: [issuedById], references: [id], onDelete: SetNull)
+
+  @@index([leagueId, liftedAt])
+  @@index([memberId, liftedAt])
 }
 
 model LeagueArena {
@@ -334,6 +359,7 @@ model TeamMember {
   playerStats           PlayerStat[]
   memberFees            MemberFee[]
   gameScoreSheetPlayers GameScoreSheetPlayer[]
+  suspensions           LeagueSuspension[]
 
   @@index([teamId, memberType])
   @@index([teamId, role])

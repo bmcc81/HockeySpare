@@ -13,6 +13,37 @@ export interface LeagueDto {
   arenas?: LeagueArenaDto[];
 }
 
+export type LeagueSuspensionState = 'LIFTED' | 'UPCOMING' | 'ACTIVE' | 'SERVED';
+
+/** A player kept out of a league's games. Only league managers see these. */
+export interface LeagueSuspensionDto {
+  id: string;
+  leagueId: string;
+  memberId: string;
+  playerName: string;
+  teamName: string;
+  reason: string;
+  startsOn: string;
+  /** Suspended for this many of the team's games, or null. */
+  games: number | null;
+  /** Last day, inclusive, or null. */
+  endsOn: string | null;
+  liftedAt: string | null;
+  createdAt: string;
+  state: LeagueSuspensionState;
+  gamesLeft: number | null;
+  gamesServed: number;
+}
+
+export interface CreateLeagueSuspensionInput {
+  memberId: string;
+  reason: string;
+  /** Give `games` or `endsOn`, or neither to last until lifted. */
+  games?: number;
+  endsOn?: string;
+  startsOn?: string;
+}
+
 /** A post from a league manager. */
 export interface LeagueAnnouncementDto {
   id: string;

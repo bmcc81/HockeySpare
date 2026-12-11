@@ -457,10 +457,6 @@ export type EnumTeamGameInviteStatusFieldUpdateOperationsInput = {
   set?: $Enums.TeamGameInviteStatus
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type TeamGameInviteCreateWithoutMemberInput = {
   id?: string
   status?: $Enums.TeamGameInviteStatus

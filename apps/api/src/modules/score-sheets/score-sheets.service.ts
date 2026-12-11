@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { LeagueRole, ScoreSheetStatus } from '../../generated/prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
+import { SuspensionLookupService } from '../suspensions/suspension-lookup.service';
 import { UpdateScoreSheetDto } from './dto/update-score-sheet.dto';
 import { UpsertScoreSheetPlayerDto } from './dto/upsert-score-sheet-player.dto';
 
@@ -22,7 +23,10 @@ type ScoreSheetPeriodScores = {
 
 @Injectable()
 export class ScoreSheetsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly suspensions: SuspensionLookupService,
+  ) {}
 
   private readonly scoreSheetInclude = {
     game: {
@@ -124,7 +128,20 @@ export class ScoreSheetsService {
       throw new NotFoundException('Scoresheet not found.');
     }
 
-    return scoreSheet;
+    // Flag players who are suspended, so the timekeeper sees it before the sheet is finalized.
+    // A finalized sheet is history, so it is not re-judged against today's suspensions.
+    const suspended =
+      scoreSheet.status === ScoreSheetStatus.DRAFT
+        ? await this.suspensions.activeFor(scoreSheet.playerLines.map((line) => line.memberId))
+        : new Map<string, unknown>();
+
+    return {
+      ...scoreSheet,
+      playerLines: scoreSheet.playerLines.map((line) => ({
+        ...line,
+        suspended: suspended.has(line.memberId),
+      })),
+    };
   }
 
   private getSeasonFromScoreSheet(scoreSheet: {

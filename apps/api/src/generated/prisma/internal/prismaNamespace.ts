@@ -403,6 +403,7 @@ export const ModelName = {
   User: 'User',
   League: 'League',
   LeagueAnnouncement: 'LeagueAnnouncement',
+  LeagueSuspension: 'LeagueSuspension',
   LeagueArena: 'LeagueArena',
   LeagueMember: 'LeagueMember',
   Team: 'Team',
@@ -465,7 +466,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "request" | "requestResponse" | "playerOffer" | "user" | "league" | "leagueAnnouncement" | "leagueArena" | "leagueMember" | "team" | "teamMessage" | "teamMember" | "playerStat" | "memberFee" | "payment" | "teamGame" | "teamGameInvite" | "teamGameAvailability" | "notification" | "booking" | "gameScoreSheet" | "gameScoreSheetPlayer" | "helpArticle" | "tournament" | "tournamentMediaAsset" | "tournamentApiKey" | "tournamentWebhook" | "tournamentSlugAlias" | "tournamentCoOrganizer" | "tournamentAuditLogEntry" | "tournamentAnnouncement" | "tournamentVenue" | "tournamentReferee" | "tournamentGameReferee" | "tournamentVolunteerShift" | "tournamentVolunteerSignup" | "tournamentInfoListing" | "tournamentLostFoundItem" | "tournamentGame" | "tournamentRegistration" | "tournamentTeam" | "tournamentBracket" | "tournamentBracketMatch" | "tournamentTeamPlayer" | "tournamentGamePlayerStat" | "tournamentPayment" | "tournamentSponsor" | "tournamentAuction" | "tournamentAuctionItem" | "tournamentAuctionBidder" | "tournamentAuctionBid" | "tournamentAuctionPayment" | "tournamentTeamFollow" | "tournamentGameReminder"
+    modelProps: "request" | "requestResponse" | "playerOffer" | "user" | "league" | "leagueAnnouncement" | "leagueSuspension" | "leagueArena" | "leagueMember" | "team" | "teamMessage" | "teamMember" | "playerStat" | "memberFee" | "payment" | "teamGame" | "teamGameInvite" | "teamGameAvailability" | "notification" | "booking" | "gameScoreSheet" | "gameScoreSheetPlayer" | "helpArticle" | "tournament" | "tournamentMediaAsset" | "tournamentApiKey" | "tournamentWebhook" | "tournamentSlugAlias" | "tournamentCoOrganizer" | "tournamentAuditLogEntry" | "tournamentAnnouncement" | "tournamentVenue" | "tournamentReferee" | "tournamentGameReferee" | "tournamentVolunteerShift" | "tournamentVolunteerSignup" | "tournamentInfoListing" | "tournamentLostFoundItem" | "tournamentGame" | "tournamentRegistration" | "tournamentTeam" | "tournamentBracket" | "tournamentBracketMatch" | "tournamentTeamPlayer" | "tournamentGamePlayerStat" | "tournamentPayment" | "tournamentSponsor" | "tournamentAuction" | "tournamentAuctionItem" | "tournamentAuctionBidder" | "tournamentAuctionBid" | "tournamentAuctionPayment" | "tournamentTeamFollow" | "tournamentGameReminder"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -910,6 +911,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.LeagueAnnouncementCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.LeagueAnnouncementCountAggregateOutputType> | number
+        }
+      }
+    }
+    LeagueSuspension: {
+      payload: Prisma.$LeagueSuspensionPayload<ExtArgs>
+      fields: Prisma.LeagueSuspensionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LeagueSuspensionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueSuspensionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LeagueSuspensionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueSuspensionPayload>
+        }
+        findFirst: {
+          args: Prisma.LeagueSuspensionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueSuspensionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LeagueSuspensionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueSuspensionPayload>
+        }
+        findMany: {
+          args: Prisma.LeagueSuspensionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueSuspensionPayload>[]
+        }
+        create: {
+          args: Prisma.LeagueSuspensionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueSuspensionPayload>
+        }
+        createMany: {
+          args: Prisma.LeagueSuspensionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LeagueSuspensionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueSuspensionPayload>[]
+        }
+        delete: {
+          args: Prisma.LeagueSuspensionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueSuspensionPayload>
+        }
+        update: {
+          args: Prisma.LeagueSuspensionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueSuspensionPayload>
+        }
+        deleteMany: {
+          args: Prisma.LeagueSuspensionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LeagueSuspensionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LeagueSuspensionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueSuspensionPayload>[]
+        }
+        upsert: {
+          args: Prisma.LeagueSuspensionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueSuspensionPayload>
+        }
+        aggregate: {
+          args: Prisma.LeagueSuspensionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLeagueSuspension>
+        }
+        groupBy: {
+          args: Prisma.LeagueSuspensionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeagueSuspensionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LeagueSuspensionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeagueSuspensionCountAggregateOutputType> | number
         }
       }
     }
@@ -4525,6 +4600,22 @@ export const LeagueAnnouncementScalarFieldEnum = {
 export type LeagueAnnouncementScalarFieldEnum = (typeof LeagueAnnouncementScalarFieldEnum)[keyof typeof LeagueAnnouncementScalarFieldEnum]
 
 
+export const LeagueSuspensionScalarFieldEnum = {
+  id: 'id',
+  leagueId: 'leagueId',
+  memberId: 'memberId',
+  reason: 'reason',
+  startsOn: 'startsOn',
+  games: 'games',
+  endsOn: 'endsOn',
+  liftedAt: 'liftedAt',
+  issuedById: 'issuedById',
+  createdAt: 'createdAt'
+} as const
+
+export type LeagueSuspensionScalarFieldEnum = (typeof LeagueSuspensionScalarFieldEnum)[keyof typeof LeagueSuspensionScalarFieldEnum]
+
+
 export const LeagueArenaScalarFieldEnum = {
   id: 'id',
   leagueId: 'leagueId',
@@ -5860,6 +5951,7 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   league?: Prisma.LeagueOmit
   leagueAnnouncement?: Prisma.LeagueAnnouncementOmit
+  leagueSuspension?: Prisma.LeagueSuspensionOmit
   leagueArena?: Prisma.LeagueArenaOmit
   leagueMember?: Prisma.LeagueMemberOmit
   team?: Prisma.TeamOmit

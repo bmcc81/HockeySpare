@@ -72,6 +72,8 @@ export interface ScoreSheetPlayerLineDto {
   createdAt: string;
   updatedAt: string;
   member: ScoreSheetMemberDto;
+  /** True while the player is suspended (draft sheets only). */
+  suspended?: boolean;
 }
 
 export interface GameScoreSheetDto {

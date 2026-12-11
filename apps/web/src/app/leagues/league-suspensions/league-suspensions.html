@@ -1,0 +1,59 @@
+<h2>{{ 'Suspensions' | t }}</h2>
+<p class="text-secondary small mb-2">
+  {{ 'A suspended player is not asked to fill in as a spare, and the scoresheet warns if they are on it. Only league managers see this list.' | t }}
+</p>
+
+<app-alert *ngIf="error()" class="py-2 mb-2">{{ error() }}</app-alert>
+
+<form class="mb-3" data-testid="suspension-form" (submit)="$event.preventDefault(); save()">
+  <div class="row g-2 mb-2">
+    <div class="col-md-6">
+      <select class="form-select" data-testid="suspension-player" [value]="memberId()" (change)="memberId.set($any($event.target).value)">
+        <option value="">{{ 'Choose a player' | t }}</option>
+        <option *ngFor="let p of players()" [value]="p.id">{{ p.label }}</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <input type="text" class="form-control" maxlength="500" data-testid="suspension-reason" [placeholder]="'Reason' | t" [value]="reason()" (input)="reason.set($any($event.target).value)" />
+    </div>
+  </div>
+
+  <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+    <select class="form-select w-auto" data-testid="suspension-length" [value]="length()" (change)="length.set($any($event.target).value)">
+      <option value="GAMES">{{ 'For a number of games' | t }}</option>
+      <option value="DATE">{{ 'Until a day' | t }}</option>
+      <option value="OPEN">{{ 'Until I lift it' | t }}</option>
+    </select>
+    <input *ngIf="length() === 'GAMES'" type="number" min="1" max="99" class="form-control w-auto" style="max-width: 6rem" data-testid="suspension-games" [value]="games()" (input)="games.set(+$any($event.target).value)" />
+    <input *ngIf="length() === 'DATE'" type="date" class="form-control w-auto" data-testid="suspension-date" [value]="endsOn()" (input)="endsOn.set($any($event.target).value)" />
+    <button type="submit" class="btn btn-primary btn-sm" data-testid="suspension-save" [disabled]="!canSave">{{ 'Suspend player' | t }}</button>
+  </div>
+</form>
+
+<p class="text-secondary small mb-0" *ngIf="!loading() && items().length === 0">{{ 'No suspensions.' | t }}</p>
+
+<article class="py-2 border-top" *ngFor="let s of items(); trackBy: trackById" data-testid="suspension-item">
+  <div class="d-flex justify-content-between gap-2 align-items-start">
+    <div>
+      <div class="fw-semibold">
+        {{ s.playerName }} <span class="text-secondary fw-normal">({{ s.teamName }})</span>
+        <span class="badge ms-1" [class.text-bg-danger]="s.state === 'ACTIVE'" [class.text-bg-secondary]="s.state !== 'ACTIVE'" data-testid="suspension-state">
+          {{ s.state === 'ACTIVE' ? ('Suspended' | t) : s.state === 'UPCOMING' ? ('Starts later' | t) : s.state === 'LIFTED' ? ('Lifted' | t) : ('Served' | t) }}
+        </span>
+      </div>
+      <div class="small text-secondary">
+        <ng-container *ngIf="s.games !== null">
+          {{ s.games }} {{ 'game(s)' | t }}<ng-container *ngIf="s.state === 'ACTIVE'">, {{ s.gamesLeft }} {{ 'left' | t }}</ng-container>
+        </ng-container>
+        <ng-container *ngIf="s.games === null && s.endsOn">{{ 'Until' | t }} {{ s.endsOn | ldate: 'MMM d, y' : 'UTC' }}</ng-container>
+        <ng-container *ngIf="s.games === null && !s.endsOn">{{ 'Until lifted' | t }}</ng-container>
+        · {{ s.startsOn | ldate: 'MMM d, y' : 'UTC' }}
+      </div>
+      <div class="mt-1" style="overflow-wrap: anywhere">{{ s.reason }}</div>
+    </div>
+    <div class="d-flex gap-1">
+      <button type="button" class="btn btn-sm btn-outline-secondary" *ngIf="s.state === 'ACTIVE' || s.state === 'UPCOMING'" [disabled]="busyId() === s.id" (click)="lift(s)">{{ 'Lift' | t }}</button>
+      <button type="button" class="btn btn-sm btn-outline-danger" [disabled]="busyId() === s.id" (click)="remove(s)">{{ 'Delete' | t }}</button>
+    </div>
+  </div>
+</article>

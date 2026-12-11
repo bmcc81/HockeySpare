@@ -224,6 +224,7 @@ export type UserWhereInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryListRelationFilter
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderListRelationFilter
   leagueAnnouncements?: Prisma.LeagueAnnouncementListRelationFilter
+  suspensionsIssued?: Prisma.LeagueSuspensionListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -253,6 +254,7 @@ export type UserOrderByWithRelationInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryOrderByRelationAggregateInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderOrderByRelationAggregateInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementOrderByRelationAggregateInput
+  suspensionsIssued?: Prisma.LeagueSuspensionOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -285,6 +287,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryListRelationFilter
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderListRelationFilter
   leagueAnnouncements?: Prisma.LeagueAnnouncementListRelationFilter
+  suspensionsIssued?: Prisma.LeagueSuspensionListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -342,6 +345,7 @@ export type UserCreateInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -371,6 +375,7 @@ export type UserUncheckedCreateInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserUpdateInput = {
@@ -400,6 +405,7 @@ export type UserUpdateInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -429,6 +435,7 @@ export type UserUncheckedUpdateInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -567,6 +574,22 @@ export type UserUpdateOneWithoutLeagueAnnouncementsNestedInput = {
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLeagueAnnouncementsInput, Prisma.UserUpdateWithoutLeagueAnnouncementsInput>, Prisma.UserUncheckedUpdateWithoutLeagueAnnouncementsInput>
+}
+
+export type UserCreateNestedOneWithoutSuspensionsIssuedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSuspensionsIssuedInput, Prisma.UserUncheckedCreateWithoutSuspensionsIssuedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSuspensionsIssuedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutSuspensionsIssuedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSuspensionsIssuedInput, Prisma.UserUncheckedCreateWithoutSuspensionsIssuedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSuspensionsIssuedInput
+  upsert?: Prisma.UserUpsertWithoutSuspensionsIssuedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSuspensionsIssuedInput, Prisma.UserUpdateWithoutSuspensionsIssuedInput>, Prisma.UserUncheckedUpdateWithoutSuspensionsIssuedInput>
 }
 
 export type UserCreateNestedOneWithoutLeagueMembershipsInput = {
@@ -807,6 +830,7 @@ export type UserCreateWithoutRequestsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserUncheckedCreateWithoutRequestsInput = {
@@ -835,6 +859,7 @@ export type UserUncheckedCreateWithoutRequestsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserCreateOrConnectWithoutRequestsInput = {
@@ -879,6 +904,7 @@ export type UserUpdateWithoutRequestsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestsInput = {
@@ -907,6 +933,7 @@ export type UserUncheckedUpdateWithoutRequestsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserCreateWithoutRequestResponsesInput = {
@@ -935,6 +962,7 @@ export type UserCreateWithoutRequestResponsesInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserUncheckedCreateWithoutRequestResponsesInput = {
@@ -963,6 +991,7 @@ export type UserUncheckedCreateWithoutRequestResponsesInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserCreateOrConnectWithoutRequestResponsesInput = {
@@ -1007,6 +1036,7 @@ export type UserUpdateWithoutRequestResponsesInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestResponsesInput = {
@@ -1035,6 +1065,7 @@ export type UserUncheckedUpdateWithoutRequestResponsesInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserCreateWithoutPlayerOffersInput = {
@@ -1063,6 +1094,7 @@ export type UserCreateWithoutPlayerOffersInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserUncheckedCreateWithoutPlayerOffersInput = {
@@ -1091,6 +1123,7 @@ export type UserUncheckedCreateWithoutPlayerOffersInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserCreateOrConnectWithoutPlayerOffersInput = {
@@ -1135,6 +1168,7 @@ export type UserUpdateWithoutPlayerOffersInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPlayerOffersInput = {
@@ -1163,6 +1197,7 @@ export type UserUncheckedUpdateWithoutPlayerOffersInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserCreateWithoutLeagueAnnouncementsInput = {
@@ -1191,6 +1226,7 @@ export type UserCreateWithoutLeagueAnnouncementsInput = {
   coOrganizedTournaments?: Prisma.TournamentCoOrganizerCreateNestedManyWithoutUserInput
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderCreateNestedManyWithoutUserInput
+  suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserUncheckedCreateWithoutLeagueAnnouncementsInput = {
@@ -1219,6 +1255,7 @@ export type UserUncheckedCreateWithoutLeagueAnnouncementsInput = {
   coOrganizedTournaments?: Prisma.TournamentCoOrganizerUncheckedCreateNestedManyWithoutUserInput
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedCreateNestedManyWithoutUserInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserCreateOrConnectWithoutLeagueAnnouncementsInput = {
@@ -1263,6 +1300,7 @@ export type UserUpdateWithoutLeagueAnnouncementsInput = {
   coOrganizedTournaments?: Prisma.TournamentCoOrganizerUpdateManyWithoutUserNestedInput
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUpdateManyWithoutUserNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeagueAnnouncementsInput = {
@@ -1291,6 +1329,139 @@ export type UserUncheckedUpdateWithoutLeagueAnnouncementsInput = {
   coOrganizedTournaments?: Prisma.TournamentCoOrganizerUncheckedUpdateManyWithoutUserNestedInput
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedUpdateManyWithoutUserNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
+}
+
+export type UserCreateWithoutSuspensionsIssuedInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  firstName?: string | null
+  lastName?: string | null
+  appRole?: $Enums.AppRole
+  requests?: Prisma.RequestCreateNestedManyWithoutUserInput
+  playerOffers?: Prisma.PlayerOfferCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  requestResponses?: Prisma.RequestResponseCreateNestedManyWithoutResponderInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutUserInput
+  finalizedScoreSheets?: Prisma.GameScoreSheetCreateNestedManyWithoutFinalizedByInput
+  createdTeams?: Prisma.TeamCreateNestedManyWithoutCreatedByInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  leagueMemberships?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+  playerStats?: Prisma.PlayerStatCreateNestedManyWithoutUserInput
+  memberFees?: Prisma.MemberFeeCreateNestedManyWithoutUserInput
+  createdTournaments?: Prisma.TournamentCreateNestedManyWithoutCreatedByInput
+  teamMessages?: Prisma.TeamMessageCreateNestedManyWithoutAuthorInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutPayerInput
+  coOrganizedTournaments?: Prisma.TournamentCoOrganizerCreateNestedManyWithoutUserInput
+  tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryCreateNestedManyWithoutUserInput
+  auctionBidderProfiles?: Prisma.TournamentAuctionBidderCreateNestedManyWithoutUserInput
+  leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
+}
+
+export type UserUncheckedCreateWithoutSuspensionsIssuedInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  firstName?: string | null
+  lastName?: string | null
+  appRole?: $Enums.AppRole
+  requests?: Prisma.RequestUncheckedCreateNestedManyWithoutUserInput
+  playerOffers?: Prisma.PlayerOfferUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  requestResponses?: Prisma.RequestResponseUncheckedCreateNestedManyWithoutResponderInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutUserInput
+  finalizedScoreSheets?: Prisma.GameScoreSheetUncheckedCreateNestedManyWithoutFinalizedByInput
+  createdTeams?: Prisma.TeamUncheckedCreateNestedManyWithoutCreatedByInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  leagueMemberships?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+  playerStats?: Prisma.PlayerStatUncheckedCreateNestedManyWithoutUserInput
+  memberFees?: Prisma.MemberFeeUncheckedCreateNestedManyWithoutUserInput
+  createdTournaments?: Prisma.TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+  teamMessages?: Prisma.TeamMessageUncheckedCreateNestedManyWithoutAuthorInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPayerInput
+  coOrganizedTournaments?: Prisma.TournamentCoOrganizerUncheckedCreateNestedManyWithoutUserInput
+  tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedCreateNestedManyWithoutUserInput
+  auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedCreateNestedManyWithoutUserInput
+  leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+}
+
+export type UserCreateOrConnectWithoutSuspensionsIssuedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSuspensionsIssuedInput, Prisma.UserUncheckedCreateWithoutSuspensionsIssuedInput>
+}
+
+export type UserUpsertWithoutSuspensionsIssuedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSuspensionsIssuedInput, Prisma.UserUncheckedUpdateWithoutSuspensionsIssuedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSuspensionsIssuedInput, Prisma.UserUncheckedCreateWithoutSuspensionsIssuedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSuspensionsIssuedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSuspensionsIssuedInput, Prisma.UserUncheckedUpdateWithoutSuspensionsIssuedInput>
+}
+
+export type UserUpdateWithoutSuspensionsIssuedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appRole?: Prisma.EnumAppRoleFieldUpdateOperationsInput | $Enums.AppRole
+  requests?: Prisma.RequestUpdateManyWithoutUserNestedInput
+  playerOffers?: Prisma.PlayerOfferUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  requestResponses?: Prisma.RequestResponseUpdateManyWithoutResponderNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutUserNestedInput
+  finalizedScoreSheets?: Prisma.GameScoreSheetUpdateManyWithoutFinalizedByNestedInput
+  createdTeams?: Prisma.TeamUpdateManyWithoutCreatedByNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  leagueMemberships?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+  playerStats?: Prisma.PlayerStatUpdateManyWithoutUserNestedInput
+  memberFees?: Prisma.MemberFeeUpdateManyWithoutUserNestedInput
+  createdTournaments?: Prisma.TournamentUpdateManyWithoutCreatedByNestedInput
+  teamMessages?: Prisma.TeamMessageUpdateManyWithoutAuthorNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutPayerNestedInput
+  coOrganizedTournaments?: Prisma.TournamentCoOrganizerUpdateManyWithoutUserNestedInput
+  tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUpdateManyWithoutUserNestedInput
+  auctionBidderProfiles?: Prisma.TournamentAuctionBidderUpdateManyWithoutUserNestedInput
+  leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSuspensionsIssuedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appRole?: Prisma.EnumAppRoleFieldUpdateOperationsInput | $Enums.AppRole
+  requests?: Prisma.RequestUncheckedUpdateManyWithoutUserNestedInput
+  playerOffers?: Prisma.PlayerOfferUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  requestResponses?: Prisma.RequestResponseUncheckedUpdateManyWithoutResponderNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutUserNestedInput
+  finalizedScoreSheets?: Prisma.GameScoreSheetUncheckedUpdateManyWithoutFinalizedByNestedInput
+  createdTeams?: Prisma.TeamUncheckedUpdateManyWithoutCreatedByNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  leagueMemberships?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+  playerStats?: Prisma.PlayerStatUncheckedUpdateManyWithoutUserNestedInput
+  memberFees?: Prisma.MemberFeeUncheckedUpdateManyWithoutUserNestedInput
+  createdTournaments?: Prisma.TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+  teamMessages?: Prisma.TeamMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutPayerNestedInput
+  coOrganizedTournaments?: Prisma.TournamentCoOrganizerUncheckedUpdateManyWithoutUserNestedInput
+  tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedUpdateManyWithoutUserNestedInput
+  auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedUpdateManyWithoutUserNestedInput
+  leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutLeagueMembershipsInput = {
@@ -1319,6 +1490,7 @@ export type UserCreateWithoutLeagueMembershipsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserUncheckedCreateWithoutLeagueMembershipsInput = {
@@ -1347,6 +1519,7 @@ export type UserUncheckedCreateWithoutLeagueMembershipsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserCreateOrConnectWithoutLeagueMembershipsInput = {
@@ -1391,6 +1564,7 @@ export type UserUpdateWithoutLeagueMembershipsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeagueMembershipsInput = {
@@ -1419,6 +1593,7 @@ export type UserUncheckedUpdateWithoutLeagueMembershipsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserCreateWithoutCreatedTeamsInput = {
@@ -1447,6 +1622,7 @@ export type UserCreateWithoutCreatedTeamsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedTeamsInput = {
@@ -1475,6 +1651,7 @@ export type UserUncheckedCreateWithoutCreatedTeamsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedTeamsInput = {
@@ -1519,6 +1696,7 @@ export type UserUpdateWithoutCreatedTeamsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedTeamsInput = {
@@ -1547,6 +1725,7 @@ export type UserUncheckedUpdateWithoutCreatedTeamsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserCreateWithoutTeamMessagesInput = {
@@ -1575,6 +1754,7 @@ export type UserCreateWithoutTeamMessagesInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserUncheckedCreateWithoutTeamMessagesInput = {
@@ -1603,6 +1783,7 @@ export type UserUncheckedCreateWithoutTeamMessagesInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserCreateOrConnectWithoutTeamMessagesInput = {
@@ -1647,6 +1828,7 @@ export type UserUpdateWithoutTeamMessagesInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeamMessagesInput = {
@@ -1675,6 +1857,7 @@ export type UserUncheckedUpdateWithoutTeamMessagesInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserCreateWithoutTeamMembershipsInput = {
@@ -1703,6 +1886,7 @@ export type UserCreateWithoutTeamMembershipsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserUncheckedCreateWithoutTeamMembershipsInput = {
@@ -1731,6 +1915,7 @@ export type UserUncheckedCreateWithoutTeamMembershipsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserCreateOrConnectWithoutTeamMembershipsInput = {
@@ -1775,6 +1960,7 @@ export type UserUpdateWithoutTeamMembershipsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeamMembershipsInput = {
@@ -1803,6 +1989,7 @@ export type UserUncheckedUpdateWithoutTeamMembershipsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserCreateWithoutPlayerStatsInput = {
@@ -1831,6 +2018,7 @@ export type UserCreateWithoutPlayerStatsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserUncheckedCreateWithoutPlayerStatsInput = {
@@ -1859,6 +2047,7 @@ export type UserUncheckedCreateWithoutPlayerStatsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserCreateOrConnectWithoutPlayerStatsInput = {
@@ -1903,6 +2092,7 @@ export type UserUpdateWithoutPlayerStatsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPlayerStatsInput = {
@@ -1931,6 +2121,7 @@ export type UserUncheckedUpdateWithoutPlayerStatsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserCreateWithoutMemberFeesInput = {
@@ -1959,6 +2150,7 @@ export type UserCreateWithoutMemberFeesInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserUncheckedCreateWithoutMemberFeesInput = {
@@ -1987,6 +2179,7 @@ export type UserUncheckedCreateWithoutMemberFeesInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserCreateOrConnectWithoutMemberFeesInput = {
@@ -2031,6 +2224,7 @@ export type UserUpdateWithoutMemberFeesInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMemberFeesInput = {
@@ -2059,6 +2253,7 @@ export type UserUncheckedUpdateWithoutMemberFeesInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserCreateWithoutPaymentsInput = {
@@ -2087,6 +2282,7 @@ export type UserCreateWithoutPaymentsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserUncheckedCreateWithoutPaymentsInput = {
@@ -2115,6 +2311,7 @@ export type UserUncheckedCreateWithoutPaymentsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserCreateOrConnectWithoutPaymentsInput = {
@@ -2159,6 +2356,7 @@ export type UserUpdateWithoutPaymentsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPaymentsInput = {
@@ -2187,6 +2385,7 @@ export type UserUncheckedUpdateWithoutPaymentsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -2215,6 +2414,7 @@ export type UserCreateWithoutNotificationsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -2243,6 +2443,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -2287,6 +2488,7 @@ export type UserUpdateWithoutNotificationsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -2315,6 +2517,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserCreateWithoutBookingsInput = {
@@ -2343,6 +2546,7 @@ export type UserCreateWithoutBookingsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserUncheckedCreateWithoutBookingsInput = {
@@ -2371,6 +2575,7 @@ export type UserUncheckedCreateWithoutBookingsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserCreateOrConnectWithoutBookingsInput = {
@@ -2415,6 +2620,7 @@ export type UserUpdateWithoutBookingsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBookingsInput = {
@@ -2443,6 +2649,7 @@ export type UserUncheckedUpdateWithoutBookingsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserCreateWithoutFinalizedScoreSheetsInput = {
@@ -2471,6 +2678,7 @@ export type UserCreateWithoutFinalizedScoreSheetsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserUncheckedCreateWithoutFinalizedScoreSheetsInput = {
@@ -2499,6 +2707,7 @@ export type UserUncheckedCreateWithoutFinalizedScoreSheetsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserCreateOrConnectWithoutFinalizedScoreSheetsInput = {
@@ -2543,6 +2752,7 @@ export type UserUpdateWithoutFinalizedScoreSheetsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFinalizedScoreSheetsInput = {
@@ -2571,6 +2781,7 @@ export type UserUncheckedUpdateWithoutFinalizedScoreSheetsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserCreateWithoutCreatedTournamentsInput = {
@@ -2599,6 +2810,7 @@ export type UserCreateWithoutCreatedTournamentsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedTournamentsInput = {
@@ -2627,6 +2839,7 @@ export type UserUncheckedCreateWithoutCreatedTournamentsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedTournamentsInput = {
@@ -2671,6 +2884,7 @@ export type UserUpdateWithoutCreatedTournamentsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedTournamentsInput = {
@@ -2699,6 +2913,7 @@ export type UserUncheckedUpdateWithoutCreatedTournamentsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserCreateWithoutCoOrganizedTournamentsInput = {
@@ -2727,6 +2942,7 @@ export type UserCreateWithoutCoOrganizedTournamentsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserUncheckedCreateWithoutCoOrganizedTournamentsInput = {
@@ -2755,6 +2971,7 @@ export type UserUncheckedCreateWithoutCoOrganizedTournamentsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserCreateOrConnectWithoutCoOrganizedTournamentsInput = {
@@ -2799,6 +3016,7 @@ export type UserUpdateWithoutCoOrganizedTournamentsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCoOrganizedTournamentsInput = {
@@ -2827,6 +3045,7 @@ export type UserUncheckedUpdateWithoutCoOrganizedTournamentsInput = {
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserCreateWithoutTournamentAuditLogEntriesInput = {
@@ -2855,6 +3074,7 @@ export type UserCreateWithoutTournamentAuditLogEntriesInput = {
   coOrganizedTournaments?: Prisma.TournamentCoOrganizerCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserUncheckedCreateWithoutTournamentAuditLogEntriesInput = {
@@ -2883,6 +3103,7 @@ export type UserUncheckedCreateWithoutTournamentAuditLogEntriesInput = {
   coOrganizedTournaments?: Prisma.TournamentCoOrganizerUncheckedCreateNestedManyWithoutUserInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserCreateOrConnectWithoutTournamentAuditLogEntriesInput = {
@@ -2927,6 +3148,7 @@ export type UserUpdateWithoutTournamentAuditLogEntriesInput = {
   coOrganizedTournaments?: Prisma.TournamentCoOrganizerUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTournamentAuditLogEntriesInput = {
@@ -2955,6 +3177,7 @@ export type UserUncheckedUpdateWithoutTournamentAuditLogEntriesInput = {
   coOrganizedTournaments?: Prisma.TournamentCoOrganizerUncheckedUpdateManyWithoutUserNestedInput
   auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserCreateWithoutAuctionBidderProfilesInput = {
@@ -2983,6 +3206,7 @@ export type UserCreateWithoutAuctionBidderProfilesInput = {
   coOrganizedTournaments?: Prisma.TournamentCoOrganizerCreateNestedManyWithoutUserInput
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserUncheckedCreateWithoutAuctionBidderProfilesInput = {
@@ -3011,6 +3235,7 @@ export type UserUncheckedCreateWithoutAuctionBidderProfilesInput = {
   coOrganizedTournaments?: Prisma.TournamentCoOrganizerUncheckedCreateNestedManyWithoutUserInput
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedCreateNestedManyWithoutUserInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
 }
 
 export type UserCreateOrConnectWithoutAuctionBidderProfilesInput = {
@@ -3055,6 +3280,7 @@ export type UserUpdateWithoutAuctionBidderProfilesInput = {
   coOrganizedTournaments?: Prisma.TournamentCoOrganizerUpdateManyWithoutUserNestedInput
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuctionBidderProfilesInput = {
@@ -3083,6 +3309,7 @@ export type UserUncheckedUpdateWithoutAuctionBidderProfilesInput = {
   coOrganizedTournaments?: Prisma.TournamentCoOrganizerUncheckedUpdateManyWithoutUserNestedInput
   tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedUpdateManyWithoutUserNestedInput
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
 }
 
 
@@ -3109,6 +3336,7 @@ export type UserCountOutputType = {
   tournamentAuditLogEntries: number
   auctionBidderProfiles: number
   leagueAnnouncements: number
+  suspensionsIssued: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3130,6 +3358,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   tournamentAuditLogEntries?: boolean | UserCountOutputTypeCountTournamentAuditLogEntriesArgs
   auctionBidderProfiles?: boolean | UserCountOutputTypeCountAuctionBidderProfilesArgs
   leagueAnnouncements?: boolean | UserCountOutputTypeCountLeagueAnnouncementsArgs
+  suspensionsIssued?: boolean | UserCountOutputTypeCountSuspensionsIssuedArgs
 }
 
 /**
@@ -3268,6 +3497,13 @@ export type UserCountOutputTypeCountLeagueAnnouncementsArgs<ExtArgs extends runt
   where?: Prisma.LeagueAnnouncementWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSuspensionsIssuedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LeagueSuspensionWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3296,6 +3532,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   tournamentAuditLogEntries?: boolean | Prisma.User$tournamentAuditLogEntriesArgs<ExtArgs>
   auctionBidderProfiles?: boolean | Prisma.User$auctionBidderProfilesArgs<ExtArgs>
   leagueAnnouncements?: boolean | Prisma.User$leagueAnnouncementsArgs<ExtArgs>
+  suspensionsIssued?: boolean | Prisma.User$suspensionsIssuedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -3352,6 +3589,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   tournamentAuditLogEntries?: boolean | Prisma.User$tournamentAuditLogEntriesArgs<ExtArgs>
   auctionBidderProfiles?: boolean | Prisma.User$auctionBidderProfilesArgs<ExtArgs>
   leagueAnnouncements?: boolean | Prisma.User$leagueAnnouncementsArgs<ExtArgs>
+  suspensionsIssued?: boolean | Prisma.User$suspensionsIssuedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -3378,6 +3616,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     tournamentAuditLogEntries: Prisma.$TournamentAuditLogEntryPayload<ExtArgs>[]
     auctionBidderProfiles: Prisma.$TournamentAuctionBidderPayload<ExtArgs>[]
     leagueAnnouncements: Prisma.$LeagueAnnouncementPayload<ExtArgs>[]
+    suspensionsIssued: Prisma.$LeagueSuspensionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3800,6 +4039,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   tournamentAuditLogEntries<T extends Prisma.User$tournamentAuditLogEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tournamentAuditLogEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TournamentAuditLogEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auctionBidderProfiles<T extends Prisma.User$auctionBidderProfilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auctionBidderProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TournamentAuctionBidderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leagueAnnouncements<T extends Prisma.User$leagueAnnouncementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$leagueAnnouncementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeagueAnnouncementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  suspensionsIssued<T extends Prisma.User$suspensionsIssuedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$suspensionsIssuedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeagueSuspensionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4659,6 +4899,30 @@ export type User$leagueAnnouncementsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.LeagueAnnouncementScalarFieldEnum | Prisma.LeagueAnnouncementScalarFieldEnum[]
+}
+
+/**
+ * User.suspensionsIssued
+ */
+export type User$suspensionsIssuedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LeagueSuspension
+   */
+  select?: Prisma.LeagueSuspensionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LeagueSuspension
+   */
+  omit?: Prisma.LeagueSuspensionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LeagueSuspensionInclude<ExtArgs> | null
+  where?: Prisma.LeagueSuspensionWhereInput
+  orderBy?: Prisma.LeagueSuspensionOrderByWithRelationInput | Prisma.LeagueSuspensionOrderByWithRelationInput[]
+  cursor?: Prisma.LeagueSuspensionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LeagueSuspensionScalarFieldEnum | Prisma.LeagueSuspensionScalarFieldEnum[]
 }
 
 /**

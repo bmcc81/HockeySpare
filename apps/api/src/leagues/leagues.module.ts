@@ -9,11 +9,14 @@ import { PublicLeagueService } from './public/public-league.service';
 import { LeagueAnnouncementsController } from './announcements/league-announcements.controller';
 import { LeagueAnnouncementsService } from './announcements/league-announcements.service';
 import { NotificationsModule } from '../modules/notifications/notifications.module';
+import { LeagueSuspensionsController } from './suspensions/league-suspensions.controller';
+import { LeagueSuspensionsService } from './suspensions/league-suspensions.service';
+import { SuspensionsModule } from '../modules/suspensions/suspensions.module';
 import { EmailModule } from '../modules/email/email.module';
 
 @Module({
-  controllers: [LeaguesController, LeagueImportController, PublicLeagueController, LeagueAnnouncementsController],
-  providers: [LeaguesService, LeagueImportService, PublicLeagueService, LeagueAnnouncementsService],
-  imports: [EmailModule, NotificationsModule, PlayerHighlightsModule],
+  controllers: [LeaguesController, LeagueImportController, PublicLeagueController, LeagueAnnouncementsController, LeagueSuspensionsController],
+  providers: [LeaguesService, LeagueImportService, PublicLeagueService, LeagueAnnouncementsService, LeagueSuspensionsService],
+  imports: [EmailModule, NotificationsModule, SuspensionsModule, PlayerHighlightsModule],
 })
 export class LeaguesModule {}

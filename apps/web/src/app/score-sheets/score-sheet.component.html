@@ -262,6 +262,10 @@
           </app-status-badge>
         </div>
 
+        <app-alert tone="warning" *ngIf="hasSuspendedPlayers()" data-testid="suspended-warning">
+          {{ 'A suspended player is on this scoresheet. Check the lineup before you finalize.' | t }}
+        </app-alert>
+
         <app-state-message *ngIf="sheet.playerLines.length === 0" kind="empty">
           {{ 'No player lines were created for this scoresheet.' | t }}
         </app-state-message>
@@ -305,6 +309,7 @@
                     <td>
                       <div class="fw-semibold">
                         {{ item.line.member.displayName }}
+                        <span class="badge text-bg-danger ms-1" *ngIf="item.line.suspended" data-testid="line-suspended">{{ 'Suspended' | t }}</span>
                       </div>
                       <div class="text-secondary small">
                         {{ item.line.member.memberType | t }}

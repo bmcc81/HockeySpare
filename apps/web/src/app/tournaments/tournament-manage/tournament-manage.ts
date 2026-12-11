@@ -15,6 +15,7 @@ import { TournamentManageCoOrganizersComponent } from '../tournament-manage-co-o
 import { TournamentManageTeamsComponent } from '../tournament-manage-teams/tournament-manage-teams';
 import { TournamentManageBracketsComponent } from '../tournament-manage-brackets/tournament-manage-brackets';
 import { TournamentManageRegistrationsComponent } from '../tournament-manage-registrations/tournament-manage-registrations';
+import { TournamentManageImportComponent } from '../tournament-manage-import/tournament-manage-import';
 import { TournamentManageReportsComponent } from '../tournament-manage-reports/tournament-manage-reports';
 import { TournamentManageMediaComponent } from '../tournament-manage-media/tournament-manage-media';
 import { TournamentManageDetailsComponent } from '../tournament-manage-details/tournament-manage-details';
@@ -42,7 +43,7 @@ import { TournamentManageScheduleComponent } from '../tournament-manage-schedule
  *  - Reads the shared state: ...RefereesComponent, GameRefereeAssignmentComponent,
  *    ...TeamsComponent, ...BracketsComponent, ...PaymentsComponent,
  *    ...CoOrganizersComponent, ...RegistrationsComponent, ...DetailsComponent,
- *    ...MediaComponent, ...ReportsComponent, ...ScheduleComponent. The ones that edit the tournament emit
+ *    ...MediaComponent, ...ImportComponent, ...ReportsComponent, ...ScheduleComponent. The ones that edit the tournament emit
  *    `(changed)`, which calls `load()`.
  *  - Take `[tournamentId]` plus their list: ...VenuesComponent, ...SponsorsComponent,
  *    ...AnnouncementsComponent, ...InfoListingsComponent, ...LostFoundComponent.
@@ -68,6 +69,7 @@ import { TournamentManageScheduleComponent } from '../tournament-manage-schedule
     TournamentManageAuditLogComponent,
     TournamentManageDetailsComponent,
     TournamentManageMediaComponent,
+    TournamentManageImportComponent,
     TournamentManageReportsComponent,
     TournamentManageScheduleComponent,
     TournamentManageRegistrationsComponent,

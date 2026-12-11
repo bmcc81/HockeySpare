@@ -1,0 +1,124 @@
+<h2 class="h5">{{ 'Import from a spreadsheet' | t }}</h2>
+<p class="text-secondary small">
+  {{ 'Download the template, fill in your venues, teams, players and games, then upload it. You see a preview before anything is saved. Rows already in the tournament are skipped.' | t }}
+</p>
+
+<app-alert *ngIf="error()" class="py-2 mb-2">{{ error() }}</app-alert>
+
+<div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+  <button
+    type="button"
+    class="btn btn-sm btn-outline-secondary"
+    [disabled]="downloading()"
+    (click)="downloadTemplate()"
+  >
+    {{ downloading() ? ('Downloading...' | t) : ('Download template (.xlsx)' | t) }}
+  </button>
+
+  <label class="btn btn-sm btn-outline-primary mb-0" [class.disabled]="previewing() || importing()">
+    {{ 'Choose filled-in file' | t }}
+    <input
+      type="file"
+      hidden
+      accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      [disabled]="previewing() || importing()"
+      (change)="fileSelected($event)"
+    />
+  </label>
+
+  <span class="small text-secondary" *ngIf="file() as f">{{ f.name }}</span>
+</div>
+
+<p class="small text-secondary mb-2">
+  {{ 'Times in the sheet are read in this time zone:' | t }} {{ timeZone }}
+</p>
+
+<div *ngIf="previewing()" class="small text-secondary">{{ 'Checking the file...' | t }}</div>
+
+<div class="alert alert-success py-2" role="status" *ngIf="imported() as done">
+  <strong>{{ 'Imported.' | t }}</strong>
+  {{ done.counts.venues.add }} {{ 'venues' | t }},
+  {{ done.counts.teams.add }} {{ 'teams' | t }},
+  {{ done.counts.players.add }} {{ 'players' | t }},
+  {{ done.counts.games.add }} {{ 'games' | t }}.
+</div>
+
+<ng-container *ngIf="report() as r">
+  <app-alert *ngIf="r.errors.length > 0" class="mb-2">
+    <strong>{{ 'Nothing was imported. Fix these rows in the spreadsheet and choose the file again:' | t }}</strong>
+    <ul class="mb-0 mt-1 small">
+      <li *ngFor="let e of r.errors">
+        <span *ngIf="e.sheet">{{ e.sheet }}<span *ngIf="e.row"> · {{ 'row' | t }} {{ e.row }}</span>: </span>{{ e.message }}
+      </li>
+    </ul>
+  </app-alert>
+
+  <ng-container *ngIf="r.ok">
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-2">
+        <thead>
+          <tr>
+            <th></th>
+            <th class="text-end">{{ 'Will be added' | t }}</th>
+            <th class="text-end">{{ 'Already there (skipped)' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{ 'Venues' | t }}</td>
+            <td class="text-end">{{ r.counts.venues.add }}</td>
+            <td class="text-end">{{ r.counts.venues.skip }}</td>
+          </tr>
+          <tr>
+            <td>{{ 'Teams' | t }}</td>
+            <td class="text-end">{{ r.counts.teams.add }}</td>
+            <td class="text-end">{{ r.counts.teams.skip }}</td>
+          </tr>
+          <tr>
+            <td>{{ 'Players' | t }}</td>
+            <td class="text-end">{{ r.counts.players.add }}</td>
+            <td class="text-end">{{ r.counts.players.skip }}</td>
+          </tr>
+          <tr>
+            <td>{{ 'Games' | t }}</td>
+            <td class="text-end">{{ r.counts.games.add }}</td>
+            <td class="text-end">{{ r.counts.games.skip }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="small mb-1" *ngIf="r.details.set.length > 0">
+      <strong>{{ 'Tournament details to fill in:' | t }}</strong> {{ r.details.set.join(', ') }}
+    </p>
+    <p class="small text-secondary mb-2" *ngIf="r.details.kept.length > 0">
+      {{ 'Left as they are (already filled in):' | t }} {{ r.details.kept.join(', ') }}
+    </p>
+
+    <app-alert *ngIf="r.warnings.length > 0" tone="warning" class="py-2 mb-2">
+      <ul class="mb-0 small">
+        <li *ngFor="let w of r.warnings">
+          <span *ngIf="w.sheet">{{ w.sheet }}<span *ngIf="w.row"> · {{ 'row' | t }} {{ w.row }}</span>: </span>{{ w.message }}
+        </li>
+      </ul>
+    </app-alert>
+
+    <p class="small text-secondary" *ngIf="!hasChanges(r)">
+      {{ 'There is nothing new in this file.' | t }}
+    </p>
+
+    <div class="d-flex gap-2">
+      <button
+        type="button"
+        class="btn btn-primary btn-sm"
+        [disabled]="importing() || !hasChanges(r)"
+        (click)="runImport()"
+      >
+        {{ importing() ? ('Importing...' | t) : ('Import' | t) }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="importing()" (click)="cancel()">
+        {{ 'Cancel' | t }}
+      </button>
+    </div>
+  </ng-container>
+</ng-container>

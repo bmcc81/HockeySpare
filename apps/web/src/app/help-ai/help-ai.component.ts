@@ -37,7 +37,7 @@ export class HelpAiComponent {
     this.error.set(null);
     this.result.set(null);
 
-    this.aiHelpService.askHelp({ question }).subscribe({
+    this.aiHelpService.askHelp({ question, lang: this.i18n.lang() }).subscribe({
       next: (response) => {
         this.result.set(response);
         this.loading.set(false);

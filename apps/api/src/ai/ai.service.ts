@@ -7,7 +7,13 @@ import {
 import OpenAI from 'openai';
 import { PrismaService } from '../prisma/prisma.service';
 import { AskHelpDto } from './dto/ask-help.dto';
-import { HOCKEYSPARE_HELP_ARTICLES } from './help-seed';
+import {
+  HOCKEYSPARE_HELP_ARTICLES,
+  helpArticlesFor,
+  isFrenchRow,
+  type HelpArticleView,
+  type HelpLang,
+} from './help-seed';
 import { GenerateSpareMessageDto } from './dto/generate-spare-message.dto';
 import { RewriteMessageDto } from './dto/rewrite-message.dto';
 
@@ -264,6 +270,11 @@ export class AiService {
     return { count };
   }
 
+  /** The help articles as written in the code, so the Help page needs no database. */
+  listHelpArticles(lang: HelpLang): HelpArticleView[] {
+    return helpArticlesFor(lang);
+  }
+
   async askHelp(dto: AskHelpDto): Promise<HelpAnswerResponse> {
     const question = dto.question?.trim();
 
@@ -273,7 +284,10 @@ export class AiService {
 
     const questionEmbedding = await this.createEmbedding(question);
 
-    const articles = await this.prisma.helpArticle.findMany();
+    const lang: HelpLang = dto.lang === 'fr' ? 'fr' : 'en';
+    const articles = (await this.prisma.helpArticle.findMany()).filter(
+      (article) => isFrenchRow(article.slug) === (lang === 'fr'),
+    );
 
     if (!articles.length) {
       throw new NotFoundException(
@@ -299,7 +313,9 @@ export class AiService {
     if (!rankedArticles.length) {
       return {
         answer:
-          'I could not find that in the available HockeySpare help content.',
+          lang === 'fr'
+            ? `Je n'ai pas trouvé cela dans le contenu d'aide de HockeySpare.`
+            : 'I could not find that in the available HockeySpare help content.',
         sources: [],
       };
     }
@@ -330,6 +346,7 @@ Rules:
 - If the context does not answer the question, say: "I could not find that in the available HockeySpare help content."
 - Keep the answer short and practical.
 - Do not include markdown tables.
+- Answer in ${lang === 'fr' ? 'French' : 'English'}.
 `;
 
     const answer = await this.generateChatAnswer(prompt);

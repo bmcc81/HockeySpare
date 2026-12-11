@@ -1,65 +1,380 @@
-export const HOCKEYSPARE_HELP_ARTICLES = [
+/**
+ * Help articles, in English and French. One source for the visible Help page
+ * (`GET /api/ai/help/articles`) and for the help assistant (`POST /api/ai/help/seed`).
+ *
+ * Write only what the app really does: the assistant is told to answer from
+ * these and never to invent features. After changing text, run the seed
+ * endpoint again so the assistant's search index is updated.
+ */
+export type HelpLang = 'en' | 'fr';
+
+export interface HelpArticleText {
+  title: string;
+  content: string;
+}
+
+export interface HelpArticle {
+  slug: string;
+  /** Groups the article on the Help page. */
+  category: HelpCategory;
+  en: HelpArticleText;
+  fr: HelpArticleText;
+}
+
+export type HelpCategory =
+  | 'teams'
+  | 'availability'
+  | 'requests'
+  | 'leagues'
+  | 'score-sheets'
+  | 'tournaments';
+
+export interface HelpArticleView extends HelpArticleText {
+  slug: string;
+  category: HelpCategory;
+}
+
+export const HELP_ARTICLES: HelpArticle[] = [
+  // ---------------------------------------------------------------- teams
   {
     slug: 'create-team',
-    title: 'Create a team',
     category: 'teams',
-    content:
-      'To create a team, open My Team and create your team profile. A team can have regular players and spare players.',
-  },
-  {
-    slug: 'assign-captain',
-    title: 'Assign a captain',
-    category: 'teams',
-    content:
-      'To assign a captain, open My Team, select a player, and change their role to CAPTAIN. General managers can assign captain permissions.',
+    en: {
+      title: 'Create a team',
+      content: `Open My Team. If you do not have a team yet, choose Create your team and enter its name. Set the team up before you add players, spares and league games. A team has regular players and spare players.`,
+    },
+    fr: {
+      title: `Créer une équipe`,
+      content: `Ouvrez Mon équipe. Si vous n'avez pas encore d'équipe, choisissez Créer votre équipe et entrez son nom. Configurez l'équipe avant d'ajouter des joueurs, des substituts et des matchs de ligue. Une équipe compte des joueurs réguliers et des substituts.`,
+    },
   },
   {
     slug: 'add-team-members',
-    title: 'Add team members',
     category: 'teams',
-    content:
-      'To add team members, open My Team and add each player with their name, email, phone, position, and regular or spare status.',
+    en: {
+      title: 'Add team members',
+      content: `Open My Team and choose Add player. Enter the player's name, email and phone, pick the position (Forward, Defense or Goalie), and choose Regular or Spare. Regular players and spares are listed separately. Emails and phone numbers are what let the team notify players about games.`,
+    },
+    fr: {
+      title: `Ajouter des membres à l'équipe`,
+      content: `Ouvrez Mon équipe et choisissez Ajouter un joueur. Entrez le nom, le courriel et le téléphone du joueur, choisissez la position (Attaquant, Défenseur ou Gardien) et indiquez Régulier ou Substitut. Les réguliers et les substituts sont listés séparément. Le courriel et le téléphone permettent à l'équipe d'avertir les joueurs des matchs.`,
+    },
   },
   {
+    slug: 'assign-captain',
+    category: 'teams',
+    en: {
+      title: 'Assign a captain',
+      content: `Team roles are Player, Captain and General Manager. To make someone captain, open My Team, find the player and change their role to Captain. Only captains and general managers can edit team details, so a general manager is the one to change roles.`,
+    },
+    fr: {
+      title: `Nommer un capitaine`,
+      content: `Les rôles d'équipe sont Joueur, Capitaine et Directeur général. Pour nommer un capitaine, ouvrez Mon équipe, trouvez le joueur et changez son rôle pour Capitaine. Seuls les capitaines et les directeurs généraux peuvent modifier les détails de l'équipe; c'est donc un directeur général qui change les rôles.`,
+    },
+  },
+  {
+    slug: 'team-fees',
+    category: 'teams',
+    en: {
+      title: 'Track team fees',
+      content: `In My Team, the Fees section lets captains and general managers record, for each player and season, the amount owed and the amount paid. The balance is worked out for you. If a fee record already exists for that season, saving updates it instead of creating a second one.`,
+    },
+    fr: {
+      title: `Suivre les frais d'équipe`,
+      content: `Dans Mon équipe, la section Frais permet aux capitaines et aux directeurs généraux d'inscrire, pour chaque joueur et chaque saison, le montant dû et le montant payé. Le solde est calculé pour vous. Si un dossier de frais existe déjà pour cette saison, l'enregistrement le met à jour au lieu d'en créer un deuxième.`,
+    },
+  },
+
+  // ----------------------------------------------------------- availability
+  {
+    slug: 'respond-game-availability',
+    category: 'availability',
+    en: {
+      title: 'Respond to game availability',
+      content: `On My Team, each upcoming game has three answers: Available, Can't make it, and Need spare. Choose one and add an optional note for your captain or general manager, then choose Save response. You can change your answer later. Team managers see how many players are available, unavailable or need a spare for each game.`,
+    },
+    fr: {
+      title: `Répondre à sa disponibilité pour un match`,
+      content: `Dans Mon équipe, chaque match à venir offre trois réponses : Disponible, Je ne peux pas y aller et Besoin d'un substitut. Choisissez-en une, ajoutez au besoin une note pour votre capitaine ou directeur général, puis choisissez Enregistrer la réponse. Vous pouvez changer votre réponse plus tard. Les gestionnaires d'équipe voient combien de joueurs sont disponibles, indisponibles ou ont besoin d'un substitut pour chaque match.`,
+    },
+  },
+  {
+    slug: 'notify-team-game',
+    category: 'availability',
+    en: {
+      title: 'Ask the team for their availability',
+      content: `Captains and general managers can choose Notify Team on an upcoming game in My Team. After you confirm, an availability message is sent to each team member by email, and by text to members who have a phone number. The result shows how many were sent, and players who were already notified for that game are skipped.`,
+    },
+    fr: {
+      title: `Demander la disponibilité de l'équipe`,
+      content: `Les capitaines et les directeurs généraux peuvent choisir Avertir l'équipe sur un match à venir dans Mon équipe. Après confirmation, un message de disponibilité est envoyé à chaque membre par courriel, et par texto aux membres qui ont un numéro de téléphone. Le résultat indique combien de messages ont été envoyés; les joueurs déjà avertis pour ce match sont ignorés.`,
+    },
+  },
+
+  // --------------------------------------------------------------- requests
+  {
     slug: 'need-a-spare',
-    title: 'Need a spare',
-    category: 'spares',
-    content:
-      'To notify spare players, open My Team, click Need a Spare, choose the position needed, then send the notification.',
+    category: 'requests',
+    en: {
+      title: 'Need a spare',
+      content: `If you cannot make a game, open My Team and choose Need spare on that game. A note is filled in for you ("I can't make it and need a spare."); edit it if you like and choose Save response. Your captain or general manager sees it in the Need spare count for the game and can post a team request to find a replacement.`,
+    },
+    fr: {
+      title: `Besoin d'un substitut`,
+      content: `Si vous ne pouvez pas jouer un match, ouvrez Mon équipe et choisissez Besoin d'un substitut sur ce match. Une note est préremplie; modifiez-la si vous le souhaitez, puis choisissez Enregistrer la réponse. Votre capitaine ou directeur général la voit dans le compte « Besoin d'un substitut » du match et peut publier une demande d'équipe pour trouver un remplaçant.`,
+    },
   },
   {
     slug: 'create-spare-request',
-    title: 'Create a spare request',
     category: 'requests',
-    content:
-      'To create a spare request, enter the position needed, date, time, arena, location, skill level, and notes. The request can then be posted for available players.',
+    en: {
+      title: 'Post a team request for a spare',
+      content: `To look for players, open Requests and choose + Team Request. Select your team (create it first in My Team if the list is empty), then enter the position needed, how many players, the date, the arena and its address, the pay if any, and notes. Once created, the request appears in the Requests list for players to see.`,
+    },
+    fr: {
+      title: `Publier une demande d'équipe pour un substitut`,
+      content: `Pour chercher des joueurs, ouvrez Demandes et choisissez + Demande d'équipe. Sélectionnez votre équipe (créez-la d'abord dans Mon équipe si la liste est vide), puis entrez la position recherchée, le nombre de joueurs, la date, l'aréna et son adresse, la rémunération s'il y a lieu, et des notes. Une fois créée, la demande apparaît dans la liste des demandes pour que les joueurs la voient.`,
+    },
   },
   {
-    slug: 'respond-game-availability',
-    title: 'Respond to game availability',
-    category: 'availability',
-    content:
-      'Players can respond to upcoming games as confirmed, declined, or pending. Team managers can review availability before the game.',
+    slug: 'post-player-offer',
+    category: 'requests',
+    en: {
+      title: 'Offer yourself as a spare player',
+      content: `If you are a player looking for a team, open Requests and choose + Player Offer ("Post your availability"). Fill in the form and create the offer. It then shows in the Player Offers list, where teams looking for players can find it.`,
+    },
+    fr: {
+      title: `Offrir vos services comme joueur substitut`,
+      content: `Si vous êtes un joueur à la recherche d'une équipe, ouvrez Demandes et choisissez + Offre de joueur (« Publiez votre disponibilité »). Remplissez le formulaire et créez l'offre. Elle apparaît ensuite dans la liste des offres de joueurs, où les équipes à la recherche de joueurs peuvent la trouver.`,
+    },
   },
   {
-    slug: 'finalize-score-sheet',
-    title: 'Finalize a score sheet',
-    category: 'score-sheets',
-    content:
-      'To finalize a score sheet, open the score sheet, confirm the goals and period scores, then click Finalize. Finalized score sheets should only be changed by authorized league roles.',
+    slug: 'browse-requests',
+    category: 'requests',
+    en: {
+      title: 'Browse and filter requests',
+      content: `The Requests page lists team requests (teams looking for players) and player offers (players looking for a team). Use the filters to narrow the list. Choose a request to open its details.`,
+    },
+    fr: {
+      title: `Parcourir et filtrer les demandes`,
+      content: `La page Demandes liste les demandes d'équipe (des équipes à la recherche de joueurs) et les offres de joueurs (des joueurs à la recherche d'une équipe). Utilisez les filtres pour réduire la liste. Choisissez une demande pour en ouvrir le détail.`,
+    },
   },
+
+  // ----------------------------------------------------------------- leagues
   {
     slug: 'manage-league-arenas',
-    title: 'Manage league arenas',
     category: 'leagues',
-    content:
-      'League managers can add arenas to a league by entering the arena name and address. Games can then be scheduled at those arenas.',
+    en: {
+      title: 'Manage league arenas',
+      content: `Only a league manager can add arenas. Open the league, go to League arenas, and choose Add arena with the arena name and address. Add arenas first: when games are added to the league schedule, the arena is chosen from this list.`,
+    },
+    fr: {
+      title: `Gérer les arénas d'une ligue`,
+      content: `Seul un gestionnaire de ligue peut ajouter des arénas. Ouvrez la ligue, allez à Arénas de la ligue et choisissez Ajouter une aréna avec le nom et l'adresse de l'aréna. Ajoutez d'abord les arénas : lorsque des matchs sont ajoutés au calendrier de la ligue, l'aréna est choisie dans cette liste.`,
+    },
+  },
+  {
+    slug: 'add-league-game',
+    category: 'leagues',
+    en: {
+      title: 'Add a game to a league',
+      content: `A league manager, captain or general manager can add games for the teams they manage. Open the league and choose Add game. If no arenas show in the list, a league manager must add an arena first.`,
+    },
+    fr: {
+      title: `Ajouter un match à une ligue`,
+      content: `Un gestionnaire de ligue, un capitaine ou un directeur général peut ajouter des matchs pour les équipes qu'il gère. Ouvrez la ligue et choisissez Ajouter un match. Si aucune aréna n'apparaît dans la liste, un gestionnaire de ligue doit d'abord en ajouter une.`,
+    },
+  },
+
+  // ------------------------------------------------------------ score sheets
+  {
+    slug: 'finalize-score-sheet',
+    category: 'score-sheets',
+    en: {
+      title: 'Finalize a score sheet',
+      content: `Open the game's score sheet, enter the score (period scores add up automatically to the final score) and, if you want season stats updated, the player lines. Then choose Finalize Game Result. Finalizing locks the score, and any saved player stats are added to the season stats. The sheet shows who finalized it.`,
+    },
+    fr: {
+      title: `Finaliser une feuille de pointage`,
+      content: `Ouvrez la feuille de pointage du match, entrez le pointage (les périodes s'additionnent automatiquement au pointage final) et, si vous voulez mettre à jour les statistiques de la saison, les lignes des joueurs. Choisissez ensuite Finaliser le résultat du match. La finalisation verrouille le pointage, et les statistiques de joueurs enregistrées s'ajoutent aux statistiques de la saison. La feuille indique qui l'a finalisée.`,
+    },
+  },
+
+  // ------------------------------------------------------------- tournaments
+  {
+    slug: 'create-tournament',
+    category: 'tournaments',
+    en: {
+      title: 'Create a tournament',
+      content: `Open Tournaments and choose New Tournament. The name is required; you can also add a description, start and end dates and the rules. After you create it, open Manage to set up everything else: details, venues, teams, schedule, registrations, referees and volunteers. View public page shows what visitors see.`,
+    },
+    fr: {
+      title: `Créer un tournoi`,
+      content: `Ouvrez Tournois et choisissez Nouveau tournoi. Le nom est obligatoire; vous pouvez aussi ajouter une description, les dates de début et de fin et les règlements. Une fois le tournoi créé, ouvrez Gérer pour configurer le reste : détails, lieux, équipes, calendrier, inscriptions, arbitres et bénévoles. Voir la page publique montre ce que les visiteurs voient.`,
+    },
+  },
+  {
+    slug: 'tournament-details-registration',
+    category: 'tournaments',
+    en: {
+      title: 'Tournament details and registration settings',
+      content: `On the Manage page, the details form holds the description, rules, dates, contact information, the registration fee and the registration deadline. Registration can be Open, Waitlist or Closed. Only the tournament creator, a co-organizer or an admin can change these.`,
+    },
+    fr: {
+      title: `Détails du tournoi et paramètres d'inscription`,
+      content: `Sur la page Gérer, le formulaire de détails contient la description, les règlements, les dates, les coordonnées, les frais d'inscription et la date limite d'inscription. L'inscription peut être Ouverte, Liste d'attente ou Fermée. Seuls le créateur du tournoi, un coorganisateur ou un administrateur peuvent modifier ces éléments.`,
+    },
+  },
+  {
+    slug: 'tournament-teams-rosters',
+    category: 'tournaments',
+    en: {
+      title: 'Add teams and rosters',
+      content: `On the Manage page, use the Teams section to add a team with its name and division, then open its Roster to add players with a name, position and jersey number. Games can be linked to these teams, which keeps standings and rosters accurate. You can also load many teams and players at once with the spreadsheet import.`,
+    },
+    fr: {
+      title: `Ajouter des équipes et des alignements`,
+      content: `Sur la page Gérer, utilisez la section Équipes pour ajouter une équipe avec son nom et sa division, puis ouvrez son Alignement pour ajouter des joueurs avec un nom, une position et un numéro de chandail. Les matchs peuvent être liés à ces équipes, ce qui garde le classement et les alignements exacts. Vous pouvez aussi charger plusieurs équipes et joueurs d'un coup avec l'importation par feuille de calcul.`,
+    },
+  },
+  {
+    slug: 'tournament-schedule-games',
+    category: 'tournaments',
+    en: {
+      title: 'Schedule games',
+      content: `On the Manage page, use the game form: choose each team from the list or type a name, then set the date and time, game number, division, arena, notes and an optional livestream link. The stage is Round robin (counts in standings), Playoff, Exhibition, or Event (a ceremony, with no teams, so only a title). Use Edit or Remove on a game in the Schedule list to change it.`,
+    },
+    fr: {
+      title: `Planifier des matchs`,
+      content: `Sur la page Gérer, utilisez le formulaire de match : choisissez chaque équipe dans la liste ou tapez un nom, puis indiquez la date et l'heure, le numéro du match, la division, l'aréna, des notes et un lien de diffusion en direct facultatif. L'étape est Ronde préliminaire (compte au classement), Éliminatoires, Hors-concours ou Événement (une cérémonie, sans équipes, donc seulement un titre). Utilisez Modifier ou Retirer sur un match dans la liste du calendrier pour le changer.`,
+    },
+  },
+  {
+    slug: 'tournament-scoring',
+    category: 'tournaments',
+    en: {
+      title: 'Enter scores and player stats',
+      content: `In the Schedule list, choose Score on a game to enter the home and away scores and set the status to Scheduled, Live or Final. Choose Stats to enter goals, assists, penalty minutes and plus/minus for each rostered player; each line is saved on its own. If scoresheet scanning is set up, Scan scoresheet reads a photo of the paper sheet and pre-fills the score and stats for you to review. Nothing is saved until you press Save.`,
+    },
+    fr: {
+      title: `Saisir les pointages et les statistiques`,
+      content: `Dans la liste du calendrier, choisissez Pointage sur un match pour entrer les pointages local et visiteur et régler l'état à Prévu, En direct ou Final. Choisissez Statistiques pour entrer les buts, les passes, les minutes de pénalité et le +/- de chaque joueur de l'alignement; chaque ligne est enregistrée séparément. Si la lecture des feuilles de pointage est configurée, Numériser la feuille lit la photo de la feuille papier et préremplit le pointage et les statistiques pour que vous les vérifiiez. Rien n'est enregistré avant que vous appuyiez sur Enregistrer.`,
+    },
+  },
+  {
+    slug: 'tournament-registrations-payments',
+    category: 'tournaments',
+    en: {
+      title: 'Team registrations and payments',
+      content: `When registration is Open or Waitlist, teams register from the Register tab on the tournament's public page. You see each registration in the Registrations section with its status, Confirmed or Waitlisted, and can create a team from a registration so it is ready to schedule. To collect registration fees online, connect a Stripe account in the Payments section: fees then go directly to your own bank account.`,
+    },
+    fr: {
+      title: `Inscriptions des équipes et paiements`,
+      content: `Lorsque l'inscription est Ouverte ou Liste d'attente, les équipes s'inscrivent depuis l'onglet Inscription de la page publique du tournoi. Vous voyez chaque inscription dans la section Inscriptions avec son statut, Confirmée ou En attente, et pouvez créer une équipe à partir d'une inscription pour qu'elle soit prête à être planifiée. Pour percevoir les frais d'inscription en ligne, connectez un compte Stripe dans la section Paiements : les frais vont alors directement dans votre propre compte bancaire.`,
+    },
+  },
+  {
+    slug: 'tournament-brackets',
+    category: 'tournaments',
+    en: {
+      title: 'Playoff brackets',
+      content: `In Playoff Brackets on the Manage page, add teams first, then choose New bracket. Enter a bracket name and division, and click the teams in seed order (the first one clicked is the number 1 seed). Create the bracket, then use Schedule game on a match to put it on the schedule.`,
+    },
+    fr: {
+      title: `Tableaux des éliminatoires`,
+      content: `Dans Tableaux des éliminatoires sur la page Gérer, ajoutez d'abord les équipes, puis choisissez Nouveau tableau. Entrez un nom de tableau et une division, et cliquez sur les équipes selon l'ordre de classement (la première cliquée est la tête de série numéro 1). Créez le tableau, puis utilisez Planifier le match sur une rencontre pour l'ajouter au calendrier.`,
+    },
+  },
+  {
+    slug: 'tournament-referees',
+    category: 'tournaments',
+    en: {
+      title: 'Referees',
+      content: `In the Referees section on the Manage page, add each referee with a name, email and phone. Then, on a game in the Schedule list, choose Refs to assign referees to that game. The Refs button is disabled until at least one referee has been added.`,
+    },
+    fr: {
+      title: `Arbitres`,
+      content: `Dans la section Arbitres de la page Gérer, ajoutez chaque arbitre avec un nom, un courriel et un téléphone. Ensuite, sur un match de la liste du calendrier, choisissez Arbitres pour assigner des arbitres à ce match. Le bouton est désactivé tant qu'aucun arbitre n'a été ajouté.`,
+    },
+  },
+  {
+    slug: 'tournament-volunteers',
+    category: 'tournaments',
+    en: {
+      title: 'Volunteer shifts',
+      content: `In the Volunteers section on the Manage page, add shifts with a role, location, start and end time, capacity and description. People sign up from the Volunteer tab of the public page, and you can also add a name yourself. Use Preview the page to see what they see, and the grid and printable sheet for the day. The Volunteer tab can be hidden from the public until you are ready.`,
+    },
+    fr: {
+      title: `Quarts de bénévoles`,
+      content: `Dans la section Bénévoles de la page Gérer, ajoutez des quarts avec un rôle, un lieu, une heure de début et de fin, une capacité et une description. Les gens s'inscrivent depuis l'onglet Bénévoles de la page publique, et vous pouvez aussi ajouter un nom vous-même. Utilisez Aperçu de la page pour voir ce qu'ils voient, ainsi que la grille et la feuille imprimable pour la journée. L'onglet Bénévoles peut être caché au public jusqu'à ce que vous soyez prêt.`,
+    },
+  },
+  {
+    slug: 'tournament-public-page',
+    category: 'tournaments',
+    en: {
+      title: 'The public tournament page',
+      content: `Visitors open the tournament page without an account. Its tabs include Schedule, Standings, Teams, Bracket, Leaders, Rules, Info, Volunteer, Sponsors and Register. Visitors can search games, filter by division and add their team's games to their calendar. On the Manage page, the QR button on a game shows a QR code that links straight to that game on this page.`,
+    },
+    fr: {
+      title: `La page publique du tournoi`,
+      content: `Les visiteurs ouvrent la page du tournoi sans compte. Ses onglets comprennent Calendrier, Classement, Équipes, Tableau, Meneurs, Règlements, Info, Bénévoles, Commanditaires et Inscription. Les visiteurs peuvent chercher des matchs, filtrer par division et ajouter les matchs de leur équipe à leur calendrier. Sur la page Gérer, le bouton QR d'un match affiche un code QR qui mène directement à ce match sur cette page.`,
+    },
+  },
+  {
+    slug: 'tournament-co-organizers',
+    category: 'tournaments',
+    en: {
+      title: 'Co-organizers and the change log',
+      content: `The tournament creator can add co-organizers in the Co-organizers section by entering the email of their HockeySpare account. Co-organizers can manage everything except inviting or removing other co-organizers. The owner-only Audit log lists the changes made to the tournament.`,
+    },
+    fr: {
+      title: `Coorganisateurs et journal des modifications`,
+      content: `Le créateur du tournoi peut ajouter des coorganisateurs dans la section Coorganisateurs en entrant le courriel de leur compte HockeySpare. Les coorganisateurs peuvent tout gérer, sauf inviter ou retirer d'autres coorganisateurs. Le journal d'audit, réservé au propriétaire, liste les modifications faites au tournoi.`,
+    },
+  },
+  {
+    slug: 'tournament-reports',
+    category: 'tournaments',
+    en: {
+      title: 'Export tournament data',
+      content: `In Reports & exports on the Manage page, download CSV files of registrations, teams and payments. The files open directly in Excel or Google Sheets.`,
+    },
+    fr: {
+      title: `Exporter les données du tournoi`,
+      content: `Dans Rapports et exportations sur la page Gérer, téléchargez des fichiers CSV des inscriptions, des équipes et des paiements. Les fichiers s'ouvrent directement dans Excel ou Google Sheets.`,
+    },
   },
   {
     slug: 'import-tournament-spreadsheet',
-    title: 'Import a tournament from a spreadsheet',
     category: 'tournaments',
-    content:
-      'Organizers can load venues, teams, players and games from a spreadsheet instead of typing them in. Open the tournament, go to Manage, find Import from a spreadsheet, and click Download template. Fill in the Venues, Teams, Players and Games sheets (and the Tournament sheet for the description, dates, contact and fee) in Excel, Google Sheets or Numbers. Keep the sheet names and column headings. Team names on the Players and Games sheets must match the Teams sheet. Dates look like 2026-12-20 and times like 14:30, in the arena local time. Save as .xlsx, choose the file on the Manage page, and review the preview. If any row has a problem, nothing is imported and each problem is listed with its sheet and row number; fix them and choose the file again. When the preview is clean, click Import. Importing again is safe: anything already in the tournament is skipped.',
+    en: {
+      title: 'Import a tournament from a spreadsheet',
+      content: `Organizers can load venues, teams, players and games from a spreadsheet instead of typing them in. On the Manage page, find Import from a spreadsheet and choose Download template. Fill in the Venues, Teams, Players and Games sheets (and the Tournament sheet for the description, dates, contact and fee) in Excel, Google Sheets or Numbers, keeping the sheet names and column headings. Team names on the Players and Games sheets must match the Teams sheet. Dates look like 2026-12-20 and times like 14:30, in the arena's local time. Save as .xlsx, choose the file on the Manage page and review the preview. If any row has a problem, nothing is imported and each problem is listed with its sheet and row number; fix them and choose the file again. When the preview is clean, choose Import. Importing again is safe: anything already in the tournament is skipped.`,
+    },
+    fr: {
+      title: `Importer un tournoi depuis une feuille de calcul`,
+      content: `Les organisateurs peuvent charger des lieux, des équipes, des joueurs et des matchs depuis une feuille de calcul au lieu de les saisir. Sur la page Gérer, trouvez Importer depuis une feuille de calcul et choisissez Télécharger le modèle. Remplissez les feuilles Venues, Teams, Players et Games (et la feuille Tournament pour la description, les dates, le contact et les frais) dans Excel, Google Sheets ou Numbers, en gardant les noms de feuille et les titres de colonne. Les noms d'équipe des feuilles Players et Games doivent correspondre à la feuille Teams. Les dates ressemblent à 2026-12-20 et les heures à 14:30, à l'heure locale de l'aréna. Enregistrez en .xlsx, choisissez le fichier sur la page Gérer et vérifiez l'aperçu. Si une ligne comporte un problème, rien n'est importé et chaque problème est indiqué avec sa feuille et son numéro de ligne; corrigez-les et choisissez à nouveau le fichier. Quand l'aperçu est propre, choisissez Importer. Réimporter est sans risque : ce qui est déjà dans le tournoi est ignoré.`,
+    },
   },
 ];
+
+/** Articles in one language, in display order. */
+export function helpArticlesFor(lang: HelpLang): HelpArticleView[] {
+  return HELP_ARTICLES.map((a) => ({ slug: a.slug, category: a.category, ...a[lang] }));
+}
+
+/** Row key in the database: English keeps the plain slug, French gets a suffix. */
+export function helpRowSlug(slug: string, lang: HelpLang): string {
+  return lang === 'fr' ? `${slug}:fr` : slug;
+}
+
+export function isFrenchRow(slug: string): boolean {
+  return slug.endsWith(':fr');
+}
+
+/** Every article in both languages, as rows for the assistant's search index. */
+export const HOCKEYSPARE_HELP_ARTICLES = (['en', 'fr'] as const).flatMap((lang) =>
+  helpArticlesFor(lang).map((a) => ({ ...a, slug: helpRowSlug(a.slug, lang) })),
+);

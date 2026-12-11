@@ -143,6 +143,7 @@ test('import: the page explains the steps and each sheet, in English', async ({ 
   await expect(s.getByTestId('import-steps').locator('li')).toHaveCount(5);
   await expect(s.getByTestId('import-steps')).toContainText('Download the template');
   await expect(s.getByTestId('import-steps')).toContainText('Google Sheets');
+  await expect(s.getByTestId('import-help-link')).toHaveAttribute('href', '/help?article=import-tournament-spreadsheet');
 
   // The sheet-by-sheet guide is collapsed until opened.
   const guide = s.getByTestId('import-guide');

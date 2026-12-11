@@ -320,8 +320,7 @@ export const FR: Record<string, string> = {
   "Suggested from the standings — check, then save.": "Suggéré selon le classement — vérifiez, puis enregistrez.",
   "Pick the team(s) left blank.": "Choisissez la ou les équipes laissées vides.",
 
-  // ===================== Manage tournament (organizers) =====================
-  // --- header / general ---
+  // ===================== Manage tournament (organizers) ==============  // --- header / general ---
   "← Back to tournaments": "← Retour aux tournois",
   "Manage schedule and rules.": "Gérez le calendrier et les règlements.",
   "TV scoreboard": "Tableau d’affichage (télé)",
@@ -671,8 +670,7 @@ export const FR: Record<string, string> = {
   "Could not remove this webhook.": "Impossible de retirer ce webhook.",
   "Could not save tournament details.": "Impossible d’enregistrer les détails du tournoi.",
 
-  // ===================== Home page =====================
-  "Your community. Your game.": "Votre communauté. Votre sport.",
+  // ===================== Home page ==============  "Your community. Your game.": "Votre communauté. Votre sport.",
   "Less organizing.": "Moins d’organisation.",
   "More": "Plus de",
   "hockey.": "hockey.",
@@ -797,8 +795,7 @@ export const FR: Record<string, string> = {
   "Local": "Local",
   "Built for hockey communities": "Conçu pour les communautés de hockey",
 
-  // ===================== Create tournament =====================
-  "Create Tournament": "Créer le tournoi",
+  // ===================== Create tournament ==============  "Create Tournament": "Créer le tournoi",
   "Set up the tournament first. You can add the schedule and rules after it's created.":
     "Configurez d’abord le tournoi. Vous pourrez ajouter le calendrier et les règlements une fois qu’il sera créé.",
   "Tournament name": "Nom du tournoi",
@@ -808,8 +805,7 @@ export const FR: Record<string, string> = {
   "Tournament rules, format, tiebreakers, etc.": "Règlements du tournoi, format, bris d’égalité, etc.",
   "Could not create tournament.": "Impossible de créer le tournoi.",
 
-  // ===================== Silent auction =====================
-  "Silent auction": "Encan silencieux",
+  // ===================== Silent auction ==============  "Silent auction": "Encan silencieux",
   "Open public auction page": "Ouvrir la page publique de l’encan",
   "Run an online silent auction alongside this tournament - add items, take bids from anyone, and settle winners with card or cash.":
     "Tenez un encan silencieux en ligne en parallèle du tournoi — ajoutez des articles, recevez des mises de n’importe qui et réglez les gagnants par carte ou en argent comptant.",
@@ -856,8 +852,7 @@ export const FR: Record<string, string> = {
   "Something went wrong.": "Une erreur s’est produite.",
   "Loading auction…": "Chargement de l’encan…",
 
-  // ===================== Public auction & my bids =====================
-  "Back to tournament": "Retour au tournoi",
+  // ===================== Public auction & my bids ==============  "Back to tournament": "Retour au tournoi",
   "This auction has not opened yet. Check back soon.": "Cet encan n’est pas encore ouvert. Revenez bientôt.",
   "This auction has closed. Winning bids are shown below.": "Cet encan est terminé. Les mises gagnantes sont affichées ci-dessous.",
   "Donated by": "Donné par",
@@ -910,8 +905,7 @@ export const FR: Record<string, string> = {
   "LOST": "PERDU",
   "Public tournaments · Last 30 days": "Tournois publics · 30 derniers jours",
 
-  // ===================== Leagues, teams, requests, bookings, messages, scoresheet =====================
-  "← Back": "← Retour",
+  // ===================== Leagues, teams, requests, bookings, messages, scoresheet ==============  "← Back": "← Retour",
   "← Back to leagues": "← Retour aux ligues",
   "← All chats": "← Toutes les discussions",
   "← Back to Marketplace": "← Retour au babillard",
@@ -1468,6 +1462,19 @@ export const FR: Record<string, string> = {
   "Could not read this file.": "Impossible de lire ce fichier.",
   "Could not import this file.": "Impossible d'importer ce fichier.",
   "Players": "Joueurs",
+  "Help": "Aide",
+  "Help center": "Centre d’aide",
+  "Step-by-step guides for teams, spare requests, leagues and tournaments.": "Guides pas à pas pour les équipes, les demandes de substituts, les ligues et les tournois.",
+  "Can’t find it? Ask the Help AI.": "Introuvable? Demandez à l’aide IA.",
+  "Search the help articles": "Rechercher dans les articles d’aide",
+  "Help topics": "Sujets d’aide",
+  "Could not load the help articles. Please try again.": "Impossible de charger les articles d’aide. Veuillez réessayer.",
+  "No articles match your search.": "Aucun article ne correspond à votre recherche.",
+  "Game availability": "Disponibilité aux matchs",
+  "Spare requests": "Demandes de substituts",
+  "Leagues": "Ligues",
+  "Score sheets": "Feuilles de pointage",
+  "Read the full guide": "Lire le guide complet",
   "Set up your venues, teams, players and games in a spreadsheet, then load them all at once instead of typing them in one by one.": "Préparez vos lieux, équipes, joueurs et matchs dans une feuille de calcul, puis chargez-les tous en une fois au lieu de les saisir un par un.",
   "Download the template and open it in Excel, Google Sheets or Numbers.": "Téléchargez le modèle et ouvrez-le dans Excel, Google Sheets ou Numbers.",
   "Fill in the sheets you need and leave the others empty. Keep the sheet names and column headings as they are.": "Remplissez les feuilles dont vous avez besoin et laissez les autres vides. Gardez les noms de feuille et les titres de colonne tels quels.",

@@ -1,4 +1,5 @@
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { Component, EventEmitter, Output, inject, signal } from '@angular/core';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/t.pipe';
@@ -19,7 +20,7 @@ import { ImportReport, hasChanges } from './import-report';
 @Component({
   selector: 'app-tournament-manage-import',
   standalone: true,
-  imports: [CommonModule, AlertComponent, TranslatePipe],
+  imports: [CommonModule, RouterLink, AlertComponent, TranslatePipe],
   templateUrl: './tournament-manage-import.html',
 })
 export class TournamentManageImportComponent {

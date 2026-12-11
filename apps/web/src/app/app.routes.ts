@@ -110,6 +110,15 @@ export const routes: Routes = [
       ),
   },
   {
+    // Public - no auth guard. A league has to turn its public page on first.
+    path: 'league/:id',
+    data: { seo: { keep: true } satisfies SeoRouteData },
+    loadComponent: () =>
+      import('./leagues/league-public/league-public').then(
+        (m) => m.LeaguePublicComponent,
+      ),
+  },
+  {
     path: 'score-sheets/games/:gameId',
     loadComponent: () =>
       import('./score-sheets/score-sheet.component').then(

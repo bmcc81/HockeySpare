@@ -151,7 +151,7 @@ export type TournamentCoOrganizerGroupByOutputType = {
   _max: TournamentCoOrganizerMaxAggregateOutputType | null
 }
 
-type GetTournamentCoOrganizerGroupByPayload<T extends TournamentCoOrganizerGroupByArgs> = Prisma.PrismaPromise<
+export type GetTournamentCoOrganizerGroupByPayload<T extends TournamentCoOrganizerGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<TournamentCoOrganizerGroupByOutputType, T['by']> &
       {

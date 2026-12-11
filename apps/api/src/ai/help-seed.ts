@@ -358,6 +358,18 @@ export const HELP_ARTICLES: HelpArticle[] = [
       content: `Les organisateurs peuvent charger des lieux, des équipes, des joueurs et des matchs depuis une feuille de calcul au lieu de les saisir. Sur la page Gérer, trouvez Importer depuis une feuille de calcul et choisissez Télécharger le modèle. Remplissez les feuilles Venues, Teams, Players et Games (et la feuille Tournament pour la description, les dates, le contact et les frais) dans Excel, Google Sheets ou Numbers, en gardant les noms de feuille et les titres de colonne. Les noms d'équipe des feuilles Players et Games doivent correspondre à la feuille Teams. Les dates ressemblent à 2026-12-20 et les heures à 14:30, à l'heure locale de l'aréna. Enregistrez en .xlsx, choisissez le fichier sur la page Gérer et vérifiez l'aperçu. Si une ligne comporte un problème, rien n'est importé et chaque problème est indiqué avec sa feuille et son numéro de ligne; corrigez-les et choisissez à nouveau le fichier. Quand l'aperçu est propre, choisissez Importer. Réimporter est sans risque : ce qui est déjà dans le tournoi est ignoré.`,
     },
   },
+  {
+    slug: 'league-public-page',
+    category: 'leagues',
+    en: {
+      title: 'Share your league on a public page',
+      content: `League managers can give their league a public page that anyone with the link can open, without an account. On the league page, find Public page and tick Show this league on a public page. Copy the link and share it with players, parents and fans. The page shows the standings, upcoming games, recent results and scoring leaders, and updates as results are entered. Emails, phone numbers and rosters are never shown. Untick the box at any time and the link stops working.`,
+    },
+    fr: {
+      title: `Partager votre ligue sur une page publique`,
+      content: `Les gestionnaires de ligue peuvent donner à leur ligue une page publique que toute personne ayant le lien peut ouvrir, sans compte. Sur la page de la ligue, trouvez Page publique et cochez Afficher cette ligue sur une page publique. Copiez le lien et partagez-le avec les joueurs, les parents et les partisans. La page affiche le classement, les prochains matchs, les résultats récents et les meneurs au pointage, et se met à jour à mesure que les résultats sont saisis. Les courriels, numéros de téléphone et alignements ne sont jamais affichés. Décochez la case à tout moment et le lien cesse de fonctionner.`,
+    },
+  },
 ];
 
 /** Articles in one language, in display order. */

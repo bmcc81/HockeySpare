@@ -165,7 +165,7 @@ export type LeagueArenaGroupByOutputType = {
   _max: LeagueArenaMaxAggregateOutputType | null
 }
 
-type GetLeagueArenaGroupByPayload<T extends LeagueArenaGroupByArgs> = Prisma.PrismaPromise<
+export type GetLeagueArenaGroupByPayload<T extends LeagueArenaGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<LeagueArenaGroupByOutputType, T['by']> &
       {

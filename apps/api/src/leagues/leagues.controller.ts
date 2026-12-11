@@ -13,6 +13,7 @@ import {
 } from '@nestjs/common';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { LeaguesService } from './leagues.service';
+import { SetLeagueVisibilityDto } from './dto/set-league-visibility.dto';
 import { CreateLeagueDto } from './dto/create-league.dto';
 import { CreateLeagueTeamDto } from './dto/create-league-team.dto';
 import { CreateLeagueGameDto } from './dto/create-league-game.dto';
@@ -59,6 +60,15 @@ export class LeaguesController {
   @Get(':id/teams')
   listTeams(@Req() req: AuthRequest, @Param('id') id: string) {
     return this.leaguesService.listTeams(this.getUserId(req), id);
+  }
+
+  @Patch(':id/visibility')
+  setVisibility(
+    @Req() req: AuthRequest,
+    @Param('id') id: string,
+    @Body() dto: SetLeagueVisibilityDto,
+  ) {
+    return this.leaguesService.setPublic(this.getUserId(req), id, dto.isPublic);
   }
 
   @Get(':id/standings')

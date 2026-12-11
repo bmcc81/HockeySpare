@@ -158,7 +158,7 @@ export type TournamentGameReminderGroupByOutputType = {
   _max: TournamentGameReminderMaxAggregateOutputType | null
 }
 
-type GetTournamentGameReminderGroupByPayload<T extends TournamentGameReminderGroupByArgs> = Prisma.PrismaPromise<
+export type GetTournamentGameReminderGroupByPayload<T extends TournamentGameReminderGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<TournamentGameReminderGroupByOutputType, T['by']> &
       {

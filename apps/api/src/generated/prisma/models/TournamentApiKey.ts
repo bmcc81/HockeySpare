@@ -179,7 +179,7 @@ export type TournamentApiKeyGroupByOutputType = {
   _max: TournamentApiKeyMaxAggregateOutputType | null
 }
 
-type GetTournamentApiKeyGroupByPayload<T extends TournamentApiKeyGroupByArgs> = Prisma.PrismaPromise<
+export type GetTournamentApiKeyGroupByPayload<T extends TournamentApiKeyGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<TournamentApiKeyGroupByOutputType, T['by']> &
       {

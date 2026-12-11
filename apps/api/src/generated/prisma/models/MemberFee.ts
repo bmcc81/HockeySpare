@@ -238,7 +238,7 @@ export type MemberFeeGroupByOutputType = {
   _max: MemberFeeMaxAggregateOutputType | null
 }
 
-type GetMemberFeeGroupByPayload<T extends MemberFeeGroupByArgs> = Prisma.PrismaPromise<
+export type GetMemberFeeGroupByPayload<T extends MemberFeeGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<MemberFeeGroupByOutputType, T['by']> &
       {

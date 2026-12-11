@@ -259,7 +259,7 @@ export type PlayerOfferGroupByOutputType = {
   _max: PlayerOfferMaxAggregateOutputType | null
 }
 
-type GetPlayerOfferGroupByPayload<T extends PlayerOfferGroupByArgs> = Prisma.PrismaPromise<
+export type GetPlayerOfferGroupByPayload<T extends PlayerOfferGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<PlayerOfferGroupByOutputType, T['by']> &
       {

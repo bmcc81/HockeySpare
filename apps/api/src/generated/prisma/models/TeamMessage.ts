@@ -158,7 +158,7 @@ export type TeamMessageGroupByOutputType = {
   _max: TeamMessageMaxAggregateOutputType | null
 }
 
-type GetTeamMessageGroupByPayload<T extends TeamMessageGroupByArgs> = Prisma.PrismaPromise<
+export type GetTeamMessageGroupByPayload<T extends TeamMessageGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<TeamMessageGroupByOutputType, T['by']> &
       {

@@ -4,6 +4,8 @@ export interface LeagueDto {
   id: string;
   name: string;
   season: string | null;
+  /** True when the league has a public page anyone with the link can open. */
+  isPublic?: boolean;
   createdAt: string;
   updatedAt: string;
   teams?: TeamDto[];

@@ -14,6 +14,32 @@
 
     <app-player-highlights scope="league" [competitionId]="leagueId"></app-player-highlights>
 
+    <div class="panel mb-3" *ngIf="canManageLeague()" data-testid="league-visibility">
+      <h2>{{ 'Public page' | t }}</h2>
+      <p class="text-secondary small mb-2">
+        {{ 'Share your standings, schedule, scores and scoring leaders with anyone who has the link. They do not need an account. Emails, phone numbers and rosters are never shown.' | t }}
+      </p>
+      <app-alert *ngIf="visibilityError()" class="py-2 mb-2">{{ visibilityError() }}</app-alert>
+      <div class="form-check mb-2">
+        <input
+          id="leagueIsPublic"
+          type="checkbox"
+          class="form-check-input"
+          data-testid="league-public-toggle"
+          [checked]="league.isPublic"
+          [disabled]="savingVisibility()"
+          (change)="setPublic($any($event.target).checked)"
+        />
+        <label class="form-check-label" for="leagueIsPublic">{{ 'Show this league on a public page' | t }}</label>
+      </div>
+      <div class="d-flex flex-wrap gap-2 align-items-center" *ngIf="league.isPublic" data-testid="league-public-link">
+        <a [href]="publicUrl()" target="_blank" rel="noopener" class="small">{{ publicUrl() }}</a>
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="copyPublicLink()">
+          {{ linkCopied() ? ('Copied' | t) : ('Copy link' | t) }}
+        </button>
+      </div>
+    </div>
+
     <div class="setup-grid">
       <div class="panel">
         <h2>{{ 'Add Team' | t }}</h2>

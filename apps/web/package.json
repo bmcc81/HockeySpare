@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "e2e": "playwright test"
   },
   "private": true,
   "packageManager": "npm@10.9.3",
@@ -28,6 +29,7 @@
     "@angular/build": "21.2.20",
     "@angular/cli": "21.2.20",
     "@angular/compiler-cli": "21.2.27",
+    "@playwright/test": "^1.66.0",
     "jsdom": "^27.1.0",
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"

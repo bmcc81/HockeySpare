@@ -1,0 +1,102 @@
+<div class="card-body">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <h2 class="h5 mb-0">{{ 'Venues (' | t }}{{ venues.length }})</h2>
+
+    <button
+      type="button"
+      class="btn btn-sm btn-primary"
+      *ngIf="!showForm()"
+      (click)="openAdd()"
+    >
+      {{ 'Add venue' | t }}
+    </button>
+  </div>
+
+  <app-alert *ngIf="error()" class="py-2 mt-3">
+    {{ error() }}
+  </app-alert>
+
+  <form
+    [formGroup]="form"
+    (ngSubmit)="save()"
+    class="row g-2 mt-1"
+    *ngIf="showForm()"
+  >
+    <div class="col-12 col-md-6">
+      <label class="form-label">{{ 'Venue / arena name' | t }}</label>
+      <input class="form-control" formControlName="name" />
+    </div>
+
+    <div class="col-12 col-md-6">
+      <label class="form-label">{{ 'Address' | t }}</label>
+      <input
+        class="form-control"
+        formControlName="address"
+        [placeholder]="'Optional - powers the embedded map' | t"
+      />
+    </div>
+
+    <div class="col-12 col-md-4">
+      <label class="form-label">{{ 'Parking' | t }}</label>
+      <textarea class="form-control" formControlName="parkingInfo" rows="2"></textarea>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <label class="form-label">{{ 'Dressing rooms' | t }}</label>
+      <textarea class="form-control" formControlName="dressingRoomInfo" rows="2"></textarea>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <label class="form-label">{{ 'Concessions' | t }}</label>
+      <textarea class="form-control" formControlName="concessionsInfo" rows="2"></textarea>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+      <button
+        type="submit"
+        class="btn btn-primary btn-sm"
+        [disabled]="form.invalid || saving()"
+      >
+        {{ saving() ? ('Saving...' | t) : (editingId() ? ('Save' | t) : ('Add venue' | t)) }}
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-outline-secondary btn-sm"
+        (click)="cancelEdit()"
+      >
+        {{ 'Cancel' | t }}
+      </button>
+    </div>
+  </form>
+
+  <div class="d-flex flex-column gap-2 mt-3" *ngIf="venues.length > 0">
+    <div
+      class="border rounded p-2 d-flex justify-content-between align-items-start gap-2"
+      *ngFor="let venue of venues; trackBy: trackById"
+    >
+      <div>
+        <strong>{{ venue.name }}</strong>
+        <div class="text-secondary small" *ngIf="venue.address">{{ venue.address }}</div>
+      </div>
+
+      <div class="d-flex gap-2 flex-shrink-0">
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-secondary"
+          (click)="openEdit(venue)"
+        >
+          {{ 'Edit' | t }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-danger"
+          [disabled]="deletingId() === venue.id"
+          (click)="remove(venue.id)"
+        >
+          {{ deletingId() === venue.id ? '...' : ('Remove' | t) }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

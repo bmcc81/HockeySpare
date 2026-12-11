@@ -10,3 +10,7 @@
 
 libs/contracts/dist
 
+
+# playwright
+**/test-results/
+**/playwright-report/

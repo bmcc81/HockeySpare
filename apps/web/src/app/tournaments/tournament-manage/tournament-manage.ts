@@ -12,31 +12,18 @@ import {
   ScoresheetOcrStatus,
   ScoresheetPlayerExtraction,
   Tournament,
-  TournamentAnnouncement,
-  TournamentApiKey,
-  TournamentApiKeyCreated,
-  TournamentAuditLogEntry,
   TournamentBracket,
   TournamentBracketMatch,
   TournamentCoOrganizer,
   TournamentGame,
-  TournamentGamePlayerStat,
   TournamentGameStage,
-  TournamentInfoListing,
-  TournamentInfoListingCategory,
-  TournamentLostFoundItem,
-  TournamentMediaAsset,
   TournamentPaymentRow,
   TournamentPaymentsStatus,
   TournamentPlayerPosition,
   TournamentReferee,
   TournamentRegistration,
-  TournamentSponsor,
-  TournamentSponsorTier,
   TournamentTeam,
   TournamentTeamPlayer,
-  TournamentVenue,
-  TournamentWebhook,
 } from '@hockeyspare/contracts';
 import { TournamentsApiService } from '../../core/services/tournaments-api.service';
 import { AuthStateService } from '../../auth/auth-state.service';
@@ -44,6 +31,13 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { QrCodeComponent } from '../shared/qr-code/qr-code';
 import { VolunteerManagerComponent } from '../shared/volunteer-manager/volunteer-manager';
 import { ThankYouManagerComponent } from '../shared/thank-you-manager/thank-you-manager';
+import { TournamentManageApiAccessComponent } from '../tournament-manage-api-access/tournament-manage-api-access';
+import { TournamentManageVenuesComponent } from '../tournament-manage-venues/tournament-manage-venues';
+import { TournamentManageSponsorsComponent } from '../tournament-manage-sponsors/tournament-manage-sponsors';
+import { TournamentManageAnnouncementsComponent } from '../tournament-manage-announcements/tournament-manage-announcements';
+import { TournamentManageInfoListingsComponent } from '../tournament-manage-info-listings/tournament-manage-info-listings';
+import { TournamentManageLostFoundComponent } from '../tournament-manage-lost-found/tournament-manage-lost-found';
+import { TournamentManageAuditLogComponent } from '../tournament-manage-audit-log/tournament-manage-audit-log';
 import { TournamentManageAuctionComponent } from '../tournament-manage-auction/tournament-manage-auction';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
 import { trackById } from '../../shared/utils/track-by';
@@ -52,58 +46,23 @@ import { AlertComponent } from '../../shared/ui/alert';
 import { StateMessageComponent } from '../../shared/ui/state-message';
 import { StatusBadgeComponent } from '../../shared/ui/status-badge';
 
-/** Plain-language names for the audit log's action codes (translated when shown). */
-const AUDIT_ACTION_LABELS: Record<string, string> = {
-  ANNOUNCEMENT_DELETED: 'Announcement removed',
-  ANNOUNCEMENT_POSTED: 'Announcement posted',
-  API_KEY_CREATED: 'API key created',
-  API_KEY_REVOKED: 'API key revoked',
-  BRACKET_CREATED: 'Bracket created',
-  BRACKET_DELETED: 'Bracket removed',
-  CO_ORGANIZER_ADDED: 'Co-organizer added',
-  CO_ORGANIZER_REMOVED: 'Co-organizer removed',
-  FINAL_TEAMS_CLEARED: 'Final reset (semi-final changed)',
-  GAME_ADDED: 'Game added',
-  GAME_DELETED: 'Game deleted',
-  GAME_SCORE_UPDATED: 'Score updated',
-  GAME_TEAMS_SET: 'Teams set',
-  INFO_LISTING_ADDED: 'Listing added',
-  INFO_LISTING_REMOVED: 'Listing removed',
-  INFO_LISTING_UPDATED: 'Listing updated',
-  LOGO_UPLOADED: 'Logo uploaded',
-  LOST_FOUND_ITEM_ADDED: 'Lost & found item added',
-  LOST_FOUND_ITEM_REMOVED: 'Lost & found item removed',
-  LOST_FOUND_ITEM_UPDATED: 'Lost & found item updated',
-  MEDIA_ADDED: 'Photo added',
-  MEDIA_DELETED: 'Photo removed',
-  REFEREE_ADDED: 'Referee added',
-  REFEREE_ASSIGNED: 'Referee assigned',
-  REFEREE_REMOVED: 'Referee removed',
-  REFEREE_UNASSIGNED: 'Referee unassigned',
-  REGISTRATION_DELETED: 'Registration removed',
-  REGISTRATION_STATUS_CHANGED: 'Registration status changed',
-  RULEBOOK_UPLOADED: 'Rulebook uploaded',
-  SCORESHEET_SCANNED: 'Scoresheet scanned',
-  SPONSOR_ADDED: 'Sponsor added',
-  SPONSOR_DELETED: 'Sponsor removed',
-  SPONSOR_UPDATED: 'Sponsor updated',
-  TEAM_ADDED: 'Team added',
-  TEAM_DELETED: 'Team removed',
-  TEAM_UPDATED: 'Team updated',
-  TOURNAMENT_UPDATED: 'Tournament details updated',
-  VENUE_ADDED: 'Venue added',
-  VENUE_DELETED: 'Venue removed',
-  VENUE_UPDATED: 'Venue updated',
-  VOLUNTEER_ADDED: 'Volunteer added',
-  VOLUNTEER_REMOVED: 'Volunteer removed',
-  VOLUNTEER_SHIFT_ADDED: 'Volunteer shift added',
-  VOLUNTEER_SHIFT_REMOVED: 'Volunteer shift removed',
-  VOLUNTEER_SHIFT_UPDATED: 'Volunteer shift updated',
-  WEATHER_ALERT_POSTED: 'Weather alert posted',
-  WEBHOOK_ADDED: 'Webhook added',
-  WEBHOOK_REMOVED: 'Webhook removed',
-};
-
+/**
+ * Organizer page for one tournament (`/tournaments/:id/manage`).
+ *
+ * This component owns the tournament itself and everything that depends on
+ * shared state: details, schedule and scoring, teams, brackets, registrations,
+ * payments, media, referees and co-organizers.
+ *
+ * Self-contained sections live in their own components and only talk to this
+ * one through `[tournamentId]`, their list as an input, and `(changed)` (which
+ * calls `load()`):
+ *  - TournamentManageVenuesComponent, ...SponsorsComponent,
+ *    ...AnnouncementsComponent, ...InfoListingsComponent, ...LostFoundComponent
+ *  - TournamentManageApiAccessComponent, ...AuditLogComponent (load their own data)
+ *
+ * To split another section out, follow the same pattern: move its template,
+ * state and methods together, and replace `this.load()` with `changed.emit()`.
+ */
 @Component({
   selector: 'app-tournament-manage',
   standalone: true,
@@ -116,6 +75,13 @@ const AUDIT_ACTION_LABELS: Record<string, string> = {
     RouterLink,
     QrCodeComponent,
     TournamentManageAuctionComponent,
+    TournamentManageApiAccessComponent,
+    TournamentManageVenuesComponent,
+    TournamentManageSponsorsComponent,
+    TournamentManageAnnouncementsComponent,
+    TournamentManageInfoListingsComponent,
+    TournamentManageLostFoundComponent,
+    TournamentManageAuditLogComponent,
     VolunteerManagerComponent,
     ThankYouManagerComponent,
     TranslatePipe,
@@ -147,10 +113,6 @@ export class TournamentManageComponent implements OnInit {
 
   registrations = signal<TournamentRegistration[]>([]);
   deletingRegistrationId = signal<string | null>(null);
-
-  savingSponsor = signal(false);
-  sponsorError = signal<string | null>(null);
-  deletingSponsorId = signal<string | null>(null);
 
   scoreEditorGameId = signal<string | null>(null);
   savingScore = signal(false);
@@ -194,28 +156,11 @@ export class TournamentManageComponent implements OnInit {
   savingMatchSchedule = signal(false);
   scheduleMatchError = signal<string | null>(null);
 
-  savingAnnouncement = signal(false);
-  announcementError = signal<string | null>(null);
-  deletingAnnouncementId = signal<string | null>(null);
-
-  showVenueForm = signal(false);
-  savingVenue = signal(false);
-  venueError = signal<string | null>(null);
-  editingVenueId = signal<string | null>(null);
-  deletingVenueId = signal<string | null>(null);
-
-  editingSponsorId = signal<string | null>(null);
-
   coOrganizers = signal<TournamentCoOrganizer[]>([]);
   coOrganizerUserIds = signal<string[]>([]);
   addingCoOrganizer = signal(false);
   coOrganizerError = signal<string | null>(null);
   removingCoOrganizerId = signal<string | null>(null);
-
-  auditLog = signal<TournamentAuditLogEntry[]>([]);
-  showAuditLog = signal(false);
-  loadingAuditLog = signal(false);
-  auditFilter = signal('');
 
   payments = signal<TournamentPaymentRow[]>([]);
 
@@ -238,34 +183,12 @@ export class TournamentManageComponent implements OnInit {
     unmatchedPlayers: ScoresheetPlayerExtraction[];
   } | null>(null);
 
-  apiKeys = signal<TournamentApiKey[]>([]);
-  creatingApiKey = signal(false);
-  apiKeyError = signal<string | null>(null);
-  revokingApiKeyId = signal<string | null>(null);
-  justCreatedApiKey = signal<TournamentApiKeyCreated | null>(null);
-
-  webhooks = signal<TournamentWebhook[]>([]);
-  creatingWebhook = signal(false);
-  webhookError = signal<string | null>(null);
-  deletingWebhookId = signal<string | null>(null);
-
   referees = signal<TournamentReferee[]>([]);
   savingReferee = signal(false);
   refereeError = signal<string | null>(null);
   deletingRefereeId = signal<string | null>(null);
   assigningRefereeGameId = signal<string | null>(null);
   selectedRefereeToAssign = signal<Record<string, string>>({});
-
-  showInfoListingForm = signal(false);
-  savingInfoListing = signal(false);
-  infoListingError = signal<string | null>(null);
-  editingInfoListingId = signal<string | null>(null);
-  deletingInfoListingId = signal<string | null>(null);
-
-  savingLostFoundItem = signal(false);
-  lostFoundError = signal<string | null>(null);
-  updatingLostFoundItemId = signal<string | null>(null);
-  deletingLostFoundItemId = signal<string | null>(null);
 
   showingQrGameId = signal<string | null>(null);
 
@@ -299,53 +222,10 @@ export class TournamentManageComponent implements OnInit {
     livestreamUrl: [''],
   });
 
-  sponsorForm = this.fb.group({
-    name: ['', Validators.required],
-    logoUrl: [''],
-    linkUrl: [''],
-    tier: ['' as TournamentSponsorTier | ''],
-  });
-
-  announcementForm = this.fb.group({
-    body: ['', Validators.required],
-    type: ['GENERAL' as 'GENERAL' | 'WEATHER'],
-  });
-
-  venueForm = this.fb.group({
-    name: ['', Validators.required],
-    address: [''],
-    parkingInfo: [''],
-    dressingRoomInfo: [''],
-    concessionsInfo: [''],
-  });
-
   refereeForm = this.fb.group({
     name: ['', Validators.required],
     email: [''],
     phone: [''],
-  });
-
-  infoListingForm = this.fb.group({
-    category: ['HOTEL' as TournamentInfoListingCategory, Validators.required],
-    title: ['', Validators.required],
-    description: [''],
-    url: [''],
-    imageUrl: [''],
-  });
-
-  lostFoundForm = this.fb.group({
-    description: ['', Validators.required],
-    imageUrl: [''],
-    contactInfo: [''],
-  });
-
-  apiKeyForm = this.fb.group({
-    label: ['', Validators.required],
-  });
-
-  webhookForm = this.fb.group({
-    url: ['', Validators.required],
-    secret: [''],
   });
 
   scoreForm = this.fb.group({
@@ -513,8 +393,6 @@ export class TournamentManageComponent implements OnInit {
           this.loadPayments();
           this.loadCoOrganizers();
           this.loadFileStorageStatus();
-          this.loadApiKeys();
-          this.loadWebhooks();
           this.loadScoresheetOcrStatus();
           this.loadReferees();
         } else if (this.authState.user()?.id) {
@@ -542,8 +420,6 @@ export class TournamentManageComponent implements OnInit {
           this.loadPaymentsStatus();
           this.loadPayments();
           this.loadFileStorageStatus();
-          this.loadApiKeys();
-          this.loadWebhooks();
           this.loadScoresheetOcrStatus();
           this.loadReferees();
         }
@@ -587,28 +463,6 @@ export class TournamentManageComponent implements OnInit {
     });
   }
 
-  private loadApiKeys(): void {
-    this.tournamentsApi.listApiKeys(this.tournamentId).subscribe({
-      next: (apiKeys) => {
-        this.apiKeys.set(apiKeys);
-      },
-      error: () => {
-        this.apiKeys.set([]);
-      },
-    });
-  }
-
-  private loadWebhooks(): void {
-    this.tournamentsApi.listWebhooks(this.tournamentId).subscribe({
-      next: (webhooks) => {
-        this.webhooks.set(webhooks);
-      },
-      error: () => {
-        this.webhooks.set([]);
-      },
-    });
-  }
-
   private loadPayments(): void {
     this.tournamentsApi.listPayments(this.tournamentId).subscribe({
       next: (payments) => {
@@ -618,24 +472,6 @@ export class TournamentManageComponent implements OnInit {
         this.payments.set([]);
       },
     });
-  }
-
-  toggleAuditLog(): void {
-    this.showAuditLog.set(!this.showAuditLog());
-
-    if (this.showAuditLog() && this.auditLog().length === 0) {
-      this.loadingAuditLog.set(true);
-
-      this.tournamentsApi.listAuditLog(this.tournamentId).subscribe({
-        next: (entries) => {
-          this.auditLog.set(entries);
-          this.loadingAuditLog.set(false);
-        },
-        error: () => {
-          this.loadingAuditLog.set(false);
-        },
-      });
-    }
   }
 
   private loadRegistrations(): void {
@@ -949,81 +785,6 @@ export class TournamentManageComponent implements OnInit {
           this.savingScore.set(false);
         },
       });
-  }
-
-  openEditSponsor(sponsor: TournamentSponsor): void {
-    this.editingSponsorId.set(sponsor.id);
-    this.sponsorError.set(null);
-    this.sponsorForm.reset({
-      name: sponsor.name,
-      logoUrl: sponsor.logoUrl ?? '',
-      linkUrl: sponsor.linkUrl ?? '',
-      tier: sponsor.tier ?? '',
-    });
-  }
-
-  cancelSponsorEdit(): void {
-    this.editingSponsorId.set(null);
-    this.sponsorError.set(null);
-    this.sponsorForm.reset({ name: '', logoUrl: '', linkUrl: '', tier: '' });
-  }
-
-  addSponsor(): void {
-    if (this.sponsorForm.invalid || this.savingSponsor()) {
-      this.sponsorForm.markAllAsTouched();
-      return;
-    }
-
-    const value = this.sponsorForm.getRawValue();
-    const editingId = this.editingSponsorId();
-
-    this.savingSponsor.set(true);
-    this.sponsorError.set(null);
-
-    const payload = {
-      name: value.name.trim(),
-      logoUrl: value.logoUrl.trim() || null,
-      linkUrl: value.linkUrl.trim() || null,
-      tier: value.tier || null,
-    };
-
-    const request = editingId
-      ? this.tournamentsApi.updateSponsor(this.tournamentId, editingId, payload)
-      : this.tournamentsApi.addSponsor(this.tournamentId, payload);
-
-    request.subscribe({
-      next: () => {
-        this.savingSponsor.set(false);
-        this.editingSponsorId.set(null);
-        this.sponsorForm.reset({ name: '', logoUrl: '', linkUrl: '', tier: '' });
-        this.load();
-      },
-      error: (err) => {
-        this.sponsorError.set(
-          err?.error?.message ||
-            (editingId
-              ? this.i18n.t('Could not save this sponsor.')
-              : this.i18n.t('Could not add this sponsor.')),
-        );
-        this.savingSponsor.set(false);
-      },
-    });
-  }
-
-  deleteSponsor(sponsorId: string): void {
-    this.deletingSponsorId.set(sponsorId);
-    this.error.set(null);
-
-    this.tournamentsApi.deleteSponsor(this.tournamentId, sponsorId).subscribe({
-      next: () => {
-        this.deletingSponsorId.set(null);
-        this.load();
-      },
-      error: () => {
-        this.error.set(this.i18n.t('Could not remove this sponsor.'));
-        this.deletingSponsorId.set(null);
-      },
-    });
   }
 
   openAddTeam(): void {
@@ -1462,143 +1223,6 @@ export class TournamentManageComponent implements OnInit {
       });
   }
 
-  addAnnouncement(): void {
-    if (this.announcementForm.invalid || this.savingAnnouncement()) {
-      this.announcementForm.markAllAsTouched();
-      return;
-    }
-
-    const value = this.announcementForm.getRawValue();
-
-    this.savingAnnouncement.set(true);
-    this.announcementError.set(null);
-
-    this.tournamentsApi
-      .addAnnouncement(this.tournamentId, {
-        body: value.body.trim(),
-        type: value.type,
-      })
-      .subscribe({
-        next: () => {
-          this.savingAnnouncement.set(false);
-          this.announcementForm.reset({ body: '', type: 'GENERAL' });
-          this.load();
-        },
-        error: (err) => {
-          this.announcementError.set(
-            apiErrorMessage(err, this.i18n.t('Could not post this announcement.')),
-          );
-          this.savingAnnouncement.set(false);
-        },
-      });
-  }
-
-  deleteAnnouncement(announcementId: string): void {
-    this.deletingAnnouncementId.set(announcementId);
-    this.announcementError.set(null);
-
-    this.tournamentsApi
-      .deleteAnnouncement(this.tournamentId, announcementId)
-      .subscribe({
-        next: () => {
-          this.deletingAnnouncementId.set(null);
-          this.load();
-        },
-        error: () => {
-          this.announcementError.set(this.i18n.t('Could not remove this announcement.'));
-          this.deletingAnnouncementId.set(null);
-        },
-      });
-  }
-
-  openAddVenue(): void {
-    this.showVenueForm.set(true);
-    this.editingVenueId.set(null);
-    this.venueError.set(null);
-    this.venueForm.reset({
-      name: '',
-      address: '',
-      parkingInfo: '',
-      dressingRoomInfo: '',
-      concessionsInfo: '',
-    });
-  }
-
-  openEditVenue(venue: TournamentVenue): void {
-    this.showVenueForm.set(true);
-    this.editingVenueId.set(venue.id);
-    this.venueError.set(null);
-    this.venueForm.reset({
-      name: venue.name,
-      address: venue.address ?? '',
-      parkingInfo: venue.parkingInfo ?? '',
-      dressingRoomInfo: venue.dressingRoomInfo ?? '',
-      concessionsInfo: venue.concessionsInfo ?? '',
-    });
-  }
-
-  cancelVenueEdit(): void {
-    this.showVenueForm.set(false);
-    this.editingVenueId.set(null);
-    this.venueError.set(null);
-  }
-
-  saveVenue(): void {
-    if (this.venueForm.invalid || this.savingVenue()) {
-      this.venueForm.markAllAsTouched();
-      return;
-    }
-
-    const value = this.venueForm.getRawValue();
-    const editingId = this.editingVenueId();
-
-    const payload = {
-      name: value.name.trim(),
-      address: value.address.trim() || null,
-      parkingInfo: value.parkingInfo.trim() || null,
-      dressingRoomInfo: value.dressingRoomInfo.trim() || null,
-      concessionsInfo: value.concessionsInfo.trim() || null,
-    };
-
-    this.savingVenue.set(true);
-    this.venueError.set(null);
-
-    const request = editingId
-      ? this.tournamentsApi.updateVenue(this.tournamentId, editingId, payload)
-      : this.tournamentsApi.addVenue(this.tournamentId, payload);
-
-    request.subscribe({
-      next: () => {
-        this.savingVenue.set(false);
-        this.editingVenueId.set(null);
-        this.showVenueForm.set(false);
-        this.load();
-      },
-      error: (err) => {
-        this.venueError.set(
-          apiErrorMessage(err, this.i18n.t('Could not save this venue.')),
-        );
-        this.savingVenue.set(false);
-      },
-    });
-  }
-
-  deleteVenue(venueId: string): void {
-    this.deletingVenueId.set(venueId);
-    this.venueError.set(null);
-
-    this.tournamentsApi.deleteVenue(this.tournamentId, venueId).subscribe({
-      next: () => {
-        this.deletingVenueId.set(null);
-        this.load();
-      },
-      error: () => {
-        this.venueError.set(this.i18n.t('Could not remove this venue.'));
-        this.deletingVenueId.set(null);
-      },
-    });
-  }
-
   addCoOrganizer(): void {
     if (this.coOrganizerForm.invalid || this.addingCoOrganizer()) {
       this.coOrganizerForm.markAllAsTouched();
@@ -1645,51 +1269,6 @@ export class TournamentManageComponent implements OnInit {
           this.removingCoOrganizerId.set(null);
         },
       });
-  }
-
-  /** Who made a change: their name, else their email, else "System". */
-  auditWho(entry: TournamentAuditLogEntry): string {
-    const user = entry.user;
-
-    if (!user) {
-      return this.i18n.t('System');
-    }
-
-    const name = `${user.firstName ?? ''} ${user.lastName ?? ''}`.trim();
-
-    return name || user.email || this.i18n.t('Unknown');
-  }
-
-  /** The audit action as readable text in the current language. */
-  actionLabel(action: string): string {
-    const label = AUDIT_ACTION_LABELS[action];
-    return label ? this.i18n.t(label) : action;
-  }
-
-  /** The log narrowed by a search box: matches who, action or detail (e.g. "A3" or a name). */
-  filteredAuditLog(): TournamentAuditLogEntry[] {
-    const query = this.auditFilter().trim().toLowerCase();
-
-    if (!query) {
-      return this.auditLog();
-    }
-
-    return this.auditLog().filter((entry) =>
-      [
-        this.auditWho(entry),
-        entry.user?.email ?? '',
-        entry.action,
-        this.actionLabel(entry.action),
-        entry.detail ?? '',
-      ]
-        .join(' ')
-        .toLowerCase()
-        .includes(query),
-    );
-  }
-
-  setAuditFilter(event: Event): void {
-    this.auditFilter.set((event.target as HTMLInputElement).value);
   }
 
   private csvEscape(value: string): string {
@@ -1881,108 +1460,6 @@ export class TournamentManageComponent implements OnInit {
           apiErrorMessage(err, this.i18n.t('Could not remove this photo.')),
         );
         this.deletingMediaAssetId.set(null);
-      },
-    });
-  }
-
-  createApiKey(): void {
-    if (this.apiKeyForm.invalid || this.creatingApiKey()) {
-      this.apiKeyForm.markAllAsTouched();
-      return;
-    }
-
-    const value = this.apiKeyForm.getRawValue();
-
-    this.creatingApiKey.set(true);
-    this.apiKeyError.set(null);
-    this.justCreatedApiKey.set(null);
-
-    this.tournamentsApi
-      .createApiKey(this.tournamentId, { label: value.label.trim() })
-      .subscribe({
-        next: (apiKey) => {
-          this.creatingApiKey.set(false);
-          this.justCreatedApiKey.set(apiKey);
-          this.apiKeyForm.reset({ label: '' });
-          this.loadApiKeys();
-        },
-        error: (err) => {
-          this.apiKeyError.set(
-            apiErrorMessage(err, this.i18n.t('Could not create this API key.')),
-          );
-          this.creatingApiKey.set(false);
-        },
-      });
-  }
-
-  revokeApiKey(keyId: string): void {
-    this.revokingApiKeyId.set(keyId);
-    this.apiKeyError.set(null);
-
-    this.tournamentsApi.revokeApiKey(this.tournamentId, keyId).subscribe({
-      next: () => {
-        this.revokingApiKeyId.set(null);
-
-        if (this.justCreatedApiKey()?.id === keyId) {
-          this.justCreatedApiKey.set(null);
-        }
-
-        this.loadApiKeys();
-      },
-      error: (err) => {
-        this.apiKeyError.set(
-          apiErrorMessage(err, this.i18n.t('Could not revoke this API key.')),
-        );
-        this.revokingApiKeyId.set(null);
-      },
-    });
-  }
-
-  createWebhook(): void {
-    if (this.webhookForm.invalid || this.creatingWebhook()) {
-      this.webhookForm.markAllAsTouched();
-      return;
-    }
-
-    const value = this.webhookForm.getRawValue();
-
-    this.creatingWebhook.set(true);
-    this.webhookError.set(null);
-
-    this.tournamentsApi
-      .createWebhook(this.tournamentId, {
-        url: value.url.trim(),
-        secret: value.secret.trim() || undefined,
-      })
-      .subscribe({
-        next: () => {
-          this.creatingWebhook.set(false);
-          this.webhookForm.reset({ url: '', secret: '' });
-          this.loadWebhooks();
-        },
-        error: (err) => {
-          this.webhookError.set(
-            apiErrorMessage(err, this.i18n.t('Could not add this webhook.')),
-          );
-          this.creatingWebhook.set(false);
-        },
-      });
-  }
-
-  deleteWebhook(webhookId: string): void {
-    this.deletingWebhookId.set(webhookId);
-    this.webhookError.set(null);
-
-    this.tournamentsApi.deleteWebhook(this.tournamentId, webhookId).subscribe({
-      next: () => {
-        this.deletingWebhookId.set(null);
-        this.loadWebhooks();
-      },
-      error: (err) => {
-        this.webhookError.set(
-          apiErrorMessage(err, this.i18n.t('Could not remove this webhook.')),
-        );
-        this.deletingWebhookId.set(null);
       },
     });
   }
@@ -2200,182 +1677,6 @@ export class TournamentManageComponent implements OnInit {
   }
 
   // --- Info listings (hotel / merchandise / vendor) ---
-
-  openAddInfoListing(): void {
-    this.showInfoListingForm.set(true);
-    this.editingInfoListingId.set(null);
-    this.infoListingError.set(null);
-    this.infoListingForm.reset({
-      category: 'HOTEL',
-      title: '',
-      description: '',
-      url: '',
-      imageUrl: '',
-    });
-  }
-
-  openEditInfoListing(listing: TournamentInfoListing): void {
-    this.showInfoListingForm.set(true);
-    this.editingInfoListingId.set(listing.id);
-    this.infoListingError.set(null);
-    this.infoListingForm.reset({
-      category: listing.category,
-      title: listing.title,
-      description: listing.description ?? '',
-      url: listing.url ?? '',
-      imageUrl: listing.imageUrl ?? '',
-    });
-  }
-
-  cancelInfoListingEdit(): void {
-    this.showInfoListingForm.set(false);
-    this.editingInfoListingId.set(null);
-    this.infoListingError.set(null);
-  }
-
-  saveInfoListing(): void {
-    if (this.infoListingForm.invalid || this.savingInfoListing()) {
-      this.infoListingForm.markAllAsTouched();
-      return;
-    }
-
-    const value = this.infoListingForm.getRawValue();
-    const editingId = this.editingInfoListingId();
-
-    const payload = {
-      category: value.category,
-      title: value.title.trim(),
-      description: value.description.trim() || null,
-      url: value.url.trim() || null,
-      imageUrl: value.imageUrl.trim() || null,
-    };
-
-    this.savingInfoListing.set(true);
-    this.infoListingError.set(null);
-
-    const request = editingId
-      ? this.tournamentsApi.updateInfoListing(
-          this.tournamentId,
-          editingId,
-          payload,
-        )
-      : this.tournamentsApi.createInfoListing(this.tournamentId, payload);
-
-    request.subscribe({
-      next: () => {
-        this.savingInfoListing.set(false);
-        this.showInfoListingForm.set(false);
-        this.editingInfoListingId.set(null);
-        this.load();
-      },
-      error: (err) => {
-        this.infoListingError.set(
-          apiErrorMessage(err, this.i18n.t('Could not save this listing.')),
-        );
-        this.savingInfoListing.set(false);
-      },
-    });
-  }
-
-  deleteInfoListing(listingId: string): void {
-    this.deletingInfoListingId.set(listingId);
-    this.infoListingError.set(null);
-
-    this.tournamentsApi
-      .deleteInfoListing(this.tournamentId, listingId)
-      .subscribe({
-        next: () => {
-          this.deletingInfoListingId.set(null);
-          this.load();
-        },
-        error: (err) => {
-          this.infoListingError.set(
-            apiErrorMessage(err, this.i18n.t('Could not remove this listing.')),
-          );
-          this.deletingInfoListingId.set(null);
-        },
-      });
-  }
-
-  // --- Lost & found ---
-
-  addLostFoundItem(): void {
-    if (this.lostFoundForm.invalid || this.savingLostFoundItem()) {
-      this.lostFoundForm.markAllAsTouched();
-      return;
-    }
-
-    const value = this.lostFoundForm.getRawValue();
-
-    this.savingLostFoundItem.set(true);
-    this.lostFoundError.set(null);
-
-    this.tournamentsApi
-      .createLostFoundItem(this.tournamentId, {
-        description: value.description.trim(),
-        imageUrl: value.imageUrl.trim() || null,
-        contactInfo: value.contactInfo.trim() || null,
-      })
-      .subscribe({
-        next: () => {
-          this.savingLostFoundItem.set(false);
-          this.lostFoundForm.reset({
-            description: '',
-            imageUrl: '',
-            contactInfo: '',
-          });
-          this.load();
-        },
-        error: (err) => {
-          this.lostFoundError.set(
-            apiErrorMessage(err, this.i18n.t('Could not add this item.')),
-          );
-          this.savingLostFoundItem.set(false);
-        },
-      });
-  }
-
-  toggleLostFoundClaimed(item: TournamentLostFoundItem): void {
-    this.updatingLostFoundItemId.set(item.id);
-    this.lostFoundError.set(null);
-
-    this.tournamentsApi
-      .updateLostFoundItem(this.tournamentId, item.id, {
-        status: item.status === 'CLAIMED' ? 'UNCLAIMED' : 'CLAIMED',
-      })
-      .subscribe({
-        next: () => {
-          this.updatingLostFoundItemId.set(null);
-          this.load();
-        },
-        error: (err) => {
-          this.lostFoundError.set(
-            apiErrorMessage(err, this.i18n.t('Could not update this item.')),
-          );
-          this.updatingLostFoundItemId.set(null);
-        },
-      });
-  }
-
-  deleteLostFoundItem(itemId: string): void {
-    this.deletingLostFoundItemId.set(itemId);
-    this.lostFoundError.set(null);
-
-    this.tournamentsApi
-      .deleteLostFoundItem(this.tournamentId, itemId)
-      .subscribe({
-        next: () => {
-          this.deletingLostFoundItemId.set(null);
-          this.load();
-        },
-        error: (err) => {
-          this.lostFoundError.set(
-            apiErrorMessage(err, this.i18n.t('Could not remove this item.')),
-          );
-          this.deletingLostFoundItemId.set(null);
-        },
-      });
-  }
 
   toggleGameQr(gameId: string): void {
     this.showingQrGameId.set(

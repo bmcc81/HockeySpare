@@ -1,0 +1,69 @@
+<div class="card-body">
+  <h2 class="h5">{{ 'Lost & found (' | t }}{{ items.length }})</h2>
+
+  <app-alert *ngIf="error()" class="py-2">
+    {{ error() }}
+  </app-alert>
+
+  <form
+    [formGroup]="form"
+    (ngSubmit)="add()"
+    class="row g-2 mb-3"
+  >
+    <div class="col-12 col-md-6">
+      <label class="form-label">{{ 'Description' | t }}</label>
+      <input class="form-control" formControlName="description" [placeholder]="'e.g. Black CCM gloves, size L' | t" />
+    </div>
+    <div class="col-12 col-md-5">
+      <label class="form-label">{{ 'Contact info' | t }}</label>
+      <input class="form-control" formControlName="contactInfo" [placeholder]="'Optional' | t" />
+    </div>
+    <div class="col-12 col-md-1 d-flex align-items-end">
+      <button
+        type="submit"
+        class="btn btn-primary btn-sm w-100"
+        [disabled]="form.invalid || saving()"
+      >
+        {{ saving() ? '...' : ('Add' | t) }}
+      </button>
+    </div>
+  </form>
+
+  <app-state-message *ngIf="items.length === 0" kind="empty" class="py-2">
+    {{ 'No lost & found items yet.' | t }}
+  </app-state-message>
+
+  <div class="d-flex flex-column gap-2">
+    <div
+      class="border rounded p-2 d-flex justify-content-between align-items-start gap-2"
+      *ngFor="let item of items; trackBy: trackById"
+    >
+      <div>
+        <span class="badge" [class.text-bg-success]="item.status === 'CLAIMED'" [class.text-bg-warning]="item.status === 'UNCLAIMED'">
+          {{ item.status === 'CLAIMED' ? ('Claimed' | t) : ('Unclaimed' | t) }}
+        </span>
+        <div>{{ item.description }}</div>
+        <div class="text-secondary small" *ngIf="item.contactInfo">{{ item.contactInfo }}</div>
+      </div>
+
+      <div class="d-flex gap-2 flex-shrink-0">
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-secondary"
+          [disabled]="updatingId() === item.id"
+          (click)="toggleClaimed(item)"
+        >
+          {{ updatingId() === item.id ? '...' : ('Mark ' + (item.status === 'CLAIMED' ? 'unclaimed' : 'claimed')) }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-danger"
+          [disabled]="deletingId() === item.id"
+          (click)="remove(item.id)"
+        >
+          {{ deletingId() === item.id ? '...' : ('Remove' | t) }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

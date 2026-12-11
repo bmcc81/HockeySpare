@@ -2241,20 +2241,11 @@ export class TournamentsService {
 
   async connectStripeAccount(userId: string, tournamentId: string) {
     const tournament = await this.getOwnedTournament(userId, tournamentId);
-    const client = this.stripeService.getClient();
 
     let accountId = tournament.stripeAccountId;
 
     if (!accountId) {
-      const account = await client.accounts.create({
-        type: 'express',
-        capabilities: {
-          card_payments: { requested: true },
-          transfers: { requested: true },
-        },
-      });
-
-      accountId = account.id;
+      accountId = await this.stripeService.createConnectedAccount(tournament.name);
 
       await this.prisma.tournament.update({
         where: { id: tournament.id },
@@ -2264,14 +2255,9 @@ export class TournamentsService {
 
     const returnUrl = `${this.appUrl()}/tournaments/${tournament.id}/manage?stripeReturn=1`;
 
-    const accountLink = await client.accountLinks.create({
-      account: accountId,
-      refresh_url: returnUrl,
-      return_url: returnUrl,
-      type: 'account_onboarding',
-    });
+    const url = await this.stripeService.createOnboardingLink(accountId, returnUrl);
 
-    return { url: accountLink.url };
+    return { url };
   }
 
   async refreshStripeAccountStatus(userId: string, tournamentId: string) {

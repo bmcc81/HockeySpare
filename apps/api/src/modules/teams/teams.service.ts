@@ -2005,20 +2005,11 @@ export class TeamsService {
 
   async connectStripeAccount(userId: string, teamId?: string) {
     const team = await this.getManagedTeam(userId, teamId);
-    const client = this.stripeService.getClient();
 
     let accountId = team.stripeAccountId;
 
     if (!accountId) {
-      const account = await client.accounts.create({
-        type: 'express',
-        capabilities: {
-          card_payments: { requested: true },
-          transfers: { requested: true },
-        },
-      });
-
-      accountId = account.id;
+      accountId = await this.stripeService.createConnectedAccount(team.name);
 
       await this.prisma.team.update({
         where: { id: team.id },
@@ -2028,14 +2019,9 @@ export class TeamsService {
 
     const returnUrl = `${this.appUrl()}/my-team?teamId=${team.id}&stripeReturn=1`;
 
-    const accountLink = await client.accountLinks.create({
-      account: accountId,
-      refresh_url: returnUrl,
-      return_url: returnUrl,
-      type: 'account_onboarding',
-    });
+    const url = await this.stripeService.createOnboardingLink(accountId, returnUrl);
 
-    return { url: accountLink.url };
+    return { url };
   }
 
   async refreshStripeAccountStatus(userId: string, teamId?: string) {

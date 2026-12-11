@@ -38,8 +38,11 @@ export class StripeService {
     const account = await this.getClient().v2.core.accounts.create({
       display_name: displayName.trim().slice(0, 100) || undefined,
       dashboard: 'express',
+      // Stripe needs the country before the merchant setup. Leagues and teams here are in Canada.
+      identity: { country: (process.env.STRIPE_CONNECT_COUNTRY || 'ca').toLowerCase() },
       // The same split a v1 "express" account has: the platform is on the hook for fees and losses.
       defaults: {
+        currency: 'cad',
         responsibilities: {
           fees_collector: 'application_express',
           losses_collector: 'application',

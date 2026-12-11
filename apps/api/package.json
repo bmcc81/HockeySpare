@@ -37,7 +37,7 @@
     "class-validator": "^0.14.3",
     "jsonwebtoken": "^9.0.3",
     "node-emoji": "^1.11.0",
-    "nodemailer": "^8.0.11",
+    "nodemailer": "^10.6.6",
     "openai": "^6.39.1",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",

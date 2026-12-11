@@ -13,8 +13,6 @@ import {
   ScoresheetPlayerExtraction,
   Tournament,
   TournamentAnnouncement,
-  TournamentApiKey,
-  TournamentApiKeyCreated,
   TournamentBracket,
   TournamentBracketMatch,
   TournamentCoOrganizer,
@@ -35,7 +33,6 @@ import {
   TournamentTeam,
   TournamentTeamPlayer,
   TournamentVenue,
-  TournamentWebhook,
 } from '@hockeyspare/contracts';
 import { TournamentsApiService } from '../../core/services/tournaments-api.service';
 import { AuthStateService } from '../../auth/auth-state.service';
@@ -43,6 +40,7 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { QrCodeComponent } from '../shared/qr-code/qr-code';
 import { VolunteerManagerComponent } from '../shared/volunteer-manager/volunteer-manager';
 import { ThankYouManagerComponent } from '../shared/thank-you-manager/thank-you-manager';
+import { TournamentManageApiAccessComponent } from '../tournament-manage-api-access/tournament-manage-api-access';
 import { TournamentManageAuditLogComponent } from '../tournament-manage-audit-log/tournament-manage-audit-log';
 import { TournamentManageAuctionComponent } from '../tournament-manage-auction/tournament-manage-auction';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
@@ -64,6 +62,7 @@ import { StatusBadgeComponent } from '../../shared/ui/status-badge';
     RouterLink,
     QrCodeComponent,
     TournamentManageAuctionComponent,
+    TournamentManageApiAccessComponent,
     TournamentManageAuditLogComponent,
     VolunteerManagerComponent,
     ThankYouManagerComponent,
@@ -183,17 +182,6 @@ export class TournamentManageComponent implements OnInit {
     unmatchedPlayers: ScoresheetPlayerExtraction[];
   } | null>(null);
 
-  apiKeys = signal<TournamentApiKey[]>([]);
-  creatingApiKey = signal(false);
-  apiKeyError = signal<string | null>(null);
-  revokingApiKeyId = signal<string | null>(null);
-  justCreatedApiKey = signal<TournamentApiKeyCreated | null>(null);
-
-  webhooks = signal<TournamentWebhook[]>([]);
-  creatingWebhook = signal(false);
-  webhookError = signal<string | null>(null);
-  deletingWebhookId = signal<string | null>(null);
-
   referees = signal<TournamentReferee[]>([]);
   savingReferee = signal(false);
   refereeError = signal<string | null>(null);
@@ -282,15 +270,6 @@ export class TournamentManageComponent implements OnInit {
     description: ['', Validators.required],
     imageUrl: [''],
     contactInfo: [''],
-  });
-
-  apiKeyForm = this.fb.group({
-    label: ['', Validators.required],
-  });
-
-  webhookForm = this.fb.group({
-    url: ['', Validators.required],
-    secret: [''],
   });
 
   scoreForm = this.fb.group({
@@ -458,8 +437,6 @@ export class TournamentManageComponent implements OnInit {
           this.loadPayments();
           this.loadCoOrganizers();
           this.loadFileStorageStatus();
-          this.loadApiKeys();
-          this.loadWebhooks();
           this.loadScoresheetOcrStatus();
           this.loadReferees();
         } else if (this.authState.user()?.id) {
@@ -487,8 +464,6 @@ export class TournamentManageComponent implements OnInit {
           this.loadPaymentsStatus();
           this.loadPayments();
           this.loadFileStorageStatus();
-          this.loadApiKeys();
-          this.loadWebhooks();
           this.loadScoresheetOcrStatus();
           this.loadReferees();
         }
@@ -528,28 +503,6 @@ export class TournamentManageComponent implements OnInit {
       },
       error: () => {
         this.referees.set([]);
-      },
-    });
-  }
-
-  private loadApiKeys(): void {
-    this.tournamentsApi.listApiKeys(this.tournamentId).subscribe({
-      next: (apiKeys) => {
-        this.apiKeys.set(apiKeys);
-      },
-      error: () => {
-        this.apiKeys.set([]);
-      },
-    });
-  }
-
-  private loadWebhooks(): void {
-    this.tournamentsApi.listWebhooks(this.tournamentId).subscribe({
-      next: (webhooks) => {
-        this.webhooks.set(webhooks);
-      },
-      error: () => {
-        this.webhooks.set([]);
       },
     });
   }
@@ -1763,108 +1716,6 @@ export class TournamentManageComponent implements OnInit {
           apiErrorMessage(err, this.i18n.t('Could not remove this photo.')),
         );
         this.deletingMediaAssetId.set(null);
-      },
-    });
-  }
-
-  createApiKey(): void {
-    if (this.apiKeyForm.invalid || this.creatingApiKey()) {
-      this.apiKeyForm.markAllAsTouched();
-      return;
-    }
-
-    const value = this.apiKeyForm.getRawValue();
-
-    this.creatingApiKey.set(true);
-    this.apiKeyError.set(null);
-    this.justCreatedApiKey.set(null);
-
-    this.tournamentsApi
-      .createApiKey(this.tournamentId, { label: value.label.trim() })
-      .subscribe({
-        next: (apiKey) => {
-          this.creatingApiKey.set(false);
-          this.justCreatedApiKey.set(apiKey);
-          this.apiKeyForm.reset({ label: '' });
-          this.loadApiKeys();
-        },
-        error: (err) => {
-          this.apiKeyError.set(
-            apiErrorMessage(err, this.i18n.t('Could not create this API key.')),
-          );
-          this.creatingApiKey.set(false);
-        },
-      });
-  }
-
-  revokeApiKey(keyId: string): void {
-    this.revokingApiKeyId.set(keyId);
-    this.apiKeyError.set(null);
-
-    this.tournamentsApi.revokeApiKey(this.tournamentId, keyId).subscribe({
-      next: () => {
-        this.revokingApiKeyId.set(null);
-
-        if (this.justCreatedApiKey()?.id === keyId) {
-          this.justCreatedApiKey.set(null);
-        }
-
-        this.loadApiKeys();
-      },
-      error: (err) => {
-        this.apiKeyError.set(
-          apiErrorMessage(err, this.i18n.t('Could not revoke this API key.')),
-        );
-        this.revokingApiKeyId.set(null);
-      },
-    });
-  }
-
-  createWebhook(): void {
-    if (this.webhookForm.invalid || this.creatingWebhook()) {
-      this.webhookForm.markAllAsTouched();
-      return;
-    }
-
-    const value = this.webhookForm.getRawValue();
-
-    this.creatingWebhook.set(true);
-    this.webhookError.set(null);
-
-    this.tournamentsApi
-      .createWebhook(this.tournamentId, {
-        url: value.url.trim(),
-        secret: value.secret.trim() || undefined,
-      })
-      .subscribe({
-        next: () => {
-          this.creatingWebhook.set(false);
-          this.webhookForm.reset({ url: '', secret: '' });
-          this.loadWebhooks();
-        },
-        error: (err) => {
-          this.webhookError.set(
-            apiErrorMessage(err, this.i18n.t('Could not add this webhook.')),
-          );
-          this.creatingWebhook.set(false);
-        },
-      });
-  }
-
-  deleteWebhook(webhookId: string): void {
-    this.deletingWebhookId.set(webhookId);
-    this.webhookError.set(null);
-
-    this.tournamentsApi.deleteWebhook(this.tournamentId, webhookId).subscribe({
-      next: () => {
-        this.deletingWebhookId.set(null);
-        this.loadWebhooks();
-      },
-      error: (err) => {
-        this.webhookError.set(
-          apiErrorMessage(err, this.i18n.t('Could not remove this webhook.')),
-        );
-        this.deletingWebhookId.set(null);
       },
     });
   }

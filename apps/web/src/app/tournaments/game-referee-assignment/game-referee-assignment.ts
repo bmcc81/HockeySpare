@@ -6,7 +6,7 @@ import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { TournamentsApiService } from '../../core/services/tournaments-api.service';
 import { AlertComponent } from '../../shared/ui/alert';
 import { StatusBadgeComponent } from '../../shared/ui/status-badge';
-import { apiErrorMessage } from '../../shared/utils/api-error';
+import { runAction } from '../../shared/utils/run-action';
 import { trackById } from '../../shared/utils/track-by';
 import { TournamentStateService } from '../tournament-manage/tournament-state.service';
 
@@ -33,6 +33,8 @@ export class GameRefereeAssignmentComponent {
   readonly referees = this.state.referees;
   readonly trackById = trackById;
   readonly error = signal<string | null>(null);
+  readonly assigning = signal(false);
+  readonly unassigningId = signal<string | null>(null);
 
   private selectedRefereeId = '';
 
@@ -45,33 +47,32 @@ export class GameRefereeAssignmentComponent {
       return;
     }
 
-    this.error.set(null);
-
-    this.api
-      .assignRefereeToGame(this.state.tournamentId, this.game.id, {
+    runAction(
+      this.api.assignRefereeToGame(this.state.tournamentId, this.game.id, {
         refereeId: this.selectedRefereeId,
-      })
-      .subscribe({
-        next: () => {
+      }),
+      {
+        busy: this.assigning,
+        error: this.error,
+        failMessage: this.i18n.t('Could not assign this referee.'),
+        onSuccess: () => {
           this.closed.emit();
           this.changed.emit();
         },
-        error: (err) => {
-          this.error.set(apiErrorMessage(err, this.i18n.t('Could not assign this referee.')));
-        },
-      });
+      },
+    );
   }
 
   unassign(assignmentId: string): void {
-    this.api
-      .unassignRefereeFromGame(this.state.tournamentId, this.game.id, assignmentId)
-      .subscribe({
-        next: () => this.changed.emit(),
-        error: (err) => {
-          this.error.set(
-            apiErrorMessage(err, this.i18n.t('Could not remove this referee assignment.')),
-          );
-        },
-      });
+    runAction(
+      this.api.unassignRefereeFromGame(this.state.tournamentId, this.game.id, assignmentId),
+      {
+        busy: this.unassigningId,
+        id: assignmentId,
+        error: this.error,
+        failMessage: this.i18n.t('Could not remove this referee assignment.'),
+        onSuccess: () => this.changed.emit(),
+      },
+    );
   }
 }

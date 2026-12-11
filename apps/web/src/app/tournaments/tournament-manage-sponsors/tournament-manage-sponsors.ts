@@ -7,6 +7,7 @@ import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { TournamentsApiService } from '../../core/services/tournaments-api.service';
 import { AlertComponent } from '../../shared/ui/alert';
 import { StateMessageComponent } from '../../shared/ui/state-message';
+import { runAction } from '../../shared/utils/run-action';
 import { trackById } from '../../shared/utils/track-by';
 
 /**
@@ -74,9 +75,6 @@ export class TournamentManageSponsorsComponent {
     const value = this.form.getRawValue();
     const editingId = this.editingId();
 
-    this.saving.set(true);
-    this.error.set(null);
-
     const payload = {
       name: value.name.trim(),
       logoUrl: value.logoUrl.trim() || null,
@@ -88,38 +86,27 @@ export class TournamentManageSponsorsComponent {
       ? this.tournamentsApi.updateSponsor(this.tournamentId, editingId, payload)
       : this.tournamentsApi.addSponsor(this.tournamentId, payload);
 
-    request.subscribe({
-      next: () => {
-        this.saving.set(false);
+    runAction(request, {
+      busy: this.saving,
+      error: this.error,
+      failMessage: editingId
+        ? this.i18n.t('Could not save this sponsor.')
+        : this.i18n.t('Could not add this sponsor.'),
+      onSuccess: () => {
         this.editingId.set(null);
         this.form.reset({ name: '', logoUrl: '', linkUrl: '', tier: '' });
         this.changed.emit();
-      },
-      error: (err) => {
-        this.error.set(
-          err?.error?.message ||
-            (editingId
-              ? this.i18n.t('Could not save this sponsor.')
-              : this.i18n.t('Could not add this sponsor.')),
-        );
-        this.saving.set(false);
       },
     });
   }
 
   remove(sponsorId: string): void {
-    this.deletingId.set(sponsorId);
-    this.error.set(null);
-
-    this.tournamentsApi.deleteSponsor(this.tournamentId, sponsorId).subscribe({
-      next: () => {
-        this.deletingId.set(null);
-        this.changed.emit();
-      },
-      error: () => {
-        this.error.set(this.i18n.t('Could not remove this sponsor.'));
-        this.deletingId.set(null);
-      },
+    runAction(this.tournamentsApi.deleteSponsor(this.tournamentId, sponsorId), {
+      busy: this.deletingId,
+      id: sponsorId,
+      error: this.error,
+      failMessage: this.i18n.t('Could not remove this sponsor.'),
+      onSuccess: () => this.changed.emit(),
     });
   }
 }

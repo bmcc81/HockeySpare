@@ -6,7 +6,7 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { TournamentsApiService } from '../../core/services/tournaments-api.service';
 import { AlertComponent } from '../../shared/ui/alert';
-import { apiErrorMessage } from '../../shared/utils/api-error';
+import { runAction } from '../../shared/utils/run-action';
 import { trackById } from '../../shared/utils/track-by';
 
 /**
@@ -100,42 +100,29 @@ export class TournamentManageVenuesComponent {
       concessionsInfo: value.concessionsInfo.trim() || null,
     };
 
-    this.saving.set(true);
-    this.error.set(null);
-
     const request = editingId
       ? this.tournamentsApi.updateVenue(this.tournamentId, editingId, payload)
       : this.tournamentsApi.addVenue(this.tournamentId, payload);
 
-    request.subscribe({
-      next: () => {
-        this.saving.set(false);
+    runAction(request, {
+      busy: this.saving,
+      error: this.error,
+      failMessage: this.i18n.t('Could not save this venue.'),
+      onSuccess: () => {
         this.editingId.set(null);
         this.showForm.set(false);
         this.changed.emit();
-      },
-      error: (err) => {
-        this.error.set(
-          apiErrorMessage(err, this.i18n.t('Could not save this venue.')),
-        );
-        this.saving.set(false);
       },
     });
   }
 
   remove(venueId: string): void {
-    this.deletingId.set(venueId);
-    this.error.set(null);
-
-    this.tournamentsApi.deleteVenue(this.tournamentId, venueId).subscribe({
-      next: () => {
-        this.deletingId.set(null);
-        this.changed.emit();
-      },
-      error: () => {
-        this.error.set(this.i18n.t('Could not remove this venue.'));
-        this.deletingId.set(null);
-      },
+    runAction(this.tournamentsApi.deleteVenue(this.tournamentId, venueId), {
+      busy: this.deletingId,
+      id: venueId,
+      error: this.error,
+      failMessage: this.i18n.t('Could not remove this venue.'),
+      onSuccess: () => this.changed.emit(),
     });
   }
 }

@@ -7,7 +7,7 @@ import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { TournamentsApiService } from '../../core/services/tournaments-api.service';
 import { AlertComponent } from '../../shared/ui/alert';
 import { StatusBadgeComponent } from '../../shared/ui/status-badge';
-import { apiErrorMessage } from '../../shared/utils/api-error';
+import { runAction } from '../../shared/utils/run-action';
 import { trackById } from '../../shared/utils/track-by';
 
 /**
@@ -101,51 +101,30 @@ export class TournamentManageInfoListingsComponent {
       imageUrl: value.imageUrl.trim() || null,
     };
 
-    this.saving.set(true);
-    this.error.set(null);
-
     const request = editingId
-      ? this.tournamentsApi.updateInfoListing(
-          this.tournamentId,
-          editingId,
-          payload,
-        )
+      ? this.tournamentsApi.updateInfoListing(this.tournamentId, editingId, payload)
       : this.tournamentsApi.createInfoListing(this.tournamentId, payload);
 
-    request.subscribe({
-      next: () => {
-        this.saving.set(false);
+    runAction(request, {
+      busy: this.saving,
+      error: this.error,
+      failMessage: this.i18n.t('Could not save this listing.'),
+      onSuccess: () => {
         this.showForm.set(false);
         this.editingId.set(null);
         this.changed.emit();
-      },
-      error: (err) => {
-        this.error.set(
-          apiErrorMessage(err, this.i18n.t('Could not save this listing.')),
-        );
-        this.saving.set(false);
       },
     });
   }
 
   remove(listingId: string): void {
-    this.deletingId.set(listingId);
-    this.error.set(null);
-
-    this.tournamentsApi
-      .deleteInfoListing(this.tournamentId, listingId)
-      .subscribe({
-        next: () => {
-          this.deletingId.set(null);
-          this.changed.emit();
-        },
-        error: (err) => {
-          this.error.set(
-            apiErrorMessage(err, this.i18n.t('Could not remove this listing.')),
-          );
-          this.deletingId.set(null);
-        },
-      });
+    runAction(this.tournamentsApi.deleteInfoListing(this.tournamentId, listingId), {
+      busy: this.deletingId,
+      id: listingId,
+      error: this.error,
+      failMessage: this.i18n.t('Could not remove this listing.'),
+      onSuccess: () => this.changed.emit(),
+    });
   }
 
   // --- Lost & found ---

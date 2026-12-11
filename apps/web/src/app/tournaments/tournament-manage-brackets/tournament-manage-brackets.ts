@@ -7,7 +7,7 @@ import { TranslatePipe } from '../../core/i18n/t.pipe';
 import { TournamentsApiService } from '../../core/services/tournaments-api.service';
 import { AlertComponent } from '../../shared/ui/alert';
 import { StateMessageComponent } from '../../shared/ui/state-message';
-import { apiErrorMessage } from '../../shared/utils/api-error';
+import { runAction } from '../../shared/utils/run-action';
 import { trackById } from '../../shared/utils/track-by';
 import { TournamentStateService } from '../tournament-manage/tournament-state.service';
 
@@ -105,42 +105,32 @@ export class TournamentManageBracketsComponent {
 
     const value = this.form.getRawValue();
 
-    this.creating.set(true);
-    this.error.set(null);
-
-    this.api
-      .createBracket(this.state.tournamentId, {
+    runAction(
+      this.api.createBracket(this.state.tournamentId, {
         name: value.name.trim(),
         division: value.division.trim() || null,
         teamIds: seedTeamIds,
-      })
-      .subscribe({
-        next: () => {
-          this.creating.set(false);
+      }),
+      {
+        busy: this.creating,
+        error: this.error,
+        failMessage: this.i18n.t('Could not create this bracket.'),
+        onSuccess: () => {
           this.showBuilder.set(false);
           this.seedTeamIds.set([]);
           this.changed.emit();
         },
-        error: (err) => {
-          this.error.set(apiErrorMessage(err, this.i18n.t('Could not create this bracket.')));
-          this.creating.set(false);
-        },
-      });
+      },
+    );
   }
 
   remove(bracketId: string): void {
-    this.deletingId.set(bracketId);
-    this.error.set(null);
-
-    this.api.deleteBracket(this.state.tournamentId, bracketId).subscribe({
-      next: () => {
-        this.deletingId.set(null);
-        this.changed.emit();
-      },
-      error: (err) => {
-        this.error.set(apiErrorMessage(err, this.i18n.t('Could not remove this bracket.')));
-        this.deletingId.set(null);
-      },
+    runAction(this.api.deleteBracket(this.state.tournamentId, bracketId), {
+      busy: this.deletingId,
+      id: bracketId,
+      error: this.error,
+      failMessage: this.i18n.t('Could not remove this bracket.'),
+      onSuccess: () => this.changed.emit(),
     });
   }
 
@@ -209,27 +199,21 @@ export class TournamentManageBracketsComponent {
 
     const value = this.scheduleForm.getRawValue();
 
-    this.savingSchedule.set(true);
-    this.scheduleError.set(null);
-
-    this.api
-      .scheduleMatchGame(this.state.tournamentId, match.bracketId, match.id, {
+    runAction(
+      this.api.scheduleMatchGame(this.state.tournamentId, match.bracketId, match.id, {
         startsAt: new Date(value.startsAt).toISOString(),
         arenaName: value.arenaName.trim() || null,
         notes: value.notes.trim() || null,
-      })
-      .subscribe({
-        next: () => {
-          this.savingSchedule.set(false);
+      }),
+      {
+        busy: this.savingSchedule,
+        error: this.scheduleError,
+        failMessage: this.i18n.t('Could not schedule this match.'),
+        onSuccess: () => {
           this.schedulingKey.set(null);
           this.changed.emit();
         },
-        error: (err) => {
-          this.scheduleError.set(
-            apiErrorMessage(err, this.i18n.t('Could not schedule this match.')),
-          );
-          this.savingSchedule.set(false);
-        },
-      });
+      },
+    );
   }
 }

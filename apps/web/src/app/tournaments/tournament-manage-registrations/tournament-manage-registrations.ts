@@ -6,7 +6,7 @@ import { TournamentsApiService } from '../../core/services/tournaments-api.servi
 import { AlertComponent } from '../../shared/ui/alert';
 import { StateMessageComponent } from '../../shared/ui/state-message';
 import { StatusBadgeComponent } from '../../shared/ui/status-badge';
-import { apiErrorMessage } from '../../shared/utils/api-error';
+import { runAction } from '../../shared/utils/run-action';
 import { trackById } from '../../shared/utils/track-by';
 import { TournamentStateService } from '../tournament-manage/tournament-state.service';
 
@@ -44,52 +44,32 @@ export class TournamentManageRegistrationsComponent {
   }
 
   setStatus(registrationId: string, status: 'CONFIRMED' | 'WAITLISTED'): void {
-    this.savingId.set(registrationId);
-    this.error.set(null);
-
-    this.api.updateRegistration(this.state.tournamentId, registrationId, { status }).subscribe({
-      next: () => {
-        this.savingId.set(null);
-        this.state.refreshRegistrations();
-      },
-      error: (err) => {
-        this.error.set(apiErrorMessage(err, this.i18n.t('Could not update this registration.')));
-        this.savingId.set(null);
-      },
+    runAction(this.api.updateRegistration(this.state.tournamentId, registrationId, { status }), {
+      busy: this.savingId,
+      id: registrationId,
+      error: this.error,
+      failMessage: this.i18n.t('Could not update this registration.'),
+      onSuccess: () => this.state.refreshRegistrations(),
     });
   }
 
   remove(registrationId: string): void {
-    this.deletingId.set(registrationId);
-    this.error.set(null);
-
-    this.api.deleteRegistration(this.state.tournamentId, registrationId).subscribe({
-      next: () => {
-        this.deletingId.set(null);
-        this.state.refreshRegistrations();
-      },
-      error: () => {
-        this.error.set(this.i18n.t('Could not remove this registration.'));
-        this.deletingId.set(null);
-      },
+    runAction(this.api.deleteRegistration(this.state.tournamentId, registrationId), {
+      busy: this.deletingId,
+      id: registrationId,
+      error: this.error,
+      failMessage: this.i18n.t('Could not remove this registration.'),
+      onSuccess: () => this.state.refreshRegistrations(),
     });
   }
 
   createTeam(registrationId: string): void {
-    this.creatingTeamId.set(registrationId);
-    this.error.set(null);
-
-    this.api.createTeamFromRegistration(this.state.tournamentId, registrationId).subscribe({
-      next: () => {
-        this.creatingTeamId.set(null);
-        this.changed.emit();
-      },
-      error: (err) => {
-        this.error.set(
-          apiErrorMessage(err, this.i18n.t('Could not create a team from this registration.')),
-        );
-        this.creatingTeamId.set(null);
-      },
+    runAction(this.api.createTeamFromRegistration(this.state.tournamentId, registrationId), {
+      busy: this.creatingTeamId,
+      id: registrationId,
+      error: this.error,
+      failMessage: this.i18n.t('Could not create a team from this registration.'),
+      onSuccess: () => this.changed.emit(),
     });
   }
 }

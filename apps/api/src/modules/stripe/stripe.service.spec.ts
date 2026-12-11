@@ -21,6 +21,8 @@ describe('StripeService connected accounts (Accounts v2)', () => {
     const params = accountsCreate.mock.calls[0][0];
     expect(params.display_name).toBe('Eagles');
     expect(params.dashboard).toBe('express');
+    expect(params.identity.country).toBe('ca');
+    expect(params.defaults.currency).toBe('cad');
     expect(params.defaults.responsibilities).toEqual({
       fees_collector: 'application_express',
       losses_collector: 'application',

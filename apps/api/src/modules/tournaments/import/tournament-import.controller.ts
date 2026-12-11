@@ -18,6 +18,7 @@ import type { Response } from 'express';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { JwtAuthGuard } from '../../../auth/jwt-auth.guard';
+import { ImportLang, importMessage } from './import-messages';
 import { TournamentsService } from '../tournaments.service';
 import { TournamentImportService } from './tournament-import.service';
 
@@ -71,10 +72,13 @@ export class TournamentImportController {
     @Param('id') id: string,
     @Query('dryRun') dryRun?: string,
     @Query('timeZone') timeZone?: string,
+    @Query('lang') lang?: string,
     @UploadedFile() file?: Express.Multer.File,
   ) {
+    const importLang: ImportLang = lang === 'fr' ? 'fr' : 'en';
+
     if (!file) {
-      throw new BadRequestException('No file uploaded.');
+      throw new BadRequestException(importMessage(importLang, 'noFile'));
     }
 
     return this.importer.run({
@@ -83,6 +87,7 @@ export class TournamentImportController {
       file: file.buffer,
       timeZone: timeZone || 'UTC',
       dryRun: dryRun === 'true',
+      lang: importLang,
     });
   }
 }

@@ -1,4 +1,5 @@
-import { Body, Controller, Get, Post, Query } from '@nestjs/common';
+import { Body, Controller, Get, Post, Query, Req, UseGuards } from '@nestjs/common';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 // import { AiService, GenerateSpareMessageResponse } from './ai.service';
 import { GenerateSpareMessageDto } from './dto/generate-spare-message.dto';
 // import { HelpAnswerResponse } from './dto/help-answer-response.dto';
@@ -15,8 +16,13 @@ export class AiController {
     return this.aiService.generateSpareMessage(dto);
   }
 
+  /** Admins only: re-seeding costs embedding work, so it is not open to the public. */
+  @UseGuards(JwtAuthGuard)
   @Post('help/seed')
-  seedHelpArticles() {
+  async seedHelpArticles(
+    @Req() req: { user?: { id?: string; sub?: string } },
+  ) {
+    await this.aiService.assertAppAdmin(req.user?.id ?? req.user?.sub);
     return this.aiService.seedHelpArticles();
   }
 

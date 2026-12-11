@@ -506,12 +506,14 @@ export class TournamentsApiService {
     file: File,
     dryRun: boolean,
     timeZone: string,
+    /** Language of the messages the server sends back. */
+    lang: 'en' | 'fr' = 'en',
   ): Observable<ImportReport> {
     const formData = new FormData();
     formData.append('file', file);
 
     return this.http.post<ImportReport>(`/api/tournaments/${tournamentId}/import`, formData, {
-      params: { dryRun: String(dryRun), timeZone },
+      params: { dryRun: String(dryRun), timeZone, lang },
     });
   }
 

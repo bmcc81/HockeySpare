@@ -1,5 +1,8 @@
 import { COLUMNS, DETAIL_FIELDS, SHEET } from './import-spec';
+import { ImportLang, ImportMessageKey, importMessage } from './import-messages';
 import { zonedTimeToUtc } from './local-time';
+
+type Msg = (key: ImportMessageKey, params?: Record<string, string | number>) => string;
 
 export type GameStage = 'ROUND_ROBIN' | 'PLAYOFF' | 'EXHIBITION' | 'EVENT';
 export type PlayerPosition = 'GOALIE' | 'DEFENSE' | 'FORWARD';
@@ -106,7 +109,7 @@ function isBlank(row: unknown[]): boolean {
 }
 
 /** Whole calendar date from a cell, or an error message. */
-function parseDate(value: unknown): { y: number; m: number; d: number } | string {
+function parseDate(value: unknown, msg: Msg): { y: number; m: number; d: number } | string {
   let y: number, m: number, d: number;
 
   if (value instanceof Date) {
@@ -121,7 +124,7 @@ function parseDate(value: unknown): { y: number; m: number; d: number } | string
     d = date.getUTCDate();
   } else {
     const match = cellText(value).match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
-    if (!match) return 'Use a date like 2026-12-20.';
+    if (!match) return msg('dateFormat');
     y = Number(match[1]);
     m = Number(match[2]);
     d = Number(match[3]);
@@ -129,14 +132,14 @@ function parseDate(value: unknown): { y: number; m: number; d: number } | string
 
   const check = new Date(Date.UTC(y, m - 1, d));
   if (y < 2000 || y > 2100 || check.getUTCMonth() !== m - 1 || check.getUTCDate() !== d) {
-    return `"${y}-${m}-${d}" is not a real date. Use a date like 2026-12-20.`;
+    return msg('dateInvalid', { value: `${y}-${m}-${d}` });
   }
 
   return { y, m, d };
 }
 
 /** Time of day from a cell, or an error message. */
-function parseTime(value: unknown): { h: number; mi: number } | string {
+function parseTime(value: unknown, msg: Msg): { h: number; mi: number } | string {
   let h: number, mi: number;
 
   if (value instanceof Date) {
@@ -149,17 +152,17 @@ function parseTime(value: unknown): { h: number; mi: number } | string {
   } else {
     const text = cellText(value).toLowerCase();
     const match = text.match(/^(\d{1,2})\s*(?:[:h.]\s*(\d{2})?)?\s*(am|pm|a\.m\.|p\.m\.)?$/);
-    if (!match) return 'Use a time like 14:30 or 2:30 PM.';
+    if (!match) return msg('timeFormat');
     h = Number(match[1]);
     mi = match[2] ? Number(match[2]) : 0;
     const meridiem = match[3]?.[0];
     if (meridiem) {
-      if (h < 1 || h > 12) return 'Use a time like 14:30 or 2:30 PM.';
+      if (h < 1 || h > 12) return msg('timeFormat');
       h = (h % 12) + (meridiem === 'p' ? 12 : 0);
     }
   }
 
-  if (h > 23 || mi > 59) return 'Use a time like 14:30 or 2:30 PM.';
+  if (h > 23 || mi > 59) return msg('timeFormat');
 
   return { h, mi };
 }
@@ -183,7 +186,8 @@ class SheetReader {
   }
 }
 
-export function parseTournamentWorkbook(sheets: RawSheet[], timeZone: string): ParsedImport {
+export function parseTournamentWorkbook(sheets: RawSheet[], timeZone: string, lang: ImportLang = 'en'): ParsedImport {
+  const msg: Msg = (key, params) => importMessage(lang, key, params);
   const result: ParsedImport = { details: {}, venues: [], teams: [], players: [], games: [], errors: [], warnings: [] };
   const byName = new Map(sheets.map((s) => [normalize(s.sheet), s]));
 
@@ -192,7 +196,7 @@ export function parseTournamentWorkbook(sheets: RawSheet[], timeZone: string): P
 
   const known = [SHEET.details, SHEET.venues, SHEET.teams, SHEET.players, SHEET.games];
   if (!known.some((name) => byName.has(normalize(name)))) {
-    error(null, null, 'This does not look like the HockeySpare template: none of its sheets (Tournament, Venues, Teams, Players, Games) were found. Download the template and fill that in.');
+    error(null, null, msg('notTemplate'));
     return result;
   }
 
@@ -208,7 +212,7 @@ export function parseTournamentWorkbook(sheets: RawSheet[], timeZone: string): P
       const at = header.indexOf(normalize(col.header));
       if (at >= 0) index[col.key] = at;
       else if (col.required) {
-        error(sheetName, 1, `The "${col.header}" column is missing. Use the columns from the template, in row 1.`);
+        error(sheetName, 1, msg('columnMissing', { header: col.header }));
         missing = true;
       }
     }
@@ -220,7 +224,7 @@ export function parseTournamentWorkbook(sheets: RawSheet[], timeZone: string): P
       .filter((r) => !isBlank(r.cells));
 
     if (rows.length > MAX_ROWS_PER_SHEET) {
-      error(sheetName, null, `This sheet has ${rows.length} rows. The limit is ${MAX_ROWS_PER_SHEET} per sheet.`);
+      error(sheetName, null, msg('tooManyRows', { count: rows.length, max: MAX_ROWS_PER_SHEET }));
       return null;
     }
 
@@ -229,7 +233,7 @@ export function parseTournamentWorkbook(sheets: RawSheet[], timeZone: string): P
 
   const tooLong = (sheet: string, row: number, label: string, value: string, max: number): boolean => {
     if (value.length > max) {
-      error(sheet, row, `${label} is ${value.length} characters long. The limit is ${max}.`);
+      error(sheet, row, msg('tooLong', { label, length: value.length, max }));
       return true;
     }
     return false;
@@ -248,12 +252,12 @@ export function parseTournamentWorkbook(sheets: RawSheet[], timeZone: string): P
       if (!field || text === '') return;
 
       if (field.key === 'startDate' || field.key === 'endDate') {
-        const d = parseDate(raw);
-        if (typeof d === 'string') return error(SHEET.details, row, `${field.label}: ${d}`);
+        const d = parseDate(raw, msg);
+        if (typeof d === 'string') return error(SHEET.details, row, msg('labelled', { label: field.label, text: d }));
         result.details[field.key] = new Date(Date.UTC(d.y, d.m - 1, d.d));
       } else if (field.key === 'registrationFee') {
         const dollars = typeof raw === 'number' ? raw : Number(text.replace(/[$\s,]/g, '').replace(',', '.'));
-        if (!Number.isFinite(dollars) || dollars < 0) return error(SHEET.details, row, `${field.label}: use a number like 450 or 450.50.`);
+        if (!Number.isFinite(dollars) || dollars < 0) return error(SHEET.details, row, msg('labelled', { label: field.label, text: msg('moneyFormat') }));
         result.details.registrationFeeCents = Math.round(dollars * 100);
       } else {
         if (tooLong(SHEET.details, row, field.label, text, limits[field.key])) return;
@@ -262,7 +266,7 @@ export function parseTournamentWorkbook(sheets: RawSheet[], timeZone: string): P
     });
 
     const { startDate, endDate } = result.details;
-    if (startDate && endDate && endDate < startDate) error(SHEET.details, null, 'End date is before the start date.');
+    if (startDate && endDate && endDate < startDate) error(SHEET.details, null, msg('endBeforeStart'));
   }
 
   // --- Venues ---
@@ -270,7 +274,7 @@ export function parseTournamentWorkbook(sheets: RawSheet[], timeZone: string): P
   for (const { row, cells } of venues?.rows ?? []) {
     const v = venues!;
     const name = v.get(cells, 'name');
-    if (!name) { error(SHEET.venues, row, 'Venue name is empty.'); continue; }
+    if (!name) { error(SHEET.venues, row, msg('venueEmpty')); continue; }
     const parsed = {
       row,
       name,
@@ -294,11 +298,11 @@ export function parseTournamentWorkbook(sheets: RawSheet[], timeZone: string): P
   for (const { row, cells } of teams?.rows ?? []) {
     const t = teams!;
     const name = t.get(cells, 'name');
-    if (!name) { error(SHEET.teams, row, 'Team name is empty.'); continue; }
+    if (!name) { error(SHEET.teams, row, msg('teamEmpty')); continue; }
     const division = t.get(cells, 'division') || null;
     const coachName = t.get(cells, 'coach') || null;
     if (tooLong(SHEET.teams, row, 'Team name', name, 120) || tooLong(SHEET.teams, row, 'Division', division ?? '', 80) || tooLong(SHEET.teams, row, 'Coach', coachName ?? '', 120)) continue;
-    if (seenTeams.has(normalize(name))) { error(SHEET.teams, row, `"${name}" is listed twice. Each team must be unique.`); continue; }
+    if (seenTeams.has(normalize(name))) { error(SHEET.teams, row, msg('teamDuplicate', { name })); continue; }
     seenTeams.add(normalize(name));
     result.teams.push({ row, name, division, coachName });
   }
@@ -309,22 +313,22 @@ export function parseTournamentWorkbook(sheets: RawSheet[], timeZone: string): P
     const p = players!;
     const team = p.get(cells, 'team');
     const displayName = p.get(cells, 'name');
-    if (!team) { error(SHEET.players, row, 'Team name is empty.'); continue; }
-    if (!displayName) { error(SHEET.players, row, 'Player name is empty.'); continue; }
+    if (!team) { error(SHEET.players, row, msg('teamEmpty')); continue; }
+    if (!displayName) { error(SHEET.players, row, msg('playerNameEmpty')); continue; }
     if (tooLong(SHEET.players, row, 'Player name', displayName, 120)) continue;
 
     let position: PlayerPosition | null = null;
     const positionText = p.get(cells, 'position');
     if (positionText) {
       position = POSITIONS[normalize(positionText)] ?? null;
-      if (!position) { error(SHEET.players, row, `Position "${positionText}" is not recognised. Use Goalie, Defense or Forward.`); continue; }
+      if (!position) { error(SHEET.players, row, msg('positionUnknown', { value: positionText })); continue; }
     }
 
     let jerseyNumber: number | null = null;
     const jerseyRaw = p.raw(cells, 'jersey');
     if (cellText(jerseyRaw) !== '') {
       const n = typeof jerseyRaw === 'number' ? jerseyRaw : Number(cellText(jerseyRaw).replace(/^#/, ''));
-      if (!Number.isInteger(n) || n < 0 || n > 999) { error(SHEET.players, row, `Jersey number "${cellText(jerseyRaw)}" must be a whole number from 0 to 999.`); continue; }
+      if (!Number.isInteger(n) || n < 0 || n > 999) { error(SHEET.players, row, msg('jerseyInvalid', { value: cellText(jerseyRaw) })); continue; }
       jerseyNumber = n;
     }
 
@@ -342,23 +346,23 @@ export function parseTournamentWorkbook(sheets: RawSheet[], timeZone: string): P
     let stage: GameStage = 'ROUND_ROBIN';
     if (stageText) {
       const found = STAGES[normalize(stageText)];
-      if (!found) { error(SHEET.games, row, `Stage "${stageText}" is not recognised. Use Round robin, Playoff, Exhibition or Event.`); continue; }
+      if (!found) { error(SHEET.games, row, msg('stageUnknown', { value: stageText })); continue; }
       stage = found;
     }
 
-    if (!home) { error(SHEET.games, row, stage === 'EVENT' ? 'Home team (the event title) is empty.' : 'Home team is empty.'); continue; }
+    if (!home) { error(SHEET.games, row, stage === 'EVENT' ? msg('homeEmptyEvent') : msg('homeEmpty')); continue; }
     if (stage !== 'EVENT') {
-      if (!away) { error(SHEET.games, row, 'Away team is empty. (Only an Event stage can have just one name.)'); continue; }
-      if (normalize(home) === normalize(away)) { error(SHEET.games, row, 'Home and away team are the same.'); continue; }
+      if (!away) { error(SHEET.games, row, msg('awayEmpty')); continue; }
+      if (normalize(home) === normalize(away)) { error(SHEET.games, row, msg('sameTeams')); continue; }
     }
 
-    const date = parseDate(g.raw(cells, 'date'));
-    if (typeof date === 'string') { error(SHEET.games, row, `Date: ${date}`); continue; }
-    const time = parseTime(g.raw(cells, 'time'));
-    if (typeof time === 'string') { error(SHEET.games, row, `Start time: ${time}`); continue; }
+    const date = parseDate(g.raw(cells, 'date'), msg);
+    if (typeof date === 'string') { error(SHEET.games, row, msg('labelled', { label: 'Date', text: date })); continue; }
+    const time = parseTime(g.raw(cells, 'time'), msg);
+    if (typeof time === 'string') { error(SHEET.games, row, msg('labelled', { label: 'Start time', text: time })); continue; }
 
     const livestreamUrl = g.get(cells, 'livestream') || null;
-    if (livestreamUrl && !/^https?:\/\//i.test(livestreamUrl)) { error(SHEET.games, row, 'Livestream link must start with http:// or https://'); continue; }
+    if (livestreamUrl && !/^https?:\/\//i.test(livestreamUrl)) { error(SHEET.games, row, msg('livestreamInvalid')); continue; }
 
     const parsed = {
       row,
@@ -385,7 +389,7 @@ export function parseTournamentWorkbook(sheets: RawSheet[], timeZone: string): P
   }
 
   if (!result.errors.length && !result.venues.length && !result.teams.length && !result.players.length && !result.games.length && !Object.keys(result.details).length) {
-    warn(null, null, 'The file has no data rows to import.');
+    warn(null, null, msg('noRows'));
   }
 
   return result;

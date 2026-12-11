@@ -3,6 +3,7 @@ import { PrismaService } from '../../../prisma/prisma.service';
 import { TournamentsService } from '../tournaments.service';
 import { isValidTimeZone } from './local-time';
 import { readWorkbook } from './read-workbook';
+import { DETAIL_LABELS_FR, ImportLang, importMessage } from './import-messages';
 import { ImportIssue, ParsedImport, normalize, parseTournamentWorkbook } from './tournament-import-parser';
 
 export interface ImportCounts {
@@ -57,22 +58,24 @@ export class TournamentImportService {
     file: Buffer;
     timeZone: string;
     dryRun: boolean;
+    /** Language of the messages. English when left out. */
+    lang?: ImportLang;
   }): Promise<ImportReport> {
-    const { userId, tournamentId, file, dryRun } = args;
+    const { userId, tournamentId, file, dryRun, lang } = args;
     const tournament = await this.tournaments.assertCanManageTournament(userId, tournamentId);
 
     if (file.length > MAX_FILE_BYTES) {
-      throw new BadRequestException('The file is larger than 2 MB.');
+      throw new BadRequestException(importMessage(lang, 'fileTooBig'));
     }
     if (!isValidTimeZone(args.timeZone)) {
-      throw new BadRequestException('Unknown time zone.');
+      throw new BadRequestException(importMessage(lang, 'unknownTimeZone'));
     }
 
     let parsed: ParsedImport;
     try {
-      parsed = parseTournamentWorkbook(await readWorkbook(file), args.timeZone);
+      parsed = parseTournamentWorkbook(await readWorkbook(file), args.timeZone, lang);
     } catch {
-      throw new BadRequestException('That file could not be read. Upload an .xlsx file made from the template.');
+      throw new BadRequestException(importMessage(lang, 'unreadable'));
     }
 
     const report: ImportReport = {
@@ -107,7 +110,7 @@ export class TournamentImportService {
     const detailData: Record<string, unknown> = {};
     for (const [key, value] of Object.entries(parsed.details)) {
       const current = (tournament as unknown as Record<string, unknown>)[key];
-      const label = DETAIL_LABELS[key];
+      const label = (lang === 'fr' ? DETAIL_LABELS_FR[key] : undefined) ?? DETAIL_LABELS[key];
       if (current === null || current === undefined || current === '') {
         detailData[key] = value;
         report.details.set.push(label);
@@ -148,7 +151,7 @@ export class TournamentImportService {
         report.errors.push({
           sheet: 'Players',
           row: p.row,
-          message: `Team "${p.team}" is not on the Teams sheet or in this tournament. Check the spelling.`,
+          message: importMessage(lang, 'teamNotFound', { name: p.team }),
         });
         return false;
       }
@@ -176,7 +179,7 @@ export class TournamentImportService {
             report.warnings.push({
               sheet: 'Games',
               row: g.row,
-              message: `"${name}" is not on the Teams sheet or in this tournament. The game is added with that name only, not linked to a team.`,
+              message: importMessage(lang, 'gameTeamUnlinked', { name }),
             });
           }
         }

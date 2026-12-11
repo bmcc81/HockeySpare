@@ -1,3 +1,4 @@
+import { ImportReport } from '../../tournaments/tournament-manage-import/import-report';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { HttpParams } from '@angular/common/http';
@@ -491,6 +492,27 @@ export class TournamentsApiService {
       `/api/tournaments/${tournamentId}/logo`,
       formData,
     );
+  }
+
+  downloadImportTemplate(tournamentId: string): Observable<Blob> {
+    return this.http.get(`/api/tournaments/${tournamentId}/import/template`, {
+      responseType: 'blob',
+    });
+  }
+
+  /** With `dryRun` the server only reports what it would do. */
+  importSpreadsheet(
+    tournamentId: string,
+    file: File,
+    dryRun: boolean,
+    timeZone: string,
+  ): Observable<ImportReport> {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    return this.http.post<ImportReport>(`/api/tournaments/${tournamentId}/import`, formData, {
+      params: { dryRun: String(dryRun), timeZone },
+    });
   }
 
   uploadRulebook(tournamentId: string, file: File): Observable<Tournament> {

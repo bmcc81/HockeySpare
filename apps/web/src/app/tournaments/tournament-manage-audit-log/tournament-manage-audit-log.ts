@@ -40,6 +40,7 @@ const AUDIT_ACTION_LABELS: Record<string, string> = {
   RULEBOOK_UPLOADED: 'Rulebook uploaded',
   SCORESHEET_SCANNED: 'Scoresheet scanned',
   SPONSOR_ADDED: 'Sponsor added',
+  SPREADSHEET_IMPORTED: 'Spreadsheet imported',
   SPONSOR_DELETED: 'Sponsor removed',
   SPONSOR_UPDATED: 'Sponsor updated',
   TEAM_ADDED: 'Team added',

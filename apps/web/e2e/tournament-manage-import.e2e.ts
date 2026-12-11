@@ -80,13 +80,13 @@ test('import: previews, then imports the same file for real', async ({ page }) =
   await expect(s.getByRole('row', { name: /^Teams 2 1$/ })).toBeVisible();
   await expect(s.getByRole('row', { name: /^Games 4 0$/ })).toBeVisible();
   await expect(s.getByText('Games · row 3: "Wolves" is not on the Teams sheet.')).toBeVisible();
-  await expect(s.getByText('Description')).toBeVisible();
+  await expect(s.getByText(/Tournament details to fill in:\s*Description/)).toBeVisible();
   expect(calls.imports).toHaveLength(1);
   expect(calls.imports[0].dryRun).toBe('true');
   expect(calls.imports[0].timeZone).toBeTruthy();
 
   await s.getByRole('button', { name: 'Import', exact: true }).click();
-  await expect(s.getByText('Imported.')).toBeVisible();
+  await expect(s.getByText('Imported.', { exact: true })).toBeVisible();
   await expect(s.getByText('0 venues, 2 teams, 0 players, 4 games.')).toBeVisible();
   expect(calls.imports.map((c) => c.dryRun)).toEqual(['true', 'false']);
   await expect(s.getByRole('button', { name: 'Import', exact: true })).toHaveCount(0);
@@ -133,4 +133,32 @@ test('import: a file with nothing new cannot be imported', async ({ page }) => {
 
   await expect(s.getByText('There is nothing new in this file.')).toBeVisible();
   await expect(s.getByRole('button', { name: 'Import', exact: true })).toBeDisabled();
+});
+
+test('import: the page explains the steps and each sheet, in English', async ({ page }) => {
+  await mockApi(page, () => ({}));
+  await page.goto(`/tournaments/${TID}/manage`);
+
+  const s = page.locator('app-tournament-manage-import');
+  await expect(s.getByTestId('import-steps').locator('li')).toHaveCount(5);
+  await expect(s.getByTestId('import-steps')).toContainText('Download the template');
+  await expect(s.getByTestId('import-steps')).toContainText('Google Sheets');
+
+  // The sheet-by-sheet guide is collapsed until opened.
+  const guide = s.getByTestId('import-guide');
+  await expect(guide.getByText('Importing is safe to repeat.', { exact: false })).toBeHidden();
+  await guide.getByText('Guide to each sheet, and tips').click();
+  await expect(guide.getByText('Importing is safe to repeat.', { exact: false })).toBeVisible();
+  await expect(guide.getByText('nothing at all is imported', { exact: false })).toBeVisible();
+});
+
+test('import: the instructions are in French when the site is in French', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('hs.lang', 'fr'));
+  await mockApi(page, () => ({}));
+  await page.goto(`/tournaments/${TID}/manage`);
+
+  const s = page.locator('app-tournament-manage-import');
+  await expect(s.getByRole('heading', { name: 'Importer depuis une feuille de calcul' })).toBeVisible();
+  await expect(s.getByTestId('import-steps')).toContainText('Téléchargez le modèle');
+  await expect(s.getByTestId('import-guide').getByText('Guide de chaque feuille, et conseils')).toBeVisible();
 });

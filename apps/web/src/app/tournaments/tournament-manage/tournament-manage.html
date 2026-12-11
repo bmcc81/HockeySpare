@@ -616,61 +616,7 @@
 
                     <tr *ngIf="assigningRefereeGameId() === game.id">
                       <td colspan="5" class="bg-transparent">
-                        <app-alert *ngIf="refereeError()" class="py-2 mb-2">
-                          {{ refereeError() }}
-                        </app-alert>
-
-                        <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
-                          <app-status-badge
-                           
-                            *ngFor="let assignment of game.refereeAssignments" tone="secondary">
-                            {{ assignment.referee.name }}
-                            <button
-                              type="button"
-                              class="btn-close btn-close-white btn-sm ms-1"
-                              style="font-size: 0.6rem"
-                              [attr.aria-label]="'Remove' | t"
-                              (click)="unassignReferee(game.id, assignment.id)"
-                            ></button>
-                          </app-status-badge>
-                          <span class="text-secondary small" *ngIf="!game.refereeAssignments || game.refereeAssignments.length === 0">
-                            {{ 'No referees assigned yet.' | t }}
-                          </span>
-                        </div>
-
-                        <div class="d-flex gap-2 align-items-end">
-                          <div>
-                            <label class="form-label small">{{ 'Add a referee' | t }}</label>
-                            <select
-                              class="form-select form-select-sm"
-                              (change)="updateSelectedRefereeToAssign(game.id, $event)"
-                            >
-                              <option value="">{{ 'Select...' | t }}</option>
-                              <option
-                                *ngFor="let referee of referees(); trackBy: trackById"
-                                [value]="referee.id"
-                              >
-                                {{ referee.name }}
-                              </option>
-                            </select>
-                          </div>
-
-                          <button
-                            type="button"
-                            class="btn btn-sm btn-primary"
-                            (click)="assignReferee(game.id)"
-                          >
-                            {{ 'Assign' | t }}
-                          </button>
-
-                          <button
-                            type="button"
-                            class="btn btn-sm btn-outline-secondary"
-                            (click)="toggleAssignReferee(game.id)"
-                          >
-                            {{ 'Close' | t }}
-                          </button>
-                        </div>
+                        <app-game-referee-assignment [game]="game" (changed)="load()" (closed)="toggleAssignReferee(game.id)" />
                       </td>
                     </tr>
 
@@ -1431,68 +1377,7 @@
     </div>
 
     <div class="card mt-4" *ngIf="isOwner">
-      <div class="card-body">
-        <h2 class="h5">{{ 'Referees (' | t }}{{ referees().length }})</h2>
-
-        <app-alert *ngIf="refereeError()" class="py-2">
-          {{ refereeError() }}
-        </app-alert>
-
-        <form
-          [formGroup]="refereeForm"
-          (ngSubmit)="addReferee()"
-          class="row g-2 mb-3"
-        >
-          <div class="col-12 col-md-4">
-            <label class="form-label">{{ 'Name' | t }}</label>
-            <input class="form-control" formControlName="name" />
-          </div>
-          <div class="col-12 col-md-4">
-            <label class="form-label">{{ 'Email' | t }}</label>
-            <input class="form-control" formControlName="email" [placeholder]="'Optional' | t" />
-          </div>
-          <div class="col-12 col-md-3">
-            <label class="form-label">{{ 'Phone' | t }}</label>
-            <input class="form-control" formControlName="phone" [placeholder]="'Optional' | t" />
-          </div>
-          <div class="col-12 col-md-1 d-flex align-items-end">
-            <button
-              type="submit"
-              class="btn btn-primary btn-sm w-100"
-              [disabled]="refereeForm.invalid || savingReferee()"
-            >
-              {{ savingReferee() ? '...' : ('Add' | t) }}
-            </button>
-          </div>
-        </form>
-
-        <app-state-message *ngIf="referees().length === 0" kind="empty" class="py-2">
-          {{ 'No referees added yet.' | t }}
-        </app-state-message>
-
-        <div class="d-flex flex-column gap-2">
-          <div
-            class="border rounded p-2 d-flex justify-content-between align-items-start gap-2"
-            *ngFor="let referee of referees(); trackBy: trackById"
-          >
-            <div>
-              <strong>{{ referee.name }}</strong>
-              <div class="text-secondary small">
-                {{ referee.email }}<span *ngIf="referee.email && referee.phone"> &middot; </span>{{ referee.phone }}
-              </div>
-            </div>
-
-            <button
-              type="button"
-              class="btn btn-sm btn-outline-danger flex-shrink-0"
-              [disabled]="deletingRefereeId() === referee.id"
-              (click)="deleteReferee(referee.id)"
-            >
-              {{ deletingRefereeId() === referee.id ? '...' : ('Remove' | t) }}
-            </button>
-          </div>
-        </div>
-      </div>
+      <app-tournament-manage-referees />
     </div>
 
     <app-volunteer-manager

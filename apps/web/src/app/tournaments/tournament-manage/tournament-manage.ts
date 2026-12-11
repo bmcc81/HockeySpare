@@ -37,6 +37,8 @@ import { TournamentManageSponsorsComponent } from '../tournament-manage-sponsors
 import { TournamentManageAnnouncementsComponent } from '../tournament-manage-announcements/tournament-manage-announcements';
 import { TournamentManageInfoListingsComponent } from '../tournament-manage-info-listings/tournament-manage-info-listings';
 import { TournamentManageLostFoundComponent } from '../tournament-manage-lost-found/tournament-manage-lost-found';
+import { TournamentManageRefereesComponent } from '../tournament-manage-referees/tournament-manage-referees';
+import { GameRefereeAssignmentComponent } from '../game-referee-assignment/game-referee-assignment';
 import { TournamentManageAuditLogComponent } from '../tournament-manage-audit-log/tournament-manage-audit-log';
 import { TournamentManageAuctionComponent } from '../tournament-manage-auction/tournament-manage-auction';
 import { TranslatePipe, LocalDatePipe } from '../../core/i18n/t.pipe';
@@ -83,6 +85,8 @@ import { StatusBadgeComponent } from '../../shared/ui/status-badge';
     TournamentManageInfoListingsComponent,
     TournamentManageLostFoundComponent,
     TournamentManageAuditLogComponent,
+    TournamentManageRefereesComponent,
+    GameRefereeAssignmentComponent,
     VolunteerManagerComponent,
     ThankYouManagerComponent,
     TranslatePipe,
@@ -186,11 +190,7 @@ export class TournamentManageComponent implements OnInit {
   } | null>(null);
 
   readonly referees = this.state.referees;
-  savingReferee = signal(false);
-  refereeError = signal<string | null>(null);
-  deletingRefereeId = signal<string | null>(null);
   assigningRefereeGameId = signal<string | null>(null);
-  selectedRefereeToAssign = signal<Record<string, string>>({});
 
   showingQrGameId = signal<string | null>(null);
 
@@ -222,12 +222,6 @@ export class TournamentManageComponent implements OnInit {
     arenaName: [''],
     notes: [''],
     livestreamUrl: [''],
-  });
-
-  refereeForm = this.fb.group({
-    name: ['', Validators.required],
-    email: [''],
-    phone: [''],
   });
 
   scoreForm = this.fb.group({
@@ -1432,108 +1426,10 @@ export class TournamentManageComponent implements OnInit {
 
   // --- Referees ---
 
-  addReferee(): void {
-    if (this.refereeForm.invalid || this.savingReferee()) {
-      this.refereeForm.markAllAsTouched();
-      return;
-    }
-
-    const value = this.refereeForm.getRawValue();
-
-    this.savingReferee.set(true);
-    this.refereeError.set(null);
-
-    this.tournamentsApi
-      .createReferee(this.tournamentId, {
-        name: value.name.trim(),
-        email: value.email.trim() || null,
-        phone: value.phone.trim() || null,
-      })
-      .subscribe({
-        next: () => {
-          this.savingReferee.set(false);
-          this.refereeForm.reset({ name: '', email: '', phone: '' });
-          this.state.refreshReferees();
-        },
-        error: (err) => {
-          this.refereeError.set(
-            apiErrorMessage(err, this.i18n.t('Could not add this referee.')),
-          );
-          this.savingReferee.set(false);
-        },
-      });
-  }
-
-  deleteReferee(refereeId: string): void {
-    this.deletingRefereeId.set(refereeId);
-    this.refereeError.set(null);
-
-    this.tournamentsApi.deleteReferee(this.tournamentId, refereeId).subscribe({
-      next: () => {
-        this.deletingRefereeId.set(null);
-        this.state.refreshReferees();
-      },
-      error: (err) => {
-        this.refereeError.set(
-          apiErrorMessage(err, this.i18n.t('Could not remove this referee.')),
-        );
-        this.deletingRefereeId.set(null);
-      },
-    });
-  }
-
   toggleAssignReferee(gameId: string): void {
     this.assigningRefereeGameId.set(
       this.assigningRefereeGameId() === gameId ? null : gameId,
     );
-    this.refereeError.set(null);
-  }
-
-  updateSelectedRefereeToAssign(gameId: string, event: Event): void {
-    const select = event.target as HTMLSelectElement;
-    this.selectedRefereeToAssign.update((map) => ({
-      ...map,
-      [gameId]: select.value,
-    }));
-  }
-
-  assignReferee(gameId: string): void {
-    const refereeId = this.selectedRefereeToAssign()[gameId];
-
-    if (!refereeId) {
-      return;
-    }
-
-    this.refereeError.set(null);
-
-    this.tournamentsApi
-      .assignRefereeToGame(this.tournamentId, gameId, { refereeId })
-      .subscribe({
-        next: () => {
-          this.assigningRefereeGameId.set(null);
-          this.load();
-        },
-        error: (err) => {
-          this.refereeError.set(
-            apiErrorMessage(err, this.i18n.t('Could not assign this referee.')),
-          );
-        },
-      });
-  }
-
-  unassignReferee(gameId: string, assignmentId: string): void {
-    this.tournamentsApi
-      .unassignRefereeFromGame(this.tournamentId, gameId, assignmentId)
-      .subscribe({
-        next: () => {
-          this.load();
-        },
-        error: (err) => {
-          this.refereeError.set(
-            apiErrorMessage(err, this.i18n.t('Could not remove this referee assignment.')),
-          );
-        },
-      });
   }
 
   // --- Volunteers (the shifts themselves live in the volunteer manager) ---

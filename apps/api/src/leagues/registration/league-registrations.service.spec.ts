@@ -7,6 +7,9 @@ import {
 jest.mock('../../prisma/prisma.service', () => ({ PrismaService: class {} }));
 jest.mock('../leagues.service', () => ({ LeaguesService: class {} }));
 jest.mock('../../modules/stripe/stripe.service', () => ({ StripeService: class {} }));
+jest.mock('../../modules/email/email.service', () => ({ EmailService: class {} }));
+jest.mock('../../modules/notifications/notifications.service', () => ({ NotificationsService: class {} }));
+jest.mock('../../generated/prisma/client', () => ({ NotificationType: { LEAGUE_PAYMENT_DUE: 'LEAGUE_PAYMENT_DUE' } }));
 jest.mock('../../common/is-app-admin', () => ({ isAppAdmin: jest.fn(async () => false) }));
 
 import { LeagueRegistrationsService } from './league-registrations.service';
@@ -67,6 +70,7 @@ function setup(
     },
     teamMember: {
       findFirst: jest.fn(async () => (opts.isManager === false ? null : { id: 'm1' })),
+      findMany: jest.fn(async () => [{ userId: 'cap2' }]),
     },
     leagueDiscountCode: {
       findUnique: jest.fn(async () => opts.code ?? null),
@@ -75,6 +79,8 @@ function setup(
     leagueRegistration: {
       findFirst: jest.fn(async () => opts.existing ?? null),
       findMany: jest.fn(async () => []),
+      findUnique: jest.fn(async () => null),
+      updateMany: jest.fn(async () => ({ count: 1 })),
       findUniqueOrThrow: jest.fn(async () => registrationRow()),
       create: jest.fn(async ({ data }: any) => ({
         ...registrationRow(),
@@ -91,6 +97,7 @@ function setup(
     },
     leagueRegistrationPayment: {
       findUnique: jest.fn(async () => opts.payment ?? null),
+      findMany: jest.fn(async () => []),
       findUniqueOrThrow: jest.fn(async () => ({
         status: 'PAID',
         registrationId: 'r1',
@@ -113,9 +120,18 @@ function setup(
     create: jest.fn(async () => ({ id: 'cs_1', url: 'https://stripe/pay' })),
     retrieve: jest.fn(async () => ({ id: 'cs_1', payment_status: 'paid', payment_intent: 'pi_1' })),
   };
-  const stripe = { getClient: jest.fn(() => ({ checkout: { sessions } })) };
-  const service = new LeagueRegistrationsService(prisma, leagues as never, stripe as never);
-  return { service, prisma, leagues, sessions };
+  const refunds = { create: jest.fn(async () => ({ id: 're_1' })) };
+  const stripe = { getClient: jest.fn(() => ({ checkout: { sessions }, refunds })) };
+  const notifications = { createMany: jest.fn(async (_rows: unknown[]) => []) };
+  const email = { sendMail: jest.fn(async (_mail: Record<string, any>) => undefined) };
+  const service = new LeagueRegistrationsService(
+    prisma,
+    leagues as never,
+    stripe as never,
+    notifications as never,
+    email as never,
+  );
+  return { service, prisma, leagues, sessions, refunds, notifications, email };
 }
 
 function registrationRow() {
@@ -427,5 +443,192 @@ describe('quote', () => {
   it('is closed when sign-up is closed', async () => {
     const { service } = setup({ league: { id: 'l1', stripeAccountId: 'a', stripePayoutsEnabled: true, registrationSettings: { ...settingsRow, isOpen: false } } });
     await expect(service.quote('cap', 'l1', null)).rejects.toThrow(BadRequestException);
+  });
+});
+
+describe('LeagueRegistrationsService manager actions', () => {
+  const managerOk = (t: ReturnType<typeof setup>) =>
+    t.leagues.assertUserIsLeagueManager.mockResolvedValue(undefined as never);
+
+  const payment = (kind: string, status = 'DUE', regOver: Record<string, unknown> = {}, paidMethod: string | null = null) => ({
+    id: kind === 'DEPOSIT' ? 'pd' : 'pi',
+    kind,
+    status,
+    leagueId: 'l1',
+    registrationId: 'r1',
+    paidMethod,
+    registration: {
+      id: 'r1',
+      status: 'PENDING',
+      payments: [{ id: 'pd', kind: 'DEPOSIT', status: 'DUE' }],
+      ...regOver,
+    },
+  });
+
+  it('only a league manager can record a payment made by hand', async () => {
+    const t = setup({ payment: payment('DEPOSIT') });
+    await expect(t.service.markPaid('x', 'pd')).rejects.toThrow(ForbiddenException);
+  });
+
+  it('a manual deposit makes the registration active and puts the team in the league', async () => {
+    const t = setup({ payment: payment('DEPOSIT') });
+    managerOk(t);
+    await t.service.markPaid('boss', 'pd');
+    expect(t.prisma.leagueRegistrationPayment.updateMany.mock.calls[0][0].data).toMatchObject({ status: 'PAID', paidMethod: 'MANUAL' });
+    expect(t.prisma.leagueRegistration.update).toHaveBeenCalledWith({ where: { id: 'r1' }, data: { status: 'ACTIVE' } });
+    expect(t.prisma.team.updateMany).toHaveBeenCalled();
+  });
+
+  it('refuses an instalment before the deposit, a payment already paid, and a canceled registration', async () => {
+    const early = setup({ payment: payment('INSTALMENT_1') });
+    managerOk(early);
+    await expect(early.service.markPaid('boss', 'pi')).rejects.toThrow(/deposit/);
+
+    const paid = setup({ payment: payment('DEPOSIT', 'PAID') });
+    managerOk(paid);
+    await expect(paid.service.markPaid('boss', 'pd')).rejects.toThrow(/not due/);
+
+    const canceled = setup({ payment: payment('DEPOSIT', 'DUE', { status: 'CANCELED' }) });
+    managerOk(canceled);
+    await expect(canceled.service.markPaid('boss', 'pd')).rejects.toThrow(/canceled/);
+  });
+
+  const registrationWith = (status: string, deposit: Record<string, unknown>, over: Record<string, unknown> = {}) => ({
+    id: 'r1',
+    leagueId: 'l1',
+    teamId: 't1',
+    status,
+    discountCodeId: 'c1',
+    payments: [
+      { id: 'pd', kind: 'DEPOSIT', status: 'PAID', paidMethod: 'CARD', stripePaymentIntentId: 'pi_9', ...deposit },
+      { id: 'pi', kind: 'INSTALMENT_1', status: 'DUE' },
+    ],
+    ...over,
+  });
+
+  it('cancels, refunds the deposit on the league account, frees the spot and gives the code back', async () => {
+    const t = setup();
+    managerOk(t);
+    t.prisma.leagueRegistration.findUnique.mockResolvedValue(registrationWith('ACTIVE', {}));
+    t.prisma.league.findUnique.mockResolvedValue({ stripeAccountId: 'acct_1' });
+
+    const result = await t.service.cancel('boss', 'r1');
+
+    expect(t.refunds.create).toHaveBeenCalledWith(
+      { payment_intent: 'pi_9' },
+      { stripeAccount: 'acct_1', idempotencyKey: 'league-registration-refund-pd' },
+    );
+    expect(t.prisma.leagueRegistration.updateMany.mock.calls[0][0].data).toMatchObject({ status: 'CANCELED' });
+    expect(t.prisma.leagueRegistrationPayment.updateMany).toHaveBeenCalledWith({
+      where: { registrationId: 'r1', status: 'DUE' },
+      data: { status: 'CANCELED' },
+    });
+    expect(t.prisma.leagueRegistrationPayment.update.mock.calls[0][0].data).toMatchObject({ status: 'REFUNDED', stripeRefundId: 're_1' });
+    expect(t.prisma.leagueDiscountCode.updateMany.mock.calls[0][0].data).toEqual({ usedCount: { decrement: 1 } });
+    expect(t.prisma.team.updateMany).toHaveBeenCalledWith({ where: { id: 't1', leagueId: 'l1' }, data: { leagueId: null } });
+    expect(result).toMatchObject({ refunded: true, manualDepositPaid: false });
+  });
+
+  it('can cancel without a refund', async () => {
+    const t = setup();
+    managerOk(t);
+    t.prisma.leagueRegistration.findUnique.mockResolvedValue(registrationWith('ACTIVE', {}));
+    const result = await t.service.cancel('boss', 'r1', false);
+    expect(t.refunds.create).not.toHaveBeenCalled();
+    expect(t.prisma.leagueRegistrationPayment.update).not.toHaveBeenCalled();
+    expect(result.refunded).toBe(false);
+  });
+
+  it('leaves a deposit paid by hand alone and says it has to be returned outside the app', async () => {
+    const t = setup();
+    managerOk(t);
+    t.prisma.leagueRegistration.findUnique.mockResolvedValue(registrationWith('ACTIVE', { paidMethod: 'MANUAL', stripePaymentIntentId: null }));
+    const result = await t.service.cancel('boss', 'r1');
+    expect(t.refunds.create).not.toHaveBeenCalled();
+    expect(result).toMatchObject({ refunded: false, manualDepositPaid: true });
+  });
+
+  it('a registration that never got the deposit paid does not touch the team', async () => {
+    const t = setup();
+    managerOk(t);
+    t.prisma.leagueRegistration.findUnique.mockResolvedValue(registrationWith('PENDING', { status: 'DUE', paidMethod: null, stripePaymentIntentId: null }));
+    await t.service.cancel('boss', 'r1');
+    expect(t.prisma.team.updateMany).not.toHaveBeenCalled();
+  });
+
+  it('changes nothing when the Stripe refund fails', async () => {
+    const t = setup();
+    managerOk(t);
+    t.prisma.leagueRegistration.findUnique.mockResolvedValue(registrationWith('ACTIVE', {}));
+    t.prisma.league.findUnique.mockResolvedValue({ stripeAccountId: 'acct_1' });
+    t.refunds.create.mockRejectedValue(new Error('stripe down'));
+    await expect(t.service.cancel('boss', 'r1')).rejects.toThrow('stripe down');
+    expect(t.prisma.leagueRegistration.updateMany).not.toHaveBeenCalled();
+  });
+
+  it('refuses a second cancel, and a stranger', async () => {
+    const t = setup();
+    managerOk(t);
+    t.prisma.leagueRegistration.findUnique.mockResolvedValue(registrationWith('CANCELED', {}));
+    await expect(t.service.cancel('boss', 'r1')).rejects.toThrow(/already canceled/);
+
+    const s = setup();
+    s.prisma.leagueRegistration.findUnique.mockResolvedValue(registrationWith('ACTIVE', {}));
+    await expect(s.service.cancel('x', 'r1')).rejects.toThrow(ForbiddenException);
+  });
+});
+
+describe('LeagueRegistrationsService reminders', () => {
+  const due = (over: Record<string, unknown> = {}) => ({
+    id: 'p1',
+    kind: 'INSTALMENT_1',
+    amountCents: 40000,
+    dueAt: new Date('2027-01-15T12:00:00Z'),
+    leagueId: 'l1',
+    registration: {
+      id: 'r1',
+      teamId: 't1',
+      createdById: 'cap',
+      teamName: 'Eagles',
+      contactEmail: 'cam@example.com',
+      league: { name: 'Riverside' },
+    },
+    ...over,
+  });
+
+  it('looks only for unreminded, unpaid payments of active registrations due within the window', async () => {
+    const t = setup();
+    await t.service.sendDueReminders(new Date('2027-01-12T00:00:00Z'));
+    const where = t.prisma.leagueRegistrationPayment.findMany.mock.calls[0][0].where;
+    expect(where).toMatchObject({ status: 'DUE', reminderSentAt: null, registration: { status: 'ACTIVE' } });
+    expect(where.dueAt.lte).toEqual(new Date('2027-01-15T00:00:00Z'));
+  });
+
+  it('notifies the signer and the team captains and emails the contact, once', async () => {
+    const t = setup();
+    t.prisma.leagueRegistrationPayment.findMany.mockResolvedValue([due()]);
+    const sent = await t.service.sendDueReminders(new Date('2027-01-13T00:00:00Z'));
+
+    expect(sent).toBe(1);
+    const notes = t.notifications.createMany.mock.calls[0][0] as any[];
+    expect(notes.map((n) => n.userId).sort()).toEqual(['cap', 'cap2']);
+    expect(notes[0]).toMatchObject({ type: 'LEAGUE_PAYMENT_DUE', link: '/leagues/l1/register' });
+    expect(t.email.sendMail.mock.calls[0][0]).toMatchObject({ to: 'cam@example.com' });
+    expect(t.email.sendMail.mock.calls[0][0].text).toContain('$400.00');
+  });
+
+  it('skips a payment another run already claimed', async () => {
+    const t = setup();
+    t.prisma.leagueRegistrationPayment.findMany.mockResolvedValue([due()]);
+    t.prisma.leagueRegistrationPayment.updateMany.mockResolvedValue({ count: 0 });
+    expect(await t.service.sendDueReminders()).toBe(0);
+    expect(t.email.sendMail).not.toHaveBeenCalled();
+  });
+
+  it('keeps going when one reminder fails', async () => {
+    const t = setup();
+    t.prisma.leagueRegistrationPayment.findMany.mockResolvedValue([due(), due({ id: 'p2' })]);
+    t.email.sendMail.mockRejectedValueOnce(new Error('smtp'));
+    expect(await t.service.sendDueReminders()).toBe(1);
   });
 });

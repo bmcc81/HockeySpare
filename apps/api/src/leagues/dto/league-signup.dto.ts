@@ -1,6 +1,7 @@
 import { Transform } from 'class-transformer';
 import {
   Equals,
+  IsBoolean,
   IsEmail,
   IsNotEmpty,
   IsOptional,
@@ -68,4 +69,11 @@ export class VerifySignupPaymentDto {
   @IsString()
   @IsNotEmpty()
   sessionId!: string;
+}
+
+export class CancelLeagueRegistrationDto {
+  /** Refund the deposit to the card it was paid with. Defaults to true. */
+  @IsOptional()
+  @IsBoolean()
+  refundDeposit?: boolean;
 }

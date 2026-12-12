@@ -48,6 +48,7 @@ export type LeagueRegistrationPaymentMinAggregateOutputType = {
   stripePaymentIntentId: string | null
   refundedAt: Date | null
   stripeRefundId: string | null
+  reminderSentAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -66,6 +67,7 @@ export type LeagueRegistrationPaymentMaxAggregateOutputType = {
   stripePaymentIntentId: string | null
   refundedAt: Date | null
   stripeRefundId: string | null
+  reminderSentAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -84,6 +86,7 @@ export type LeagueRegistrationPaymentCountAggregateOutputType = {
   stripePaymentIntentId: number
   refundedAt: number
   stripeRefundId: number
+  reminderSentAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -112,6 +115,7 @@ export type LeagueRegistrationPaymentMinAggregateInputType = {
   stripePaymentIntentId?: true
   refundedAt?: true
   stripeRefundId?: true
+  reminderSentAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -130,6 +134,7 @@ export type LeagueRegistrationPaymentMaxAggregateInputType = {
   stripePaymentIntentId?: true
   refundedAt?: true
   stripeRefundId?: true
+  reminderSentAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -148,6 +153,7 @@ export type LeagueRegistrationPaymentCountAggregateInputType = {
   stripePaymentIntentId?: true
   refundedAt?: true
   stripeRefundId?: true
+  reminderSentAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -253,6 +259,7 @@ export type LeagueRegistrationPaymentGroupByOutputType = {
   stripePaymentIntentId: string | null
   refundedAt: Date | null
   stripeRefundId: string | null
+  reminderSentAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: LeagueRegistrationPaymentCountAggregateOutputType | null
@@ -294,6 +301,7 @@ export type LeagueRegistrationPaymentWhereInput = {
   stripePaymentIntentId?: Prisma.StringNullableFilter<"LeagueRegistrationPayment"> | string | null
   refundedAt?: Prisma.DateTimeNullableFilter<"LeagueRegistrationPayment"> | Date | string | null
   stripeRefundId?: Prisma.StringNullableFilter<"LeagueRegistrationPayment"> | string | null
+  reminderSentAt?: Prisma.DateTimeNullableFilter<"LeagueRegistrationPayment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"LeagueRegistrationPayment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LeagueRegistrationPayment"> | Date | string
   registration?: Prisma.XOR<Prisma.LeagueRegistrationScalarRelationFilter, Prisma.LeagueRegistrationWhereInput>
@@ -314,6 +322,7 @@ export type LeagueRegistrationPaymentOrderByWithRelationInput = {
   stripePaymentIntentId?: Prisma.SortOrderInput | Prisma.SortOrder
   refundedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   stripeRefundId?: Prisma.SortOrderInput | Prisma.SortOrder
+  reminderSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   registration?: Prisma.LeagueRegistrationOrderByWithRelationInput
@@ -338,6 +347,7 @@ export type LeagueRegistrationPaymentWhereUniqueInput = Prisma.AtLeast<{
   paidMethod?: Prisma.StringNullableFilter<"LeagueRegistrationPayment"> | string | null
   refundedAt?: Prisma.DateTimeNullableFilter<"LeagueRegistrationPayment"> | Date | string | null
   stripeRefundId?: Prisma.StringNullableFilter<"LeagueRegistrationPayment"> | string | null
+  reminderSentAt?: Prisma.DateTimeNullableFilter<"LeagueRegistrationPayment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"LeagueRegistrationPayment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LeagueRegistrationPayment"> | Date | string
   registration?: Prisma.XOR<Prisma.LeagueRegistrationScalarRelationFilter, Prisma.LeagueRegistrationWhereInput>
@@ -358,6 +368,7 @@ export type LeagueRegistrationPaymentOrderByWithAggregationInput = {
   stripePaymentIntentId?: Prisma.SortOrderInput | Prisma.SortOrder
   refundedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   stripeRefundId?: Prisma.SortOrderInput | Prisma.SortOrder
+  reminderSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.LeagueRegistrationPaymentCountOrderByAggregateInput
@@ -384,6 +395,7 @@ export type LeagueRegistrationPaymentScalarWhereWithAggregatesInput = {
   stripePaymentIntentId?: Prisma.StringNullableWithAggregatesFilter<"LeagueRegistrationPayment"> | string | null
   refundedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"LeagueRegistrationPayment"> | Date | string | null
   stripeRefundId?: Prisma.StringNullableWithAggregatesFilter<"LeagueRegistrationPayment"> | string | null
+  reminderSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"LeagueRegistrationPayment"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"LeagueRegistrationPayment"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"LeagueRegistrationPayment"> | Date | string
 }
@@ -400,6 +412,7 @@ export type LeagueRegistrationPaymentCreateInput = {
   stripePaymentIntentId?: string | null
   refundedAt?: Date | string | null
   stripeRefundId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   registration: Prisma.LeagueRegistrationCreateNestedOneWithoutPaymentsInput
@@ -420,6 +433,7 @@ export type LeagueRegistrationPaymentUncheckedCreateInput = {
   stripePaymentIntentId?: string | null
   refundedAt?: Date | string | null
   stripeRefundId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -436,6 +450,7 @@ export type LeagueRegistrationPaymentUpdateInput = {
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registration?: Prisma.LeagueRegistrationUpdateOneRequiredWithoutPaymentsNestedInput
@@ -456,6 +471,7 @@ export type LeagueRegistrationPaymentUncheckedUpdateInput = {
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -474,6 +490,7 @@ export type LeagueRegistrationPaymentCreateManyInput = {
   stripePaymentIntentId?: string | null
   refundedAt?: Date | string | null
   stripeRefundId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -490,6 +507,7 @@ export type LeagueRegistrationPaymentUpdateManyMutationInput = {
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -508,6 +526,7 @@ export type LeagueRegistrationPaymentUncheckedUpdateManyInput = {
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -541,6 +560,7 @@ export type LeagueRegistrationPaymentCountOrderByAggregateInput = {
   stripePaymentIntentId?: Prisma.SortOrder
   refundedAt?: Prisma.SortOrder
   stripeRefundId?: Prisma.SortOrder
+  reminderSentAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -563,6 +583,7 @@ export type LeagueRegistrationPaymentMaxOrderByAggregateInput = {
   stripePaymentIntentId?: Prisma.SortOrder
   refundedAt?: Prisma.SortOrder
   stripeRefundId?: Prisma.SortOrder
+  reminderSentAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -581,6 +602,7 @@ export type LeagueRegistrationPaymentMinOrderByAggregateInput = {
   stripePaymentIntentId?: Prisma.SortOrder
   refundedAt?: Prisma.SortOrder
   stripeRefundId?: Prisma.SortOrder
+  reminderSentAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -693,6 +715,7 @@ export type LeagueRegistrationPaymentCreateWithoutLeagueInput = {
   stripePaymentIntentId?: string | null
   refundedAt?: Date | string | null
   stripeRefundId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   registration: Prisma.LeagueRegistrationCreateNestedOneWithoutPaymentsInput
@@ -711,6 +734,7 @@ export type LeagueRegistrationPaymentUncheckedCreateWithoutLeagueInput = {
   stripePaymentIntentId?: string | null
   refundedAt?: Date | string | null
   stripeRefundId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -758,6 +782,7 @@ export type LeagueRegistrationPaymentScalarWhereInput = {
   stripePaymentIntentId?: Prisma.StringNullableFilter<"LeagueRegistrationPayment"> | string | null
   refundedAt?: Prisma.DateTimeNullableFilter<"LeagueRegistrationPayment"> | Date | string | null
   stripeRefundId?: Prisma.StringNullableFilter<"LeagueRegistrationPayment"> | string | null
+  reminderSentAt?: Prisma.DateTimeNullableFilter<"LeagueRegistrationPayment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"LeagueRegistrationPayment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LeagueRegistrationPayment"> | Date | string
 }
@@ -774,6 +799,7 @@ export type LeagueRegistrationPaymentCreateWithoutRegistrationInput = {
   stripePaymentIntentId?: string | null
   refundedAt?: Date | string | null
   stripeRefundId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   league: Prisma.LeagueCreateNestedOneWithoutRegistrationPaymentsInput
@@ -792,6 +818,7 @@ export type LeagueRegistrationPaymentUncheckedCreateWithoutRegistrationInput = {
   stripePaymentIntentId?: string | null
   refundedAt?: Date | string | null
   stripeRefundId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -835,6 +862,7 @@ export type LeagueRegistrationPaymentCreateManyLeagueInput = {
   stripePaymentIntentId?: string | null
   refundedAt?: Date | string | null
   stripeRefundId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -851,6 +879,7 @@ export type LeagueRegistrationPaymentUpdateWithoutLeagueInput = {
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registration?: Prisma.LeagueRegistrationUpdateOneRequiredWithoutPaymentsNestedInput
@@ -869,6 +898,7 @@ export type LeagueRegistrationPaymentUncheckedUpdateWithoutLeagueInput = {
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -886,6 +916,7 @@ export type LeagueRegistrationPaymentUncheckedUpdateManyWithoutLeagueInput = {
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -903,6 +934,7 @@ export type LeagueRegistrationPaymentCreateManyRegistrationInput = {
   stripePaymentIntentId?: string | null
   refundedAt?: Date | string | null
   stripeRefundId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -919,6 +951,7 @@ export type LeagueRegistrationPaymentUpdateWithoutRegistrationInput = {
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   league?: Prisma.LeagueUpdateOneRequiredWithoutRegistrationPaymentsNestedInput
@@ -937,6 +970,7 @@ export type LeagueRegistrationPaymentUncheckedUpdateWithoutRegistrationInput = {
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -954,6 +988,7 @@ export type LeagueRegistrationPaymentUncheckedUpdateManyWithoutRegistrationInput
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -974,6 +1009,7 @@ export type LeagueRegistrationPaymentSelect<ExtArgs extends runtime.Types.Extens
   stripePaymentIntentId?: boolean
   refundedAt?: boolean
   stripeRefundId?: boolean
+  reminderSentAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   registration?: boolean | Prisma.LeagueRegistrationDefaultArgs<ExtArgs>
@@ -994,6 +1030,7 @@ export type LeagueRegistrationPaymentSelectCreateManyAndReturn<ExtArgs extends r
   stripePaymentIntentId?: boolean
   refundedAt?: boolean
   stripeRefundId?: boolean
+  reminderSentAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   registration?: boolean | Prisma.LeagueRegistrationDefaultArgs<ExtArgs>
@@ -1014,6 +1051,7 @@ export type LeagueRegistrationPaymentSelectUpdateManyAndReturn<ExtArgs extends r
   stripePaymentIntentId?: boolean
   refundedAt?: boolean
   stripeRefundId?: boolean
+  reminderSentAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   registration?: boolean | Prisma.LeagueRegistrationDefaultArgs<ExtArgs>
@@ -1034,11 +1072,12 @@ export type LeagueRegistrationPaymentSelectScalar = {
   stripePaymentIntentId?: boolean
   refundedAt?: boolean
   stripeRefundId?: boolean
+  reminderSentAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type LeagueRegistrationPaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "registrationId" | "leagueId" | "kind" | "amountCents" | "dueAt" | "status" | "paidAt" | "paidMethod" | "stripeCheckoutSessionId" | "stripePaymentIntentId" | "refundedAt" | "stripeRefundId" | "createdAt" | "updatedAt", ExtArgs["result"]["leagueRegistrationPayment"]>
+export type LeagueRegistrationPaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "registrationId" | "leagueId" | "kind" | "amountCents" | "dueAt" | "status" | "paidAt" | "paidMethod" | "stripeCheckoutSessionId" | "stripePaymentIntentId" | "refundedAt" | "stripeRefundId" | "reminderSentAt" | "createdAt" | "updatedAt", ExtArgs["result"]["leagueRegistrationPayment"]>
 export type LeagueRegistrationPaymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   registration?: boolean | Prisma.LeagueRegistrationDefaultArgs<ExtArgs>
   league?: boolean | Prisma.LeagueDefaultArgs<ExtArgs>
@@ -1072,6 +1111,7 @@ export type $LeagueRegistrationPaymentPayload<ExtArgs extends runtime.Types.Exte
     stripePaymentIntentId: string | null
     refundedAt: Date | null
     stripeRefundId: string | null
+    reminderSentAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["leagueRegistrationPayment"]>
@@ -1512,6 +1552,7 @@ export interface LeagueRegistrationPaymentFieldRefs {
   readonly stripePaymentIntentId: Prisma.FieldRef<"LeagueRegistrationPayment", 'String'>
   readonly refundedAt: Prisma.FieldRef<"LeagueRegistrationPayment", 'DateTime'>
   readonly stripeRefundId: Prisma.FieldRef<"LeagueRegistrationPayment", 'String'>
+  readonly reminderSentAt: Prisma.FieldRef<"LeagueRegistrationPayment", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"LeagueRegistrationPayment", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"LeagueRegistrationPayment", 'DateTime'>
 }

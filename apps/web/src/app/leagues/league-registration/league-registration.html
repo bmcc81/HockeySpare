@@ -140,6 +140,7 @@
 
 <h3 class="h6 mt-3">{{ 'Team registrations' | t }}</h3>
 <p class="small text-secondary" *ngIf="!signups().length" data-testid="registrations-empty">{{ 'No teams have signed up yet.' | t }}</p>
+<div class="alert alert-success py-2 small" *ngIf="signupNotice()" data-testid="registration-notice">{{ signupNotice() }}</div>
 <article class="py-2 border-top" *ngFor="let r of signups(); trackBy: trackById" data-testid="registration-row">
   <div class="d-flex justify-content-between gap-2 align-items-start">
     <div>
@@ -152,4 +153,32 @@
     </div>
     <div class="small text-end">{{ formatMoney(r.paidCents) }} / {{ formatMoney(r.totalCents) }} {{ 'paid' | t }}</div>
   </div>
+
+  <ul class="list-unstyled small mb-1 mt-2">
+    <li class="d-flex justify-content-between align-items-center py-1" *ngFor="let p of r.payments; trackBy: trackById" data-testid="registration-payment">
+      <span>
+        {{ label(p.kind) }} · {{ formatMoney(p.amountCents) }}
+        <ng-container *ngIf="p.dueAt"> · {{ 'Due' | t }} {{ p.dueAt | ldate: 'MMM d, y' : 'UTC' }}</ng-container>
+      </span>
+      <span class="d-flex gap-1 align-items-center">
+        <span class="badge text-bg-success" *ngIf="p.status === 'PAID'">{{ p.paidMethod === 'MANUAL' ? ('Paid by hand' | t) : ('Paid' | t) }}</span>
+        <span class="badge text-bg-secondary" *ngIf="p.status === 'REFUNDED'">{{ 'Refunded' | t }}</span>
+        <span class="badge text-bg-secondary" *ngIf="p.status === 'CANCELED'">{{ 'Canceled' | t }}</span>
+        <button type="button" class="btn btn-sm btn-outline-secondary" *ngIf="canMarkPaid(r, p)" data-testid="registration-mark-paid" [disabled]="busyPaymentId() === p.id" (click)="markPaid(p.id)">{{ 'Mark paid' | t }}</button>
+      </span>
+    </li>
+  </ul>
+
+  <ng-container *ngIf="r.status !== 'CANCELED'">
+    <button type="button" class="btn btn-sm btn-outline-danger" *ngIf="cancelingId() !== r.id" data-testid="registration-cancel" (click)="startCancel(r)">{{ 'Cancel registration' | t }}</button>
+    <div class="border rounded p-2 small" *ngIf="cancelingId() === r.id" data-testid="registration-cancel-box">
+      <p class="mb-1">{{ 'This cancels the registration and takes the team out of the league. Payments not yet paid are dropped. Instalments already paid are not refunded here.' | t }}</p>
+      <div class="form-check mb-2" *ngIf="hasCardDeposit(r)">
+        <input class="form-check-input" type="checkbox" id="refund-{{ r.id }}" data-testid="registration-refund" [checked]="refundDeposit()" (change)="refundDeposit.set($any($event.target).checked)" />
+        <label class="form-check-label" for="refund-{{ r.id }}">{{ 'Refund the deposit to the card' | t }}</label>
+      </div>
+      <button type="button" class="btn btn-sm btn-danger me-1" data-testid="registration-cancel-confirm" [disabled]="busyRegistrationId() === r.id" (click)="confirmCancel(r)">{{ 'Cancel the registration' | t }}</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" (click)="cancelingId.set(null)">{{ 'Keep it' | t }}</button>
+    </div>
+  </ng-container>
 </article>

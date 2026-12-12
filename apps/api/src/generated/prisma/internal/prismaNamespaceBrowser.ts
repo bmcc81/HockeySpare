@@ -1046,6 +1046,7 @@ export const LeagueRegistrationPaymentScalarFieldEnum = {
   stripePaymentIntentId: 'stripePaymentIntentId',
   refundedAt: 'refundedAt',
   stripeRefundId: 'stripeRefundId',
+  reminderSentAt: 'reminderSentAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

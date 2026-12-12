@@ -35,8 +35,13 @@ A captain or general manager opens `/leagues/:id/register` (the link is shown in
 3. Stripe's webhook (`checkout.session.completed`, metadata `type: league_registration`) and `POST /api/league-registrations/verify` (on return) both call one atomic claim, so a payment counts once. A paid deposit makes the registration `ACTIVE` and sets `Team.leagueId`.
 4. `GET /api/leagues/:id/registrations` (league managers) lists registrations and what was paid.
 
-## Not yet (Phase 5b-2)
-Due-date reminders, marking a payment paid by hand, and canceling a registration with a deposit refund.
+## Reminders, paid by hand and cancel (Phase 5b-2)
+- **Reminders**: `LeagueRegistrationReminderScheduler` runs hourly (first run 2 minutes after start; off when `REMINDERS_DISABLED=true`). A payment that is `DUE`, has a due date within 3 days (or already past), belongs to an `ACTIVE` registration and has no `reminderSentAt` gets one reminder: an in-app notification (`LEAGUE_PAYMENT_DUE`) to the person who signed up and the team's captains/GMs, and an email to the contact. The reminder is claimed with `updateMany` before it is sent, so runs never repeat it. The deposit has no due date and is never reminded.
+- **Mark paid** (`POST /api/league-registrations/payments/:paymentId/mark-paid`, league managers): records cash/e-transfer. `paidMethod` is `MANUAL`. The deposit comes first; a manual deposit activates the registration like a card one.
+- **Cancel** (`POST /api/league-registrations/:registrationId/cancel`, body `{ refundDeposit }`, league managers): refunds a card-paid deposit on the league's Stripe account (idempotency key per payment, so a retry never refunds twice; if Stripe fails nothing changes), marks it `REFUNDED`, drops unpaid payments (`CANCELED`), gives the discount code use back, and takes the team out of the league when the registration had put it there. Instalments already paid stay paid (not refunded by the app). A deposit paid by hand is not touched: the manager is told to give it back outside the app.
+
+## Deploy (5b-2)
+Run `apps/api/src/prisma/migrations/20261211280000_league_registration_reminders/migration.sql` on the Pi. Run it as-is with `psql -f` (not inside a transaction block). Safe to run twice. No new tables, so no owner changes.
 
 ## Deploy
 1. Run `apps/api/src/prisma/migrations/20261211270000_league_registrations/migration.sql` on the Pi (safe to run twice).

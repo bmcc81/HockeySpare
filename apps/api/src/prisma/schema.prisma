@@ -78,6 +78,7 @@ enum NotificationType {
   TEAM_MEMBER_ADDED
   LEAGUE_ANNOUNCEMENT
   GAME_LINEUP
+  LEAGUE_PAYMENT_DUE
 }
 
 enum TeamMemberType {
@@ -1399,6 +1400,7 @@ model LeagueRegistrationPayment {
   stripePaymentIntentId   String?                         @unique
   refundedAt              DateTime?
   stripeRefundId          String?
+  reminderSentAt          DateTime?
   createdAt               DateTime                        @default(now())
   updatedAt               DateTime                        @updatedAt
 

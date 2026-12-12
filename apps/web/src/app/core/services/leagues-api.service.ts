@@ -242,6 +242,20 @@ export class LeaguesApiService {
     return this.http.post<LeagueSignupVerifyDto>('/api/league-registrations/verify', { sessionId });
   }
 
+  markRegistrationPaid(paymentId: string): Observable<LeagueTeamRegistrationDto> {
+    return this.http.post<LeagueTeamRegistrationDto>(`/api/league-registrations/payments/${paymentId}/mark-paid`, {});
+  }
+
+  cancelRegistration(
+    registrationId: string,
+    refundDeposit: boolean,
+  ): Observable<{ registration: LeagueTeamRegistrationDto; refunded: boolean; manualDepositPaid: boolean }> {
+    return this.http.post<{ registration: LeagueTeamRegistrationDto; refunded: boolean; manualDepositPaid: boolean }>(
+      `/api/league-registrations/${registrationId}/cancel`,
+      { refundDeposit },
+    );
+  }
+
   listRegistrations(leagueId: string): Observable<LeagueTeamRegistrationDto[]> {
     return this.http.get<LeagueTeamRegistrationDto[]>(`/api/leagues/${leagueId}/registrations`);
   }

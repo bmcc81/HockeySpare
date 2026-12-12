@@ -443,6 +443,18 @@ export const HELP_ARTICLES: HelpArticle[] = [
     },
   },
   {
+    slug: 'league-qualifications',
+    category: 'leagues',
+    en: {
+      title: 'Track qualifications for players and officials',
+      content: `League managers can track certifications such as a concussion course or Referee Level 1. On the league page, find Qualifications. Add a qualification and choose whether it is for players or officials. For a player qualification you can tick Required: a player who does not hold a valid copy gets a warning in the lineup picker, but can still be picked. Officials (referees and others) are added in the same box with a name, a role and an optional email. To record one, choose Record in the person's row, enter the date it was granted, the date it expires (leave it empty if it never expires) and an optional note, and save. A qualification is shown as Valid, Expiring soon (30 days or less), Expired or Missing, and it stays valid through the end of its expiry day. People are reminded once, 30 days before it expires: players with an account get a notice in the app (and an email if they chose email notices), and officials get an email if you gave one. Players can see their own list at /leagues/(league id)/qualifications. Managers record the dates, so players should tell their league manager when they renew.`,
+    },
+    fr: {
+      title: `Suivre les qualifications des joueurs et des officiels`,
+      content: `Les gestionnaires de ligue peuvent suivre des certifications comme un cours sur les commotions cérébrales ou arbitre niveau 1. Sur la page de la ligue, trouvez Qualifications. Ajoutez une qualification et choisissez si elle s'applique aux joueurs ou aux officiels. Pour une qualification de joueur, vous pouvez cocher Obligatoire : un joueur qui n'en détient pas une valide reçoit un avertissement dans le choix de l'alignement, mais peut tout de même être choisi. Les officiels (arbitres et autres) sont ajoutés dans la même boîte avec un nom, un rôle et un courriel facultatif. Pour en inscrire une, choisissez Inscrire dans la ligne de la personne, entrez la date d'obtention, la date d'expiration (laissez vide si elle n'expire jamais) et une note facultative, puis enregistrez. Une qualification est Valide, Expire bientôt (30 jours ou moins), Expirée ou Manquante, et elle reste valide jusqu'à la fin de sa journée d'expiration. Les personnes sont avisées une seule fois, 30 jours avant l'expiration : les joueurs avec un compte reçoivent un avis dans l'application (et un courriel s'ils ont choisi les avis par courriel), et les officiels reçoivent un courriel si vous en avez donné un. Les joueurs peuvent voir leur propre liste à /leagues/(id de la ligue)/qualifications. Ce sont les gestionnaires qui inscrivent les dates; les joueurs doivent donc aviser leur gestionnaire de ligue quand ils renouvellent une qualification.`,
+    },
+  },
+  {
     slug: 'import-league-spreadsheet',
     category: 'leagues',
     en: {

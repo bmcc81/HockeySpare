@@ -14,6 +14,7 @@ import { isAppAdmin } from '../../common/is-app-admin';
 import { PrismaService } from '../../prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { SuspensionLookupService } from '../suspensions/suspension-lookup.service';
+import { QualificationLookupService } from '../qualifications/qualification-lookup.service';
 import { lineupChanges, uniqueIds } from './lineup-rules';
 
 /**
@@ -27,6 +28,7 @@ export class LineupsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly suspensions: SuspensionLookupService,
+    private readonly qualifications: QualificationLookupService,
     private readonly notifications: NotificationsService,
   ) {}
 
@@ -155,6 +157,7 @@ export class LineupsService {
     });
 
     const suspended = await this.suspensions.activeFor(members.map((m) => m.id));
+    const missingQualifications = await this.qualifications.missingFor(members.map((m) => m.id));
 
     return {
       ...base,
@@ -166,6 +169,7 @@ export class LineupsService {
         availability: m.availabilities[0]?.status ?? null,
         note: m.availabilities[0]?.note ?? null,
         suspended: suspended.has(m.id),
+        missingQualifications: missingQualifications.get(m.id) ?? [],
         selected: pickedIds.has(m.id),
       })),
     };

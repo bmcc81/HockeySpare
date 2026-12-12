@@ -12,6 +12,13 @@ import {
   LeagueDto,
   LeagueRegistrationDto,
   AcceptLeaguePlayerWaiverInput,
+  CreateLeagueOfficialInput,
+  CreateLeagueQualificationInput,
+  LeagueOfficialDto,
+  LeagueQualificationDto,
+  LeagueQualificationsOverviewDto,
+  MyQualificationsDto,
+  SetQualificationRecordInput,
   CreateLeagueSignupInput,
   LeaguePlayerWaiverOfferDto,
   LeagueWaiverOverviewDto,
@@ -282,6 +289,42 @@ export class LeaguesApiService {
 
   remindPlayers(leagueId: string): Observable<LeagueWaiverRemindResultDto> {
     return this.http.post<LeagueWaiverRemindResultDto>(`/api/leagues/${leagueId}/player-waivers/remind`, {});
+  }
+
+  getQualifications(leagueId: string): Observable<LeagueQualificationsOverviewDto> {
+    return this.http.get<LeagueQualificationsOverviewDto>(`/api/leagues/${leagueId}/qualifications`);
+  }
+
+  getMyQualifications(leagueId: string): Observable<MyQualificationsDto> {
+    return this.http.get<MyQualificationsDto>(`/api/leagues/${leagueId}/my-qualifications`);
+  }
+
+  createQualification(leagueId: string, input: CreateLeagueQualificationInput): Observable<LeagueQualificationDto> {
+    return this.http.post<LeagueQualificationDto>(`/api/leagues/${leagueId}/qualifications`, input);
+  }
+
+  setQualificationRequired(leagueId: string, qualificationId: string, required: boolean): Observable<LeagueQualificationDto> {
+    return this.http.patch<LeagueQualificationDto>(`/api/leagues/${leagueId}/qualifications/${qualificationId}`, { required });
+  }
+
+  deleteQualification(leagueId: string, qualificationId: string) {
+    return this.http.delete<{ deleted: boolean }>(`/api/leagues/${leagueId}/qualifications/${qualificationId}`);
+  }
+
+  setQualificationRecord(leagueId: string, qualificationId: string, input: SetQualificationRecordInput) {
+    return this.http.put<{ id: string; state: string }>(`/api/leagues/${leagueId}/qualifications/${qualificationId}/records`, input);
+  }
+
+  deleteQualificationRecord(leagueId: string, recordId: string) {
+    return this.http.delete<{ deleted: boolean }>(`/api/leagues/${leagueId}/qualification-records/${recordId}`);
+  }
+
+  createOfficial(leagueId: string, input: CreateLeagueOfficialInput): Observable<LeagueOfficialDto> {
+    return this.http.post<LeagueOfficialDto>(`/api/leagues/${leagueId}/officials`, input);
+  }
+
+  deleteOfficial(leagueId: string, officialId: string) {
+    return this.http.delete<{ deleted: boolean }>(`/api/leagues/${leagueId}/officials/${officialId}`);
   }
 
   listRegistrations(leagueId: string): Observable<LeagueTeamRegistrationDto[]> {

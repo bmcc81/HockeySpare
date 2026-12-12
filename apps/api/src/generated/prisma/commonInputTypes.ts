@@ -746,6 +746,23 @@ export type EnumLeagueRegistrationPaymentStatusWithAggregatesFilter<$PrismaModel
   _max?: Prisma.NestedEnumLeagueRegistrationPaymentStatusFilter<$PrismaModel>
 }
 
+export type EnumQualificationAppliesToFilter<$PrismaModel = never> = {
+  equals?: $Enums.QualificationAppliesTo | Prisma.EnumQualificationAppliesToFieldRefInput<$PrismaModel>
+  in?: $Enums.QualificationAppliesTo[] | Prisma.ListEnumQualificationAppliesToFieldRefInput<$PrismaModel>
+  notIn?: $Enums.QualificationAppliesTo[] | Prisma.ListEnumQualificationAppliesToFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumQualificationAppliesToFilter<$PrismaModel> | $Enums.QualificationAppliesTo
+}
+
+export type EnumQualificationAppliesToWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.QualificationAppliesTo | Prisma.EnumQualificationAppliesToFieldRefInput<$PrismaModel>
+  in?: $Enums.QualificationAppliesTo[] | Prisma.ListEnumQualificationAppliesToFieldRefInput<$PrismaModel>
+  notIn?: $Enums.QualificationAppliesTo[] | Prisma.ListEnumQualificationAppliesToFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumQualificationAppliesToWithAggregatesFilter<$PrismaModel> | $Enums.QualificationAppliesTo
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumQualificationAppliesToFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumQualificationAppliesToFilter<$PrismaModel>
+}
+
 export type NestedIntFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
@@ -1462,6 +1479,23 @@ export type NestedEnumLeagueRegistrationPaymentStatusWithAggregatesFilter<$Prism
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumLeagueRegistrationPaymentStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumLeagueRegistrationPaymentStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumQualificationAppliesToFilter<$PrismaModel = never> = {
+  equals?: $Enums.QualificationAppliesTo | Prisma.EnumQualificationAppliesToFieldRefInput<$PrismaModel>
+  in?: $Enums.QualificationAppliesTo[] | Prisma.ListEnumQualificationAppliesToFieldRefInput<$PrismaModel>
+  notIn?: $Enums.QualificationAppliesTo[] | Prisma.ListEnumQualificationAppliesToFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumQualificationAppliesToFilter<$PrismaModel> | $Enums.QualificationAppliesTo
+}
+
+export type NestedEnumQualificationAppliesToWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.QualificationAppliesTo | Prisma.EnumQualificationAppliesToFieldRefInput<$PrismaModel>
+  in?: $Enums.QualificationAppliesTo[] | Prisma.ListEnumQualificationAppliesToFieldRefInput<$PrismaModel>
+  notIn?: $Enums.QualificationAppliesTo[] | Prisma.ListEnumQualificationAppliesToFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumQualificationAppliesToWithAggregatesFilter<$PrismaModel> | $Enums.QualificationAppliesTo
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumQualificationAppliesToFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumQualificationAppliesToFilter<$PrismaModel>
 }
 
 

@@ -457,7 +457,10 @@ export const ModelName = {
   TournamentGameReminder: 'TournamentGameReminder',
   LeagueRegistration: 'LeagueRegistration',
   LeagueRegistrationPayment: 'LeagueRegistrationPayment',
-  LeaguePlayerWaiver: 'LeaguePlayerWaiver'
+  LeaguePlayerWaiver: 'LeaguePlayerWaiver',
+  LeagueQualification: 'LeagueQualification',
+  LeagueOfficial: 'LeagueOfficial',
+  LeagueQualificationRecord: 'LeagueQualificationRecord'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -473,7 +476,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "request" | "requestResponse" | "playerOffer" | "user" | "league" | "leagueRegistrationSettings" | "leagueDiscountCode" | "leagueAnnouncement" | "leagueSuspension" | "leagueArena" | "leagueMember" | "team" | "teamMessage" | "teamMember" | "playerStat" | "memberFee" | "payment" | "teamGame" | "teamGameInvite" | "teamGameAvailability" | "gameLineup" | "gameLineupPlayer" | "notification" | "booking" | "gameScoreSheet" | "gameScoreSheetPlayer" | "helpArticle" | "tournament" | "tournamentMediaAsset" | "tournamentApiKey" | "tournamentWebhook" | "tournamentSlugAlias" | "tournamentCoOrganizer" | "tournamentAuditLogEntry" | "tournamentAnnouncement" | "tournamentVenue" | "tournamentReferee" | "tournamentGameReferee" | "tournamentVolunteerShift" | "tournamentVolunteerSignup" | "tournamentInfoListing" | "tournamentLostFoundItem" | "tournamentGame" | "tournamentRegistration" | "tournamentTeam" | "tournamentBracket" | "tournamentBracketMatch" | "tournamentTeamPlayer" | "tournamentGamePlayerStat" | "tournamentPayment" | "tournamentSponsor" | "tournamentAuction" | "tournamentAuctionItem" | "tournamentAuctionBidder" | "tournamentAuctionBid" | "tournamentAuctionPayment" | "tournamentTeamFollow" | "tournamentGameReminder" | "leagueRegistration" | "leagueRegistrationPayment" | "leaguePlayerWaiver"
+    modelProps: "request" | "requestResponse" | "playerOffer" | "user" | "league" | "leagueRegistrationSettings" | "leagueDiscountCode" | "leagueAnnouncement" | "leagueSuspension" | "leagueArena" | "leagueMember" | "team" | "teamMessage" | "teamMember" | "playerStat" | "memberFee" | "payment" | "teamGame" | "teamGameInvite" | "teamGameAvailability" | "gameLineup" | "gameLineupPlayer" | "notification" | "booking" | "gameScoreSheet" | "gameScoreSheetPlayer" | "helpArticle" | "tournament" | "tournamentMediaAsset" | "tournamentApiKey" | "tournamentWebhook" | "tournamentSlugAlias" | "tournamentCoOrganizer" | "tournamentAuditLogEntry" | "tournamentAnnouncement" | "tournamentVenue" | "tournamentReferee" | "tournamentGameReferee" | "tournamentVolunteerShift" | "tournamentVolunteerSignup" | "tournamentInfoListing" | "tournamentLostFoundItem" | "tournamentGame" | "tournamentRegistration" | "tournamentTeam" | "tournamentBracket" | "tournamentBracketMatch" | "tournamentTeamPlayer" | "tournamentGamePlayerStat" | "tournamentPayment" | "tournamentSponsor" | "tournamentAuction" | "tournamentAuctionItem" | "tournamentAuctionBidder" | "tournamentAuctionBid" | "tournamentAuctionPayment" | "tournamentTeamFollow" | "tournamentGameReminder" | "leagueRegistration" | "leagueRegistrationPayment" | "leaguePlayerWaiver" | "leagueQualification" | "leagueOfficial" | "leagueQualificationRecord"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4991,6 +4994,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    LeagueQualification: {
+      payload: Prisma.$LeagueQualificationPayload<ExtArgs>
+      fields: Prisma.LeagueQualificationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LeagueQualificationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LeagueQualificationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationPayload>
+        }
+        findFirst: {
+          args: Prisma.LeagueQualificationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LeagueQualificationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationPayload>
+        }
+        findMany: {
+          args: Prisma.LeagueQualificationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationPayload>[]
+        }
+        create: {
+          args: Prisma.LeagueQualificationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationPayload>
+        }
+        createMany: {
+          args: Prisma.LeagueQualificationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LeagueQualificationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationPayload>[]
+        }
+        delete: {
+          args: Prisma.LeagueQualificationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationPayload>
+        }
+        update: {
+          args: Prisma.LeagueQualificationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationPayload>
+        }
+        deleteMany: {
+          args: Prisma.LeagueQualificationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LeagueQualificationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LeagueQualificationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationPayload>[]
+        }
+        upsert: {
+          args: Prisma.LeagueQualificationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationPayload>
+        }
+        aggregate: {
+          args: Prisma.LeagueQualificationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLeagueQualification>
+        }
+        groupBy: {
+          args: Prisma.LeagueQualificationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeagueQualificationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LeagueQualificationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeagueQualificationCountAggregateOutputType> | number
+        }
+      }
+    }
+    LeagueOfficial: {
+      payload: Prisma.$LeagueOfficialPayload<ExtArgs>
+      fields: Prisma.LeagueOfficialFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LeagueOfficialFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueOfficialPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LeagueOfficialFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueOfficialPayload>
+        }
+        findFirst: {
+          args: Prisma.LeagueOfficialFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueOfficialPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LeagueOfficialFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueOfficialPayload>
+        }
+        findMany: {
+          args: Prisma.LeagueOfficialFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueOfficialPayload>[]
+        }
+        create: {
+          args: Prisma.LeagueOfficialCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueOfficialPayload>
+        }
+        createMany: {
+          args: Prisma.LeagueOfficialCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LeagueOfficialCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueOfficialPayload>[]
+        }
+        delete: {
+          args: Prisma.LeagueOfficialDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueOfficialPayload>
+        }
+        update: {
+          args: Prisma.LeagueOfficialUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueOfficialPayload>
+        }
+        deleteMany: {
+          args: Prisma.LeagueOfficialDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LeagueOfficialUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LeagueOfficialUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueOfficialPayload>[]
+        }
+        upsert: {
+          args: Prisma.LeagueOfficialUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueOfficialPayload>
+        }
+        aggregate: {
+          args: Prisma.LeagueOfficialAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLeagueOfficial>
+        }
+        groupBy: {
+          args: Prisma.LeagueOfficialGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeagueOfficialGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LeagueOfficialCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeagueOfficialCountAggregateOutputType> | number
+        }
+      }
+    }
+    LeagueQualificationRecord: {
+      payload: Prisma.$LeagueQualificationRecordPayload<ExtArgs>
+      fields: Prisma.LeagueQualificationRecordFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LeagueQualificationRecordFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationRecordPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LeagueQualificationRecordFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationRecordPayload>
+        }
+        findFirst: {
+          args: Prisma.LeagueQualificationRecordFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationRecordPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LeagueQualificationRecordFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationRecordPayload>
+        }
+        findMany: {
+          args: Prisma.LeagueQualificationRecordFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationRecordPayload>[]
+        }
+        create: {
+          args: Prisma.LeagueQualificationRecordCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationRecordPayload>
+        }
+        createMany: {
+          args: Prisma.LeagueQualificationRecordCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LeagueQualificationRecordCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationRecordPayload>[]
+        }
+        delete: {
+          args: Prisma.LeagueQualificationRecordDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationRecordPayload>
+        }
+        update: {
+          args: Prisma.LeagueQualificationRecordUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationRecordPayload>
+        }
+        deleteMany: {
+          args: Prisma.LeagueQualificationRecordDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LeagueQualificationRecordUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LeagueQualificationRecordUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationRecordPayload>[]
+        }
+        upsert: {
+          args: Prisma.LeagueQualificationRecordUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueQualificationRecordPayload>
+        }
+        aggregate: {
+          args: Prisma.LeagueQualificationRecordAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLeagueQualificationRecord>
+        }
+        groupBy: {
+          args: Prisma.LeagueQualificationRecordGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeagueQualificationRecordGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LeagueQualificationRecordCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeagueQualificationRecordCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -5971,6 +6196,48 @@ export const LeaguePlayerWaiverScalarFieldEnum = {
 export type LeaguePlayerWaiverScalarFieldEnum = (typeof LeaguePlayerWaiverScalarFieldEnum)[keyof typeof LeaguePlayerWaiverScalarFieldEnum]
 
 
+export const LeagueQualificationScalarFieldEnum = {
+  id: 'id',
+  leagueId: 'leagueId',
+  name: 'name',
+  appliesTo: 'appliesTo',
+  required: 'required',
+  createdAt: 'createdAt'
+} as const
+
+export type LeagueQualificationScalarFieldEnum = (typeof LeagueQualificationScalarFieldEnum)[keyof typeof LeagueQualificationScalarFieldEnum]
+
+
+export const LeagueOfficialScalarFieldEnum = {
+  id: 'id',
+  leagueId: 'leagueId',
+  name: 'name',
+  email: 'email',
+  kind: 'kind',
+  createdAt: 'createdAt'
+} as const
+
+export type LeagueOfficialScalarFieldEnum = (typeof LeagueOfficialScalarFieldEnum)[keyof typeof LeagueOfficialScalarFieldEnum]
+
+
+export const LeagueQualificationRecordScalarFieldEnum = {
+  id: 'id',
+  leagueId: 'leagueId',
+  qualificationId: 'qualificationId',
+  memberId: 'memberId',
+  officialId: 'officialId',
+  grantedOn: 'grantedOn',
+  expiresOn: 'expiresOn',
+  note: 'note',
+  recordedById: 'recordedById',
+  reminderSentAt: 'reminderSentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LeagueQualificationRecordScalarFieldEnum = (typeof LeagueQualificationRecordScalarFieldEnum)[keyof typeof LeagueQualificationRecordScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -6474,6 +6741,20 @@ export type ListEnumLeagueRegistrationPaymentStatusFieldRefInput<$PrismaModel> =
 
 
 /**
+ * Reference to a field of type 'QualificationAppliesTo'
+ */
+export type EnumQualificationAppliesToFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QualificationAppliesTo'>
+    
+
+
+/**
+ * Reference to a field of type 'QualificationAppliesTo[]'
+ */
+export type ListEnumQualificationAppliesToFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QualificationAppliesTo[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -6698,6 +6979,9 @@ export type GlobalOmitConfig = {
   leagueRegistration?: Prisma.LeagueRegistrationOmit
   leagueRegistrationPayment?: Prisma.LeagueRegistrationPaymentOmit
   leaguePlayerWaiver?: Prisma.LeaguePlayerWaiverOmit
+  leagueQualification?: Prisma.LeagueQualificationOmit
+  leagueOfficial?: Prisma.LeagueOfficialOmit
+  leagueQualificationRecord?: Prisma.LeagueQualificationRecordOmit
 }
 
 /* Types for Logging */

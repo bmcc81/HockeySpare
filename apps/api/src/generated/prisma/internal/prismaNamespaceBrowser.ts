@@ -111,7 +111,10 @@ export const ModelName = {
   TournamentGameReminder: 'TournamentGameReminder',
   LeagueRegistration: 'LeagueRegistration',
   LeagueRegistrationPayment: 'LeagueRegistrationPayment',
-  LeaguePlayerWaiver: 'LeaguePlayerWaiver'
+  LeaguePlayerWaiver: 'LeaguePlayerWaiver',
+  LeagueQualification: 'LeagueQualification',
+  LeagueOfficial: 'LeagueOfficial',
+  LeagueQualificationRecord: 'LeagueQualificationRecord'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1069,6 +1072,48 @@ export const LeaguePlayerWaiverScalarFieldEnum = {
 } as const
 
 export type LeaguePlayerWaiverScalarFieldEnum = (typeof LeaguePlayerWaiverScalarFieldEnum)[keyof typeof LeaguePlayerWaiverScalarFieldEnum]
+
+
+export const LeagueQualificationScalarFieldEnum = {
+  id: 'id',
+  leagueId: 'leagueId',
+  name: 'name',
+  appliesTo: 'appliesTo',
+  required: 'required',
+  createdAt: 'createdAt'
+} as const
+
+export type LeagueQualificationScalarFieldEnum = (typeof LeagueQualificationScalarFieldEnum)[keyof typeof LeagueQualificationScalarFieldEnum]
+
+
+export const LeagueOfficialScalarFieldEnum = {
+  id: 'id',
+  leagueId: 'leagueId',
+  name: 'name',
+  email: 'email',
+  kind: 'kind',
+  createdAt: 'createdAt'
+} as const
+
+export type LeagueOfficialScalarFieldEnum = (typeof LeagueOfficialScalarFieldEnum)[keyof typeof LeagueOfficialScalarFieldEnum]
+
+
+export const LeagueQualificationRecordScalarFieldEnum = {
+  id: 'id',
+  leagueId: 'leagueId',
+  qualificationId: 'qualificationId',
+  memberId: 'memberId',
+  officialId: 'officialId',
+  grantedOn: 'grantedOn',
+  expiresOn: 'expiresOn',
+  note: 'note',
+  recordedById: 'recordedById',
+  reminderSentAt: 'reminderSentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LeagueQualificationRecordScalarFieldEnum = (typeof LeagueQualificationRecordScalarFieldEnum)[keyof typeof LeagueQualificationRecordScalarFieldEnum]
 
 
 export const SortOrder = {

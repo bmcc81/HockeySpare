@@ -110,6 +110,14 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'leagues/:id/qualifications',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./leagues/league-my-qualifications/league-my-qualifications').then(
+        (m) => m.LeagueMyQualificationsComponent,
+      ),
+  },
+  {
     path: 'leagues/:id/register',
     canActivate: [authGuard],
     loadComponent: () =>

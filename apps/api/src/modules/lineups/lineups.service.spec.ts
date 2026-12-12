@@ -20,6 +20,8 @@ type Opts = {
   confirmedAt?: Date | null;
   lineupPlayers?: string[] | null; // null = no lineup row yet
   suspended?: string[];
+  /** Member ids that lack a required qualification. */
+  unqualified?: string[];
   teamMembers?: { id: string; userId: string | null; notifyByApp: boolean }[];
 };
 
@@ -106,8 +108,11 @@ function setup(o: Opts = {}) {
   const suspensions = {
     activeFor: jest.fn(async (ids: string[]) => new Map(ids.filter((i) => (o.suspended ?? []).includes(i)).map((i) => [i, {}]))),
   };
+  const qualifications = {
+    missingFor: jest.fn(async (ids: string[]) => new Map(ids.filter((i) => (o.unqualified ?? []).includes(i)).map((i) => [i, ['Concussion course']]))),
+  };
   const notifications = { createMany: jest.fn(async () => []) };
-  const service = new LineupsService(prisma, suspensions as never, notifications as never);
+  const service = new LineupsService(prisma, suspensions as never, qualifications as never, notifications as never);
   return { service, prisma, suspensions, notifications, state };
 }
 
@@ -138,13 +143,22 @@ describe('LineupsService access', () => {
 });
 
 describe('LineupsService.get', () => {
+  it('warns about a player missing a required qualification but still lets them be picked', async () => {
+    const { service } = setup({ lineupPlayers: [], unqualified: ['m1'] });
+    const r = await service.get('u', 'g1', 't1');
+    expect(r.candidates).toEqual([
+      expect.objectContaining({ memberId: 'm1', missingQualifications: ['Concussion course'], suspended: false }),
+      expect.objectContaining({ memberId: 'm2', missingQualifications: [] }),
+    ]);
+  });
+
   it('shows a manager the draft and every candidate with their reply', async () => {
     const { service } = setup({ lineupPlayers: ['m1'], suspended: ['m2'] });
     const r = await service.get('u', 'g1', 't1');
     expect(r).toMatchObject({ canManage: true, confirmed: false });
     expect(r.players.map((p: any) => p.id)).toEqual(['m1']);
     expect(r.candidates).toEqual([
-      expect.objectContaining({ memberId: 'm1', availability: 'AVAILABLE', selected: true, suspended: false }),
+      expect.objectContaining({ memberId: 'm1', availability: 'AVAILABLE', selected: true, suspended: false, missingQualifications: [] }),
       expect.objectContaining({ memberId: 'm2', availability: null, selected: false, suspended: true }),
     ]);
   });

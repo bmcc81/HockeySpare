@@ -33,6 +33,7 @@
           {{ availabilityLabel(c.availability) }}
         </span>
         <span class="badge text-bg-danger" *ngIf="c.suspended" data-testid="lineup-suspended">{{ 'Suspended' | t }}</span>
+        <span class="badge text-bg-warning" *ngIf="c.missingQualifications.length" data-testid="lineup-unqualified" [title]="c.missingQualifications.join(', ')">{{ 'Missing' | t }}: {{ c.missingQualifications.join(', ') }}</span>
       </label>
     </div>
 

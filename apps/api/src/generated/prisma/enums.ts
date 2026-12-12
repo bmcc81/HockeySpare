@@ -110,7 +110,8 @@ export const NotificationType = {
   LEAGUE_ANNOUNCEMENT: 'LEAGUE_ANNOUNCEMENT',
   GAME_LINEUP: 'GAME_LINEUP',
   LEAGUE_PAYMENT_DUE: 'LEAGUE_PAYMENT_DUE',
-  LEAGUE_WAIVER_REQUEST: 'LEAGUE_WAIVER_REQUEST'
+  LEAGUE_WAIVER_REQUEST: 'LEAGUE_WAIVER_REQUEST',
+  LEAGUE_QUALIFICATION_EXPIRING: 'LEAGUE_QUALIFICATION_EXPIRING'
 } as const
 
 export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]
@@ -278,3 +279,11 @@ export const LeagueRegistrationPaymentStatus = {
 } as const
 
 export type LeagueRegistrationPaymentStatus = (typeof LeagueRegistrationPaymentStatus)[keyof typeof LeagueRegistrationPaymentStatus]
+
+
+export const QualificationAppliesTo = {
+  PLAYER: 'PLAYER',
+  OFFICIAL: 'OFFICIAL'
+} as const
+
+export type QualificationAppliesTo = (typeof QualificationAppliesTo)[keyof typeof QualificationAppliesTo]

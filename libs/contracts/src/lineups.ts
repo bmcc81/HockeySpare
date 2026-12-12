@@ -17,6 +17,8 @@ export interface LineupCandidateDto {
   note: string | null;
   /** Suspended players cannot be picked. */
   suspended: boolean;
+  /** Names of required qualifications this player does not hold a valid copy of (a warning, not a block). */
+  missingQualifications: string[];
   selected: boolean;
 }
 

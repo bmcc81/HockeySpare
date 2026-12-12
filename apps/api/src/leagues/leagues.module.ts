@@ -22,10 +22,13 @@ import { LeaguePlayerWaiversController } from './waivers/league-player-waivers.c
 import { LeaguePlayerWaiversService } from './waivers/league-player-waivers.service';
 import { LeagueRegistrationReminderScheduler } from './registration/league-registration-reminder.scheduler';
 import { LeagueTeamRemovalService } from './league-team-removal.service';
+import { LeagueQualificationsController } from './qualifications/league-qualifications.controller';
+import { LeagueQualificationsService } from './qualifications/league-qualifications.service';
+import { LeagueQualificationReminderScheduler } from './qualifications/league-qualification-reminder.scheduler';
 
 @Module({
-  controllers: [LeaguesController, LeagueImportController, PublicLeagueController, LeagueAnnouncementsController, LeagueSuspensionsController, LeagueRegistrationController, LeagueRegistrationsController, LeaguePlayerWaiversController],
-  providers: [LeaguesService, LeagueImportService, PublicLeagueService, LeagueAnnouncementsService, LeagueSuspensionsService, LeagueRegistrationService, LeagueRegistrationsService, LeagueRegistrationReminderScheduler, LeaguePlayerWaiversService, LeagueTeamRemovalService],
+  controllers: [LeaguesController, LeagueImportController, PublicLeagueController, LeagueAnnouncementsController, LeagueSuspensionsController, LeagueRegistrationController, LeagueRegistrationsController, LeaguePlayerWaiversController, LeagueQualificationsController],
+  providers: [LeaguesService, LeagueImportService, PublicLeagueService, LeagueAnnouncementsService, LeagueSuspensionsService, LeagueRegistrationService, LeagueRegistrationsService, LeagueRegistrationReminderScheduler, LeaguePlayerWaiversService, LeagueTeamRemovalService, LeagueQualificationsService, LeagueQualificationReminderScheduler],
   exports: [LeagueRegistrationsService],
   imports: [EmailModule, StripeModule, NotificationsModule, SuspensionsModule, PlayerHighlightsModule],
 })

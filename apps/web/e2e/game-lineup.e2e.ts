@@ -3,7 +3,7 @@ import { apiPath, jsonReply, signInAsOwner } from './support';
 
 type Candidate = {
   memberId: string; displayName: string; position: string | null; memberType: 'REGULAR' | 'SPARE';
-  availability: 'AVAILABLE' | 'UNAVAILABLE' | 'NEED_SPARE' | null; note: string | null; suspended: boolean; selected: boolean;
+  availability: 'AVAILABLE' | 'UNAVAILABLE' | 'NEED_SPARE' | null; note: string | null; suspended: boolean; missingQualifications: string[]; selected: boolean;
 };
 
 function lineupFor(state: { confirmed: boolean; picked: Set<string> }, canManage: boolean, candidates: Candidate[]) {
@@ -18,9 +18,9 @@ function lineupFor(state: { confirmed: boolean; picked: Set<string> }, canManage
 
 async function mock(page: Page, canManage: boolean, state: { confirmed: boolean; picked: Set<string> }, calls: string[]) {
   const candidates: Candidate[] = [
-    { memberId: 'm1', displayName: 'Amy Chen', position: 'FORWARD', memberType: 'REGULAR', availability: 'AVAILABLE', note: null, suspended: false, selected: false },
-    { memberId: 'm2', displayName: 'Bo Diaz', position: 'DEFENSE', memberType: 'REGULAR', availability: 'UNAVAILABLE', note: null, suspended: false, selected: false },
-    { memberId: 'm3', displayName: 'Cy Evans', position: 'GOALIE', memberType: 'SPARE', availability: 'AVAILABLE', note: null, suspended: true, selected: false },
+    { memberId: 'm1', displayName: 'Amy Chen', position: 'FORWARD', memberType: 'REGULAR', availability: 'AVAILABLE', note: null, suspended: false, missingQualifications: [], selected: false },
+    { memberId: 'm2', displayName: 'Bo Diaz', position: 'DEFENSE', memberType: 'REGULAR', availability: 'UNAVAILABLE', note: null, suspended: false, missingQualifications: ['Concussion course'], selected: false },
+    { memberId: 'm3', displayName: 'Cy Evans', position: 'GOALIE', memberType: 'SPARE', availability: 'AVAILABLE', note: null, suspended: true, missingQualifications: [], selected: false },
   ];
 
   await page.route('**/api/**', async (route) => {
@@ -67,6 +67,11 @@ test('my team: a captain picks the available players, confirms, then reopens', a
   // The suspended spare cannot be ticked, even though she said she was available.
   await expect(page.getByTestId('lineup-suspended')).toHaveCount(1);
   await expect(page.getByTestId('lineup-candidate').nth(2).locator('input')).toBeDisabled();
+
+  // Bo is missing a required qualification: a warning, but he can still be picked.
+  await expect(page.getByTestId('lineup-unqualified')).toHaveCount(1);
+  await expect(page.getByTestId('lineup-unqualified')).toContainText('Concussion course');
+  await expect(page.getByTestId('lineup-candidate').nth(1).locator('input')).toBeEnabled();
 
   await page.getByTestId('lineup-pick-available').click();
   await expect(page.getByTestId('lineup-count')).toContainText('1 selected');

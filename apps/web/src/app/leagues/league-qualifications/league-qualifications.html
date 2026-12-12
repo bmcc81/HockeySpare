@@ -1,0 +1,146 @@
+<h2>{{ 'Qualifications' | t }}</h2>
+<p class="text-secondary small mb-2">
+  {{ 'Track certifications for players and officials, with expiry dates. People are reminded a month before one expires. A required player qualification shows a warning in the lineup picker.' | t }}
+</p>
+
+<app-alert *ngIf="error()" class="py-2 mb-2">{{ error() }}</app-alert>
+<p *ngIf="loading()" class="text-secondary">{{ 'Loading...' | t }}</p>
+
+<ng-container *ngIf="view() as v">
+  <div class="d-flex flex-wrap gap-2 mb-3" data-testid="qualification-counts">
+    <span class="badge text-bg-warning">{{ v.counts.expiring }} {{ 'expiring soon' | t }}</span>
+    <span class="badge text-bg-danger">{{ v.counts.expired }} {{ 'expired' | t }}</span>
+    <span class="badge text-bg-secondary">{{ v.counts.missingRequired }} {{ 'missing a required one' | t }}</span>
+  </div>
+
+  <form class="row g-2 align-items-end mb-2" (submit)="$event.preventDefault(); addQualification()" data-testid="qualification-form">
+    <div class="col-md-5">
+      <label class="form-label small mb-1" for="q-name">{{ 'Qualification' | t }}</label>
+      <input id="q-name" class="form-control" maxlength="80" data-testid="qualification-name" [value]="newName()" (input)="newName.set($any($event.target).value)" />
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small mb-1" for="q-applies">{{ 'For' | t }}</label>
+      <select id="q-applies" class="form-select" data-testid="qualification-applies" [value]="newAppliesTo()" (change)="newAppliesTo.set($any($event.target).value)">
+        <option value="PLAYER">{{ 'Players' | t }}</option>
+        <option value="OFFICIAL">{{ 'Officials' | t }}</option>
+      </select>
+    </div>
+    <div class="col-md-2" *ngIf="newAppliesTo() === 'PLAYER'">
+      <div class="form-check mb-2">
+        <input id="q-required" type="checkbox" class="form-check-input" data-testid="qualification-required" [checked]="newRequired()" (change)="newRequired.set($any($event.target).checked)" />
+        <label class="form-check-label small" for="q-required">{{ 'Required' | t }}</label>
+      </div>
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-primary w-100" data-testid="qualification-add" [disabled]="!newName().trim() || busy()">{{ 'Add' | t }}</button>
+    </div>
+  </form>
+
+  <ul class="list-unstyled small mb-3" data-testid="qualification-list">
+    <li *ngFor="let q of v.qualifications; trackBy: trackById" class="d-flex align-items-center gap-2 py-1" data-testid="qualification-item">
+      <strong>{{ q.name }}</strong>
+      <span class="badge text-bg-light border">{{ (q.appliesTo === 'PLAYER' ? 'Players' : 'Officials') | t }}</span>
+      <span class="badge text-bg-info" *ngIf="q.required">{{ 'Required' | t }}</span>
+      <button type="button" class="btn btn-sm btn-outline-secondary ms-auto" *ngIf="q.appliesTo === 'PLAYER'" data-testid="qualification-toggle-required" [disabled]="busyId() === q.id" (click)="toggleRequired(q)">
+        {{ (q.required ? 'Make optional' : 'Make required') | t }}
+      </button>
+      <button type="button" class="btn btn-sm btn-outline-danger" [class.ms-auto]="q.appliesTo !== 'PLAYER'" data-testid="qualification-delete" [disabled]="busyId() === q.id" (click)="removeQualification(q)">{{ 'Delete' | t }}</button>
+    </li>
+  </ul>
+  <p class="text-secondary small" *ngIf="v.qualifications.length === 0" data-testid="qualification-empty">{{ 'No qualifications yet. Add one above.' | t }}</p>
+
+  <!-- Players, by team -->
+  <ng-container *ngIf="playerQualifications().length > 0">
+    <h3 class="h6 mt-3">{{ 'Players' | t }}</h3>
+    <div *ngFor="let team of v.teams; trackBy: trackByTeam" class="mb-3">
+      <strong class="small">{{ team.teamName }}</strong>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle small mb-0">
+          <thead>
+            <tr>
+              <th>{{ 'Player' | t }}</th>
+              <th *ngFor="let q of playerQualifications(); trackBy: trackById">{{ q.name }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of team.players; trackBy: trackById" data-testid="qualification-player">
+              <td>{{ p.name }}</td>
+              <td *ngFor="let c of p.cells; trackBy: trackByCell">
+                <ng-container *ngTemplateOutlet="cellTpl; context: { $implicit: c, kind: 'PLAYER', personId: p.id }"></ng-container>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Officials -->
+  <h3 class="h6 mt-3">{{ 'Officials' | t }}</h3>
+  <form class="row g-2 align-items-end mb-2" (submit)="$event.preventDefault(); addOfficial()" data-testid="official-form">
+    <div class="col-md-4">
+      <label class="form-label small mb-1" for="o-name">{{ 'Name' | t }}</label>
+      <input id="o-name" class="form-control" maxlength="120" data-testid="official-name" [value]="officialName()" (input)="officialName.set($any($event.target).value)" />
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small mb-1" for="o-kind">{{ 'Role (such as Referee)' | t }}</label>
+      <input id="o-kind" class="form-control" maxlength="60" data-testid="official-kind" [value]="officialKind()" (input)="officialKind.set($any($event.target).value)" />
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small mb-1" for="o-email">{{ 'Email (for reminders)' | t }}</label>
+      <input id="o-email" type="email" class="form-control" data-testid="official-email" [value]="officialEmail()" (input)="officialEmail.set($any($event.target).value)" />
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-outline-primary w-100" data-testid="official-add" [disabled]="!officialName().trim() || busy()">{{ 'Add official' | t }}</button>
+    </div>
+  </form>
+
+  <p class="text-secondary small" *ngIf="v.officials.length === 0" data-testid="official-empty">{{ 'No officials yet.' | t }}</p>
+  <div class="table-responsive" *ngIf="v.officials.length > 0">
+    <table class="table table-sm align-middle small mb-0">
+      <thead>
+        <tr>
+          <th>{{ 'Official' | t }}</th>
+          <th *ngFor="let q of officialQualifications(); trackBy: trackById">{{ q.name }}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let o of v.officials; trackBy: trackById" data-testid="qualification-official">
+          <td>{{ o.name }}<span class="text-secondary" *ngIf="o.detail"> · {{ o.detail }}</span></td>
+          <td *ngFor="let c of o.cells; trackBy: trackByCell">
+            <ng-container *ngTemplateOutlet="cellTpl; context: { $implicit: c, kind: 'OFFICIAL', personId: o.id }"></ng-container>
+          </td>
+          <td class="text-end">
+            <button type="button" class="btn btn-sm btn-outline-danger" data-testid="official-delete" [disabled]="busyId() === o.id" (click)="removeOfficial(o)">{{ 'Remove' | t }}</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</ng-container>
+
+<ng-template #cellTpl let-c let-kind="kind" let-personId="personId">
+  <div *ngIf="!isEditing(kind, personId, c.qualificationId)" class="d-flex flex-wrap align-items-center gap-1" data-testid="qualification-cell">
+    <span class="badge" [ngClass]="stateClass(c.state)" data-testid="qualification-state">{{ stateLabel(c.state) }}</span>
+    <span class="text-secondary" *ngIf="c.expiresOn">{{ c.expiresOn | ldate: 'MMM d, y' : 'UTC' }}</span>
+    <button type="button" class="btn btn-link btn-sm p-0" data-testid="qualification-edit" (click)="edit(kind, personId, c)">{{ (c.recordId ? 'Edit' : 'Record') | t }}</button>
+  </div>
+
+  <form *ngIf="isEditing(kind, personId, c.qualificationId)" class="border rounded p-2" style="min-width: 200px" (submit)="$event.preventDefault(); saveRecord()" data-testid="qualification-editor">
+    <label class="form-label small mb-0">{{ 'Granted on' | t }}
+      <input type="date" class="form-control form-control-sm" data-testid="qualification-granted" [value]="grantedOn()" (input)="grantedOn.set($any($event.target).value)" />
+    </label>
+    <label class="form-label small mb-0 mt-1">{{ 'Expires on (empty = never)' | t }}
+      <input type="date" class="form-control form-control-sm" data-testid="qualification-expires" [value]="expiresOn()" (input)="expiresOn.set($any($event.target).value)" />
+    </label>
+    <label class="form-label small mb-0 mt-1">{{ 'Note' | t }}
+      <input class="form-control form-control-sm" maxlength="500" data-testid="qualification-note" [value]="note()" (input)="note.set($any($event.target).value)" />
+    </label>
+    <div class="d-flex gap-1 mt-2">
+      <button type="submit" class="btn btn-sm btn-primary" data-testid="qualification-save" [disabled]="busy()">{{ 'Save' | t }}</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" (click)="cancelEdit()">{{ 'Cancel' | t }}</button>
+      <button type="button" class="btn btn-sm btn-outline-danger ms-auto" *ngIf="c.recordId" data-testid="qualification-clear" (click)="clearRecord(c)">{{ 'Clear' | t }}</button>
+    </div>
+  </form>
+</ng-template>

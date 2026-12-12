@@ -80,6 +80,7 @@ enum NotificationType {
   GAME_LINEUP
   LEAGUE_PAYMENT_DUE
   LEAGUE_WAIVER_REQUEST
+  LEAGUE_QUALIFICATION_EXPIRING
 }
 
 enum TeamMemberType {
@@ -232,6 +233,9 @@ model League {
   registrations        LeagueRegistration[]
   registrationPayments LeagueRegistrationPayment[]
   playerWaivers        LeaguePlayerWaiver[]
+  qualifications       LeagueQualification[]
+  officials            LeagueOfficial[]
+  qualificationRecords LeagueQualificationRecord[]
 }
 
 // How a league takes team sign-ups: fee, deposit, two instalments, waiver text.
@@ -417,6 +421,7 @@ model TeamMember {
   gameScoreSheetPlayers GameScoreSheetPlayer[]
   suspensions           LeagueSuspension[]
   lineupSpots           GameLineupPlayer[]
+  qualificationRecords  LeagueQualificationRecord[]
 
   @@index([teamId, memberType])
   @@index([teamId, role])
@@ -1433,4 +1438,65 @@ model LeaguePlayerWaiver {
 
   @@unique([leagueId, userId])
   @@index([userId])
+}
+
+enum QualificationAppliesTo {
+  PLAYER
+  OFFICIAL
+}
+
+// A certification or credential a league tracks (Phase 6): "Referee Level 1", "Concussion course".
+// `required` makes the lineup picker warn about a player who does not hold a valid one.
+model LeagueQualification {
+  id        String                    @id @default(cuid())
+  leagueId  String
+  name      String
+  appliesTo QualificationAppliesTo
+  required  Boolean                   @default(false)
+  createdAt DateTime                  @default(now())
+
+  league  League                      @relation(fields: [leagueId], references: [id], onDelete: Cascade)
+  records LeagueQualificationRecord[]
+
+  @@unique([leagueId, name])
+}
+
+// A referee or other official the league tracks (the app has no league referees otherwise).
+model LeagueOfficial {
+  id        String   @id @default(cuid())
+  leagueId  String
+  name      String
+  email     String?
+  kind      String?
+  createdAt DateTime @default(now())
+
+  league  League                      @relation(fields: [leagueId], references: [id], onDelete: Cascade)
+  records LeagueQualificationRecord[]
+
+  @@index([leagueId])
+}
+
+// One person's hold on one qualification. Exactly one of memberId (a player) or officialId is set.
+model LeagueQualificationRecord {
+  id              String    @id @default(cuid())
+  leagueId        String
+  qualificationId String
+  memberId        String?
+  officialId      String?
+  grantedOn       DateTime?
+  expiresOn       DateTime?
+  note            String?
+  recordedById    String?
+  reminderSentAt  DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  league        League              @relation(fields: [leagueId], references: [id], onDelete: Cascade)
+  qualification LeagueQualification @relation(fields: [qualificationId], references: [id], onDelete: Cascade)
+  member        TeamMember?         @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  official      LeagueOfficial?     @relation(fields: [officialId], references: [id], onDelete: Cascade)
+
+  @@unique([qualificationId, memberId])
+  @@unique([qualificationId, officialId])
+  @@index([leagueId, expiresOn])
 }

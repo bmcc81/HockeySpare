@@ -1,0 +1,27 @@
+<div class="container py-3" style="max-width: 640px" data-testid="my-qualifications">
+  <ng-container *ngIf="!loading() && view() as v">
+    <h1 class="h3 mb-1">{{ v.leagueName }}</h1>
+    <p class="text-secondary mb-3">{{ 'Your qualifications' | t }}</p>
+
+    <p class="alert alert-info" *ngIf="!v.onRoster" data-testid="my-qualifications-not-on-roster">
+      {{ 'You are not on a team in this league.' | t }}
+      <a routerLink="/my-team">{{ 'Go to your teams' | t }}</a>
+    </p>
+
+    <p class="alert alert-secondary" *ngIf="v.onRoster && v.items.length === 0" data-testid="my-qualifications-none">
+      {{ 'This league does not track any player qualifications.' | t }}
+    </p>
+
+    <ul class="list-group" *ngIf="v.onRoster && v.items.length > 0">
+      <li class="list-group-item d-flex flex-wrap align-items-center gap-2" *ngFor="let i of v.items" data-testid="my-qualification">
+        <strong>{{ i.name }}</strong>
+        <span class="badge text-bg-info" *ngIf="i.required">{{ 'Required' | t }}</span>
+        <span class="badge ms-auto" [ngClass]="stateClass(i.state)" data-testid="my-qualification-state">{{ stateLabel(i.state) }}</span>
+        <span class="small text-secondary w-100" *ngIf="i.expiresOn">{{ 'Expires' | t }} {{ i.expiresOn | ldate: 'MMM d, y' : 'UTC' }}</span>
+        <span class="small text-secondary w-100" *ngIf="i.note">{{ i.note }}</span>
+      </li>
+    </ul>
+    <p class="small text-secondary mt-3" *ngIf="v.onRoster && v.items.length > 0">{{ 'Your league manager keeps these up to date. Tell them when you renew one.' | t }}</p>
+  </ng-container>
+  <app-alert *ngIf="!view() && error()" class="py-2">{{ error() }}</app-alert>
+</div>

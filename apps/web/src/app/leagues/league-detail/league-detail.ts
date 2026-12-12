@@ -30,6 +30,7 @@ import { publicLeagueUrl } from '../league-public/public-league';
 import { LeagueAnnouncementsComponent } from '../league-announcements/league-announcements';
 import { LeagueSuspensionsComponent } from '../league-suspensions/league-suspensions';
 import { LeagueRegistrationComponent } from '../league-registration/league-registration';
+import { LeagueQualificationsComponent } from '../league-qualifications/league-qualifications';
 import { LeagueImportComponent } from '../league-import/league-import';
 import { StatusBadgeComponent } from '../../shared/ui/status-badge';
 
@@ -136,7 +137,7 @@ function parseRosterText(text: string): ParsedRosterRow[] {
 @Component({
   selector: 'app-league-detail',
   standalone: true,
-  imports: [StatusBadgeComponent, LeagueAnnouncementsComponent, LeagueSuspensionsComponent, LeagueRegistrationComponent, LeagueImportComponent, AlertComponent, PlayerHighlightsComponent, CommonModule, ReactiveFormsModule, RouterLink, TranslatePipe, LocalDatePipe],
+  imports: [StatusBadgeComponent, LeagueAnnouncementsComponent, LeagueSuspensionsComponent, LeagueRegistrationComponent, LeagueQualificationsComponent, LeagueImportComponent, AlertComponent, PlayerHighlightsComponent, CommonModule, ReactiveFormsModule, RouterLink, TranslatePipe, LocalDatePipe],
   providers: [DatePipe],
   templateUrl: './league-detail.html',
   styleUrl: './league-detail.scss',

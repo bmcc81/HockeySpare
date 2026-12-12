@@ -1,0 +1,131 @@
+<h2>{{ 'Team registration' | t }}</h2>
+<p class="text-secondary small mb-2">
+  {{ 'Set up how teams sign up for this league and pay. Payments go straight to your league’s own Stripe account. Only league managers see this.' | t }}
+</p>
+
+<app-alert *ngIf="error()" class="py-2 mb-2">{{ error() }}</app-alert>
+
+<ng-container *ngIf="!loading() && view() as v">
+  <div class="border rounded p-2 mb-3" data-testid="registration-stripe">
+    <div class="fw-semibold mb-1">{{ 'Payments account' | t }}</div>
+    <p class="small mb-2" *ngIf="!v.stripe.stripeConfigured">{{ 'Online payments are not set up on this server yet.' | t }}</p>
+    <ng-container *ngIf="v.stripe.stripeConfigured">
+      <p class="small mb-2" *ngIf="v.stripe.connected && v.stripe.payoutsEnabled" data-testid="registration-stripe-ready">
+        <span class="badge text-bg-success me-1">{{ 'Connected' | t }}</span>{{ 'Your league can take payments.' | t }}
+      </p>
+      <p class="small mb-2" *ngIf="!v.stripe.connected">{{ 'Connect a Stripe account so teams can pay their sign-up fees online.' | t }}</p>
+      <p class="small mb-2" *ngIf="v.stripe.connected && !v.stripe.payoutsEnabled">{{ 'Stripe still needs a few details before your league can take payments.' | t }}</p>
+      <button type="button" class="btn btn-outline-primary btn-sm" *ngIf="!v.stripe.connected || !v.stripe.payoutsEnabled" data-testid="registration-connect" [disabled]="connecting()" (click)="connectStripe()">
+        {{ connecting() ? ('Opening Stripe...' | t) : v.stripe.connected ? ('Finish connecting Stripe' | t) : ('Connect Stripe' | t) }}
+      </button>
+    </ng-container>
+  </div>
+
+  <form data-testid="registration-form" (submit)="$event.preventDefault(); save()">
+    <div class="form-check form-switch mb-3">
+      <input class="form-check-input" type="checkbox" role="switch" id="reg-open" data-testid="registration-open" [checked]="isOpen()" (change)="isOpen.set($any($event.target).checked)" />
+      <label class="form-check-label" for="reg-open">{{ 'Sign-up is open' | t }}</label>
+    </div>
+
+    <div class="row g-2 mb-2">
+      <div class="col-6 col-md-3">
+        <label class="form-label small mb-1" for="reg-fee">{{ 'Season fee ($)' | t }}</label>
+        <input id="reg-fee" type="text" inputmode="decimal" class="form-control" data-testid="registration-fee" [value]="fee()" (input)="fee.set($any($event.target).value)" />
+      </div>
+      <div class="col-6 col-md-3">
+        <label class="form-label small mb-1" for="reg-deposit">{{ 'Deposit ($)' | t }}</label>
+        <input id="reg-deposit" type="text" inputmode="decimal" class="form-control" data-testid="registration-deposit" [value]="deposit()" (input)="deposit.set($any($event.target).value)" />
+      </div>
+      <div class="col-6 col-md-3">
+        <label class="form-label small mb-1" for="reg-inst1">{{ 'First instalment ($, optional)' | t }}</label>
+        <input id="reg-inst1" type="text" inputmode="decimal" class="form-control" data-testid="registration-instalment1" [value]="instalment1()" (input)="instalment1.set($any($event.target).value)" />
+      </div>
+      <div class="col-6 col-md-3">
+        <label class="form-label small mb-1" for="reg-limit">{{ 'Team limit (optional)' | t }}</label>
+        <input id="reg-limit" type="number" min="1" class="form-control" data-testid="registration-limit" [value]="teamLimit()" (input)="teamLimit.set($any($event.target).value)" />
+      </div>
+    </div>
+
+    <div class="row g-2 mb-2">
+      <div class="col-6">
+        <label class="form-label small mb-1" for="reg-due1">{{ 'First instalment due' | t }}</label>
+        <input id="reg-due1" type="date" class="form-control" data-testid="registration-due1" [value]="due1()" (input)="due1.set($any($event.target).value)" />
+      </div>
+      <div class="col-6">
+        <label class="form-label small mb-1" for="reg-due2">{{ 'Second instalment due' | t }}</label>
+        <input id="reg-due2" type="date" class="form-control" data-testid="registration-due2" [value]="due2()" (input)="due2.set($any($event.target).value)" />
+      </div>
+    </div>
+
+    <div class="small mb-2" *ngIf="preview as p" data-testid="registration-plan">
+      <div>{{ 'Deposit' | t }}: <strong>{{ formatMoney(p.deposit) }}</strong> ({{ 'paid at sign-up, refundable' | t }})</div>
+      <div>{{ 'Instalment 1' | t }}: <strong>{{ formatMoney(p.first) }}</strong><ng-container *ngIf="due1()"> · {{ due1() | ldate: 'MMM d, y' : 'UTC' }}</ng-container></div>
+      <div>{{ 'Instalment 2' | t }}: <strong>{{ formatMoney(p.second) }}</strong><ng-container *ngIf="due2()"> · {{ due2() | ldate: 'MMM d, y' : 'UTC' }}</ng-container></div>
+      <div class="text-secondary">{{ 'Leave the first instalment empty to split the balance in two equal halves.' | t }}</div>
+    </div>
+
+    <div class="mb-2">
+      <label class="form-label small mb-1" for="reg-waiver">{{ 'Waiver text' | t }}</label>
+      <textarea id="reg-waiver" rows="5" maxlength="20000" class="form-control" data-testid="registration-waiver" [value]="waiver()" (input)="waiver.set($any($event.target).value)"></textarea>
+      <div class="form-text">{{ 'The captain accepts this when signing a team up. The date and who accepted it are saved.' | t }}</div>
+    </div>
+
+    <ul class="small text-secondary ps-3 mb-2" *ngIf="v.openingProblems.length" data-testid="registration-problems">
+      <li *ngFor="let problem of v.openingProblems">{{ problem | t }}</li>
+    </ul>
+
+    <div class="d-flex align-items-center gap-2 mb-3">
+      <button type="submit" class="btn btn-primary btn-sm" data-testid="registration-save" [disabled]="saving()">{{ 'Save settings' | t }}</button>
+      <span class="small text-success" *ngIf="saved()" data-testid="registration-saved">{{ 'Settings saved.' | t }}</span>
+    </div>
+  </form>
+
+  <h3 class="h6">{{ 'Discount codes' | t }}</h3>
+  <p class="text-secondary small mb-2">{{ 'A captain types a code at sign-up to lower the season fee. The deposit and instalments are worked out after the discount.' | t }}</p>
+
+  <form class="row g-2 mb-2" data-testid="code-form" (submit)="$event.preventDefault(); addCode()">
+    <div class="col-6 col-md-3">
+      <input type="text" class="form-control" maxlength="20" data-testid="code-name" [placeholder]="'Code' | t" [value]="codeText()" (input)="codeText.set($any($event.target).value)" />
+    </div>
+    <div class="col-6 col-md-2">
+      <select class="form-select" data-testid="code-kind" [value]="codeKind()" (change)="codeKind.set($any($event.target).value)">
+        <option value="PERCENT">{{ 'Percent off' | t }}</option>
+        <option value="AMOUNT">{{ 'Amount off ($)' | t }}</option>
+      </select>
+    </div>
+    <div class="col-4 col-md-2">
+      <input type="text" inputmode="decimal" class="form-control" data-testid="code-value" [placeholder]="(codeKind() === 'PERCENT' ? '%' : '$')" [value]="codeValue()" (input)="codeValue.set($any($event.target).value)" />
+    </div>
+    <div class="col-8 col-md-3">
+      <input type="date" class="form-control" data-testid="code-expires" [attr.aria-label]="'Expires (optional)' | t" [value]="codeExpires()" (input)="codeExpires.set($any($event.target).value)" />
+    </div>
+    <div class="col-6 col-md-2">
+      <input type="number" min="1" class="form-control" data-testid="code-max" [placeholder]="'Most uses' | t" [value]="codeMaxUses()" (input)="codeMaxUses.set($any($event.target).value)" />
+    </div>
+    <div class="col-12">
+      <button type="submit" class="btn btn-outline-primary btn-sm" data-testid="code-add" [disabled]="!canAddCode">{{ 'Add code' | t }}</button>
+    </div>
+  </form>
+
+  <p class="text-secondary small mb-0" *ngIf="v.codes.length === 0">{{ 'No discount codes.' | t }}</p>
+
+  <article class="py-2 border-top" *ngFor="let c of v.codes; trackBy: trackById" data-testid="code-item">
+    <div class="d-flex justify-content-between gap-2 align-items-start">
+      <div>
+        <span class="fw-semibold">{{ c.code }}</span>
+        <span class="badge ms-1" [class.text-bg-success]="c.state === 'OK'" [class.text-bg-secondary]="c.state !== 'OK'">
+          {{ c.state === 'OK' ? ('Active' | t) : c.state === 'EXPIRED' ? ('Expired' | t) : c.state === 'USED_UP' ? ('Used up' | t) : ('Off' | t) }}
+        </span>
+        <div class="small text-secondary">
+          {{ c.percentOff !== null ? c.percentOff + '% ' + ('off' | t) : formatMoney(c.amountOffCents ?? 0) + ' ' + ('off' | t) }}
+          · {{ c.usedCount }}<ng-container *ngIf="c.maxUses !== null"> / {{ c.maxUses }}</ng-container> {{ 'used' | t }}
+          <ng-container *ngIf="c.expiresAt"> · {{ 'Expires' | t }} {{ c.expiresAt | ldate: 'MMM d, y' : 'UTC' }}</ng-container>
+        </div>
+      </div>
+      <div class="d-flex gap-1">
+        <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="busyCodeId() === c.id" (click)="toggleCode(c)">{{ c.active ? ('Turn off' | t) : ('Turn on' | t) }}</button>
+        <button type="button" class="btn btn-sm btn-outline-danger" [disabled]="busyCodeId() === c.id" (click)="removeCode(c)">{{ 'Delete' | t }}</button>
+      </div>
+    </div>
+  </article>
+</ng-container>

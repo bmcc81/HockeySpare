@@ -43,6 +43,16 @@ export type User = Prisma.UserModel
  */
 export type League = Prisma.LeagueModel
 /**
+ * Model LeagueRegistrationSettings
+ * 
+ */
+export type LeagueRegistrationSettings = Prisma.LeagueRegistrationSettingsModel
+/**
+ * Model LeagueDiscountCode
+ * 
+ */
+export type LeagueDiscountCode = Prisma.LeagueDiscountCodeModel
+/**
  * Model LeagueAnnouncement
  * 
  */

@@ -22,6 +22,10 @@
       <app-league-suspensions [leagueId]="leagueId" [teams]="league.teams"></app-league-suspensions>
     </div>
 
+    <div class="panel mb-3" *ngIf="canManageLeague()" data-testid="league-registration">
+      <app-league-registration [leagueId]="leagueId"></app-league-registration>
+    </div>
+
     <div class="panel mb-3" *ngIf="canManageLeague()" data-testid="league-visibility">
       <h2>{{ 'Public page' | t }}</h2>
       <p class="text-secondary small mb-2">

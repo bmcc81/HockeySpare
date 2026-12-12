@@ -206,6 +206,9 @@ model League {
   // When true, anyone with the link can see the schedule, standings, scores and
   // leaders on the public league page. Off until a league manager turns it on.
   isPublic  Boolean  @default(false)
+  // The league's own Stripe account: team registration money goes here, not to the platform.
+  stripeAccountId      String?  @unique
+  stripePayoutsEnabled Boolean  @default(false)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -220,6 +223,48 @@ model League {
   tournaments Tournament[]
   announcements LeagueAnnouncement[]
   suspensions   LeagueSuspension[]
+  registrationSettings LeagueRegistrationSettings?
+  discountCodes        LeagueDiscountCode[]
+}
+
+// How a league takes team sign-ups: fee, deposit, two instalments, waiver text.
+// Amounts are in cents (CAD). A league can only open sign-up once Stripe is connected.
+model LeagueRegistrationSettings {
+  id              String    @id @default(cuid())
+  leagueId        String    @unique
+  isOpen          Boolean   @default(false)
+  seasonFeeCents  Int       @default(0)
+  depositCents    Int       @default(0)
+  // First instalment amount. Empty means the balance is split in two equal halves.
+  instalment1Cents Int?
+  instalment1DueAt DateTime?
+  instalment2DueAt DateTime?
+  waiverText      String?
+  // Most teams the league takes. Empty means no limit.
+  teamLimit       Int?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  league League @relation(fields: [leagueId], references: [id], onDelete: Cascade)
+}
+
+// A code a captain types at sign-up to lower the season fee. Percent or a fixed amount.
+model LeagueDiscountCode {
+  id             String    @id @default(cuid())
+  leagueId       String
+  code           String
+  percentOff     Int?
+  amountOffCents Int?
+  expiresAt      DateTime?
+  maxUses        Int?
+  usedCount      Int       @default(0)
+  active         Boolean   @default(true)
+  createdAt      DateTime  @default(now())
+
+  league League @relation(fields: [leagueId], references: [id], onDelete: Cascade)
+
+  @@unique([leagueId, code])
+  @@index([leagueId])
 }
 
 // A post from a league manager. Shown on the league page and, when asked,

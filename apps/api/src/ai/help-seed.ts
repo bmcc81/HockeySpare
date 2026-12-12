@@ -407,6 +407,18 @@ export const HELP_ARTICLES: HelpArticle[] = [
     },
   },
   {
+    slug: 'league-registration-setup',
+    category: 'leagues',
+    en: {
+      title: 'Set up team registration for your league',
+      content: `League managers set up sign-up on the league page, in the Team registration box. First choose Connect Stripe and finish Stripe's steps; payments go straight to your league's own Stripe account, not to HockeySpare. When you come back the box says Connected. Then enter the season fee, the deposit and the due dates of the two instalments. The balance after the deposit is split in two equal halves; to change that, type the first instalment amount and the rest goes to the second. Add the waiver text that captains will accept. Optionally set a team limit. You can only turn on Sign-up is open once Stripe is connected and the fee, deposit, dates and waiver are filled in; the box lists what is still missing. The deposit is refundable. Discount codes lower the season fee: choose a percent or an amount, and optionally an end date and a limit on how many times it can be used. You can turn a code off or delete it at any time. Captains signing a team up is coming next; for now this box only saves your settings.`,
+    },
+    fr: {
+      title: `Configurer l'inscription des équipes pour votre ligue`,
+      content: `Les gestionnaires de ligue configurent l'inscription sur la page de la ligue, dans la boîte Inscription des équipes. Choisissez d'abord Connecter Stripe et suivez les étapes de Stripe; les paiements vont directement au compte Stripe de votre ligue, pas à HockeySpare. À votre retour, la boîte indique Connecté. Entrez ensuite les frais de la saison, le dépôt et les échéances des deux versements. Le solde après le dépôt est divisé en deux moitiés égales; pour changer cela, entrez le montant du premier versement et le reste va au second. Ajoutez le texte de la décharge que les capitaines accepteront. Vous pouvez aussi fixer une limite d'équipes. Vous ne pouvez activer Les inscriptions sont ouvertes qu'une fois Stripe connecté et les frais, le dépôt, les dates et la décharge remplis; la boîte liste ce qui manque. Le dépôt est remboursable. Les codes de rabais réduisent les frais de la saison : choisissez un pourcentage ou un montant, et au besoin une date de fin et une limite d'utilisations. Vous pouvez désactiver ou supprimer un code en tout temps. L'inscription d'une équipe par son capitaine vient ensuite; pour l'instant, cette boîte enregistre seulement vos réglages.`,
+    },
+  },
+  {
     slug: 'import-league-spreadsheet',
     category: 'leagues',
     en: {

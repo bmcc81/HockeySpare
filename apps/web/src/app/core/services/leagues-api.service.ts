@@ -4,12 +4,15 @@ import {
   CreateLeagueAnnouncementInput,
   CreateLeagueAnnouncementResult,
   CreateLeagueGameInput,
+  CreateLeagueDiscountCodeInput,
   CreateLeagueSuspensionInput,
   CreateLeagueInput,
   CreateLeagueTeamInput,
   LeagueAnnouncementDto,
   LeagueDto,
+  LeagueRegistrationDto,
   LeagueSuspensionDto,
+  SaveLeagueRegistrationInput,
   TeamDto,
   TeamGameDto,
   AddLeagueTeamMemberInput,
@@ -184,5 +187,33 @@ export class LeaguesApiService {
     return this.http.post<LeagueImportReport>(`/api/leagues/${leagueId}/import`, formData, {
       params: { dryRun: String(dryRun), timeZone, lang, sendInvites: String(sendInvites) },
     });
+  }
+
+  getRegistration(leagueId: string): Observable<LeagueRegistrationDto> {
+    return this.http.get<LeagueRegistrationDto>(`/api/leagues/${leagueId}/registration`);
+  }
+
+  saveRegistration(leagueId: string, input: SaveLeagueRegistrationInput): Observable<LeagueRegistrationDto> {
+    return this.http.put<LeagueRegistrationDto>(`/api/leagues/${leagueId}/registration`, input);
+  }
+
+  createDiscountCode(leagueId: string, input: CreateLeagueDiscountCodeInput): Observable<LeagueRegistrationDto> {
+    return this.http.post<LeagueRegistrationDto>(`/api/leagues/${leagueId}/registration/codes`, input);
+  }
+
+  setDiscountCodeActive(leagueId: string, id: string, active: boolean): Observable<LeagueRegistrationDto> {
+    return this.http.patch<LeagueRegistrationDto>(`/api/leagues/${leagueId}/registration/codes/${id}`, { active });
+  }
+
+  deleteDiscountCode(leagueId: string, id: string): Observable<LeagueRegistrationDto> {
+    return this.http.delete<LeagueRegistrationDto>(`/api/leagues/${leagueId}/registration/codes/${id}`);
+  }
+
+  connectLeagueStripe(leagueId: string): Observable<{ url: string }> {
+    return this.http.post<{ url: string }>(`/api/leagues/${leagueId}/registration/stripe/connect`, {});
+  }
+
+  refreshLeagueStripe(leagueId: string): Observable<LeagueRegistrationDto> {
+    return this.http.post<LeagueRegistrationDto>(`/api/leagues/${leagueId}/registration/stripe/refresh`, {});
   }
 }

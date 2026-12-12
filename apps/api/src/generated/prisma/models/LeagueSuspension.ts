@@ -559,10 +559,6 @@ export type LeagueSuspensionUncheckedUpdateManyWithoutLeagueNestedInput = {
   deleteMany?: Prisma.LeagueSuspensionScalarWhereInput | Prisma.LeagueSuspensionScalarWhereInput[]
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type LeagueSuspensionCreateNestedManyWithoutMemberInput = {
   create?: Prisma.XOR<Prisma.LeagueSuspensionCreateWithoutMemberInput, Prisma.LeagueSuspensionUncheckedCreateWithoutMemberInput> | Prisma.LeagueSuspensionCreateWithoutMemberInput[] | Prisma.LeagueSuspensionUncheckedCreateWithoutMemberInput[]
   connectOrCreate?: Prisma.LeagueSuspensionCreateOrConnectWithoutMemberInput | Prisma.LeagueSuspensionCreateOrConnectWithoutMemberInput[]

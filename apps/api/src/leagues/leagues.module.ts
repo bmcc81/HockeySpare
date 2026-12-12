@@ -13,10 +13,13 @@ import { LeagueSuspensionsController } from './suspensions/league-suspensions.co
 import { LeagueSuspensionsService } from './suspensions/league-suspensions.service';
 import { SuspensionsModule } from '../modules/suspensions/suspensions.module';
 import { EmailModule } from '../modules/email/email.module';
+import { StripeModule } from '../modules/stripe/stripe.module';
+import { LeagueRegistrationController } from './registration/league-registration.controller';
+import { LeagueRegistrationService } from './registration/league-registration.service';
 
 @Module({
-  controllers: [LeaguesController, LeagueImportController, PublicLeagueController, LeagueAnnouncementsController, LeagueSuspensionsController],
-  providers: [LeaguesService, LeagueImportService, PublicLeagueService, LeagueAnnouncementsService, LeagueSuspensionsService],
-  imports: [EmailModule, NotificationsModule, SuspensionsModule, PlayerHighlightsModule],
+  controllers: [LeaguesController, LeagueImportController, PublicLeagueController, LeagueAnnouncementsController, LeagueSuspensionsController, LeagueRegistrationController],
+  providers: [LeaguesService, LeagueImportService, PublicLeagueService, LeagueAnnouncementsService, LeagueSuspensionsService, LeagueRegistrationService],
+  imports: [EmailModule, StripeModule, NotificationsModule, SuspensionsModule, PlayerHighlightsModule],
 })
 export class LeaguesModule {}

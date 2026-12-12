@@ -56,6 +56,8 @@ export const ModelName = {
   PlayerOffer: 'PlayerOffer',
   User: 'User',
   League: 'League',
+  LeagueRegistrationSettings: 'LeagueRegistrationSettings',
+  LeagueDiscountCode: 'LeagueDiscountCode',
   LeagueAnnouncement: 'LeagueAnnouncement',
   LeagueSuspension: 'LeagueSuspension',
   LeagueArena: 'LeagueArena',
@@ -199,11 +201,47 @@ export const LeagueScalarFieldEnum = {
   name: 'name',
   season: 'season',
   isPublic: 'isPublic',
+  stripeAccountId: 'stripeAccountId',
+  stripePayoutsEnabled: 'stripePayoutsEnabled',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type LeagueScalarFieldEnum = (typeof LeagueScalarFieldEnum)[keyof typeof LeagueScalarFieldEnum]
+
+
+export const LeagueRegistrationSettingsScalarFieldEnum = {
+  id: 'id',
+  leagueId: 'leagueId',
+  isOpen: 'isOpen',
+  seasonFeeCents: 'seasonFeeCents',
+  depositCents: 'depositCents',
+  instalment1Cents: 'instalment1Cents',
+  instalment1DueAt: 'instalment1DueAt',
+  instalment2DueAt: 'instalment2DueAt',
+  waiverText: 'waiverText',
+  teamLimit: 'teamLimit',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LeagueRegistrationSettingsScalarFieldEnum = (typeof LeagueRegistrationSettingsScalarFieldEnum)[keyof typeof LeagueRegistrationSettingsScalarFieldEnum]
+
+
+export const LeagueDiscountCodeScalarFieldEnum = {
+  id: 'id',
+  leagueId: 'leagueId',
+  code: 'code',
+  percentOff: 'percentOff',
+  amountOffCents: 'amountOffCents',
+  expiresAt: 'expiresAt',
+  maxUses: 'maxUses',
+  usedCount: 'usedCount',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type LeagueDiscountCodeScalarFieldEnum = (typeof LeagueDiscountCodeScalarFieldEnum)[keyof typeof LeagueDiscountCodeScalarFieldEnum]
 
 
 export const LeagueAnnouncementScalarFieldEnum = {

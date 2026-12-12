@@ -310,3 +310,13 @@ export type TournamentTeamFollow = Prisma.TournamentTeamFollowModel
  * One reminder email sent for one game start time (a rescheduled game gets a new one).
  */
 export type TournamentGameReminder = Prisma.TournamentGameReminderModel
+/**
+ * Model LeagueRegistration
+ * 
+ */
+export type LeagueRegistration = Prisma.LeagueRegistrationModel
+/**
+ * Model LeagueRegistrationPayment
+ * 
+ */
+export type LeagueRegistrationPayment = Prisma.LeagueRegistrationPaymentModel

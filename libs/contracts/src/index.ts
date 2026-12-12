@@ -5,6 +5,7 @@ export * from './leagues';
 export * from './scoresheets';
 export * from './lineups';
 export * from './league-registration';
+export * from './league-signup';
 export * from './tournaments';
 export * from './payments';
 export * from './auctions';

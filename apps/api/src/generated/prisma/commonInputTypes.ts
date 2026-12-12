@@ -695,6 +695,57 @@ export type EnumAuctionItemStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumAuctionItemStatusFilter<$PrismaModel>
 }
 
+export type EnumLeagueRegistrationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.LeagueRegistrationStatus | Prisma.EnumLeagueRegistrationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.LeagueRegistrationStatus[] | Prisma.ListEnumLeagueRegistrationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LeagueRegistrationStatus[] | Prisma.ListEnumLeagueRegistrationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLeagueRegistrationStatusFilter<$PrismaModel> | $Enums.LeagueRegistrationStatus
+}
+
+export type EnumLeagueRegistrationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LeagueRegistrationStatus | Prisma.EnumLeagueRegistrationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.LeagueRegistrationStatus[] | Prisma.ListEnumLeagueRegistrationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LeagueRegistrationStatus[] | Prisma.ListEnumLeagueRegistrationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLeagueRegistrationStatusWithAggregatesFilter<$PrismaModel> | $Enums.LeagueRegistrationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLeagueRegistrationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLeagueRegistrationStatusFilter<$PrismaModel>
+}
+
+export type EnumLeagueRegistrationPaymentKindFilter<$PrismaModel = never> = {
+  equals?: $Enums.LeagueRegistrationPaymentKind | Prisma.EnumLeagueRegistrationPaymentKindFieldRefInput<$PrismaModel>
+  in?: $Enums.LeagueRegistrationPaymentKind[] | Prisma.ListEnumLeagueRegistrationPaymentKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LeagueRegistrationPaymentKind[] | Prisma.ListEnumLeagueRegistrationPaymentKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLeagueRegistrationPaymentKindFilter<$PrismaModel> | $Enums.LeagueRegistrationPaymentKind
+}
+
+export type EnumLeagueRegistrationPaymentStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.LeagueRegistrationPaymentStatus | Prisma.EnumLeagueRegistrationPaymentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.LeagueRegistrationPaymentStatus[] | Prisma.ListEnumLeagueRegistrationPaymentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LeagueRegistrationPaymentStatus[] | Prisma.ListEnumLeagueRegistrationPaymentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLeagueRegistrationPaymentStatusFilter<$PrismaModel> | $Enums.LeagueRegistrationPaymentStatus
+}
+
+export type EnumLeagueRegistrationPaymentKindWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LeagueRegistrationPaymentKind | Prisma.EnumLeagueRegistrationPaymentKindFieldRefInput<$PrismaModel>
+  in?: $Enums.LeagueRegistrationPaymentKind[] | Prisma.ListEnumLeagueRegistrationPaymentKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LeagueRegistrationPaymentKind[] | Prisma.ListEnumLeagueRegistrationPaymentKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLeagueRegistrationPaymentKindWithAggregatesFilter<$PrismaModel> | $Enums.LeagueRegistrationPaymentKind
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLeagueRegistrationPaymentKindFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLeagueRegistrationPaymentKindFilter<$PrismaModel>
+}
+
+export type EnumLeagueRegistrationPaymentStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LeagueRegistrationPaymentStatus | Prisma.EnumLeagueRegistrationPaymentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.LeagueRegistrationPaymentStatus[] | Prisma.ListEnumLeagueRegistrationPaymentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LeagueRegistrationPaymentStatus[] | Prisma.ListEnumLeagueRegistrationPaymentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLeagueRegistrationPaymentStatusWithAggregatesFilter<$PrismaModel> | $Enums.LeagueRegistrationPaymentStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLeagueRegistrationPaymentStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLeagueRegistrationPaymentStatusFilter<$PrismaModel>
+}
+
 export type NestedIntFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
@@ -1360,6 +1411,57 @@ export type NestedEnumAuctionItemStatusWithAggregatesFilter<$PrismaModel = never
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumAuctionItemStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumAuctionItemStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumLeagueRegistrationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.LeagueRegistrationStatus | Prisma.EnumLeagueRegistrationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.LeagueRegistrationStatus[] | Prisma.ListEnumLeagueRegistrationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LeagueRegistrationStatus[] | Prisma.ListEnumLeagueRegistrationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLeagueRegistrationStatusFilter<$PrismaModel> | $Enums.LeagueRegistrationStatus
+}
+
+export type NestedEnumLeagueRegistrationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LeagueRegistrationStatus | Prisma.EnumLeagueRegistrationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.LeagueRegistrationStatus[] | Prisma.ListEnumLeagueRegistrationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LeagueRegistrationStatus[] | Prisma.ListEnumLeagueRegistrationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLeagueRegistrationStatusWithAggregatesFilter<$PrismaModel> | $Enums.LeagueRegistrationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLeagueRegistrationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLeagueRegistrationStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumLeagueRegistrationPaymentKindFilter<$PrismaModel = never> = {
+  equals?: $Enums.LeagueRegistrationPaymentKind | Prisma.EnumLeagueRegistrationPaymentKindFieldRefInput<$PrismaModel>
+  in?: $Enums.LeagueRegistrationPaymentKind[] | Prisma.ListEnumLeagueRegistrationPaymentKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LeagueRegistrationPaymentKind[] | Prisma.ListEnumLeagueRegistrationPaymentKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLeagueRegistrationPaymentKindFilter<$PrismaModel> | $Enums.LeagueRegistrationPaymentKind
+}
+
+export type NestedEnumLeagueRegistrationPaymentStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.LeagueRegistrationPaymentStatus | Prisma.EnumLeagueRegistrationPaymentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.LeagueRegistrationPaymentStatus[] | Prisma.ListEnumLeagueRegistrationPaymentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LeagueRegistrationPaymentStatus[] | Prisma.ListEnumLeagueRegistrationPaymentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLeagueRegistrationPaymentStatusFilter<$PrismaModel> | $Enums.LeagueRegistrationPaymentStatus
+}
+
+export type NestedEnumLeagueRegistrationPaymentKindWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LeagueRegistrationPaymentKind | Prisma.EnumLeagueRegistrationPaymentKindFieldRefInput<$PrismaModel>
+  in?: $Enums.LeagueRegistrationPaymentKind[] | Prisma.ListEnumLeagueRegistrationPaymentKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LeagueRegistrationPaymentKind[] | Prisma.ListEnumLeagueRegistrationPaymentKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLeagueRegistrationPaymentKindWithAggregatesFilter<$PrismaModel> | $Enums.LeagueRegistrationPaymentKind
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLeagueRegistrationPaymentKindFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLeagueRegistrationPaymentKindFilter<$PrismaModel>
+}
+
+export type NestedEnumLeagueRegistrationPaymentStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LeagueRegistrationPaymentStatus | Prisma.EnumLeagueRegistrationPaymentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.LeagueRegistrationPaymentStatus[] | Prisma.ListEnumLeagueRegistrationPaymentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.LeagueRegistrationPaymentStatus[] | Prisma.ListEnumLeagueRegistrationPaymentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumLeagueRegistrationPaymentStatusWithAggregatesFilter<$PrismaModel> | $Enums.LeagueRegistrationPaymentStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLeagueRegistrationPaymentStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLeagueRegistrationPaymentStatusFilter<$PrismaModel>
 }
 
 

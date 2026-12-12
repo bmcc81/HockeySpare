@@ -108,7 +108,9 @@ export const ModelName = {
   TournamentAuctionBid: 'TournamentAuctionBid',
   TournamentAuctionPayment: 'TournamentAuctionPayment',
   TournamentTeamFollow: 'TournamentTeamFollow',
-  TournamentGameReminder: 'TournamentGameReminder'
+  TournamentGameReminder: 'TournamentGameReminder',
+  LeagueRegistration: 'LeagueRegistration',
+  LeagueRegistrationPayment: 'LeagueRegistrationPayment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1000,6 +1002,55 @@ export const TournamentGameReminderScalarFieldEnum = {
 } as const
 
 export type TournamentGameReminderScalarFieldEnum = (typeof TournamentGameReminderScalarFieldEnum)[keyof typeof TournamentGameReminderScalarFieldEnum]
+
+
+export const LeagueRegistrationScalarFieldEnum = {
+  id: 'id',
+  leagueId: 'leagueId',
+  teamId: 'teamId',
+  createdById: 'createdById',
+  teamName: 'teamName',
+  contactName: 'contactName',
+  contactEmail: 'contactEmail',
+  contactPhone: 'contactPhone',
+  contactPosition: 'contactPosition',
+  emergencyName: 'emergencyName',
+  emergencyPhone: 'emergencyPhone',
+  waiverText: 'waiverText',
+  waiverAcceptedAt: 'waiverAcceptedAt',
+  discountCodeId: 'discountCodeId',
+  discountCode: 'discountCode',
+  seasonFeeCents: 'seasonFeeCents',
+  discountCents: 'discountCents',
+  totalCents: 'totalCents',
+  status: 'status',
+  canceledAt: 'canceledAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LeagueRegistrationScalarFieldEnum = (typeof LeagueRegistrationScalarFieldEnum)[keyof typeof LeagueRegistrationScalarFieldEnum]
+
+
+export const LeagueRegistrationPaymentScalarFieldEnum = {
+  id: 'id',
+  registrationId: 'registrationId',
+  leagueId: 'leagueId',
+  kind: 'kind',
+  amountCents: 'amountCents',
+  dueAt: 'dueAt',
+  status: 'status',
+  paidAt: 'paidAt',
+  paidMethod: 'paidMethod',
+  stripeCheckoutSessionId: 'stripeCheckoutSessionId',
+  stripePaymentIntentId: 'stripePaymentIntentId',
+  refundedAt: 'refundedAt',
+  stripeRefundId: 'stripeRefundId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LeagueRegistrationPaymentScalarFieldEnum = (typeof LeagueRegistrationPaymentScalarFieldEnum)[keyof typeof LeagueRegistrationPaymentScalarFieldEnum]
 
 
 export const SortOrder = {

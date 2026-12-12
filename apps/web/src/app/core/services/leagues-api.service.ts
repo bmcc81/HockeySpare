@@ -11,6 +11,11 @@ import {
   LeagueAnnouncementDto,
   LeagueDto,
   LeagueRegistrationDto,
+  CreateLeagueSignupInput,
+  LeagueSignupOfferDto,
+  LeagueSignupQuoteDto,
+  LeagueSignupVerifyDto,
+  LeagueTeamRegistrationDto,
   LeagueSuspensionDto,
   SaveLeagueRegistrationInput,
   TeamDto,
@@ -215,5 +220,29 @@ export class LeaguesApiService {
 
   refreshLeagueStripe(leagueId: string): Observable<LeagueRegistrationDto> {
     return this.http.post<LeagueRegistrationDto>(`/api/leagues/${leagueId}/registration/stripe/refresh`, {});
+  }
+
+  getSignup(leagueId: string): Observable<LeagueSignupOfferDto> {
+    return this.http.get<LeagueSignupOfferDto>(`/api/leagues/${leagueId}/signup`);
+  }
+
+  quoteSignup(leagueId: string, code: string | null): Observable<LeagueSignupQuoteDto> {
+    return this.http.post<LeagueSignupQuoteDto>(`/api/leagues/${leagueId}/signup/quote`, { code });
+  }
+
+  createSignup(leagueId: string, input: CreateLeagueSignupInput): Observable<LeagueTeamRegistrationDto> {
+    return this.http.post<LeagueTeamRegistrationDto>(`/api/leagues/${leagueId}/signup`, input);
+  }
+
+  payRegistration(paymentId: string): Observable<{ url: string }> {
+    return this.http.post<{ url: string }>(`/api/league-registrations/payments/${paymentId}/checkout`, {});
+  }
+
+  verifySignupPayment(sessionId: string): Observable<LeagueSignupVerifyDto> {
+    return this.http.post<LeagueSignupVerifyDto>('/api/league-registrations/verify', { sessionId });
+  }
+
+  listRegistrations(leagueId: string): Observable<LeagueTeamRegistrationDto[]> {
+    return this.http.get<LeagueTeamRegistrationDto[]>(`/api/leagues/${leagueId}/registrations`);
   }
 }

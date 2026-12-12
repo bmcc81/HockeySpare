@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { LeagueDiscountCodeDto, LeagueRegistrationDto } from '@hockeyspare/contracts';
+import { LeagueDiscountCodeDto, LeagueRegistrationDto, LeagueTeamRegistrationDto } from '@hockeyspare/contracts';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { LocalDatePipe, TranslatePipe } from '../../core/i18n/t.pipe';
 import { LeaguesApiService } from '../../core/services/leagues-api.service';
@@ -46,6 +46,8 @@ export class LeagueRegistrationComponent implements OnInit {
   readonly connecting = signal(false);
   readonly busyCodeId = signal<string | null>(null);
   readonly addingCode = signal(false);
+  readonly signups = signal<LeagueTeamRegistrationDto[]>([]);
+  readonly linkCopied = signal(false);
 
   // Settings form (dollars and days as typed).
   readonly isOpen = signal(false);
@@ -64,7 +66,22 @@ export class LeagueRegistrationComponent implements OnInit {
   readonly codeExpires = signal('');
   readonly codeMaxUses = signal('');
 
+  get signupLink(): string {
+    return `${window.location.origin}/leagues/${this.leagueId}/register`;
+  }
+
+  copyLink(): void {
+    void navigator.clipboard?.writeText(this.signupLink).then(
+      () => this.linkCopied.set(true),
+      () => undefined,
+    );
+  }
+
   ngOnInit(): void {
+    this.api.listRegistrations(this.leagueId).subscribe({
+      next: (rows) => this.signups.set(rows),
+      error: () => undefined, // the list is a bonus; settings still load
+    });
     const returning = this.route.snapshot.queryParamMap.get('stripeReturn') === '1';
     const request$ = returning
       ? this.api.refreshLeagueStripe(this.leagueId)

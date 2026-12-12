@@ -218,6 +218,8 @@ export type LeagueWhereInput = {
   suspensions?: Prisma.LeagueSuspensionListRelationFilter
   registrationSettings?: Prisma.XOR<Prisma.LeagueRegistrationSettingsNullableScalarRelationFilter, Prisma.LeagueRegistrationSettingsWhereInput> | null
   discountCodes?: Prisma.LeagueDiscountCodeListRelationFilter
+  registrations?: Prisma.LeagueRegistrationListRelationFilter
+  registrationPayments?: Prisma.LeagueRegistrationPaymentListRelationFilter
 }
 
 export type LeagueOrderByWithRelationInput = {
@@ -241,6 +243,8 @@ export type LeagueOrderByWithRelationInput = {
   suspensions?: Prisma.LeagueSuspensionOrderByRelationAggregateInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsOrderByWithRelationInput
   discountCodes?: Prisma.LeagueDiscountCodeOrderByRelationAggregateInput
+  registrations?: Prisma.LeagueRegistrationOrderByRelationAggregateInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentOrderByRelationAggregateInput
 }
 
 export type LeagueWhereUniqueInput = Prisma.AtLeast<{
@@ -267,6 +271,8 @@ export type LeagueWhereUniqueInput = Prisma.AtLeast<{
   suspensions?: Prisma.LeagueSuspensionListRelationFilter
   registrationSettings?: Prisma.XOR<Prisma.LeagueRegistrationSettingsNullableScalarRelationFilter, Prisma.LeagueRegistrationSettingsWhereInput> | null
   discountCodes?: Prisma.LeagueDiscountCodeListRelationFilter
+  registrations?: Prisma.LeagueRegistrationListRelationFilter
+  registrationPayments?: Prisma.LeagueRegistrationPaymentListRelationFilter
 }, "id" | "stripeAccountId">
 
 export type LeagueOrderByWithAggregationInput = {
@@ -318,6 +324,8 @@ export type LeagueCreateInput = {
   suspensions?: Prisma.LeagueSuspensionCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueUncheckedCreateInput = {
@@ -341,6 +349,8 @@ export type LeagueUncheckedCreateInput = {
   suspensions?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueUpdateInput = {
@@ -364,6 +374,8 @@ export type LeagueUpdateInput = {
   suspensions?: Prisma.LeagueSuspensionUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueUncheckedUpdateInput = {
@@ -387,6 +399,8 @@ export type LeagueUncheckedUpdateInput = {
   suspensions?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueCreateManyInput = {
@@ -647,6 +661,34 @@ export type LeagueUpdateOneWithoutTournamentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LeagueUpdateToOneWithWhereWithoutTournamentsInput, Prisma.LeagueUpdateWithoutTournamentsInput>, Prisma.LeagueUncheckedUpdateWithoutTournamentsInput>
 }
 
+export type LeagueCreateNestedOneWithoutRegistrationsInput = {
+  create?: Prisma.XOR<Prisma.LeagueCreateWithoutRegistrationsInput, Prisma.LeagueUncheckedCreateWithoutRegistrationsInput>
+  connectOrCreate?: Prisma.LeagueCreateOrConnectWithoutRegistrationsInput
+  connect?: Prisma.LeagueWhereUniqueInput
+}
+
+export type LeagueUpdateOneRequiredWithoutRegistrationsNestedInput = {
+  create?: Prisma.XOR<Prisma.LeagueCreateWithoutRegistrationsInput, Prisma.LeagueUncheckedCreateWithoutRegistrationsInput>
+  connectOrCreate?: Prisma.LeagueCreateOrConnectWithoutRegistrationsInput
+  upsert?: Prisma.LeagueUpsertWithoutRegistrationsInput
+  connect?: Prisma.LeagueWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LeagueUpdateToOneWithWhereWithoutRegistrationsInput, Prisma.LeagueUpdateWithoutRegistrationsInput>, Prisma.LeagueUncheckedUpdateWithoutRegistrationsInput>
+}
+
+export type LeagueCreateNestedOneWithoutRegistrationPaymentsInput = {
+  create?: Prisma.XOR<Prisma.LeagueCreateWithoutRegistrationPaymentsInput, Prisma.LeagueUncheckedCreateWithoutRegistrationPaymentsInput>
+  connectOrCreate?: Prisma.LeagueCreateOrConnectWithoutRegistrationPaymentsInput
+  connect?: Prisma.LeagueWhereUniqueInput
+}
+
+export type LeagueUpdateOneRequiredWithoutRegistrationPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.LeagueCreateWithoutRegistrationPaymentsInput, Prisma.LeagueUncheckedCreateWithoutRegistrationPaymentsInput>
+  connectOrCreate?: Prisma.LeagueCreateOrConnectWithoutRegistrationPaymentsInput
+  upsert?: Prisma.LeagueUpsertWithoutRegistrationPaymentsInput
+  connect?: Prisma.LeagueWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LeagueUpdateToOneWithWhereWithoutRegistrationPaymentsInput, Prisma.LeagueUpdateWithoutRegistrationPaymentsInput>, Prisma.LeagueUncheckedUpdateWithoutRegistrationPaymentsInput>
+}
+
 export type LeagueCreateWithoutRegistrationSettingsInput = {
   id?: string
   name: string
@@ -667,6 +709,8 @@ export type LeagueCreateWithoutRegistrationSettingsInput = {
   announcements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutLeagueInput
   suspensions?: Prisma.LeagueSuspensionCreateNestedManyWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueUncheckedCreateWithoutRegistrationSettingsInput = {
@@ -689,6 +733,8 @@ export type LeagueUncheckedCreateWithoutRegistrationSettingsInput = {
   announcements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutLeagueInput
   suspensions?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueCreateOrConnectWithoutRegistrationSettingsInput = {
@@ -727,6 +773,8 @@ export type LeagueUpdateWithoutRegistrationSettingsInput = {
   announcements?: Prisma.LeagueAnnouncementUpdateManyWithoutLeagueNestedInput
   suspensions?: Prisma.LeagueSuspensionUpdateManyWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueUncheckedUpdateWithoutRegistrationSettingsInput = {
@@ -749,6 +797,8 @@ export type LeagueUncheckedUpdateWithoutRegistrationSettingsInput = {
   announcements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutLeagueNestedInput
   suspensions?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueCreateWithoutDiscountCodesInput = {
@@ -771,6 +821,8 @@ export type LeagueCreateWithoutDiscountCodesInput = {
   announcements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutLeagueInput
   suspensions?: Prisma.LeagueSuspensionCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsCreateNestedOneWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueUncheckedCreateWithoutDiscountCodesInput = {
@@ -793,6 +845,8 @@ export type LeagueUncheckedCreateWithoutDiscountCodesInput = {
   announcements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutLeagueInput
   suspensions?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedCreateNestedOneWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueCreateOrConnectWithoutDiscountCodesInput = {
@@ -831,6 +885,8 @@ export type LeagueUpdateWithoutDiscountCodesInput = {
   announcements?: Prisma.LeagueAnnouncementUpdateManyWithoutLeagueNestedInput
   suspensions?: Prisma.LeagueSuspensionUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUpdateOneWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueUncheckedUpdateWithoutDiscountCodesInput = {
@@ -853,6 +909,8 @@ export type LeagueUncheckedUpdateWithoutDiscountCodesInput = {
   announcements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutLeagueNestedInput
   suspensions?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedUpdateOneWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueCreateWithoutAnnouncementsInput = {
@@ -875,6 +933,8 @@ export type LeagueCreateWithoutAnnouncementsInput = {
   suspensions?: Prisma.LeagueSuspensionCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueUncheckedCreateWithoutAnnouncementsInput = {
@@ -897,6 +957,8 @@ export type LeagueUncheckedCreateWithoutAnnouncementsInput = {
   suspensions?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueCreateOrConnectWithoutAnnouncementsInput = {
@@ -935,6 +997,8 @@ export type LeagueUpdateWithoutAnnouncementsInput = {
   suspensions?: Prisma.LeagueSuspensionUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueUncheckedUpdateWithoutAnnouncementsInput = {
@@ -957,6 +1021,8 @@ export type LeagueUncheckedUpdateWithoutAnnouncementsInput = {
   suspensions?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueCreateWithoutSuspensionsInput = {
@@ -979,6 +1045,8 @@ export type LeagueCreateWithoutSuspensionsInput = {
   announcements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueUncheckedCreateWithoutSuspensionsInput = {
@@ -1001,6 +1069,8 @@ export type LeagueUncheckedCreateWithoutSuspensionsInput = {
   announcements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueCreateOrConnectWithoutSuspensionsInput = {
@@ -1039,6 +1109,8 @@ export type LeagueUpdateWithoutSuspensionsInput = {
   announcements?: Prisma.LeagueAnnouncementUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueUncheckedUpdateWithoutSuspensionsInput = {
@@ -1061,6 +1133,8 @@ export type LeagueUncheckedUpdateWithoutSuspensionsInput = {
   announcements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueCreateWithoutArenasInput = {
@@ -1083,6 +1157,8 @@ export type LeagueCreateWithoutArenasInput = {
   suspensions?: Prisma.LeagueSuspensionCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueUncheckedCreateWithoutArenasInput = {
@@ -1105,6 +1181,8 @@ export type LeagueUncheckedCreateWithoutArenasInput = {
   suspensions?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueCreateOrConnectWithoutArenasInput = {
@@ -1143,6 +1221,8 @@ export type LeagueUpdateWithoutArenasInput = {
   suspensions?: Prisma.LeagueSuspensionUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueUncheckedUpdateWithoutArenasInput = {
@@ -1165,6 +1245,8 @@ export type LeagueUncheckedUpdateWithoutArenasInput = {
   suspensions?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueCreateWithoutMembersInput = {
@@ -1187,6 +1269,8 @@ export type LeagueCreateWithoutMembersInput = {
   suspensions?: Prisma.LeagueSuspensionCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueUncheckedCreateWithoutMembersInput = {
@@ -1209,6 +1293,8 @@ export type LeagueUncheckedCreateWithoutMembersInput = {
   suspensions?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueCreateOrConnectWithoutMembersInput = {
@@ -1247,6 +1333,8 @@ export type LeagueUpdateWithoutMembersInput = {
   suspensions?: Prisma.LeagueSuspensionUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueUncheckedUpdateWithoutMembersInput = {
@@ -1269,6 +1357,8 @@ export type LeagueUncheckedUpdateWithoutMembersInput = {
   suspensions?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueCreateWithoutTeamsInput = {
@@ -1291,6 +1381,8 @@ export type LeagueCreateWithoutTeamsInput = {
   suspensions?: Prisma.LeagueSuspensionCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueUncheckedCreateWithoutTeamsInput = {
@@ -1313,6 +1405,8 @@ export type LeagueUncheckedCreateWithoutTeamsInput = {
   suspensions?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueCreateOrConnectWithoutTeamsInput = {
@@ -1351,6 +1445,8 @@ export type LeagueUpdateWithoutTeamsInput = {
   suspensions?: Prisma.LeagueSuspensionUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueUncheckedUpdateWithoutTeamsInput = {
@@ -1373,6 +1469,8 @@ export type LeagueUncheckedUpdateWithoutTeamsInput = {
   suspensions?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueCreateWithoutPlayerStatsInput = {
@@ -1395,6 +1493,8 @@ export type LeagueCreateWithoutPlayerStatsInput = {
   suspensions?: Prisma.LeagueSuspensionCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueUncheckedCreateWithoutPlayerStatsInput = {
@@ -1417,6 +1517,8 @@ export type LeagueUncheckedCreateWithoutPlayerStatsInput = {
   suspensions?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueCreateOrConnectWithoutPlayerStatsInput = {
@@ -1455,6 +1557,8 @@ export type LeagueUpdateWithoutPlayerStatsInput = {
   suspensions?: Prisma.LeagueSuspensionUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueUncheckedUpdateWithoutPlayerStatsInput = {
@@ -1477,6 +1581,8 @@ export type LeagueUncheckedUpdateWithoutPlayerStatsInput = {
   suspensions?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueCreateWithoutMemberFeesInput = {
@@ -1499,6 +1605,8 @@ export type LeagueCreateWithoutMemberFeesInput = {
   suspensions?: Prisma.LeagueSuspensionCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueUncheckedCreateWithoutMemberFeesInput = {
@@ -1521,6 +1629,8 @@ export type LeagueUncheckedCreateWithoutMemberFeesInput = {
   suspensions?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueCreateOrConnectWithoutMemberFeesInput = {
@@ -1559,6 +1669,8 @@ export type LeagueUpdateWithoutMemberFeesInput = {
   suspensions?: Prisma.LeagueSuspensionUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueUncheckedUpdateWithoutMemberFeesInput = {
@@ -1581,6 +1693,8 @@ export type LeagueUncheckedUpdateWithoutMemberFeesInput = {
   suspensions?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueCreateWithoutGamesInput = {
@@ -1603,6 +1717,8 @@ export type LeagueCreateWithoutGamesInput = {
   suspensions?: Prisma.LeagueSuspensionCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueUncheckedCreateWithoutGamesInput = {
@@ -1625,6 +1741,8 @@ export type LeagueUncheckedCreateWithoutGamesInput = {
   suspensions?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueCreateOrConnectWithoutGamesInput = {
@@ -1663,6 +1781,8 @@ export type LeagueUpdateWithoutGamesInput = {
   suspensions?: Prisma.LeagueSuspensionUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueUncheckedUpdateWithoutGamesInput = {
@@ -1685,6 +1805,8 @@ export type LeagueUncheckedUpdateWithoutGamesInput = {
   suspensions?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueCreateWithoutScoreSheetsInput = {
@@ -1707,6 +1829,8 @@ export type LeagueCreateWithoutScoreSheetsInput = {
   suspensions?: Prisma.LeagueSuspensionCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueUncheckedCreateWithoutScoreSheetsInput = {
@@ -1729,6 +1853,8 @@ export type LeagueUncheckedCreateWithoutScoreSheetsInput = {
   suspensions?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueCreateOrConnectWithoutScoreSheetsInput = {
@@ -1767,6 +1893,8 @@ export type LeagueUpdateWithoutScoreSheetsInput = {
   suspensions?: Prisma.LeagueSuspensionUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueUncheckedUpdateWithoutScoreSheetsInput = {
@@ -1789,6 +1917,8 @@ export type LeagueUncheckedUpdateWithoutScoreSheetsInput = {
   suspensions?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueCreateWithoutTournamentsInput = {
@@ -1811,6 +1941,8 @@ export type LeagueCreateWithoutTournamentsInput = {
   suspensions?: Prisma.LeagueSuspensionCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueUncheckedCreateWithoutTournamentsInput = {
@@ -1833,6 +1965,8 @@ export type LeagueUncheckedCreateWithoutTournamentsInput = {
   suspensions?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutLeagueInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedCreateNestedOneWithoutLeagueInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedCreateNestedManyWithoutLeagueInput
 }
 
 export type LeagueCreateOrConnectWithoutTournamentsInput = {
@@ -1871,6 +2005,8 @@ export type LeagueUpdateWithoutTournamentsInput = {
   suspensions?: Prisma.LeagueSuspensionUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUpdateManyWithoutLeagueNestedInput
 }
 
 export type LeagueUncheckedUpdateWithoutTournamentsInput = {
@@ -1893,6 +2029,232 @@ export type LeagueUncheckedUpdateWithoutTournamentsInput = {
   suspensions?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutLeagueNestedInput
   registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedUpdateOneWithoutLeagueNestedInput
   discountCodes?: Prisma.LeagueDiscountCodeUncheckedUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedUpdateManyWithoutLeagueNestedInput
+}
+
+export type LeagueCreateWithoutRegistrationsInput = {
+  id?: string
+  name: string
+  season?: string | null
+  isPublic?: boolean
+  stripeAccountId?: string | null
+  stripePayoutsEnabled?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  scoreSheets?: Prisma.GameScoreSheetCreateNestedManyWithoutLeagueInput
+  teams?: Prisma.TeamCreateNestedManyWithoutLeagueInput
+  members?: Prisma.LeagueMemberCreateNestedManyWithoutLeagueInput
+  playerStats?: Prisma.PlayerStatCreateNestedManyWithoutLeagueInput
+  memberFees?: Prisma.MemberFeeCreateNestedManyWithoutLeagueInput
+  arenas?: Prisma.LeagueArenaCreateNestedManyWithoutLeagueInput
+  games?: Prisma.TeamGameCreateNestedManyWithoutLeagueInput
+  tournaments?: Prisma.TournamentCreateNestedManyWithoutLeagueInput
+  announcements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutLeagueInput
+  suspensions?: Prisma.LeagueSuspensionCreateNestedManyWithoutLeagueInput
+  registrationSettings?: Prisma.LeagueRegistrationSettingsCreateNestedOneWithoutLeagueInput
+  discountCodes?: Prisma.LeagueDiscountCodeCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentCreateNestedManyWithoutLeagueInput
+}
+
+export type LeagueUncheckedCreateWithoutRegistrationsInput = {
+  id?: string
+  name: string
+  season?: string | null
+  isPublic?: boolean
+  stripeAccountId?: string | null
+  stripePayoutsEnabled?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  scoreSheets?: Prisma.GameScoreSheetUncheckedCreateNestedManyWithoutLeagueInput
+  teams?: Prisma.TeamUncheckedCreateNestedManyWithoutLeagueInput
+  members?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutLeagueInput
+  playerStats?: Prisma.PlayerStatUncheckedCreateNestedManyWithoutLeagueInput
+  memberFees?: Prisma.MemberFeeUncheckedCreateNestedManyWithoutLeagueInput
+  arenas?: Prisma.LeagueArenaUncheckedCreateNestedManyWithoutLeagueInput
+  games?: Prisma.TeamGameUncheckedCreateNestedManyWithoutLeagueInput
+  tournaments?: Prisma.TournamentUncheckedCreateNestedManyWithoutLeagueInput
+  announcements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutLeagueInput
+  suspensions?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutLeagueInput
+  registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedCreateNestedOneWithoutLeagueInput
+  discountCodes?: Prisma.LeagueDiscountCodeUncheckedCreateNestedManyWithoutLeagueInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedCreateNestedManyWithoutLeagueInput
+}
+
+export type LeagueCreateOrConnectWithoutRegistrationsInput = {
+  where: Prisma.LeagueWhereUniqueInput
+  create: Prisma.XOR<Prisma.LeagueCreateWithoutRegistrationsInput, Prisma.LeagueUncheckedCreateWithoutRegistrationsInput>
+}
+
+export type LeagueUpsertWithoutRegistrationsInput = {
+  update: Prisma.XOR<Prisma.LeagueUpdateWithoutRegistrationsInput, Prisma.LeagueUncheckedUpdateWithoutRegistrationsInput>
+  create: Prisma.XOR<Prisma.LeagueCreateWithoutRegistrationsInput, Prisma.LeagueUncheckedCreateWithoutRegistrationsInput>
+  where?: Prisma.LeagueWhereInput
+}
+
+export type LeagueUpdateToOneWithWhereWithoutRegistrationsInput = {
+  where?: Prisma.LeagueWhereInput
+  data: Prisma.XOR<Prisma.LeagueUpdateWithoutRegistrationsInput, Prisma.LeagueUncheckedUpdateWithoutRegistrationsInput>
+}
+
+export type LeagueUpdateWithoutRegistrationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  season?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  scoreSheets?: Prisma.GameScoreSheetUpdateManyWithoutLeagueNestedInput
+  teams?: Prisma.TeamUpdateManyWithoutLeagueNestedInput
+  members?: Prisma.LeagueMemberUpdateManyWithoutLeagueNestedInput
+  playerStats?: Prisma.PlayerStatUpdateManyWithoutLeagueNestedInput
+  memberFees?: Prisma.MemberFeeUpdateManyWithoutLeagueNestedInput
+  arenas?: Prisma.LeagueArenaUpdateManyWithoutLeagueNestedInput
+  games?: Prisma.TeamGameUpdateManyWithoutLeagueNestedInput
+  tournaments?: Prisma.TournamentUpdateManyWithoutLeagueNestedInput
+  announcements?: Prisma.LeagueAnnouncementUpdateManyWithoutLeagueNestedInput
+  suspensions?: Prisma.LeagueSuspensionUpdateManyWithoutLeagueNestedInput
+  registrationSettings?: Prisma.LeagueRegistrationSettingsUpdateOneWithoutLeagueNestedInput
+  discountCodes?: Prisma.LeagueDiscountCodeUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUpdateManyWithoutLeagueNestedInput
+}
+
+export type LeagueUncheckedUpdateWithoutRegistrationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  season?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  scoreSheets?: Prisma.GameScoreSheetUncheckedUpdateManyWithoutLeagueNestedInput
+  teams?: Prisma.TeamUncheckedUpdateManyWithoutLeagueNestedInput
+  members?: Prisma.LeagueMemberUncheckedUpdateManyWithoutLeagueNestedInput
+  playerStats?: Prisma.PlayerStatUncheckedUpdateManyWithoutLeagueNestedInput
+  memberFees?: Prisma.MemberFeeUncheckedUpdateManyWithoutLeagueNestedInput
+  arenas?: Prisma.LeagueArenaUncheckedUpdateManyWithoutLeagueNestedInput
+  games?: Prisma.TeamGameUncheckedUpdateManyWithoutLeagueNestedInput
+  tournaments?: Prisma.TournamentUncheckedUpdateManyWithoutLeagueNestedInput
+  announcements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutLeagueNestedInput
+  suspensions?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutLeagueNestedInput
+  registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedUpdateOneWithoutLeagueNestedInput
+  discountCodes?: Prisma.LeagueDiscountCodeUncheckedUpdateManyWithoutLeagueNestedInput
+  registrationPayments?: Prisma.LeagueRegistrationPaymentUncheckedUpdateManyWithoutLeagueNestedInput
+}
+
+export type LeagueCreateWithoutRegistrationPaymentsInput = {
+  id?: string
+  name: string
+  season?: string | null
+  isPublic?: boolean
+  stripeAccountId?: string | null
+  stripePayoutsEnabled?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  scoreSheets?: Prisma.GameScoreSheetCreateNestedManyWithoutLeagueInput
+  teams?: Prisma.TeamCreateNestedManyWithoutLeagueInput
+  members?: Prisma.LeagueMemberCreateNestedManyWithoutLeagueInput
+  playerStats?: Prisma.PlayerStatCreateNestedManyWithoutLeagueInput
+  memberFees?: Prisma.MemberFeeCreateNestedManyWithoutLeagueInput
+  arenas?: Prisma.LeagueArenaCreateNestedManyWithoutLeagueInput
+  games?: Prisma.TeamGameCreateNestedManyWithoutLeagueInput
+  tournaments?: Prisma.TournamentCreateNestedManyWithoutLeagueInput
+  announcements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutLeagueInput
+  suspensions?: Prisma.LeagueSuspensionCreateNestedManyWithoutLeagueInput
+  registrationSettings?: Prisma.LeagueRegistrationSettingsCreateNestedOneWithoutLeagueInput
+  discountCodes?: Prisma.LeagueDiscountCodeCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutLeagueInput
+}
+
+export type LeagueUncheckedCreateWithoutRegistrationPaymentsInput = {
+  id?: string
+  name: string
+  season?: string | null
+  isPublic?: boolean
+  stripeAccountId?: string | null
+  stripePayoutsEnabled?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  scoreSheets?: Prisma.GameScoreSheetUncheckedCreateNestedManyWithoutLeagueInput
+  teams?: Prisma.TeamUncheckedCreateNestedManyWithoutLeagueInput
+  members?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutLeagueInput
+  playerStats?: Prisma.PlayerStatUncheckedCreateNestedManyWithoutLeagueInput
+  memberFees?: Prisma.MemberFeeUncheckedCreateNestedManyWithoutLeagueInput
+  arenas?: Prisma.LeagueArenaUncheckedCreateNestedManyWithoutLeagueInput
+  games?: Prisma.TeamGameUncheckedCreateNestedManyWithoutLeagueInput
+  tournaments?: Prisma.TournamentUncheckedCreateNestedManyWithoutLeagueInput
+  announcements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutLeagueInput
+  suspensions?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutLeagueInput
+  registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedCreateNestedOneWithoutLeagueInput
+  discountCodes?: Prisma.LeagueDiscountCodeUncheckedCreateNestedManyWithoutLeagueInput
+  registrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutLeagueInput
+}
+
+export type LeagueCreateOrConnectWithoutRegistrationPaymentsInput = {
+  where: Prisma.LeagueWhereUniqueInput
+  create: Prisma.XOR<Prisma.LeagueCreateWithoutRegistrationPaymentsInput, Prisma.LeagueUncheckedCreateWithoutRegistrationPaymentsInput>
+}
+
+export type LeagueUpsertWithoutRegistrationPaymentsInput = {
+  update: Prisma.XOR<Prisma.LeagueUpdateWithoutRegistrationPaymentsInput, Prisma.LeagueUncheckedUpdateWithoutRegistrationPaymentsInput>
+  create: Prisma.XOR<Prisma.LeagueCreateWithoutRegistrationPaymentsInput, Prisma.LeagueUncheckedCreateWithoutRegistrationPaymentsInput>
+  where?: Prisma.LeagueWhereInput
+}
+
+export type LeagueUpdateToOneWithWhereWithoutRegistrationPaymentsInput = {
+  where?: Prisma.LeagueWhereInput
+  data: Prisma.XOR<Prisma.LeagueUpdateWithoutRegistrationPaymentsInput, Prisma.LeagueUncheckedUpdateWithoutRegistrationPaymentsInput>
+}
+
+export type LeagueUpdateWithoutRegistrationPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  season?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  scoreSheets?: Prisma.GameScoreSheetUpdateManyWithoutLeagueNestedInput
+  teams?: Prisma.TeamUpdateManyWithoutLeagueNestedInput
+  members?: Prisma.LeagueMemberUpdateManyWithoutLeagueNestedInput
+  playerStats?: Prisma.PlayerStatUpdateManyWithoutLeagueNestedInput
+  memberFees?: Prisma.MemberFeeUpdateManyWithoutLeagueNestedInput
+  arenas?: Prisma.LeagueArenaUpdateManyWithoutLeagueNestedInput
+  games?: Prisma.TeamGameUpdateManyWithoutLeagueNestedInput
+  tournaments?: Prisma.TournamentUpdateManyWithoutLeagueNestedInput
+  announcements?: Prisma.LeagueAnnouncementUpdateManyWithoutLeagueNestedInput
+  suspensions?: Prisma.LeagueSuspensionUpdateManyWithoutLeagueNestedInput
+  registrationSettings?: Prisma.LeagueRegistrationSettingsUpdateOneWithoutLeagueNestedInput
+  discountCodes?: Prisma.LeagueDiscountCodeUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUpdateManyWithoutLeagueNestedInput
+}
+
+export type LeagueUncheckedUpdateWithoutRegistrationPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  season?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePayoutsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  scoreSheets?: Prisma.GameScoreSheetUncheckedUpdateManyWithoutLeagueNestedInput
+  teams?: Prisma.TeamUncheckedUpdateManyWithoutLeagueNestedInput
+  members?: Prisma.LeagueMemberUncheckedUpdateManyWithoutLeagueNestedInput
+  playerStats?: Prisma.PlayerStatUncheckedUpdateManyWithoutLeagueNestedInput
+  memberFees?: Prisma.MemberFeeUncheckedUpdateManyWithoutLeagueNestedInput
+  arenas?: Prisma.LeagueArenaUncheckedUpdateManyWithoutLeagueNestedInput
+  games?: Prisma.TeamGameUncheckedUpdateManyWithoutLeagueNestedInput
+  tournaments?: Prisma.TournamentUncheckedUpdateManyWithoutLeagueNestedInput
+  announcements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutLeagueNestedInput
+  suspensions?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutLeagueNestedInput
+  registrationSettings?: Prisma.LeagueRegistrationSettingsUncheckedUpdateOneWithoutLeagueNestedInput
+  discountCodes?: Prisma.LeagueDiscountCodeUncheckedUpdateManyWithoutLeagueNestedInput
+  registrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutLeagueNestedInput
 }
 
 
@@ -1912,6 +2274,8 @@ export type LeagueCountOutputType = {
   announcements: number
   suspensions: number
   discountCodes: number
+  registrations: number
+  registrationPayments: number
 }
 
 export type LeagueCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1926,6 +2290,8 @@ export type LeagueCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   announcements?: boolean | LeagueCountOutputTypeCountAnnouncementsArgs
   suspensions?: boolean | LeagueCountOutputTypeCountSuspensionsArgs
   discountCodes?: boolean | LeagueCountOutputTypeCountDiscountCodesArgs
+  registrations?: boolean | LeagueCountOutputTypeCountRegistrationsArgs
+  registrationPayments?: boolean | LeagueCountOutputTypeCountRegistrationPaymentsArgs
 }
 
 /**
@@ -2015,6 +2381,20 @@ export type LeagueCountOutputTypeCountDiscountCodesArgs<ExtArgs extends runtime.
   where?: Prisma.LeagueDiscountCodeWhereInput
 }
 
+/**
+ * LeagueCountOutputType without action
+ */
+export type LeagueCountOutputTypeCountRegistrationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LeagueRegistrationWhereInput
+}
+
+/**
+ * LeagueCountOutputType without action
+ */
+export type LeagueCountOutputTypeCountRegistrationPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LeagueRegistrationPaymentWhereInput
+}
+
 
 export type LeagueSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2037,6 +2417,8 @@ export type LeagueSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   suspensions?: boolean | Prisma.League$suspensionsArgs<ExtArgs>
   registrationSettings?: boolean | Prisma.League$registrationSettingsArgs<ExtArgs>
   discountCodes?: boolean | Prisma.League$discountCodesArgs<ExtArgs>
+  registrations?: boolean | Prisma.League$registrationsArgs<ExtArgs>
+  registrationPayments?: boolean | Prisma.League$registrationPaymentsArgs<ExtArgs>
   _count?: boolean | Prisma.LeagueCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["league"]>
 
@@ -2087,6 +2469,8 @@ export type LeagueInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   suspensions?: boolean | Prisma.League$suspensionsArgs<ExtArgs>
   registrationSettings?: boolean | Prisma.League$registrationSettingsArgs<ExtArgs>
   discountCodes?: boolean | Prisma.League$discountCodesArgs<ExtArgs>
+  registrations?: boolean | Prisma.League$registrationsArgs<ExtArgs>
+  registrationPayments?: boolean | Prisma.League$registrationPaymentsArgs<ExtArgs>
   _count?: boolean | Prisma.LeagueCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LeagueIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2107,6 +2491,8 @@ export type $LeaguePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     suspensions: Prisma.$LeagueSuspensionPayload<ExtArgs>[]
     registrationSettings: Prisma.$LeagueRegistrationSettingsPayload<ExtArgs> | null
     discountCodes: Prisma.$LeagueDiscountCodePayload<ExtArgs>[]
+    registrations: Prisma.$LeagueRegistrationPayload<ExtArgs>[]
+    registrationPayments: Prisma.$LeagueRegistrationPaymentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2523,6 +2909,8 @@ export interface Prisma__LeagueClient<T, Null = never, ExtArgs extends runtime.T
   suspensions<T extends Prisma.League$suspensionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.League$suspensionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeagueSuspensionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   registrationSettings<T extends Prisma.League$registrationSettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.League$registrationSettingsArgs<ExtArgs>>): Prisma.Prisma__LeagueRegistrationSettingsClient<runtime.Types.Result.GetResult<Prisma.$LeagueRegistrationSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   discountCodes<T extends Prisma.League$discountCodesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.League$discountCodesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeagueDiscountCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  registrations<T extends Prisma.League$registrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.League$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeagueRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  registrationPayments<T extends Prisma.League$registrationPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.League$registrationPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeagueRegistrationPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3233,6 +3621,54 @@ export type League$discountCodesArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.LeagueDiscountCodeScalarFieldEnum | Prisma.LeagueDiscountCodeScalarFieldEnum[]
+}
+
+/**
+ * League.registrations
+ */
+export type League$registrationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LeagueRegistration
+   */
+  select?: Prisma.LeagueRegistrationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LeagueRegistration
+   */
+  omit?: Prisma.LeagueRegistrationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LeagueRegistrationInclude<ExtArgs> | null
+  where?: Prisma.LeagueRegistrationWhereInput
+  orderBy?: Prisma.LeagueRegistrationOrderByWithRelationInput | Prisma.LeagueRegistrationOrderByWithRelationInput[]
+  cursor?: Prisma.LeagueRegistrationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LeagueRegistrationScalarFieldEnum | Prisma.LeagueRegistrationScalarFieldEnum[]
+}
+
+/**
+ * League.registrationPayments
+ */
+export type League$registrationPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LeagueRegistrationPayment
+   */
+  select?: Prisma.LeagueRegistrationPaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LeagueRegistrationPayment
+   */
+  omit?: Prisma.LeagueRegistrationPaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LeagueRegistrationPaymentInclude<ExtArgs> | null
+  where?: Prisma.LeagueRegistrationPaymentWhereInput
+  orderBy?: Prisma.LeagueRegistrationPaymentOrderByWithRelationInput | Prisma.LeagueRegistrationPaymentOrderByWithRelationInput[]
+  cursor?: Prisma.LeagueRegistrationPaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LeagueRegistrationPaymentScalarFieldEnum | Prisma.LeagueRegistrationPaymentScalarFieldEnum[]
 }
 
 /**

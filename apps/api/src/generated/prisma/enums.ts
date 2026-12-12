@@ -248,3 +248,31 @@ export const AuctionItemStatus = {
 } as const
 
 export type AuctionItemStatus = (typeof AuctionItemStatus)[keyof typeof AuctionItemStatus]
+
+
+export const LeagueRegistrationStatus = {
+  PENDING: 'PENDING',
+  ACTIVE: 'ACTIVE',
+  CANCELED: 'CANCELED'
+} as const
+
+export type LeagueRegistrationStatus = (typeof LeagueRegistrationStatus)[keyof typeof LeagueRegistrationStatus]
+
+
+export const LeagueRegistrationPaymentKind = {
+  DEPOSIT: 'DEPOSIT',
+  INSTALMENT_1: 'INSTALMENT_1',
+  INSTALMENT_2: 'INSTALMENT_2'
+} as const
+
+export type LeagueRegistrationPaymentKind = (typeof LeagueRegistrationPaymentKind)[keyof typeof LeagueRegistrationPaymentKind]
+
+
+export const LeagueRegistrationPaymentStatus = {
+  DUE: 'DUE',
+  PAID: 'PAID',
+  REFUNDED: 'REFUNDED',
+  CANCELED: 'CANCELED'
+} as const
+
+export type LeagueRegistrationPaymentStatus = (typeof LeagueRegistrationPaymentStatus)[keyof typeof LeagueRegistrationPaymentStatus]

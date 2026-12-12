@@ -102,6 +102,14 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'leagues/:id/register',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./leagues/league-signup/league-signup').then(
+        (m) => m.LeagueSignupComponent,
+      ),
+  },
+  {
     path: 'leagues/:id',
     canActivate: [authGuard],
     loadComponent: () =>

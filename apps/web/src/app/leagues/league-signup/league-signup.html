@@ -1,0 +1,121 @@
+<div class="container py-3" style="max-width: 760px" data-testid="league-signup">
+  <ng-container *ngIf="!loading() && offer() as o">
+    <h1 class="h3 mb-1">{{ o.leagueName }}</h1>
+    <p class="text-secondary mb-3">{{ 'Team sign-up' | t }}</p>
+
+    <app-alert *ngIf="error()" class="py-2 mb-2">{{ error() }}</app-alert>
+    <div class="alert alert-success py-2" *ngIf="notice()" data-testid="signup-notice">{{ notice() }}</div>
+    <p class="small text-secondary" *ngIf="checking()">{{ 'Checking your payment...' | t }}</p>
+
+    <section class="mb-4" *ngIf="o.registrations.length" data-testid="signup-registrations">
+      <h2 class="h5">{{ 'Your registrations' | t }}</h2>
+      <article class="border rounded p-2 mb-2" *ngFor="let r of o.registrations; trackBy: trackById" data-testid="signup-registration">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div>
+            <span class="fw-semibold">{{ r.teamName }}</span>
+            <span class="badge ms-1" [class.text-bg-success]="r.status === 'ACTIVE'" [class.text-bg-warning]="r.status === 'PENDING'" [class.text-bg-secondary]="r.status === 'CANCELED'">
+              {{ r.status === 'ACTIVE' ? ('Spot held' | t) : r.status === 'PENDING' ? ('Deposit due' | t) : ('Canceled' | t) }}
+            </span>
+          </div>
+          <div class="small text-secondary text-end">{{ formatMoney(r.paidCents) }} / {{ formatMoney(r.totalCents) }} {{ 'paid' | t }}</div>
+        </div>
+        <ul class="list-unstyled mb-0 mt-2">
+          <li class="d-flex justify-content-between align-items-center py-1 border-top" *ngFor="let p of r.payments; trackBy: trackById" data-testid="signup-payment">
+            <div>
+              {{ label(p.kind) }} · {{ formatMoney(p.amountCents) }}
+              <span class="small text-secondary" *ngIf="p.dueAt"> · {{ 'Due' | t }} {{ p.dueAt | ldate: 'MMM d, y' : 'UTC' }}</span>
+            </div>
+            <span class="badge text-bg-success" *ngIf="p.status === 'PAID'">{{ 'Paid' | t }}</span>
+            <span class="badge text-bg-secondary" *ngIf="p.status === 'REFUNDED'">{{ 'Refunded' | t }}</span>
+            <button type="button" class="btn btn-sm btn-primary" *ngIf="canPay(r, p.id)" data-testid="signup-pay" [disabled]="payingId() === p.id" (click)="pay(p.id)">
+              {{ payingId() === p.id ? ('Opening...' | t) : ('Pay' | t) }}
+            </button>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <p class="alert alert-secondary" *ngIf="!o.open" data-testid="signup-closed">{{ 'Sign-up for this league is closed.' | t }}</p>
+    <p class="alert alert-warning" *ngIf="o.open && o.full" data-testid="signup-full">{{ 'This league is full.' | t }}</p>
+    <p class="alert alert-info" *ngIf="o.open && !o.full && !o.teams.length" data-testid="signup-no-teams">
+      {{ 'You need a team you captain that is not in a league yet.' | t }}
+      <a routerLink="/my-team">{{ 'Go to your teams' | t }}</a>
+    </p>
+
+    <form *ngIf="o.open && !o.full && o.teams.length" data-testid="signup-form" (submit)="$event.preventDefault(); submit()">
+      <h2 class="h5">{{ 'Sign your team up' | t }}</h2>
+      <p class="small text-secondary" *ngIf="o.spotsLeft !== null">{{ o.spotsLeft }} {{ 'spots left' | t }}</p>
+
+      <div class="mb-2">
+        <label class="form-label small mb-1" for="su-team">{{ 'Team' | t }}</label>
+        <select id="su-team" class="form-select" data-testid="signup-team" [value]="teamId()" (change)="teamId.set($any($event.target).value)">
+          <option value="">{{ 'Choose a team' | t }}</option>
+          <option *ngFor="let t of o.teams; trackBy: trackById" [value]="t.id" [selected]="t.id === teamId()">{{ t.name }}</option>
+        </select>
+      </div>
+
+      <div class="row g-2 mb-2">
+        <div class="col-md-6">
+          <label class="form-label small mb-1" for="su-name">{{ 'Captain name' | t }}</label>
+          <input id="su-name" class="form-control" data-testid="signup-name" [value]="contactName()" (input)="contactName.set($any($event.target).value)" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small mb-1" for="su-position">{{ 'Position (optional)' | t }}</label>
+          <input id="su-position" class="form-control" [value]="contactPosition()" (input)="contactPosition.set($any($event.target).value)" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small mb-1" for="su-email">{{ 'Email' | t }}</label>
+          <input id="su-email" type="email" class="form-control" data-testid="signup-email" [value]="contactEmail()" (input)="contactEmail.set($any($event.target).value)" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small mb-1" for="su-phone">{{ 'Phone' | t }}</label>
+          <input id="su-phone" type="tel" class="form-control" data-testid="signup-phone" [value]="contactPhone()" (input)="contactPhone.set($any($event.target).value)" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small mb-1" for="su-em-name">{{ 'Emergency contact name' | t }}</label>
+          <input id="su-em-name" class="form-control" data-testid="signup-emergency-name" [value]="emergencyName()" (input)="emergencyName.set($any($event.target).value)" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small mb-1" for="su-em-phone">{{ 'Emergency contact phone' | t }}</label>
+          <input id="su-em-phone" type="tel" class="form-control" data-testid="signup-emergency-phone" [value]="emergencyPhone()" (input)="emergencyPhone.set($any($event.target).value)" />
+        </div>
+      </div>
+
+      <div class="mb-2">
+        <label class="form-label small mb-1" for="su-code">{{ 'Discount code (optional)' | t }}</label>
+        <div class="input-group">
+          <input id="su-code" class="form-control" data-testid="signup-code" [value]="code()" (input)="code.set($any($event.target).value)" />
+          <button type="button" class="btn btn-outline-secondary" data-testid="signup-apply" (click)="applyCode()">{{ 'Apply' | t }}</button>
+        </div>
+        <div class="small text-danger mt-1" *ngIf="codeError()">{{ codeError() }}</div>
+      </div>
+
+      <div class="border rounded p-2 mb-2" *ngIf="terms as t" data-testid="signup-summary">
+        <div class="d-flex justify-content-between"><span>{{ 'Season fee' | t }}</span><span>{{ formatMoney(o.seasonFeeCents) }}</span></div>
+        <div class="d-flex justify-content-between text-success" *ngIf="t.discountCents > 0"><span>{{ 'Discount' | t }}</span><span>-{{ formatMoney(t.discountCents) }}</span></div>
+        <div class="d-flex justify-content-between fw-semibold"><span>{{ 'Total' | t }}</span><span data-testid="signup-total">{{ formatMoney(t.totalCents) }}</span></div>
+        <hr class="my-2" />
+        <div class="d-flex justify-content-between"><span>{{ 'Deposit (today)' | t }}</span><span>{{ formatMoney(t.plan.depositCents) }}</span></div>
+        <div class="d-flex justify-content-between" *ngIf="t.plan.instalment1Cents > 0">
+          <span>{{ 'Instalment 1' | t }}<ng-container *ngIf="o.instalment1DueAt"> · {{ o.instalment1DueAt | ldate: 'MMM d, y' : 'UTC' }}</ng-container></span>
+          <span>{{ formatMoney(t.plan.instalment1Cents) }}</span>
+        </div>
+        <div class="d-flex justify-content-between" *ngIf="t.plan.instalment2Cents > 0">
+          <span>{{ 'Instalment 2' | t }}<ng-container *ngIf="o.instalment2DueAt"> · {{ o.instalment2DueAt | ldate: 'MMM d, y' : 'UTC' }}</ng-container></span>
+          <span>{{ formatMoney(t.plan.instalment2Cents) }}</span>
+        </div>
+      </div>
+
+      <div class="border rounded p-2 mb-2 small" style="white-space: pre-wrap" data-testid="signup-waiver">{{ o.waiverText }}</div>
+      <div class="form-check mb-3">
+        <input id="su-accept" type="checkbox" class="form-check-input" data-testid="signup-accept" [checked]="accepted()" (change)="accepted.set($any($event.target).checked)" />
+        <label class="form-check-label" for="su-accept">{{ 'I have read and accept the waiver above.' | t }}</label>
+      </div>
+
+      <button type="submit" class="btn btn-primary" data-testid="signup-submit" [disabled]="!canSubmit">
+        {{ submitting() ? ('Signing up...' | t) : ('Sign up' | t) }}
+      </button>
+    </form>
+  </ng-container>
+  <app-alert *ngIf="!offer() && error()" class="py-2">{{ error() }}</app-alert>
+</div>

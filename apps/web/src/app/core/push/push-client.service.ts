@@ -45,6 +45,17 @@ export class PushClientService {
     this.permission.set(typeof Notification === 'undefined' ? 'none' : Notification.permission);
     const sub = await firstValueFrom(this.sw.subscription);
     this.subscribed.set(!!sub);
+    // The server may have dropped its copy (or never got it). Saving again is safe: it is an upsert.
+    if (sub && this.permission() === 'granted') {
+      const json = sub.toJSON();
+      try {
+        await firstValueFrom(
+          this.http.post('/api/push/subscriptions', { endpoint: json.endpoint, keys: json.keys }),
+        );
+      } catch {
+        // Not critical; the person can switch push off and on again.
+      }
+    }
   }
 
   async enable(): Promise<void> {

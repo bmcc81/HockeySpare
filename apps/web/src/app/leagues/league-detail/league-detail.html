@@ -590,6 +590,28 @@
                   >
                     {{ 'Manage Team' | t }}
                   </button>
+
+                  <ng-container *ngIf="canManageLeague()">
+                    <button
+                      type="button"
+                      class="btn btn-outline-danger btn-sm"
+                      data-testid="team-remove"
+                      [disabled]="removingTeamId() === team.id"
+                      (click)="removeTeam(team, false)"
+                    >
+                      {{ 'Remove from league' | t }}
+                    </button>
+
+                    <button
+                      type="button"
+                      class="btn btn-outline-danger btn-sm"
+                      data-testid="team-delete"
+                      [disabled]="removingTeamId() === team.id"
+                      (click)="removeTeam(team, true)"
+                    >
+                      {{ 'Delete team' | t }}
+                    </button>
+                  </ng-container>
                 </div>
 
                 <div

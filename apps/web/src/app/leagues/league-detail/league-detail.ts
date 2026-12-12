@@ -183,6 +183,7 @@ export class LeagueDetailComponent {
   standingsError = signal<string | null>(null);
 
   deletingGameId = signal<string | null>(null);
+  removingTeamId = signal<string | null>(null);
 
   arenaSuccess = signal<string | null>(null);
   deletingArenaId = signal<string | null>(null);
@@ -765,6 +766,44 @@ export class LeagueDetailComponent {
           this.savingGame.set(false);
         },
       });
+  }
+
+  removeTeam(team: TeamDto, permanent: boolean): void {
+    if (!this.canManageLeague() || this.removingTeamId()) {
+      return;
+    }
+
+    const confirmed = window.confirm(
+      permanent
+        ? this.i18n.t('Delete "{name}" for good? The team, its games and its roster are erased.', { name: team.name })
+        : this.i18n.t('Remove "{name}" from this league? The team and its players are kept, but its games leave this league\'s schedule and standings.', { name: team.name }),
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    this.removingTeamId.set(team.id);
+    this.teamError.set(null);
+
+    this.leaguesApi.removeTeam(this.leagueId, team.id, permanent).subscribe({
+      next: () => {
+        this.teams.update((teams) => teams.filter((t) => t.id !== team.id));
+        this.games.update((games) =>
+          games.filter((g) => g.teamId !== team.id),
+        );
+
+        if (this.gameForm.controls.teamId.value === team.id) {
+          this.gameForm.controls.teamId.setValue('');
+        }
+
+        this.removingTeamId.set(null);
+      },
+      error: (err) => {
+        this.teamError.set(apiErrorMessage(err, this.i18n.t('Could not remove team.')));
+        this.removingTeamId.set(null);
+      },
+    });
   }
 
   deleteGame(game: TeamGameDto): void {

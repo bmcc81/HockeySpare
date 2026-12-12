@@ -60,6 +60,14 @@ export class LeaguesApiService {
     return this.http.post<TeamDto>(`/api/leagues/${leagueId}/teams`, input);
   }
 
+  /** Takes the team out of the league; `permanent` deletes it (only when no player has an account). */
+  removeTeam(leagueId: string, teamId: string, permanent = false) {
+    return this.http.delete<{ teamId: string; name: string; removed: boolean; deleted: boolean }>(
+      `/api/leagues/${leagueId}/teams/${teamId}`,
+      { params: permanent ? { permanent: 'true' } : {} },
+    );
+  }
+
   listGames(leagueId: string): Observable<TeamGameDto[]> {
     return this.http.get<TeamGameDto[]>(`/api/leagues/${leagueId}/games`);
   }

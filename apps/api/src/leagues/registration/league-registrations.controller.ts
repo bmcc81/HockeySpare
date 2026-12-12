@@ -10,6 +10,7 @@ import {
 } from '@nestjs/common';
 import { JwtAuthGuard } from '../../auth/jwt-auth.guard';
 import {
+  CancelLeagueRegistrationDto,
   CreateLeagueSignupDto,
   QuoteSignupDto,
   VerifySignupPaymentDto,
@@ -55,6 +56,20 @@ export class LeagueRegistrationsController {
   @Post('league-registrations/verify')
   verify(@Req() req: AuthRequest, @Body() dto: VerifySignupPaymentDto) {
     return this.registrations.verify(this.userId(req), dto.sessionId);
+  }
+
+  @Post('league-registrations/payments/:paymentId/mark-paid')
+  markPaid(@Req() req: AuthRequest, @Param('paymentId') paymentId: string) {
+    return this.registrations.markPaid(this.userId(req), paymentId);
+  }
+
+  @Post('league-registrations/:registrationId/cancel')
+  cancel(
+    @Req() req: AuthRequest,
+    @Param('registrationId') registrationId: string,
+    @Body() dto: CancelLeagueRegistrationDto,
+  ) {
+    return this.registrations.cancel(this.userId(req), registrationId, dto.refundDeposit ?? true);
   }
 
   @Get('leagues/:leagueId/registrations')

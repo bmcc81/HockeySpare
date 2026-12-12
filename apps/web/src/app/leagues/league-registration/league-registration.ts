@@ -48,6 +48,70 @@ export class LeagueRegistrationComponent implements OnInit {
   readonly addingCode = signal(false);
   readonly signups = signal<LeagueTeamRegistrationDto[]>([]);
   readonly linkCopied = signal(false);
+  readonly busyPaymentId = signal<string | null>(null);
+  readonly busyRegistrationId = signal<string | null>(null);
+  readonly cancelingId = signal<string | null>(null);
+  readonly refundDeposit = signal(true);
+  readonly signupNotice = signal<string | null>(null);
+
+  label(kind: string): string {
+    return kind === 'DEPOSIT'
+      ? this.i18n.t('Deposit')
+      : kind === 'INSTALMENT_1'
+        ? this.i18n.t('Instalment 1')
+        : this.i18n.t('Instalment 2');
+  }
+
+  /** The deposit has to be paid before an instalment can be marked paid. */
+  canMarkPaid(r: LeagueTeamRegistrationDto, p: LeagueTeamRegistrationDto['payments'][number]): boolean {
+    if (r.status === 'CANCELED' || p.status !== 'DUE') return false;
+    return p.kind === 'DEPOSIT' || r.payments.every((x) => x.kind !== 'DEPOSIT' || x.status === 'PAID');
+  }
+
+  hasCardDeposit(r: LeagueTeamRegistrationDto): boolean {
+    return r.payments.some((p) => p.kind === 'DEPOSIT' && p.status === 'PAID' && p.paidMethod === 'CARD');
+  }
+
+  markPaid(paymentId: string): void {
+    this.signupNotice.set(null);
+    runAction(this.api.markRegistrationPaid(paymentId), {
+      busy: this.busyPaymentId,
+      id: paymentId,
+      error: this.error,
+      failMessage: this.i18n.t('Could not mark the payment as paid.'),
+      onSuccess: (updated) => this.replaceSignup(updated),
+    });
+  }
+
+  startCancel(r: LeagueTeamRegistrationDto): void {
+    this.refundDeposit.set(true);
+    this.cancelingId.set(r.id);
+  }
+
+  confirmCancel(r: LeagueTeamRegistrationDto): void {
+    this.signupNotice.set(null);
+    runAction(this.api.cancelRegistration(r.id, this.refundDeposit()), {
+      busy: this.busyRegistrationId,
+      id: r.id,
+      error: this.error,
+      failMessage: this.i18n.t('Could not cancel the registration.'),
+      onSuccess: (result) => {
+        this.cancelingId.set(null);
+        this.replaceSignup(result.registration);
+        this.signupNotice.set(
+          result.refunded
+            ? this.i18n.t('Registration canceled and the deposit refunded.')
+            : result.manualDepositPaid
+              ? this.i18n.t('Registration canceled. The deposit was paid outside the app, so give it back yourself.')
+              : this.i18n.t('Registration canceled.'),
+        );
+      },
+    });
+  }
+
+  private replaceSignup(updated: LeagueTeamRegistrationDto): void {
+    this.signups.update((rows) => rows.map((row) => (row.id === updated.id ? updated : row)));
+  }
 
   // Settings form (dollars and days as typed).
   readonly isOpen = signal(false);

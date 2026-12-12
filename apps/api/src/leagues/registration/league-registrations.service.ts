@@ -5,10 +5,14 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { Logger } from '@nestjs/common';
 import type Stripe from 'stripe';
+import { NotificationType } from '../../generated/prisma/client';
 import { isAppAdmin } from '../../common/is-app-admin';
 import { PrismaService } from '../../prisma/prisma.service';
 import { StripeService } from '../../modules/stripe/stripe.service';
+import { EmailService } from '../../modules/email/email.service';
+import { NotificationsService } from '../../modules/notifications/notifications.service';
 import { LeaguesService } from '../leagues.service';
 import { CreateLeagueSignupDto } from '../dto/league-signup.dto';
 import {
@@ -64,10 +68,14 @@ type RegistrationRow = {
  */
 @Injectable()
 export class LeagueRegistrationsService {
+  private readonly logger = new Logger(LeagueRegistrationsService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly leagues: LeaguesService,
     private readonly stripe: StripeService,
+    private readonly notifications: NotificationsService,
+    private readonly email: EmailService,
   ) {}
 
   /** What a captain sees at the sign-up link: the terms, their teams, and their registrations. */
@@ -374,18 +382,23 @@ export class LeagueRegistrationsService {
    * arrive together. Paying the deposit makes the registration active and puts the team in the league.
    */
   private async claimPaid(paymentId: string, session: Stripe.Checkout.Session): Promise<boolean> {
+    return this.markPaidOnce(paymentId, 'CARD', {
+      stripePaymentIntentId:
+        typeof session.payment_intent === 'string'
+          ? session.payment_intent
+          : (session.payment_intent?.id ?? null),
+    });
+  }
+
+  private async markPaidOnce(
+    paymentId: string,
+    method: 'CARD' | 'MANUAL',
+    extra: { stripePaymentIntentId?: string | null } = {},
+  ): Promise<boolean> {
     return this.prisma.$transaction(async (tx) => {
       const claim = await tx.leagueRegistrationPayment.updateMany({
-        where: { id: paymentId, status: 'DUE' },
-        data: {
-          status: 'PAID',
-          paidAt: new Date(),
-          paidMethod: 'CARD',
-          stripePaymentIntentId:
-            typeof session.payment_intent === 'string'
-              ? session.payment_intent
-              : (session.payment_intent?.id ?? null),
-        },
+        where: { id: paymentId, status: 'DUE', registration: { status: { not: 'CANCELED' } } },
+        data: { status: 'PAID', paidAt: new Date(), paidMethod: method, ...extra },
       });
       if (claim.count === 0) return false;
 
@@ -408,6 +421,215 @@ export class LeagueRegistrationsService {
       }
       return true;
     });
+  }
+
+  /** A league manager records a payment made outside the app (cash, e-transfer, cheque). */
+  async markPaid(userId: string, paymentId: string) {
+    const payment = await this.prisma.leagueRegistrationPayment.findUnique({
+      where: { id: paymentId },
+      include: { registration: { include: { payments: true } } },
+    });
+    if (!payment) throw new NotFoundException('Payment not found.');
+    await this.leagues.assertUserIsLeagueManager(userId, payment.leagueId);
+
+    if (payment.registration.status === 'CANCELED') {
+      throw new BadRequestException('This registration was canceled.');
+    }
+    if (payment.status !== 'DUE') {
+      throw new BadRequestException('This payment is not due.');
+    }
+    if (payment.kind !== 'DEPOSIT') {
+      const deposit = payment.registration.payments.find((p) => p.kind === 'DEPOSIT');
+      if (deposit && deposit.status !== 'PAID') {
+        throw new BadRequestException('The deposit has to be paid first.');
+      }
+    }
+
+    await this.markPaidOnce(payment.id, 'MANUAL');
+    return this.viewById(payment.registrationId);
+  }
+
+  /**
+   * A league manager cancels a registration. The deposit is refunded (when it was paid by card
+   * and the manager does not opt out); instalments already paid are not refunded here. Unpaid
+   * payments are canceled, the discount code use is given back, and the team leaves the league
+   * so the spot is free.
+   */
+  async cancel(userId: string, registrationId: string, refundDeposit = true) {
+    const registration = await this.prisma.leagueRegistration.findUnique({
+      where: { id: registrationId },
+      include: { payments: true },
+    });
+    if (!registration) throw new NotFoundException('Registration not found.');
+    await this.leagues.assertUserIsLeagueManager(userId, registration.leagueId);
+
+    if (registration.status === 'CANCELED') {
+      throw new BadRequestException('This registration is already canceled.');
+    }
+
+    const deposit = registration.payments.find((p) => p.kind === 'DEPOSIT');
+    let refund: { id: string } | null = null;
+    let manualDepositPaid = false;
+
+    if (deposit && deposit.status === 'PAID') {
+      if (deposit.paidMethod === 'MANUAL') {
+        manualDepositPaid = true; // paid outside the app, so it has to be given back outside the app
+      } else if (refundDeposit) {
+        if (!deposit.stripePaymentIntentId) {
+          throw new BadRequestException('This deposit has no card payment to refund.');
+        }
+        const league = await this.prisma.league.findUnique({
+          where: { id: registration.leagueId },
+          select: { stripeAccountId: true },
+        });
+        if (!league?.stripeAccountId) {
+          throw new BadRequestException('This league is not connected to Stripe.');
+        }
+        refund = await this.stripe.getClient().refunds.create(
+          { payment_intent: deposit.stripePaymentIntentId },
+          {
+            stripeAccount: league.stripeAccountId,
+            // Retrying a half-finished cancel never refunds twice.
+            idempotencyKey: `league-registration-refund-${deposit.id}`,
+          },
+        );
+      }
+    }
+
+    const now = new Date();
+    const changed = await this.prisma.$transaction(async (tx) => {
+      const claim = await tx.leagueRegistration.updateMany({
+        where: { id: registration.id, status: { not: 'CANCELED' } },
+        data: { status: 'CANCELED', canceledAt: now },
+      });
+      if (claim.count === 0) return false;
+
+      await tx.leagueRegistrationPayment.updateMany({
+        where: { registrationId: registration.id, status: 'DUE' },
+        data: { status: 'CANCELED' },
+      });
+
+      if (refund && deposit) {
+        await tx.leagueRegistrationPayment.update({
+          where: { id: deposit.id },
+          data: { status: 'REFUNDED', refundedAt: now, stripeRefundId: refund.id },
+        });
+      }
+
+      if (registration.discountCodeId) {
+        await tx.leagueDiscountCode.updateMany({
+          where: { id: registration.discountCodeId, usedCount: { gt: 0 } },
+          data: { usedCount: { decrement: 1 } },
+        });
+      }
+
+      // Only a registration that got the team into the league takes it out again.
+      if (registration.teamId && registration.status === 'ACTIVE') {
+        await tx.team.updateMany({
+          where: { id: registration.teamId, leagueId: registration.leagueId },
+          data: { leagueId: null },
+        });
+      }
+      return true;
+    });
+
+    if (!changed) throw new BadRequestException('This registration is already canceled.');
+
+    return { registration: await this.viewById(registration.id), refunded: !!refund, manualDepositPaid };
+  }
+
+  /**
+   * Sends one reminder per payment, a few days before it is due (or once it is overdue), to the
+   * person who signed up and the team's captains. Only active registrations are reminded.
+   */
+  async sendDueReminders(now = new Date(), daysAhead = 3): Promise<number> {
+    const horizon = new Date(now.getTime() + daysAhead * 24 * 60 * 60 * 1000);
+    const due = await this.prisma.leagueRegistrationPayment.findMany({
+      where: {
+        status: 'DUE',
+        reminderSentAt: null,
+        dueAt: { not: null, lte: horizon },
+        registration: { status: 'ACTIVE' },
+      },
+      include: { registration: { include: { league: { select: { name: true } } } } },
+      take: 100,
+    });
+
+    let sent = 0;
+    for (const payment of due) {
+      // Claim first, so two runs at once (or a restart) never send twice.
+      const claim = await this.prisma.leagueRegistrationPayment.updateMany({
+        where: { id: payment.id, reminderSentAt: null, status: 'DUE' },
+        data: { reminderSentAt: now },
+      });
+      if (claim.count === 0) continue;
+
+      try {
+        await this.remind(payment);
+        sent += 1;
+      } catch (err) {
+        this.logger.error(`Reminder for payment ${payment.id} failed: ${(err as Error).message}`);
+      }
+    }
+    return sent;
+  }
+
+  private async remind(payment: {
+    id: string;
+    kind: string;
+    amountCents: number;
+    dueAt: Date | null;
+    leagueId: string;
+    registration: {
+      id: string;
+      teamId: string | null;
+      createdById: string | null;
+      teamName: string;
+      contactEmail: string;
+      league: { name: string };
+    };
+  }): Promise<void> {
+    const r = payment.registration;
+    const amount = `$${(payment.amountCents / 100).toFixed(2)}`;
+    const day = payment.dueAt ? payment.dueAt.toISOString().slice(0, 10) : '';
+    const what = KIND_LABEL[payment.kind] ?? 'Payment';
+    const link = `/leagues/${payment.leagueId}/register`;
+
+    const userIds = new Set<string>();
+    if (r.createdById) userIds.add(r.createdById);
+    if (r.teamId) {
+      const managers = await this.prisma.teamMember.findMany({
+        where: { teamId: r.teamId, isActive: true, userId: { not: null }, role: { in: [...MANAGER_ROLES] } },
+        select: { userId: true },
+      });
+      for (const m of managers) if (m.userId) userIds.add(m.userId);
+    }
+
+    await this.notifications.createMany(
+      [...userIds].map((userId) => ({
+        userId,
+        type: NotificationType.LEAGUE_PAYMENT_DUE,
+        title: `${r.league.name}: ${what.toLowerCase()} due ${day}`,
+        body: `${r.teamName} owes ${amount} for ${r.league.name}, due ${day}.`,
+        link,
+        metadata: { leagueId: payment.leagueId, registrationId: r.id, paymentId: payment.id },
+      })),
+    );
+
+    const url = `${this.appUrl()}${link}`;
+    await this.email.sendMail({
+      to: r.contactEmail,
+      subject: `${r.league.name}: ${what.toLowerCase()} due ${day}`,
+      text: `Hi,\n\n${r.teamName} owes ${amount} for ${r.league.name} (${what.toLowerCase()}), due ${day}.\n\nPay online: ${url}\n`,
+    });
+  }
+
+  private async viewById(registrationId: string) {
+    const row = await this.prisma.leagueRegistration.findUniqueOrThrow({
+      where: { id: registrationId },
+      include: { payments: { orderBy: { createdAt: 'asc' } } },
+    });
+    return this.view(row);
   }
 
   private async requireOpen(leagueId: string) {

@@ -12,6 +12,7 @@ import { TournamentsModule } from '../tournaments/tournaments.module';
 import { TournamentAuctionsModule } from '../tournament-auctions/tournament-auctions.module';
 import { FileStorageModule } from '../file-storage/file-storage.module';
 import { SuspensionsModule } from '../suspensions/suspensions.module';
+import { LeaguesModule } from '../../leagues/leagues.module';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { SuspensionsModule } from '../suspensions/suspensions.module';
     TournamentAuctionsModule,
     FileStorageModule,
     SuspensionsModule,
+    LeaguesModule,
   ],
   controllers: [TeamsController, PaymentsWebhookController],
   providers: [TeamsService],

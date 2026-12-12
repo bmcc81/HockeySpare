@@ -119,3 +119,48 @@ export function discountCents(
       : (code.amountOffCents ?? 0);
   return Math.min(Math.max(raw, 0), Math.max(totalCents, 0));
 }
+
+export interface Quote {
+  seasonFeeCents: number;
+  discountCents: number;
+  totalCents: number;
+  plan: PaymentPlan;
+}
+
+/** What a team owes: the season fee less any code, then the deposit and two instalments. */
+export function quote(
+  settings: Pick<RegistrationSettingsInput, 'seasonFeeCents' | 'depositCents' | 'instalment1Cents'>,
+  code: Pick<DiscountCodeLike, 'percentOff' | 'amountOffCents'> | null,
+): Quote {
+  const discount = code ? discountCents(settings.seasonFeeCents, code) : 0;
+  const total = settings.seasonFeeCents - discount;
+  return {
+    seasonFeeCents: settings.seasonFeeCents,
+    discountCents: discount,
+    totalCents: total,
+    plan: paymentPlan(total, settings.depositCents, settings.instalment1Cents),
+  };
+}
+
+export type PaymentKind = 'DEPOSIT' | 'INSTALMENT_1' | 'INSTALMENT_2';
+
+export interface ScheduleRow {
+  kind: PaymentKind;
+  amountCents: number;
+  /** The deposit is due at sign-up, so it has no date. */
+  dueAt: Date | null;
+}
+
+/** The payments to create for a registration. An amount of zero is left out. */
+export function paymentSchedule(
+  plan: PaymentPlan,
+  instalment1DueAt: Date | null,
+  instalment2DueAt: Date | null,
+): ScheduleRow[] {
+  const rows: ScheduleRow[] = [
+    { kind: 'DEPOSIT', amountCents: plan.depositCents, dueAt: null },
+    { kind: 'INSTALMENT_1', amountCents: plan.instalment1Cents, dueAt: instalment1DueAt },
+    { kind: 'INSTALMENT_2', amountCents: plan.instalment2Cents, dueAt: instalment2DueAt },
+  ];
+  return rows.filter((row) => row.amountCents > 0);
+}

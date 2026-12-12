@@ -4,6 +4,8 @@ import {
   normalizeCode,
   openingProblems,
   paymentPlan,
+  paymentSchedule,
+  quote,
   settingsProblems,
   stripeState,
   RegistrationSettingsInput,
@@ -144,5 +146,45 @@ describe('discount codes', () => {
     expect(discountCents(100000, { percentOff: null, amountOffCents: 5000 })).toBe(5000);
     expect(discountCents(3000, { percentOff: null, amountOffCents: 5000 })).toBe(3000);
     expect(discountCents(100000, { percentOff: 100, amountOffCents: null })).toBe(100000);
+  });
+});
+
+describe('quote and paymentSchedule', () => {
+  const settings = { seasonFeeCents: 100000, depositCents: 20000, instalment1Cents: null };
+
+  it('works out the plan with no code', () => {
+    const q = quote(settings, null);
+    expect(q).toMatchObject({ seasonFeeCents: 100000, discountCents: 0, totalCents: 100000 });
+    expect(q.plan).toEqual({ depositCents: 20000, instalment1Cents: 40000, instalment2Cents: 40000 });
+  });
+
+  it('takes the code off the fee before the deposit and instalments are worked out', () => {
+    const q = quote(settings, { percentOff: 10, amountOffCents: null });
+    expect(q.discountCents).toBe(10000);
+    expect(q.totalCents).toBe(90000);
+    expect(q.plan).toEqual({ depositCents: 20000, instalment1Cents: 35000, instalment2Cents: 35000 });
+  });
+
+  it('shrinks the deposit when a code takes the total below it', () => {
+    const q = quote(settings, { percentOff: null, amountOffCents: 95000 });
+    expect(q.totalCents).toBe(5000);
+    expect(q.plan).toEqual({ depositCents: 5000, instalment1Cents: 0, instalment2Cents: 0 });
+  });
+
+  it('lists the deposit then both instalments with their dates', () => {
+    const d1 = new Date('2027-01-15');
+    const d2 = new Date('2027-02-15');
+    expect(paymentSchedule(quote(settings, null).plan, d1, d2)).toEqual([
+      { kind: 'DEPOSIT', amountCents: 20000, dueAt: null },
+      { kind: 'INSTALMENT_1', amountCents: 40000, dueAt: d1 },
+      { kind: 'INSTALMENT_2', amountCents: 40000, dueAt: d2 },
+    ]);
+  });
+
+  it('leaves out payments of zero, and everything for a free registration', () => {
+    const small = quote(settings, { percentOff: null, amountOffCents: 95000 });
+    expect(paymentSchedule(small.plan, null, null).map((r) => r.kind)).toEqual(['DEPOSIT']);
+    const free = quote(settings, { percentOff: 100, amountOffCents: null });
+    expect(paymentSchedule(free.plan, null, null)).toEqual([]);
   });
 });

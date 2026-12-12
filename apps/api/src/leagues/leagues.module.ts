@@ -16,10 +16,13 @@ import { EmailModule } from '../modules/email/email.module';
 import { StripeModule } from '../modules/stripe/stripe.module';
 import { LeagueRegistrationController } from './registration/league-registration.controller';
 import { LeagueRegistrationService } from './registration/league-registration.service';
+import { LeagueRegistrationsController } from './registration/league-registrations.controller';
+import { LeagueRegistrationsService } from './registration/league-registrations.service';
 
 @Module({
-  controllers: [LeaguesController, LeagueImportController, PublicLeagueController, LeagueAnnouncementsController, LeagueSuspensionsController, LeagueRegistrationController],
-  providers: [LeaguesService, LeagueImportService, PublicLeagueService, LeagueAnnouncementsService, LeagueSuspensionsService, LeagueRegistrationService],
+  controllers: [LeaguesController, LeagueImportController, PublicLeagueController, LeagueAnnouncementsController, LeagueSuspensionsController, LeagueRegistrationController, LeagueRegistrationsController],
+  providers: [LeaguesService, LeagueImportService, PublicLeagueService, LeagueAnnouncementsService, LeagueSuspensionsService, LeagueRegistrationService, LeagueRegistrationsService],
+  exports: [LeagueRegistrationsService],
   imports: [EmailModule, StripeModule, NotificationsModule, SuspensionsModule, PlayerHighlightsModule],
 })
 export class LeaguesModule {}

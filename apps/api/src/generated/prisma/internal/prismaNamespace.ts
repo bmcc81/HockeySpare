@@ -454,7 +454,9 @@ export const ModelName = {
   TournamentAuctionBid: 'TournamentAuctionBid',
   TournamentAuctionPayment: 'TournamentAuctionPayment',
   TournamentTeamFollow: 'TournamentTeamFollow',
-  TournamentGameReminder: 'TournamentGameReminder'
+  TournamentGameReminder: 'TournamentGameReminder',
+  LeagueRegistration: 'LeagueRegistration',
+  LeagueRegistrationPayment: 'LeagueRegistrationPayment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -470,7 +472,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "request" | "requestResponse" | "playerOffer" | "user" | "league" | "leagueRegistrationSettings" | "leagueDiscountCode" | "leagueAnnouncement" | "leagueSuspension" | "leagueArena" | "leagueMember" | "team" | "teamMessage" | "teamMember" | "playerStat" | "memberFee" | "payment" | "teamGame" | "teamGameInvite" | "teamGameAvailability" | "gameLineup" | "gameLineupPlayer" | "notification" | "booking" | "gameScoreSheet" | "gameScoreSheetPlayer" | "helpArticle" | "tournament" | "tournamentMediaAsset" | "tournamentApiKey" | "tournamentWebhook" | "tournamentSlugAlias" | "tournamentCoOrganizer" | "tournamentAuditLogEntry" | "tournamentAnnouncement" | "tournamentVenue" | "tournamentReferee" | "tournamentGameReferee" | "tournamentVolunteerShift" | "tournamentVolunteerSignup" | "tournamentInfoListing" | "tournamentLostFoundItem" | "tournamentGame" | "tournamentRegistration" | "tournamentTeam" | "tournamentBracket" | "tournamentBracketMatch" | "tournamentTeamPlayer" | "tournamentGamePlayerStat" | "tournamentPayment" | "tournamentSponsor" | "tournamentAuction" | "tournamentAuctionItem" | "tournamentAuctionBidder" | "tournamentAuctionBid" | "tournamentAuctionPayment" | "tournamentTeamFollow" | "tournamentGameReminder"
+    modelProps: "request" | "requestResponse" | "playerOffer" | "user" | "league" | "leagueRegistrationSettings" | "leagueDiscountCode" | "leagueAnnouncement" | "leagueSuspension" | "leagueArena" | "leagueMember" | "team" | "teamMessage" | "teamMember" | "playerStat" | "memberFee" | "payment" | "teamGame" | "teamGameInvite" | "teamGameAvailability" | "gameLineup" | "gameLineupPlayer" | "notification" | "booking" | "gameScoreSheet" | "gameScoreSheetPlayer" | "helpArticle" | "tournament" | "tournamentMediaAsset" | "tournamentApiKey" | "tournamentWebhook" | "tournamentSlugAlias" | "tournamentCoOrganizer" | "tournamentAuditLogEntry" | "tournamentAnnouncement" | "tournamentVenue" | "tournamentReferee" | "tournamentGameReferee" | "tournamentVolunteerShift" | "tournamentVolunteerSignup" | "tournamentInfoListing" | "tournamentLostFoundItem" | "tournamentGame" | "tournamentRegistration" | "tournamentTeam" | "tournamentBracket" | "tournamentBracketMatch" | "tournamentTeamPlayer" | "tournamentGamePlayerStat" | "tournamentPayment" | "tournamentSponsor" | "tournamentAuction" | "tournamentAuctionItem" | "tournamentAuctionBidder" | "tournamentAuctionBid" | "tournamentAuctionPayment" | "tournamentTeamFollow" | "tournamentGameReminder" | "leagueRegistration" | "leagueRegistrationPayment"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4766,6 +4768,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    LeagueRegistration: {
+      payload: Prisma.$LeagueRegistrationPayload<ExtArgs>
+      fields: Prisma.LeagueRegistrationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LeagueRegistrationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LeagueRegistrationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPayload>
+        }
+        findFirst: {
+          args: Prisma.LeagueRegistrationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LeagueRegistrationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPayload>
+        }
+        findMany: {
+          args: Prisma.LeagueRegistrationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPayload>[]
+        }
+        create: {
+          args: Prisma.LeagueRegistrationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPayload>
+        }
+        createMany: {
+          args: Prisma.LeagueRegistrationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LeagueRegistrationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPayload>[]
+        }
+        delete: {
+          args: Prisma.LeagueRegistrationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPayload>
+        }
+        update: {
+          args: Prisma.LeagueRegistrationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPayload>
+        }
+        deleteMany: {
+          args: Prisma.LeagueRegistrationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LeagueRegistrationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LeagueRegistrationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPayload>[]
+        }
+        upsert: {
+          args: Prisma.LeagueRegistrationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPayload>
+        }
+        aggregate: {
+          args: Prisma.LeagueRegistrationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLeagueRegistration>
+        }
+        groupBy: {
+          args: Prisma.LeagueRegistrationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeagueRegistrationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LeagueRegistrationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeagueRegistrationCountAggregateOutputType> | number
+        }
+      }
+    }
+    LeagueRegistrationPayment: {
+      payload: Prisma.$LeagueRegistrationPaymentPayload<ExtArgs>
+      fields: Prisma.LeagueRegistrationPaymentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LeagueRegistrationPaymentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPaymentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LeagueRegistrationPaymentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPaymentPayload>
+        }
+        findFirst: {
+          args: Prisma.LeagueRegistrationPaymentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPaymentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LeagueRegistrationPaymentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPaymentPayload>
+        }
+        findMany: {
+          args: Prisma.LeagueRegistrationPaymentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPaymentPayload>[]
+        }
+        create: {
+          args: Prisma.LeagueRegistrationPaymentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPaymentPayload>
+        }
+        createMany: {
+          args: Prisma.LeagueRegistrationPaymentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LeagueRegistrationPaymentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPaymentPayload>[]
+        }
+        delete: {
+          args: Prisma.LeagueRegistrationPaymentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPaymentPayload>
+        }
+        update: {
+          args: Prisma.LeagueRegistrationPaymentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPaymentPayload>
+        }
+        deleteMany: {
+          args: Prisma.LeagueRegistrationPaymentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LeagueRegistrationPaymentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LeagueRegistrationPaymentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPaymentPayload>[]
+        }
+        upsert: {
+          args: Prisma.LeagueRegistrationPaymentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueRegistrationPaymentPayload>
+        }
+        aggregate: {
+          args: Prisma.LeagueRegistrationPaymentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLeagueRegistrationPayment>
+        }
+        groupBy: {
+          args: Prisma.LeagueRegistrationPaymentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeagueRegistrationPaymentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LeagueRegistrationPaymentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeagueRegistrationPaymentCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -5680,6 +5830,55 @@ export const TournamentGameReminderScalarFieldEnum = {
 export type TournamentGameReminderScalarFieldEnum = (typeof TournamentGameReminderScalarFieldEnum)[keyof typeof TournamentGameReminderScalarFieldEnum]
 
 
+export const LeagueRegistrationScalarFieldEnum = {
+  id: 'id',
+  leagueId: 'leagueId',
+  teamId: 'teamId',
+  createdById: 'createdById',
+  teamName: 'teamName',
+  contactName: 'contactName',
+  contactEmail: 'contactEmail',
+  contactPhone: 'contactPhone',
+  contactPosition: 'contactPosition',
+  emergencyName: 'emergencyName',
+  emergencyPhone: 'emergencyPhone',
+  waiverText: 'waiverText',
+  waiverAcceptedAt: 'waiverAcceptedAt',
+  discountCodeId: 'discountCodeId',
+  discountCode: 'discountCode',
+  seasonFeeCents: 'seasonFeeCents',
+  discountCents: 'discountCents',
+  totalCents: 'totalCents',
+  status: 'status',
+  canceledAt: 'canceledAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LeagueRegistrationScalarFieldEnum = (typeof LeagueRegistrationScalarFieldEnum)[keyof typeof LeagueRegistrationScalarFieldEnum]
+
+
+export const LeagueRegistrationPaymentScalarFieldEnum = {
+  id: 'id',
+  registrationId: 'registrationId',
+  leagueId: 'leagueId',
+  kind: 'kind',
+  amountCents: 'amountCents',
+  dueAt: 'dueAt',
+  status: 'status',
+  paidAt: 'paidAt',
+  paidMethod: 'paidMethod',
+  stripeCheckoutSessionId: 'stripeCheckoutSessionId',
+  stripePaymentIntentId: 'stripePaymentIntentId',
+  refundedAt: 'refundedAt',
+  stripeRefundId: 'stripeRefundId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LeagueRegistrationPaymentScalarFieldEnum = (typeof LeagueRegistrationPaymentScalarFieldEnum)[keyof typeof LeagueRegistrationPaymentScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -6141,6 +6340,48 @@ export type ListEnumAuctionItemStatusFieldRefInput<$PrismaModel> = FieldRefInput
 
 
 /**
+ * Reference to a field of type 'LeagueRegistrationStatus'
+ */
+export type EnumLeagueRegistrationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeagueRegistrationStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'LeagueRegistrationStatus[]'
+ */
+export type ListEnumLeagueRegistrationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeagueRegistrationStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'LeagueRegistrationPaymentKind'
+ */
+export type EnumLeagueRegistrationPaymentKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeagueRegistrationPaymentKind'>
+    
+
+
+/**
+ * Reference to a field of type 'LeagueRegistrationPaymentKind[]'
+ */
+export type ListEnumLeagueRegistrationPaymentKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeagueRegistrationPaymentKind[]'>
+    
+
+
+/**
+ * Reference to a field of type 'LeagueRegistrationPaymentStatus'
+ */
+export type EnumLeagueRegistrationPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeagueRegistrationPaymentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'LeagueRegistrationPaymentStatus[]'
+ */
+export type ListEnumLeagueRegistrationPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeagueRegistrationPaymentStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -6362,6 +6603,8 @@ export type GlobalOmitConfig = {
   tournamentAuctionPayment?: Prisma.TournamentAuctionPaymentOmit
   tournamentTeamFollow?: Prisma.TournamentTeamFollowOmit
   tournamentGameReminder?: Prisma.TournamentGameReminderOmit
+  leagueRegistration?: Prisma.LeagueRegistrationOmit
+  leagueRegistrationPayment?: Prisma.LeagueRegistrationPaymentOmit
 }
 
 /* Types for Logging */

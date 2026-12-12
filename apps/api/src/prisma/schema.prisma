@@ -197,6 +197,7 @@ model User {
   leagueAnnouncements       LeagueAnnouncement[]      @relation("LeagueAnnouncementAuthor")
   suspensionsIssued         LeagueSuspension[]        @relation("LeagueSuspensionIssuer")
   lineupsConfirmed          GameLineup[]              @relation("GameLineupConfirmer")
+  leagueRegistrations       LeagueRegistration[]      @relation("LeagueRegistrationCreator")
 }
 
 model League {
@@ -225,6 +226,8 @@ model League {
   suspensions   LeagueSuspension[]
   registrationSettings LeagueRegistrationSettings?
   discountCodes        LeagueDiscountCode[]
+  registrations        LeagueRegistration[]
+  registrationPayments LeagueRegistrationPayment[]
 }
 
 // How a league takes team sign-ups: fee, deposit, two instalments, waiver text.
@@ -365,6 +368,7 @@ model Team {
   memberFees    MemberFee[]
   messages      TeamMessage[]
   payments      Payment[]
+  leagueRegistrations LeagueRegistration[]
 
   @@index([leagueId])
 }
@@ -1322,4 +1326,85 @@ model TournamentGameReminder {
   follow TournamentTeamFollow @relation(fields: [followId], references: [id], onDelete: Cascade)
 
   @@unique([followId, gameId, startsAt])
+}
+
+enum LeagueRegistrationStatus {
+  PENDING
+  ACTIVE
+  CANCELED
+}
+
+enum LeagueRegistrationPaymentKind {
+  DEPOSIT
+  INSTALMENT_1
+  INSTALMENT_2
+}
+
+enum LeagueRegistrationPaymentStatus {
+  DUE
+  PAID
+  REFUNDED
+  CANCELED
+}
+
+// A captain signing a team up for a league. Pending until the deposit is paid; the
+// deposit holds the spot. The waiver text is copied here so it stays as it was accepted.
+model LeagueRegistration {
+  id                String                   @id @default(cuid())
+  leagueId          String
+  teamId            String?
+  createdById       String?
+  teamName          String
+  contactName       String
+  contactEmail      String
+  contactPhone      String
+  contactPosition   String?
+  emergencyName     String
+  emergencyPhone    String
+  waiverText        String
+  waiverAcceptedAt  DateTime
+  discountCodeId    String?
+  discountCode      String?
+  seasonFeeCents    Int
+  discountCents     Int                      @default(0)
+  totalCents        Int
+  status            LeagueRegistrationStatus @default(PENDING)
+  canceledAt        DateTime?
+  createdAt         DateTime                 @default(now())
+  updatedAt         DateTime                 @updatedAt
+
+  league    League                       @relation(fields: [leagueId], references: [id], onDelete: Cascade)
+  team      Team?                        @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  createdBy User?                        @relation("LeagueRegistrationCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  payments  LeagueRegistrationPayment[]
+
+  @@index([leagueId, status])
+  @@index([teamId])
+  @@index([createdById])
+}
+
+// One amount a team owes: the deposit, then two instalments. Card payments go through
+// Stripe Checkout on the league's own account; a manager can also mark one paid by hand.
+model LeagueRegistrationPayment {
+  id                      String                          @id @default(cuid())
+  registrationId          String
+  leagueId                String
+  kind                    LeagueRegistrationPaymentKind
+  amountCents             Int
+  dueAt                   DateTime?
+  status                  LeagueRegistrationPaymentStatus @default(DUE)
+  paidAt                  DateTime?
+  paidMethod              String?
+  stripeCheckoutSessionId String?                         @unique
+  stripePaymentIntentId   String?                         @unique
+  refundedAt              DateTime?
+  stripeRefundId          String?
+  createdAt               DateTime                        @default(now())
+  updatedAt               DateTime                        @updatedAt
+
+  registration LeagueRegistration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+  league       League             @relation(fields: [leagueId], references: [id], onDelete: Cascade)
+
+  @@unique([registrationId, kind])
+  @@index([leagueId, status])
 }

@@ -32,13 +32,19 @@ export function paymentPlan(
   return { depositCents: deposit, instalment1Cents: first, instalment2Cents: balance - first };
 }
 
+export type StripeState = 'NONE' | 'PENDING' | 'READY';
+
+/** NONE: no account yet. PENDING: account made but Stripe cannot pay out yet. READY: can take payments. */
+export function stripeState(accountId: string | null | undefined, payoutsEnabled: boolean): StripeState {
+  if (!accountId) return 'NONE';
+  return payoutsEnabled ? 'READY' : 'PENDING';
+}
+
 /** What stops this league from opening sign-up. An empty list means it can open. */
-export function openingProblems(
-  s: RegistrationSettingsInput,
-  stripeReady: boolean,
-): string[] {
+export function openingProblems(s: RegistrationSettingsInput, stripe: StripeState): string[] {
   const problems: string[] = [];
-  if (!stripeReady) problems.push('Connect the league to Stripe first.');
+  if (stripe === 'NONE') problems.push('Connect the league to Stripe first.');
+  if (stripe === 'PENDING') problems.push('Finish connecting Stripe: it still needs a few details.');
   if (s.seasonFeeCents <= 0) problems.push('Set a season fee.');
   if (s.depositCents <= 0) problems.push('Set a deposit.');
   if (s.depositCents > s.seasonFeeCents) problems.push('The deposit cannot be more than the season fee.');

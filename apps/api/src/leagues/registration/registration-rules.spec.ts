@@ -5,6 +5,7 @@ import {
   openingProblems,
   paymentPlan,
   settingsProblems,
+  stripeState,
   RegistrationSettingsInput,
 } from './registration-rules';
 
@@ -57,17 +58,23 @@ describe('paymentPlan', () => {
 
 describe('openingProblems', () => {
   it('has none for a complete league with Stripe ready', () => {
-    expect(openingProblems(ok, true)).toEqual([]);
+    expect(openingProblems(ok, 'READY')).toEqual([]);
   });
 
   it('needs Stripe', () => {
-    expect(openingProblems(ok, false)).toEqual(['Connect the league to Stripe first.']);
+    expect(openingProblems(ok, 'NONE')).toEqual(['Connect the league to Stripe first.']);
+  });
+
+  it('asks to finish Stripe when the account exists but cannot pay out yet', () => {
+    expect(openingProblems(ok, 'PENDING')).toEqual([
+      'Finish connecting Stripe: it still needs a few details.',
+    ]);
   });
 
   it('needs a fee, a deposit and a waiver', () => {
     const problems = openingProblems(
       { ...ok, seasonFeeCents: 0, depositCents: 0, waiverText: '  ' },
-      true,
+      'READY',
     );
     expect(problems).toEqual(
       expect.arrayContaining(['Set a season fee.', 'Set a deposit.', 'Add the waiver text.']),
@@ -75,11 +82,11 @@ describe('openingProblems', () => {
   });
 
   it('needs due dates, in order, when there is a balance', () => {
-    expect(openingProblems({ ...ok, instalment1DueAt: null }, true)).toContain(
+    expect(openingProblems({ ...ok, instalment1DueAt: null }, 'READY')).toContain(
       'Set both instalment due dates.',
     );
     expect(
-      openingProblems({ ...ok, instalment2DueAt: new Date('2027-01-01') }, true),
+      openingProblems({ ...ok, instalment2DueAt: new Date('2027-01-01') }, 'READY'),
     ).toContain('The second instalment must be due after the first.');
   });
 
@@ -87,9 +94,17 @@ describe('openingProblems', () => {
     expect(
       openingProblems(
         { ...ok, depositCents: 100000, instalment1DueAt: null, instalment2DueAt: null },
-        true,
+        'READY',
       ),
     ).toEqual([]);
+  });
+});
+
+describe('stripeState', () => {
+  it('tells none, pending and ready apart', () => {
+    expect(stripeState(null, false)).toBe('NONE');
+    expect(stripeState('acct_1', false)).toBe('PENDING');
+    expect(stripeState('acct_1', true)).toBe('READY');
   });
 });
 

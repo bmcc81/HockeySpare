@@ -14,6 +14,7 @@ import {
   paymentPlan,
   RegistrationSettingsInput,
   settingsProblems,
+  stripeState,
 } from './registration-rules';
 
 const EMPTY: RegistrationSettingsInput = {
@@ -69,7 +70,7 @@ export class LeagueRegistrationService {
         select: { stripeAccountId: true, stripePayoutsEnabled: true },
       });
       problems.push(
-        ...openingProblems(next, !!league?.stripeAccountId && !!league.stripePayoutsEnabled),
+        ...openingProblems(next, stripeState(league?.stripeAccountId, !!league?.stripePayoutsEnabled)),
       );
     }
     if (problems.length) {
@@ -221,7 +222,7 @@ export class LeagueRegistrationService {
           teamLimit: settings.teamLimit,
         }
       : EMPTY;
-    const stripeReady = !!league.stripeAccountId && league.stripePayoutsEnabled;
+    const stripe = stripeState(league.stripeAccountId, league.stripePayoutsEnabled);
     const now = new Date();
 
     return {
@@ -238,7 +239,7 @@ export class LeagueRegistrationService {
         stripeConfigured: this.stripe.isConfigured(),
       },
       // What still stops the league from opening sign-up.
-      openingProblems: openingProblems(current, stripeReady),
+      openingProblems: openingProblems(current, stripe),
       codes: codes.map((c) => ({
         id: c.id,
         code: c.code,

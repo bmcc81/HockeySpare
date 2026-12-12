@@ -7,12 +7,14 @@ import {
   Patch,
   Param,
   Post,
+  Query,
   Req,
   UnauthorizedException,
   UseGuards,
 } from '@nestjs/common';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { LeaguesService } from './leagues.service';
+import { LeagueTeamRemovalService } from './league-team-removal.service';
 import { SetLeagueVisibilityDto } from './dto/set-league-visibility.dto';
 import { CreateLeagueDto } from './dto/create-league.dto';
 import { CreateLeagueTeamDto } from './dto/create-league-team.dto';
@@ -34,7 +36,11 @@ type AuthRequest = {
 @Controller('leagues')
 @UseGuards(JwtAuthGuard)
 export class LeaguesController {
-  constructor(private readonly leaguesService: LeaguesService, private readonly highlights: PlayerHighlightsService) {}
+  constructor(
+    private readonly leaguesService: LeaguesService,
+    private readonly highlights: PlayerHighlightsService,
+    private readonly teamRemoval: LeagueTeamRemovalService,
+  ) {}
 
   @Get(':id/player-highlights')
   async playerHighlights(@Req() req: AuthRequest, @Param('id') id: string) {
@@ -83,6 +89,21 @@ export class LeaguesController {
     @Body() dto: CreateLeagueTeamDto,
   ) {
     return this.leaguesService.addTeam(this.getUserId(req), id, dto);
+  }
+
+  @Delete(':id/teams/:teamId')
+  removeTeam(
+    @Req() req: AuthRequest,
+    @Param('id') id: string,
+    @Param('teamId') teamId: string,
+    @Query('permanent') permanent?: string,
+  ) {
+    return this.teamRemoval.remove(
+      this.getUserId(req),
+      id,
+      teamId,
+      permanent === 'true',
+    );
   }
 
   @Get(':id/games')

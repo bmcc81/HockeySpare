@@ -21,10 +21,11 @@ import { LeagueRegistrationsService } from './registration/league-registrations.
 import { LeaguePlayerWaiversController } from './waivers/league-player-waivers.controller';
 import { LeaguePlayerWaiversService } from './waivers/league-player-waivers.service';
 import { LeagueRegistrationReminderScheduler } from './registration/league-registration-reminder.scheduler';
+import { LeagueTeamRemovalService } from './league-team-removal.service';
 
 @Module({
   controllers: [LeaguesController, LeagueImportController, PublicLeagueController, LeagueAnnouncementsController, LeagueSuspensionsController, LeagueRegistrationController, LeagueRegistrationsController, LeaguePlayerWaiversController],
-  providers: [LeaguesService, LeagueImportService, PublicLeagueService, LeagueAnnouncementsService, LeagueSuspensionsService, LeagueRegistrationService, LeagueRegistrationsService, LeagueRegistrationReminderScheduler, LeaguePlayerWaiversService],
+  providers: [LeaguesService, LeagueImportService, PublicLeagueService, LeagueAnnouncementsService, LeagueSuspensionsService, LeagueRegistrationService, LeagueRegistrationsService, LeagueRegistrationReminderScheduler, LeaguePlayerWaiversService, LeagueTeamRemovalService],
   exports: [LeagueRegistrationsService],
   imports: [EmailModule, StripeModule, NotificationsModule, SuspensionsModule, PlayerHighlightsModule],
 })

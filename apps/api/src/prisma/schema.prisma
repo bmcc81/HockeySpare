@@ -202,6 +202,7 @@ model User {
   lineupsConfirmed          GameLineup[]              @relation("GameLineupConfirmer")
   leagueRegistrations       LeagueRegistration[]      @relation("LeagueRegistrationCreator")
   leaguePlayerWaivers       LeaguePlayerWaiver[]
+  pushSubscriptions         PushSubscription[]
 }
 
 model League {
@@ -1499,4 +1500,20 @@ model LeagueQualificationRecord {
   @@unique([qualificationId, memberId])
   @@unique([qualificationId, officialId])
   @@index([leagueId, expiresOn])
+}
+
+// One browser or phone that turned on push notifications (Phase 7). Keyed by the push service's endpoint.
+model PushSubscription {
+  id         String    @id @default(cuid())
+  userId     String
+  endpoint   String    @unique
+  p256dh     String
+  auth       String
+  userAgent  String?
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }

@@ -455,6 +455,18 @@ export const HELP_ARTICLES: HelpArticle[] = [
     },
   },
   {
+    slug: 'install-app-and-push',
+    category: 'requests',
+    en: {
+      title: 'Install the app and turn on push notifications',
+      content: `Open the account menu and choose App and notifications. To install HockeySpare, press Install app if you see it (Chrome, Edge and Android). On an iPhone or iPad, tap the Share button in Safari and choose Add to Home Screen. To get notices as alerts on a device, turn on the push switch. Your browser asks for permission, and you can press Send a test to check it. Push is set up per device, so turn it on again on each phone or computer. You get the same notices you see in the app, such as spare requests, game reminders and lineups. On iPhone, push only works once the app has been added to the Home Screen. If notifications are blocked, allow them for the site in your browser settings and reload. While you are offline, a banner appears and recently opened pages still show what was saved.`,
+    },
+    fr: {
+      title: `Installer l'application et activer les notifications push`,
+      content: `Ouvrez le menu du compte et choisissez Application et notifications. Pour installer HockeySpare, appuyez sur Installer l'application si le bouton s'affiche (Chrome, Edge et Android). Sur un iPhone ou un iPad, touchez le bouton Partager dans Safari et choisissez Sur l'écran d'accueil. Pour recevoir les avis sous forme d'alertes sur un appareil, activez l'interrupteur des notifications push. Votre navigateur demande la permission, et vous pouvez appuyer sur Envoyer un test pour vérifier. Les notifications push se configurent par appareil : activez-les de nouveau sur chaque téléphone ou ordinateur. Vous recevez les mêmes avis que dans l'application : demandes de remplaçants, rappels de match, formations. Sur iPhone, les notifications push ne fonctionnent qu'une fois l'application ajoutée à l'écran d'accueil. Si les notifications sont bloquées, autorisez-les pour le site dans les paramètres du navigateur et rechargez. Hors ligne, une bannière s'affiche et les pages ouvertes récemment montrent ce qui a été enregistré.`,
+    },
+  },
+  {
     slug: 'import-league-spreadsheet',
     category: 'leagues',
     en: {

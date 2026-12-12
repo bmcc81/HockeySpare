@@ -114,7 +114,8 @@ export const ModelName = {
   LeaguePlayerWaiver: 'LeaguePlayerWaiver',
   LeagueQualification: 'LeagueQualification',
   LeagueOfficial: 'LeagueOfficial',
-  LeagueQualificationRecord: 'LeagueQualificationRecord'
+  LeagueQualificationRecord: 'LeagueQualificationRecord',
+  PushSubscription: 'PushSubscription'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1114,6 +1115,20 @@ export const LeagueQualificationRecordScalarFieldEnum = {
 } as const
 
 export type LeagueQualificationRecordScalarFieldEnum = (typeof LeagueQualificationRecordScalarFieldEnum)[keyof typeof LeagueQualificationRecordScalarFieldEnum]
+
+
+export const PushSubscriptionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  endpoint: 'endpoint',
+  p256dh: 'p256dh',
+  auth: 'auth',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt',
+  lastUsedAt: 'lastUsedAt'
+} as const
+
+export type PushSubscriptionScalarFieldEnum = (typeof PushSubscriptionScalarFieldEnum)[keyof typeof PushSubscriptionScalarFieldEnum]
 
 
 export const SortOrder = {

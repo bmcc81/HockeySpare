@@ -1637,4 +1637,5 @@ export const FR: Record<string, string> = {
   "off": "de rabais",
   "paid at sign-up, refundable": "payé à l'inscription, remboursable",
   "used": "utilisé(s)",
+  "Finish connecting Stripe: it still needs a few details.": "Terminez la connexion à Stripe : il manque encore quelques renseignements.",
 };

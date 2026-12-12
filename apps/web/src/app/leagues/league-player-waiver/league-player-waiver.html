@@ -1,0 +1,46 @@
+<div class="container py-3" style="max-width: 640px" data-testid="player-waiver">
+  <ng-container *ngIf="!loading() && offer() as o">
+    <h1 class="h3 mb-1">{{ o.leagueName }}</h1>
+    <p class="text-secondary mb-3">{{ 'Player waiver and emergency contact' | t }}</p>
+
+    <app-alert *ngIf="error()" class="py-2 mb-2">{{ error() }}</app-alert>
+
+    <p class="alert alert-info" *ngIf="!o.onRoster" data-testid="waiver-not-on-roster">
+      {{ 'You are not on a team in this league.' | t }}
+      <a routerLink="/my-team">{{ 'Go to your teams' | t }}</a>
+    </p>
+    <p class="alert alert-secondary" *ngIf="o.onRoster && !o.waiverText" data-testid="waiver-none">{{ 'This league has not set a waiver yet.' | t }}</p>
+
+    <ng-container *ngIf="o.onRoster && o.waiverText">
+      <div class="alert alert-success py-2" *ngIf="o.accepted && !o.accepted.waiverChanged" data-testid="waiver-done">
+        {{ 'You accepted the waiver on' | t }} {{ o.accepted.acceptedAt | ldate: 'MMM d, y' : 'UTC' }}.
+      </div>
+      <div class="alert alert-warning py-2" *ngIf="o.accepted?.waiverChanged" data-testid="waiver-changed">
+        {{ 'The league changed its waiver. Please read and accept it again.' | t }}
+      </div>
+      <div class="alert alert-success py-2" *ngIf="saved()" data-testid="waiver-saved">{{ 'Saved. Thank you!' | t }}</div>
+
+      <form (submit)="$event.preventDefault(); save()" data-testid="waiver-form">
+        <div class="border rounded p-2 mb-2 small" style="white-space: pre-wrap" data-testid="waiver-text">{{ o.waiverText }}</div>
+        <div class="row g-2 mb-2">
+          <div class="col-md-6">
+            <label class="form-label small mb-1" for="pw-name">{{ 'Emergency contact name' | t }}</label>
+            <input id="pw-name" class="form-control" data-testid="waiver-emergency-name" [value]="emergencyName()" (input)="emergencyName.set($any($event.target).value)" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small mb-1" for="pw-phone">{{ 'Emergency contact phone' | t }}</label>
+            <input id="pw-phone" type="tel" class="form-control" data-testid="waiver-emergency-phone" [value]="emergencyPhone()" (input)="emergencyPhone.set($any($event.target).value)" />
+          </div>
+        </div>
+        <div class="form-check mb-3">
+          <input id="pw-accept" type="checkbox" class="form-check-input" data-testid="waiver-accept" [checked]="accepted()" (change)="accepted.set($any($event.target).checked)" />
+          <label class="form-check-label" for="pw-accept">{{ 'I have read and accept the waiver above.' | t }}</label>
+        </div>
+        <button type="submit" class="btn btn-primary" data-testid="waiver-save" [disabled]="!canSave">
+          {{ saving() ? ('Saving...' | t) : o.accepted ? ('Update' | t) : ('Accept and save' | t) }}
+        </button>
+      </form>
+    </ng-container>
+  </ng-container>
+  <app-alert *ngIf="!offer() && error()" class="py-2">{{ error() }}</app-alert>
+</div>

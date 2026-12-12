@@ -227,6 +227,7 @@ export type UserWhereInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionListRelationFilter
   lineupsConfirmed?: Prisma.GameLineupListRelationFilter
   leagueRegistrations?: Prisma.LeagueRegistrationListRelationFilter
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -259,6 +260,7 @@ export type UserOrderByWithRelationInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionOrderByRelationAggregateInput
   lineupsConfirmed?: Prisma.GameLineupOrderByRelationAggregateInput
   leagueRegistrations?: Prisma.LeagueRegistrationOrderByRelationAggregateInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -294,6 +296,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   suspensionsIssued?: Prisma.LeagueSuspensionListRelationFilter
   lineupsConfirmed?: Prisma.GameLineupListRelationFilter
   leagueRegistrations?: Prisma.LeagueRegistrationListRelationFilter
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -354,6 +357,7 @@ export type UserCreateInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -386,6 +390,7 @@ export type UserUncheckedCreateInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -418,6 +423,7 @@ export type UserUpdateInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -450,6 +456,7 @@ export type UserUncheckedUpdateInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -850,6 +857,20 @@ export type UserUpdateOneWithoutLeagueRegistrationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLeagueRegistrationsInput, Prisma.UserUpdateWithoutLeagueRegistrationsInput>, Prisma.UserUncheckedUpdateWithoutLeagueRegistrationsInput>
 }
 
+export type UserCreateNestedOneWithoutLeaguePlayerWaiversInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLeaguePlayerWaiversInput, Prisma.UserUncheckedCreateWithoutLeaguePlayerWaiversInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLeaguePlayerWaiversInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutLeaguePlayerWaiversNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLeaguePlayerWaiversInput, Prisma.UserUncheckedCreateWithoutLeaguePlayerWaiversInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLeaguePlayerWaiversInput
+  upsert?: Prisma.UserUpsertWithoutLeaguePlayerWaiversInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLeaguePlayerWaiversInput, Prisma.UserUpdateWithoutLeaguePlayerWaiversInput>, Prisma.UserUncheckedUpdateWithoutLeaguePlayerWaiversInput>
+}
+
 export type UserCreateWithoutRequestsInput = {
   id?: string
   email: string
@@ -879,6 +900,7 @@ export type UserCreateWithoutRequestsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRequestsInput = {
@@ -910,6 +932,7 @@ export type UserUncheckedCreateWithoutRequestsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRequestsInput = {
@@ -957,6 +980,7 @@ export type UserUpdateWithoutRequestsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestsInput = {
@@ -988,6 +1012,7 @@ export type UserUncheckedUpdateWithoutRequestsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRequestResponsesInput = {
@@ -1019,6 +1044,7 @@ export type UserCreateWithoutRequestResponsesInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRequestResponsesInput = {
@@ -1050,6 +1076,7 @@ export type UserUncheckedCreateWithoutRequestResponsesInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRequestResponsesInput = {
@@ -1097,6 +1124,7 @@ export type UserUpdateWithoutRequestResponsesInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestResponsesInput = {
@@ -1128,6 +1156,7 @@ export type UserUncheckedUpdateWithoutRequestResponsesInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPlayerOffersInput = {
@@ -1159,6 +1188,7 @@ export type UserCreateWithoutPlayerOffersInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPlayerOffersInput = {
@@ -1190,6 +1220,7 @@ export type UserUncheckedCreateWithoutPlayerOffersInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPlayerOffersInput = {
@@ -1237,6 +1268,7 @@ export type UserUpdateWithoutPlayerOffersInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPlayerOffersInput = {
@@ -1268,6 +1300,7 @@ export type UserUncheckedUpdateWithoutPlayerOffersInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutLeagueAnnouncementsInput = {
@@ -1299,6 +1332,7 @@ export type UserCreateWithoutLeagueAnnouncementsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutLeagueAnnouncementsInput = {
@@ -1330,6 +1364,7 @@ export type UserUncheckedCreateWithoutLeagueAnnouncementsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutLeagueAnnouncementsInput = {
@@ -1377,6 +1412,7 @@ export type UserUpdateWithoutLeagueAnnouncementsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeagueAnnouncementsInput = {
@@ -1408,6 +1444,7 @@ export type UserUncheckedUpdateWithoutLeagueAnnouncementsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSuspensionsIssuedInput = {
@@ -1439,6 +1476,7 @@ export type UserCreateWithoutSuspensionsIssuedInput = {
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSuspensionsIssuedInput = {
@@ -1470,6 +1508,7 @@ export type UserUncheckedCreateWithoutSuspensionsIssuedInput = {
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSuspensionsIssuedInput = {
@@ -1517,6 +1556,7 @@ export type UserUpdateWithoutSuspensionsIssuedInput = {
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSuspensionsIssuedInput = {
@@ -1548,6 +1588,7 @@ export type UserUncheckedUpdateWithoutSuspensionsIssuedInput = {
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutLeagueMembershipsInput = {
@@ -1579,6 +1620,7 @@ export type UserCreateWithoutLeagueMembershipsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutLeagueMembershipsInput = {
@@ -1610,6 +1652,7 @@ export type UserUncheckedCreateWithoutLeagueMembershipsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutLeagueMembershipsInput = {
@@ -1657,6 +1700,7 @@ export type UserUpdateWithoutLeagueMembershipsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeagueMembershipsInput = {
@@ -1688,6 +1732,7 @@ export type UserUncheckedUpdateWithoutLeagueMembershipsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCreatedTeamsInput = {
@@ -1719,6 +1764,7 @@ export type UserCreateWithoutCreatedTeamsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedTeamsInput = {
@@ -1750,6 +1796,7 @@ export type UserUncheckedCreateWithoutCreatedTeamsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedTeamsInput = {
@@ -1797,6 +1844,7 @@ export type UserUpdateWithoutCreatedTeamsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedTeamsInput = {
@@ -1828,6 +1876,7 @@ export type UserUncheckedUpdateWithoutCreatedTeamsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTeamMessagesInput = {
@@ -1859,6 +1908,7 @@ export type UserCreateWithoutTeamMessagesInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTeamMessagesInput = {
@@ -1890,6 +1940,7 @@ export type UserUncheckedCreateWithoutTeamMessagesInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTeamMessagesInput = {
@@ -1937,6 +1988,7 @@ export type UserUpdateWithoutTeamMessagesInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeamMessagesInput = {
@@ -1968,6 +2020,7 @@ export type UserUncheckedUpdateWithoutTeamMessagesInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTeamMembershipsInput = {
@@ -1999,6 +2052,7 @@ export type UserCreateWithoutTeamMembershipsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTeamMembershipsInput = {
@@ -2030,6 +2084,7 @@ export type UserUncheckedCreateWithoutTeamMembershipsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTeamMembershipsInput = {
@@ -2077,6 +2132,7 @@ export type UserUpdateWithoutTeamMembershipsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeamMembershipsInput = {
@@ -2108,6 +2164,7 @@ export type UserUncheckedUpdateWithoutTeamMembershipsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPlayerStatsInput = {
@@ -2139,6 +2196,7 @@ export type UserCreateWithoutPlayerStatsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPlayerStatsInput = {
@@ -2170,6 +2228,7 @@ export type UserUncheckedCreateWithoutPlayerStatsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPlayerStatsInput = {
@@ -2217,6 +2276,7 @@ export type UserUpdateWithoutPlayerStatsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPlayerStatsInput = {
@@ -2248,6 +2308,7 @@ export type UserUncheckedUpdateWithoutPlayerStatsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMemberFeesInput = {
@@ -2279,6 +2340,7 @@ export type UserCreateWithoutMemberFeesInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMemberFeesInput = {
@@ -2310,6 +2372,7 @@ export type UserUncheckedCreateWithoutMemberFeesInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMemberFeesInput = {
@@ -2357,6 +2420,7 @@ export type UserUpdateWithoutMemberFeesInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMemberFeesInput = {
@@ -2388,6 +2452,7 @@ export type UserUncheckedUpdateWithoutMemberFeesInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPaymentsInput = {
@@ -2419,6 +2484,7 @@ export type UserCreateWithoutPaymentsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPaymentsInput = {
@@ -2450,6 +2516,7 @@ export type UserUncheckedCreateWithoutPaymentsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPaymentsInput = {
@@ -2497,6 +2564,7 @@ export type UserUpdateWithoutPaymentsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPaymentsInput = {
@@ -2528,6 +2596,7 @@ export type UserUncheckedUpdateWithoutPaymentsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutLineupsConfirmedInput = {
@@ -2559,6 +2628,7 @@ export type UserCreateWithoutLineupsConfirmedInput = {
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutLineupsConfirmedInput = {
@@ -2590,6 +2660,7 @@ export type UserUncheckedCreateWithoutLineupsConfirmedInput = {
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutLineupsConfirmedInput = {
@@ -2637,6 +2708,7 @@ export type UserUpdateWithoutLineupsConfirmedInput = {
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLineupsConfirmedInput = {
@@ -2668,6 +2740,7 @@ export type UserUncheckedUpdateWithoutLineupsConfirmedInput = {
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -2699,6 +2772,7 @@ export type UserCreateWithoutNotificationsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -2730,6 +2804,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -2777,6 +2852,7 @@ export type UserUpdateWithoutNotificationsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -2808,6 +2884,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutBookingsInput = {
@@ -2839,6 +2916,7 @@ export type UserCreateWithoutBookingsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutBookingsInput = {
@@ -2870,6 +2948,7 @@ export type UserUncheckedCreateWithoutBookingsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutBookingsInput = {
@@ -2917,6 +2996,7 @@ export type UserUpdateWithoutBookingsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBookingsInput = {
@@ -2948,6 +3028,7 @@ export type UserUncheckedUpdateWithoutBookingsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutFinalizedScoreSheetsInput = {
@@ -2979,6 +3060,7 @@ export type UserCreateWithoutFinalizedScoreSheetsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutFinalizedScoreSheetsInput = {
@@ -3010,6 +3092,7 @@ export type UserUncheckedCreateWithoutFinalizedScoreSheetsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutFinalizedScoreSheetsInput = {
@@ -3057,6 +3140,7 @@ export type UserUpdateWithoutFinalizedScoreSheetsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFinalizedScoreSheetsInput = {
@@ -3088,6 +3172,7 @@ export type UserUncheckedUpdateWithoutFinalizedScoreSheetsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCreatedTournamentsInput = {
@@ -3119,6 +3204,7 @@ export type UserCreateWithoutCreatedTournamentsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedTournamentsInput = {
@@ -3150,6 +3236,7 @@ export type UserUncheckedCreateWithoutCreatedTournamentsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedTournamentsInput = {
@@ -3197,6 +3284,7 @@ export type UserUpdateWithoutCreatedTournamentsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedTournamentsInput = {
@@ -3228,6 +3316,7 @@ export type UserUncheckedUpdateWithoutCreatedTournamentsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCoOrganizedTournamentsInput = {
@@ -3259,6 +3348,7 @@ export type UserCreateWithoutCoOrganizedTournamentsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCoOrganizedTournamentsInput = {
@@ -3290,6 +3380,7 @@ export type UserUncheckedCreateWithoutCoOrganizedTournamentsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCoOrganizedTournamentsInput = {
@@ -3337,6 +3428,7 @@ export type UserUpdateWithoutCoOrganizedTournamentsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCoOrganizedTournamentsInput = {
@@ -3368,6 +3460,7 @@ export type UserUncheckedUpdateWithoutCoOrganizedTournamentsInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTournamentAuditLogEntriesInput = {
@@ -3399,6 +3492,7 @@ export type UserCreateWithoutTournamentAuditLogEntriesInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTournamentAuditLogEntriesInput = {
@@ -3430,6 +3524,7 @@ export type UserUncheckedCreateWithoutTournamentAuditLogEntriesInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTournamentAuditLogEntriesInput = {
@@ -3477,6 +3572,7 @@ export type UserUpdateWithoutTournamentAuditLogEntriesInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTournamentAuditLogEntriesInput = {
@@ -3508,6 +3604,7 @@ export type UserUncheckedUpdateWithoutTournamentAuditLogEntriesInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAuctionBidderProfilesInput = {
@@ -3539,6 +3636,7 @@ export type UserCreateWithoutAuctionBidderProfilesInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuctionBidderProfilesInput = {
@@ -3570,6 +3668,7 @@ export type UserUncheckedCreateWithoutAuctionBidderProfilesInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuctionBidderProfilesInput = {
@@ -3617,6 +3716,7 @@ export type UserUpdateWithoutAuctionBidderProfilesInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuctionBidderProfilesInput = {
@@ -3648,6 +3748,7 @@ export type UserUncheckedUpdateWithoutAuctionBidderProfilesInput = {
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
   leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutLeagueRegistrationsInput = {
@@ -3679,6 +3780,7 @@ export type UserCreateWithoutLeagueRegistrationsInput = {
   leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
   suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutLeagueRegistrationsInput = {
@@ -3710,6 +3812,7 @@ export type UserUncheckedCreateWithoutLeagueRegistrationsInput = {
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutLeagueRegistrationsInput = {
@@ -3757,6 +3860,7 @@ export type UserUpdateWithoutLeagueRegistrationsInput = {
   leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
   suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeagueRegistrationsInput = {
@@ -3788,6 +3892,151 @@ export type UserUncheckedUpdateWithoutLeagueRegistrationsInput = {
   leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
   suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
   lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
+  leaguePlayerWaivers?: Prisma.LeaguePlayerWaiverUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutLeaguePlayerWaiversInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  firstName?: string | null
+  lastName?: string | null
+  appRole?: $Enums.AppRole
+  requests?: Prisma.RequestCreateNestedManyWithoutUserInput
+  playerOffers?: Prisma.PlayerOfferCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  requestResponses?: Prisma.RequestResponseCreateNestedManyWithoutResponderInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutUserInput
+  finalizedScoreSheets?: Prisma.GameScoreSheetCreateNestedManyWithoutFinalizedByInput
+  createdTeams?: Prisma.TeamCreateNestedManyWithoutCreatedByInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  leagueMemberships?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+  playerStats?: Prisma.PlayerStatCreateNestedManyWithoutUserInput
+  memberFees?: Prisma.MemberFeeCreateNestedManyWithoutUserInput
+  createdTournaments?: Prisma.TournamentCreateNestedManyWithoutCreatedByInput
+  teamMessages?: Prisma.TeamMessageCreateNestedManyWithoutAuthorInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutPayerInput
+  coOrganizedTournaments?: Prisma.TournamentCoOrganizerCreateNestedManyWithoutUserInput
+  tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryCreateNestedManyWithoutUserInput
+  auctionBidderProfiles?: Prisma.TournamentAuctionBidderCreateNestedManyWithoutUserInput
+  leagueAnnouncements?: Prisma.LeagueAnnouncementCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionCreateNestedManyWithoutIssuedByInput
+  lineupsConfirmed?: Prisma.GameLineupCreateNestedManyWithoutConfirmedByInput
+  leagueRegistrations?: Prisma.LeagueRegistrationCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutLeaguePlayerWaiversInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  firstName?: string | null
+  lastName?: string | null
+  appRole?: $Enums.AppRole
+  requests?: Prisma.RequestUncheckedCreateNestedManyWithoutUserInput
+  playerOffers?: Prisma.PlayerOfferUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  requestResponses?: Prisma.RequestResponseUncheckedCreateNestedManyWithoutResponderInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutUserInput
+  finalizedScoreSheets?: Prisma.GameScoreSheetUncheckedCreateNestedManyWithoutFinalizedByInput
+  createdTeams?: Prisma.TeamUncheckedCreateNestedManyWithoutCreatedByInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  leagueMemberships?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+  playerStats?: Prisma.PlayerStatUncheckedCreateNestedManyWithoutUserInput
+  memberFees?: Prisma.MemberFeeUncheckedCreateNestedManyWithoutUserInput
+  createdTournaments?: Prisma.TournamentUncheckedCreateNestedManyWithoutCreatedByInput
+  teamMessages?: Prisma.TeamMessageUncheckedCreateNestedManyWithoutAuthorInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutPayerInput
+  coOrganizedTournaments?: Prisma.TournamentCoOrganizerUncheckedCreateNestedManyWithoutUserInput
+  tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedCreateNestedManyWithoutUserInput
+  auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedCreateNestedManyWithoutUserInput
+  leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedCreateNestedManyWithoutIssuedByInput
+  lineupsConfirmed?: Prisma.GameLineupUncheckedCreateNestedManyWithoutConfirmedByInput
+  leagueRegistrations?: Prisma.LeagueRegistrationUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutLeaguePlayerWaiversInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLeaguePlayerWaiversInput, Prisma.UserUncheckedCreateWithoutLeaguePlayerWaiversInput>
+}
+
+export type UserUpsertWithoutLeaguePlayerWaiversInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLeaguePlayerWaiversInput, Prisma.UserUncheckedUpdateWithoutLeaguePlayerWaiversInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLeaguePlayerWaiversInput, Prisma.UserUncheckedCreateWithoutLeaguePlayerWaiversInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLeaguePlayerWaiversInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLeaguePlayerWaiversInput, Prisma.UserUncheckedUpdateWithoutLeaguePlayerWaiversInput>
+}
+
+export type UserUpdateWithoutLeaguePlayerWaiversInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appRole?: Prisma.EnumAppRoleFieldUpdateOperationsInput | $Enums.AppRole
+  requests?: Prisma.RequestUpdateManyWithoutUserNestedInput
+  playerOffers?: Prisma.PlayerOfferUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  requestResponses?: Prisma.RequestResponseUpdateManyWithoutResponderNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutUserNestedInput
+  finalizedScoreSheets?: Prisma.GameScoreSheetUpdateManyWithoutFinalizedByNestedInput
+  createdTeams?: Prisma.TeamUpdateManyWithoutCreatedByNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  leagueMemberships?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+  playerStats?: Prisma.PlayerStatUpdateManyWithoutUserNestedInput
+  memberFees?: Prisma.MemberFeeUpdateManyWithoutUserNestedInput
+  createdTournaments?: Prisma.TournamentUpdateManyWithoutCreatedByNestedInput
+  teamMessages?: Prisma.TeamMessageUpdateManyWithoutAuthorNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutPayerNestedInput
+  coOrganizedTournaments?: Prisma.TournamentCoOrganizerUpdateManyWithoutUserNestedInput
+  tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUpdateManyWithoutUserNestedInput
+  auctionBidderProfiles?: Prisma.TournamentAuctionBidderUpdateManyWithoutUserNestedInput
+  leagueAnnouncements?: Prisma.LeagueAnnouncementUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUpdateManyWithoutIssuedByNestedInput
+  lineupsConfirmed?: Prisma.GameLineupUpdateManyWithoutConfirmedByNestedInput
+  leagueRegistrations?: Prisma.LeagueRegistrationUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLeaguePlayerWaiversInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appRole?: Prisma.EnumAppRoleFieldUpdateOperationsInput | $Enums.AppRole
+  requests?: Prisma.RequestUncheckedUpdateManyWithoutUserNestedInput
+  playerOffers?: Prisma.PlayerOfferUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  requestResponses?: Prisma.RequestResponseUncheckedUpdateManyWithoutResponderNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutUserNestedInput
+  finalizedScoreSheets?: Prisma.GameScoreSheetUncheckedUpdateManyWithoutFinalizedByNestedInput
+  createdTeams?: Prisma.TeamUncheckedUpdateManyWithoutCreatedByNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  leagueMemberships?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+  playerStats?: Prisma.PlayerStatUncheckedUpdateManyWithoutUserNestedInput
+  memberFees?: Prisma.MemberFeeUncheckedUpdateManyWithoutUserNestedInput
+  createdTournaments?: Prisma.TournamentUncheckedUpdateManyWithoutCreatedByNestedInput
+  teamMessages?: Prisma.TeamMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutPayerNestedInput
+  coOrganizedTournaments?: Prisma.TournamentCoOrganizerUncheckedUpdateManyWithoutUserNestedInput
+  tournamentAuditLogEntries?: Prisma.TournamentAuditLogEntryUncheckedUpdateManyWithoutUserNestedInput
+  auctionBidderProfiles?: Prisma.TournamentAuctionBidderUncheckedUpdateManyWithoutUserNestedInput
+  leagueAnnouncements?: Prisma.LeagueAnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  suspensionsIssued?: Prisma.LeagueSuspensionUncheckedUpdateManyWithoutIssuedByNestedInput
+  lineupsConfirmed?: Prisma.GameLineupUncheckedUpdateManyWithoutConfirmedByNestedInput
+  leagueRegistrations?: Prisma.LeagueRegistrationUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 
@@ -3817,6 +4066,7 @@ export type UserCountOutputType = {
   suspensionsIssued: number
   lineupsConfirmed: number
   leagueRegistrations: number
+  leaguePlayerWaivers: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3841,6 +4091,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   suspensionsIssued?: boolean | UserCountOutputTypeCountSuspensionsIssuedArgs
   lineupsConfirmed?: boolean | UserCountOutputTypeCountLineupsConfirmedArgs
   leagueRegistrations?: boolean | UserCountOutputTypeCountLeagueRegistrationsArgs
+  leaguePlayerWaivers?: boolean | UserCountOutputTypeCountLeaguePlayerWaiversArgs
 }
 
 /**
@@ -4000,6 +4251,13 @@ export type UserCountOutputTypeCountLeagueRegistrationsArgs<ExtArgs extends runt
   where?: Prisma.LeagueRegistrationWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountLeaguePlayerWaiversArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LeaguePlayerWaiverWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -4031,6 +4289,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   suspensionsIssued?: boolean | Prisma.User$suspensionsIssuedArgs<ExtArgs>
   lineupsConfirmed?: boolean | Prisma.User$lineupsConfirmedArgs<ExtArgs>
   leagueRegistrations?: boolean | Prisma.User$leagueRegistrationsArgs<ExtArgs>
+  leaguePlayerWaivers?: boolean | Prisma.User$leaguePlayerWaiversArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -4090,6 +4349,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   suspensionsIssued?: boolean | Prisma.User$suspensionsIssuedArgs<ExtArgs>
   lineupsConfirmed?: boolean | Prisma.User$lineupsConfirmedArgs<ExtArgs>
   leagueRegistrations?: boolean | Prisma.User$leagueRegistrationsArgs<ExtArgs>
+  leaguePlayerWaivers?: boolean | Prisma.User$leaguePlayerWaiversArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -4119,6 +4379,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     suspensionsIssued: Prisma.$LeagueSuspensionPayload<ExtArgs>[]
     lineupsConfirmed: Prisma.$GameLineupPayload<ExtArgs>[]
     leagueRegistrations: Prisma.$LeagueRegistrationPayload<ExtArgs>[]
+    leaguePlayerWaivers: Prisma.$LeaguePlayerWaiverPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -4544,6 +4805,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   suspensionsIssued<T extends Prisma.User$suspensionsIssuedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$suspensionsIssuedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeagueSuspensionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   lineupsConfirmed<T extends Prisma.User$lineupsConfirmedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$lineupsConfirmedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GameLineupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leagueRegistrations<T extends Prisma.User$leagueRegistrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$leagueRegistrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeagueRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  leaguePlayerWaivers<T extends Prisma.User$leaguePlayerWaiversArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$leaguePlayerWaiversArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeaguePlayerWaiverPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5475,6 +5737,30 @@ export type User$leagueRegistrationsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.LeagueRegistrationScalarFieldEnum | Prisma.LeagueRegistrationScalarFieldEnum[]
+}
+
+/**
+ * User.leaguePlayerWaivers
+ */
+export type User$leaguePlayerWaiversArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LeaguePlayerWaiver
+   */
+  select?: Prisma.LeaguePlayerWaiverSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LeaguePlayerWaiver
+   */
+  omit?: Prisma.LeaguePlayerWaiverOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LeaguePlayerWaiverInclude<ExtArgs> | null
+  where?: Prisma.LeaguePlayerWaiverWhereInput
+  orderBy?: Prisma.LeaguePlayerWaiverOrderByWithRelationInput | Prisma.LeaguePlayerWaiverOrderByWithRelationInput[]
+  cursor?: Prisma.LeaguePlayerWaiverWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LeaguePlayerWaiverScalarFieldEnum | Prisma.LeaguePlayerWaiverScalarFieldEnum[]
 }
 
 /**

@@ -456,7 +456,8 @@ export const ModelName = {
   TournamentTeamFollow: 'TournamentTeamFollow',
   TournamentGameReminder: 'TournamentGameReminder',
   LeagueRegistration: 'LeagueRegistration',
-  LeagueRegistrationPayment: 'LeagueRegistrationPayment'
+  LeagueRegistrationPayment: 'LeagueRegistrationPayment',
+  LeaguePlayerWaiver: 'LeaguePlayerWaiver'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -472,7 +473,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "request" | "requestResponse" | "playerOffer" | "user" | "league" | "leagueRegistrationSettings" | "leagueDiscountCode" | "leagueAnnouncement" | "leagueSuspension" | "leagueArena" | "leagueMember" | "team" | "teamMessage" | "teamMember" | "playerStat" | "memberFee" | "payment" | "teamGame" | "teamGameInvite" | "teamGameAvailability" | "gameLineup" | "gameLineupPlayer" | "notification" | "booking" | "gameScoreSheet" | "gameScoreSheetPlayer" | "helpArticle" | "tournament" | "tournamentMediaAsset" | "tournamentApiKey" | "tournamentWebhook" | "tournamentSlugAlias" | "tournamentCoOrganizer" | "tournamentAuditLogEntry" | "tournamentAnnouncement" | "tournamentVenue" | "tournamentReferee" | "tournamentGameReferee" | "tournamentVolunteerShift" | "tournamentVolunteerSignup" | "tournamentInfoListing" | "tournamentLostFoundItem" | "tournamentGame" | "tournamentRegistration" | "tournamentTeam" | "tournamentBracket" | "tournamentBracketMatch" | "tournamentTeamPlayer" | "tournamentGamePlayerStat" | "tournamentPayment" | "tournamentSponsor" | "tournamentAuction" | "tournamentAuctionItem" | "tournamentAuctionBidder" | "tournamentAuctionBid" | "tournamentAuctionPayment" | "tournamentTeamFollow" | "tournamentGameReminder" | "leagueRegistration" | "leagueRegistrationPayment"
+    modelProps: "request" | "requestResponse" | "playerOffer" | "user" | "league" | "leagueRegistrationSettings" | "leagueDiscountCode" | "leagueAnnouncement" | "leagueSuspension" | "leagueArena" | "leagueMember" | "team" | "teamMessage" | "teamMember" | "playerStat" | "memberFee" | "payment" | "teamGame" | "teamGameInvite" | "teamGameAvailability" | "gameLineup" | "gameLineupPlayer" | "notification" | "booking" | "gameScoreSheet" | "gameScoreSheetPlayer" | "helpArticle" | "tournament" | "tournamentMediaAsset" | "tournamentApiKey" | "tournamentWebhook" | "tournamentSlugAlias" | "tournamentCoOrganizer" | "tournamentAuditLogEntry" | "tournamentAnnouncement" | "tournamentVenue" | "tournamentReferee" | "tournamentGameReferee" | "tournamentVolunteerShift" | "tournamentVolunteerSignup" | "tournamentInfoListing" | "tournamentLostFoundItem" | "tournamentGame" | "tournamentRegistration" | "tournamentTeam" | "tournamentBracket" | "tournamentBracketMatch" | "tournamentTeamPlayer" | "tournamentGamePlayerStat" | "tournamentPayment" | "tournamentSponsor" | "tournamentAuction" | "tournamentAuctionItem" | "tournamentAuctionBidder" | "tournamentAuctionBid" | "tournamentAuctionPayment" | "tournamentTeamFollow" | "tournamentGameReminder" | "leagueRegistration" | "leagueRegistrationPayment" | "leaguePlayerWaiver"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4916,6 +4917,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    LeaguePlayerWaiver: {
+      payload: Prisma.$LeaguePlayerWaiverPayload<ExtArgs>
+      fields: Prisma.LeaguePlayerWaiverFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LeaguePlayerWaiverFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeaguePlayerWaiverPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LeaguePlayerWaiverFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeaguePlayerWaiverPayload>
+        }
+        findFirst: {
+          args: Prisma.LeaguePlayerWaiverFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeaguePlayerWaiverPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LeaguePlayerWaiverFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeaguePlayerWaiverPayload>
+        }
+        findMany: {
+          args: Prisma.LeaguePlayerWaiverFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeaguePlayerWaiverPayload>[]
+        }
+        create: {
+          args: Prisma.LeaguePlayerWaiverCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeaguePlayerWaiverPayload>
+        }
+        createMany: {
+          args: Prisma.LeaguePlayerWaiverCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LeaguePlayerWaiverCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeaguePlayerWaiverPayload>[]
+        }
+        delete: {
+          args: Prisma.LeaguePlayerWaiverDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeaguePlayerWaiverPayload>
+        }
+        update: {
+          args: Prisma.LeaguePlayerWaiverUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeaguePlayerWaiverPayload>
+        }
+        deleteMany: {
+          args: Prisma.LeaguePlayerWaiverDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LeaguePlayerWaiverUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LeaguePlayerWaiverUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeaguePlayerWaiverPayload>[]
+        }
+        upsert: {
+          args: Prisma.LeaguePlayerWaiverUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeaguePlayerWaiverPayload>
+        }
+        aggregate: {
+          args: Prisma.LeaguePlayerWaiverAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLeaguePlayerWaiver>
+        }
+        groupBy: {
+          args: Prisma.LeaguePlayerWaiverGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeaguePlayerWaiverGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LeaguePlayerWaiverCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeaguePlayerWaiverCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -5880,6 +5955,22 @@ export const LeagueRegistrationPaymentScalarFieldEnum = {
 export type LeagueRegistrationPaymentScalarFieldEnum = (typeof LeagueRegistrationPaymentScalarFieldEnum)[keyof typeof LeagueRegistrationPaymentScalarFieldEnum]
 
 
+export const LeaguePlayerWaiverScalarFieldEnum = {
+  id: 'id',
+  leagueId: 'leagueId',
+  userId: 'userId',
+  displayName: 'displayName',
+  waiverText: 'waiverText',
+  acceptedAt: 'acceptedAt',
+  emergencyName: 'emergencyName',
+  emergencyPhone: 'emergencyPhone',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LeaguePlayerWaiverScalarFieldEnum = (typeof LeaguePlayerWaiverScalarFieldEnum)[keyof typeof LeaguePlayerWaiverScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -6606,6 +6697,7 @@ export type GlobalOmitConfig = {
   tournamentGameReminder?: Prisma.TournamentGameReminderOmit
   leagueRegistration?: Prisma.LeagueRegistrationOmit
   leagueRegistrationPayment?: Prisma.LeagueRegistrationPaymentOmit
+  leaguePlayerWaiver?: Prisma.LeaguePlayerWaiverOmit
 }
 
 /* Types for Logging */

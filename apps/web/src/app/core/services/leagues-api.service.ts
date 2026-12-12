@@ -11,7 +11,11 @@ import {
   LeagueAnnouncementDto,
   LeagueDto,
   LeagueRegistrationDto,
+  AcceptLeaguePlayerWaiverInput,
   CreateLeagueSignupInput,
+  LeaguePlayerWaiverOfferDto,
+  LeagueWaiverOverviewDto,
+  LeagueWaiverRemindResultDto,
   LeagueSignupOfferDto,
   LeagueSignupQuoteDto,
   LeagueSignupVerifyDto,
@@ -254,6 +258,22 @@ export class LeaguesApiService {
       `/api/league-registrations/${registrationId}/cancel`,
       { refundDeposit },
     );
+  }
+
+  getPlayerWaiver(leagueId: string): Observable<LeaguePlayerWaiverOfferDto> {
+    return this.http.get<LeaguePlayerWaiverOfferDto>(`/api/leagues/${leagueId}/player-waiver`);
+  }
+
+  acceptPlayerWaiver(leagueId: string, input: AcceptLeaguePlayerWaiverInput): Observable<LeaguePlayerWaiverOfferDto> {
+    return this.http.post<LeaguePlayerWaiverOfferDto>(`/api/leagues/${leagueId}/player-waiver`, input);
+  }
+
+  getWaiverOverview(leagueId: string): Observable<LeagueWaiverOverviewDto> {
+    return this.http.get<LeagueWaiverOverviewDto>(`/api/leagues/${leagueId}/player-waivers`);
+  }
+
+  remindPlayers(leagueId: string): Observable<LeagueWaiverRemindResultDto> {
+    return this.http.post<LeagueWaiverRemindResultDto>(`/api/leagues/${leagueId}/player-waivers/remind`, {});
   }
 
   listRegistrations(leagueId: string): Observable<LeagueTeamRegistrationDto[]> {

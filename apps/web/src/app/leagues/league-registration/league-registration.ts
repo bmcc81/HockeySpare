@@ -1,7 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { LeagueDiscountCodeDto, LeagueRegistrationDto, LeagueTeamRegistrationDto } from '@hockeyspare/contracts';
+import {
+  LeagueDiscountCodeDto,
+  LeagueRegistrationDto,
+  LeagueTeamRegistrationDto,
+  LeagueWaiverOverviewDto,
+} from '@hockeyspare/contracts';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { LocalDatePipe, TranslatePipe } from '../../core/i18n/t.pipe';
 import { LeaguesApiService } from '../../core/services/leagues-api.service';
@@ -36,6 +41,8 @@ export class LeagueRegistrationComponent implements OnInit {
   @Input({ required: true }) leagueId = '';
 
   readonly trackById = trackById;
+  readonly trackByTeam = (_: number, t: { teamId: string }) => t.teamId;
+  readonly trackByMember = (_: number, p: { memberId: string }) => p.memberId;
   readonly formatMoney = formatMoney;
 
   readonly view = signal<LeagueRegistrationDto | null>(null);
@@ -53,6 +60,27 @@ export class LeagueRegistrationComponent implements OnInit {
   readonly cancelingId = signal<string | null>(null);
   readonly refundDeposit = signal(true);
   readonly signupNotice = signal<string | null>(null);
+  readonly waivers = signal<LeagueWaiverOverviewDto | null>(null);
+  readonly reminding = signal(false);
+  readonly waiverNotice = signal<string | null>(null);
+
+  get waiverLink(): string {
+    return `${window.location.origin}/leagues/${this.leagueId}/player-waiver`;
+  }
+
+  remindPlayers(): void {
+    this.waiverNotice.set(null);
+    runAction(this.api.remindPlayers(this.leagueId), {
+      busy: this.reminding,
+      error: this.error,
+      failMessage: this.i18n.t('Could not send the reminders.'),
+      onSuccess: (r) =>
+        this.waiverNotice.set(
+          `${this.i18n.t('Reminded')} ${r.notified} ${this.i18n.t('players')}` +
+            (r.noAccount ? `. ${r.noAccount} ${this.i18n.t('have no account yet and were not reached.')}` : '.'),
+        ),
+    });
+  }
 
   label(kind: string): string {
     return kind === 'DEPOSIT'
@@ -142,6 +170,10 @@ export class LeagueRegistrationComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.api.getWaiverOverview(this.leagueId).subscribe({
+      next: (overview) => this.waivers.set(overview),
+      error: () => undefined,
+    });
     this.api.listRegistrations(this.leagueId).subscribe({
       next: (rows) => this.signups.set(rows),
       error: () => undefined, // the list is a bonus; settings still load

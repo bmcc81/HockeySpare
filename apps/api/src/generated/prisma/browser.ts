@@ -320,3 +320,8 @@ export type LeagueRegistration = Prisma.LeagueRegistrationModel
  * 
  */
 export type LeagueRegistrationPayment = Prisma.LeagueRegistrationPaymentModel
+/**
+ * Model LeaguePlayerWaiver
+ * A player's own waiver acceptance and emergency contact for one league (Phase 5c).
+ */
+export type LeaguePlayerWaiver = Prisma.LeaguePlayerWaiverModel

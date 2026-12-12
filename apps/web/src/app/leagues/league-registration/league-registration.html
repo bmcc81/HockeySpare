@@ -182,3 +182,37 @@
     </div>
   </ng-container>
 </article>
+
+<h3 class="h6 mt-4">{{ 'Player waivers' | t }}</h3>
+<ng-container *ngIf="waivers() as w">
+  <p class="small text-secondary" *ngIf="!w.hasWaiver" data-testid="waivers-none">{{ 'Set the waiver text above first. Players accept it on their own page.' | t }}</p>
+  <ng-container *ngIf="w.hasWaiver">
+    <p class="small mb-1" data-testid="waivers-summary">
+      <span class="badge text-bg-success me-1">{{ w.confirmed }} {{ 'confirmed' | t }}</span>
+      <span class="badge text-bg-warning me-1">{{ w.missing }} {{ 'missing' | t }}</span>
+      <span class="badge text-bg-secondary" *ngIf="w.noAccount">{{ w.noAccount }} {{ 'no account' | t }}</span>
+    </p>
+    <p class="small text-secondary mb-2">{{ 'Players on a league team confirm at:' | t }} <code class="text-break">{{ waiverLink }}</code></p>
+    <button type="button" class="btn btn-sm btn-outline-primary mb-2" data-testid="waivers-remind" [disabled]="reminding() || w.missing === 0" (click)="remindPlayers()">
+      {{ reminding() ? ('Sending...' | t) : ('Remind players' | t) }}
+    </button>
+    <div class="alert alert-success py-2 small" *ngIf="waiverNotice()" data-testid="waivers-notice">{{ waiverNotice() }}</div>
+    <div *ngFor="let team of w.teams; trackBy: trackByTeam" class="mb-2" data-testid="waivers-team">
+      <div class="fw-semibold small">{{ team.teamName }}</div>
+      <ul class="list-unstyled small mb-0">
+        <li class="d-flex justify-content-between py-1 border-top" *ngFor="let p of team.players; trackBy: trackByMember" data-testid="waivers-player">
+          <span>
+            {{ p.name }}
+            <span class="text-secondary" *ngIf="p.status === 'CONFIRMED'"> · {{ p.emergencyName }} {{ p.emergencyPhone }}</span>
+          </span>
+          <span>
+            <span class="badge text-bg-success" *ngIf="p.status === 'CONFIRMED' && !p.waiverChanged">{{ 'Confirmed' | t }}</span>
+            <span class="badge text-bg-warning" *ngIf="p.status === 'CONFIRMED' && p.waiverChanged">{{ 'Waiver changed' | t }}</span>
+            <span class="badge text-bg-warning" *ngIf="p.status === 'MISSING'">{{ 'Missing' | t }}</span>
+            <span class="badge text-bg-secondary" *ngIf="p.status === 'NO_ACCOUNT'">{{ 'No account' | t }}</span>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </ng-container>
+</ng-container>

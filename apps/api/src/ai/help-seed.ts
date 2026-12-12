@@ -431,6 +431,18 @@ export const HELP_ARTICLES: HelpArticle[] = [
     },
   },
   {
+    slug: 'confirm-your-league-waiver',
+    category: 'leagues',
+    en: {
+      title: 'Confirm your league waiver and emergency contact',
+      content: `When your team is in a league, each player confirms the league waiver and gives an emergency contact. Open the link your league or captain sent you (it ends in /player-waiver) or the notice in your inbox in the app. You need to be on your team's roster with your own HockeySpare account. Read the waiver, enter an emergency contact's name and phone, tick the box and choose Accept and save. You can come back and choose Update to change your emergency contact. If the league changes its waiver, you will be asked to accept it again. League managers can see who has confirmed and send a reminder to the others.`,
+    },
+    fr: {
+      title: `Confirmer la décharge de la ligue et votre contact d'urgence`,
+      content: `Lorsque votre équipe est dans une ligue, chaque joueur confirme la décharge de la ligue et donne un contact d'urgence. Ouvrez le lien que votre ligue ou votre capitaine vous a envoyé (il se termine par /player-waiver) ou l'avis dans votre boîte de réception de l'application. Vous devez faire partie de la liste de votre équipe avec votre propre compte HockeySpare. Lisez la décharge, entrez le nom et le téléphone d'un contact d'urgence, cochez la case et choisissez Accepter et enregistrer. Vous pouvez revenir et choisir Mettre à jour pour changer votre contact d'urgence. Si la ligue modifie sa décharge, on vous demandera de l'accepter de nouveau. Les gestionnaires de ligue voient qui a confirmé et peuvent envoyer un rappel aux autres.`,
+    },
+  },
+  {
     slug: 'import-league-spreadsheet',
     category: 'leagues',
     en: {

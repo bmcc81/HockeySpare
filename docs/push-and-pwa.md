@@ -7,7 +7,7 @@
 
 ## Server setup (once)
 1. Create the table: migration `20261211310000_push_subscriptions` (run by hand as `postgres`, then `ALTER TABLE "PushSubscription" OWNER TO hockeyspare;`).
-2. Install the package on the Pi (the deploy does not run `npm install`): `web-push` in `apps/api`.
+2. Install the package on the Pi (the deploy does not run `npm install`): `web-push` 3.x in `apps/api` (`npm install web-push@3.6.7`; 4.x is ESM-only and the Pi service runs on Node 18).
 3. Generate keys on the Pi with `npx web-push generate-vapid-keys` and add to `apps/api/.env`:
    `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, optional `VAPID_SUBJECT` (defaults to `APP_URL`). Never share the private key. Restart `hockeyspare-api.service`.
 4. Without keys or the package, push is simply off and Settings says it is not set up.

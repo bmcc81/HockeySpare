@@ -79,6 +79,7 @@ enum NotificationType {
   LEAGUE_ANNOUNCEMENT
   GAME_LINEUP
   LEAGUE_PAYMENT_DUE
+  LEAGUE_WAIVER_REQUEST
 }
 
 enum TeamMemberType {
@@ -199,6 +200,7 @@ model User {
   suspensionsIssued         LeagueSuspension[]        @relation("LeagueSuspensionIssuer")
   lineupsConfirmed          GameLineup[]              @relation("GameLineupConfirmer")
   leagueRegistrations       LeagueRegistration[]      @relation("LeagueRegistrationCreator")
+  leaguePlayerWaivers       LeaguePlayerWaiver[]
 }
 
 model League {
@@ -229,6 +231,7 @@ model League {
   discountCodes        LeagueDiscountCode[]
   registrations        LeagueRegistration[]
   registrationPayments LeagueRegistrationPayment[]
+  playerWaivers        LeaguePlayerWaiver[]
 }
 
 // How a league takes team sign-ups: fee, deposit, two instalments, waiver text.
@@ -1409,4 +1412,25 @@ model LeagueRegistrationPayment {
 
   @@unique([registrationId, kind])
   @@index([leagueId, status])
+}
+
+/// A player's own waiver acceptance and emergency contact for one league (Phase 5c).
+model LeaguePlayerWaiver {
+  id             String   @id @default(cuid())
+  leagueId       String
+  userId         String
+  displayName    String
+  /// The league's waiver text at the moment the player accepted it.
+  waiverText     String
+  acceptedAt     DateTime
+  emergencyName  String
+  emergencyPhone String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  league League @relation(fields: [leagueId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([leagueId, userId])
+  @@index([userId])
 }

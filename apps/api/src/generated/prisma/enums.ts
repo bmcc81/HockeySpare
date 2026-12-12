@@ -109,7 +109,8 @@ export const NotificationType = {
   TEAM_MEMBER_ADDED: 'TEAM_MEMBER_ADDED',
   LEAGUE_ANNOUNCEMENT: 'LEAGUE_ANNOUNCEMENT',
   GAME_LINEUP: 'GAME_LINEUP',
-  LEAGUE_PAYMENT_DUE: 'LEAGUE_PAYMENT_DUE'
+  LEAGUE_PAYMENT_DUE: 'LEAGUE_PAYMENT_DUE',
+  LEAGUE_WAIVER_REQUEST: 'LEAGUE_WAIVER_REQUEST'
 } as const
 
 export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]

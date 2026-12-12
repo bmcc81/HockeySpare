@@ -102,6 +102,14 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'leagues/:id/player-waiver',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./leagues/league-player-waiver/league-player-waiver').then(
+        (m) => m.LeaguePlayerWaiverComponent,
+      ),
+  },
+  {
     path: 'leagues/:id/register',
     canActivate: [authGuard],
     loadComponent: () =>

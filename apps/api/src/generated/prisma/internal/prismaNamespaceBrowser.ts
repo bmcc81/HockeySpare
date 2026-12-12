@@ -110,7 +110,8 @@ export const ModelName = {
   TournamentTeamFollow: 'TournamentTeamFollow',
   TournamentGameReminder: 'TournamentGameReminder',
   LeagueRegistration: 'LeagueRegistration',
-  LeagueRegistrationPayment: 'LeagueRegistrationPayment'
+  LeagueRegistrationPayment: 'LeagueRegistrationPayment',
+  LeaguePlayerWaiver: 'LeaguePlayerWaiver'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1052,6 +1053,22 @@ export const LeagueRegistrationPaymentScalarFieldEnum = {
 } as const
 
 export type LeagueRegistrationPaymentScalarFieldEnum = (typeof LeagueRegistrationPaymentScalarFieldEnum)[keyof typeof LeagueRegistrationPaymentScalarFieldEnum]
+
+
+export const LeaguePlayerWaiverScalarFieldEnum = {
+  id: 'id',
+  leagueId: 'leagueId',
+  userId: 'userId',
+  displayName: 'displayName',
+  waiverText: 'waiverText',
+  acceptedAt: 'acceptedAt',
+  emergencyName: 'emergencyName',
+  emergencyPhone: 'emergencyPhone',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LeaguePlayerWaiverScalarFieldEnum = (typeof LeaguePlayerWaiverScalarFieldEnum)[keyof typeof LeaguePlayerWaiverScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -47,3 +47,21 @@ Run `apps/api/src/prisma/migrations/20261211280000_league_registration_reminders
 1. Run `apps/api/src/prisma/migrations/20261211270000_league_registrations/migration.sql` on the Pi (safe to run twice).
 2. If run as `postgres`, set the owner of the 2 tables and 3 types to `hockeyspare` (the `ALTER` lines are at the top of the file).
 3. Deploy, then test on a league with sign-up open. The existing Stripe webhook already receives `checkout.session.completed`; connected-account events must reach it too (see the Stripe dashboard webhook for Connect events).
+
+# Player waivers and emergency contacts (Phase 5c)
+
+After a team is in a league, each player on its roster confirms the league's waiver and gives an emergency contact on their own page, `/leagues/:id/player-waiver`.
+
+## Data
+`LeaguePlayerWaiver`: one per player per league (unique on league + user). Saves the league's waiver text at the time, the date, and the emergency contact. Accepting again replaces it. If the league later changes the waiver text, the player shows as "Waiver changed" and is asked to accept again.
+
+## Who can do what
+- A player (an active team member linked to their account on a team whose `leagueId` is this league): `GET/POST /api/leagues/:id/player-waiver`. Anyone else gets "You are not on a team in this league."
+- League managers: `GET /api/leagues/:id/player-waivers` (every team's roster with Confirmed / Missing / No account, plus the emergency contacts) and `POST /api/leagues/:id/player-waivers/remind`.
+- Roster members without an account (`userId` empty) cannot confirm until they have one; they show as "No account" and are not reached by a reminder.
+
+## Remind players
+In-app notice (`LEAGUE_WAIVER_REQUEST`, link to the player page) to every player who has not confirmed, once per player, and an email to those with "Notify by email" on. It is sent only when a manager presses the button; there is no automatic schedule.
+
+## Deploy (5c)
+Run `apps/api/src/prisma/migrations/20261211290000_league_player_waivers/migration.sql` with `psql -f` as `postgres` (safe to run twice), then `ALTER TABLE "LeaguePlayerWaiver" OWNER TO hockeyspare;`.

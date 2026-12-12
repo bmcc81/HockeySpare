@@ -13,7 +13,7 @@
 
     <ng-container *ngIf="o.onRoster && o.waiverText">
       <div class="alert alert-success py-2" *ngIf="o.accepted && !o.accepted.waiverChanged" data-testid="waiver-done">
-        {{ 'You accepted the waiver on' | t }} {{ o.accepted.acceptedAt | ldate: 'MMM d, y' : 'UTC' }}.
+        {{ 'You accepted the waiver on' | t }} {{ o.accepted.acceptedAt | ldate: 'MMM d, y' }}.
       </div>
       <div class="alert alert-warning py-2" *ngIf="o.accepted?.waiverChanged" data-testid="waiver-changed">
         {{ 'The league changed its waiver. Please read and accept it again.' | t }}

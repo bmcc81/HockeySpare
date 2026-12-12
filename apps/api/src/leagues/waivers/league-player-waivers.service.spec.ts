@@ -96,6 +96,22 @@ describe('LeaguePlayerWaiversService.list', () => {
     await expect(service.list('x', 'l1')).rejects.toThrow(ForbiddenException);
   });
 
+  it('counts a player on two teams once', async () => {
+    const { service, prisma } = setup();
+    const ann = { displayName: 'Ann', position: null, role: 'PLAYER', userId: 'u1', email: null };
+    prisma.team.findMany.mockResolvedValue([
+      { id: 't1', name: 'Eagles', members: [{ id: 'm1', ...ann }] },
+      { id: 't2', name: 'Blades', members: [{ id: 'm2', ...ann }, { id: 'm3', displayName: 'Bob', position: null, role: 'PLAYER', userId: 'u2', email: null }] },
+    ]);
+    prisma.leaguePlayerWaiver.findMany.mockResolvedValue([
+      { userId: 'u1', acceptedAt: new Date('2026-12-11T00:00:00Z'), waiverText: 'I agree.', emergencyName: 'Pat', emergencyPhone: '1' },
+    ]);
+    const result = await service.list('boss', 'l1');
+    expect(result).toMatchObject({ confirmed: 1, missing: 1, noAccount: 0 });
+    // Each team's roster still shows the player on its own row.
+    expect(result.teams.map((t) => t.players.length)).toEqual([1, 2]);
+  });
+
   it('shows each player as confirmed, missing, or without an account', async () => {
     const { service, prisma } = setup();
     prisma.team.findMany.mockResolvedValue([

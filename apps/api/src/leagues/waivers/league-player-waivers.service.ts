@@ -115,8 +115,9 @@ export class LeaguePlayerWaiversService {
     ]);
     const byUser = new Map(waivers.map((w) => [w.userId, w]));
 
-    let confirmed = 0;
-    let missing = 0;
+    // Count people, not roster rows: a player on two teams in the league is one person.
+    const confirmedPeople = new Set<string>();
+    const missingPeople = new Set<string>();
     let noAccount = 0;
 
     const rows = teams.map((team) => ({
@@ -125,8 +126,8 @@ export class LeaguePlayerWaiversService {
       players: team.members.map((m) => {
         const w = m.userId ? byUser.get(m.userId) : undefined;
         const status: WaiverStatus = !m.userId ? 'NO_ACCOUNT' : w ? 'CONFIRMED' : 'MISSING';
-        if (status === 'CONFIRMED') confirmed += 1;
-        else if (status === 'MISSING') missing += 1;
+        if (m.userId && status === 'CONFIRMED') confirmedPeople.add(m.userId);
+        else if (m.userId) missingPeople.add(m.userId);
         else noAccount += 1;
         return {
           memberId: m.id,
@@ -141,7 +142,14 @@ export class LeaguePlayerWaiversService {
       }),
     }));
 
-    return { leagueId, hasWaiver: !!currentText.trim(), confirmed, missing, noAccount, teams: rows };
+    return {
+      leagueId,
+      hasWaiver: !!currentText.trim(),
+      confirmed: confirmedPeople.size,
+      missing: missingPeople.size,
+      noAccount,
+      teams: rows,
+    };
   }
 
   /** League managers: ask every player who has not confirmed to do it (in-app, and email when the player wants it). */

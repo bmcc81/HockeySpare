@@ -1,6 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { NotificationType } from '../../generated/prisma/client';
+import { PushService } from '../push/push.service';
 
 type CreateNotificationInput = {
   userId: string;
@@ -13,10 +14,13 @@ type CreateNotificationInput = {
 
 @Injectable()
 export class NotificationsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Optional() private readonly push?: PushService,
+  ) {}
 
-  create(input: CreateNotificationInput) {
-    return this.prisma.notification.create({
+  async create(input: CreateNotificationInput) {
+    const notification = await this.prisma.notification.create({
       data: {
         userId: input.userId,
         type: input.type,
@@ -26,6 +30,14 @@ export class NotificationsService {
         metadata: input.metadata,
       },
     });
+
+    // Every in-app notice is also pushed to the person's devices. Best effort, never awaited:
+    // the notice is saved either way.
+    void this.push
+      ?.sendToUser(input.userId, { title: input.title, body: input.body, link: input.link })
+      .catch(() => undefined);
+
+    return notification;
   }
 
   async createMany(inputs: CreateNotificationInput[]) {

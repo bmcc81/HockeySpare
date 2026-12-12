@@ -1,0 +1,56 @@
+<div class="container py-3" style="max-width: 640px" data-testid="app-settings">
+  <h1 class="h3 mb-3">{{ 'App and notifications' | t }}</h1>
+
+  <app-alert *ngIf="error()" class="py-2 mb-2">{{ error() }}</app-alert>
+  <div class="alert alert-success py-2" *ngIf="notice()" data-testid="push-notice">{{ notice() }}</div>
+
+  <section class="panel mb-3" data-testid="install-section">
+    <h2 class="h5">{{ 'Install the app' | t }}</h2>
+    <ng-container *ngIf="install.installed(); else notInstalled">
+      <p class="mb-0" data-testid="install-done">{{ 'HockeySpare is installed on this device.' | t }}</p>
+    </ng-container>
+    <ng-template #notInstalled>
+      <p class="text-secondary small">{{ 'Add HockeySpare to your home screen or desktop to open it like an app.' | t }}</p>
+      <button type="button" class="btn btn-primary" *ngIf="install.canPrompt()" data-testid="install-button" (click)="install.install()">
+        {{ 'Install app' | t }}
+      </button>
+      <p class="mb-0 small" *ngIf="!install.canPrompt() && install.ios()" data-testid="install-ios">
+        {{ 'On iPhone or iPad: tap the Share button in Safari, then choose Add to Home Screen.' | t }}
+      </p>
+      <p class="mb-0 small text-secondary" *ngIf="!install.canPrompt() && !install.ios()" data-testid="install-other">
+        {{ 'If your browser offers it, use its menu and choose Install app (or Add to Home screen).' | t }}
+      </p>
+    </ng-template>
+  </section>
+
+  <section class="panel mb-3" data-testid="push-section">
+    <h2 class="h5">{{ 'Push notifications' | t }}</h2>
+    <p class="text-secondary small">
+      {{ 'Get the same notices you see in the app, such as spare requests, game reminders and lineups, as alerts on this device. Each device is set up on its own.' | t }}
+    </p>
+
+    <ng-container [ngSwitch]="push.status()">
+      <p class="mb-0 small" *ngSwitchCase="'unsupported'" data-testid="push-unsupported">
+        {{ 'This browser cannot receive push notifications here. On iPhone, install the app first (see above), then come back.' | t }}
+      </p>
+      <p class="mb-0 small" *ngSwitchCase="'not-set-up'" data-testid="push-not-set-up">
+        {{ 'Push notifications are not set up on the server yet.' | t }}
+      </p>
+      <p class="mb-0 small" *ngSwitchCase="'blocked'" data-testid="push-blocked">
+        {{ 'Notifications are blocked for this site. Allow them in your browser settings, then reload this page.' | t }}
+      </p>
+      <ng-container *ngSwitchDefault>
+        <div class="form-check form-switch mb-2">
+          <input id="push-switch" type="checkbox" role="switch" class="form-check-input" data-testid="push-switch"
+            [checked]="push.status() === 'on'" [disabled]="push.busy()" (change)="toggle()" />
+          <label class="form-check-label" for="push-switch">
+            {{ (push.status() === 'on' ? 'On for this device' : 'Off for this device') | t }}
+          </label>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-secondary" *ngIf="push.status() === 'on'" data-testid="push-test" [disabled]="push.busy()" (click)="test()">
+          {{ 'Send a test' | t }}
+        </button>
+      </ng-container>
+    </ng-container>
+  </section>
+</div>

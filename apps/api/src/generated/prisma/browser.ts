@@ -340,3 +340,8 @@ export type LeagueOfficial = Prisma.LeagueOfficialModel
  * 
  */
 export type LeagueQualificationRecord = Prisma.LeagueQualificationRecordModel
+/**
+ * Model PushSubscription
+ * 
+ */
+export type PushSubscription = Prisma.PushSubscriptionModel

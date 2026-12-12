@@ -203,6 +203,14 @@
               {{ 'Team Profile' | t }}
             </a>
 
+            <a
+              routerLink="/settings"
+              class="dropdown-link"
+              (click)="closeAll()"
+            >
+              {{ 'App and notifications' | t }}
+            </a>
+
             @if (authState.isAdmin()) {
             <a
               routerLink="/admin/teams"

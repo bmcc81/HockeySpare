@@ -102,6 +102,12 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'settings',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./settings/app-settings').then((m) => m.AppSettingsComponent),
+  },
+  {
     path: 'leagues/:id/player-waiver',
     canActivate: [authGuard],
     loadComponent: () =>
